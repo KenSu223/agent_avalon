@@ -12,20 +12,17 @@ not retrieved, the reader model can still answer from what it already believes. 
 that kept nothing about a user still lets it guess that someone who volunteers for a support group might study
 psychology, which is the gold answer in LoCoMo. In our controlled study a widely used compaction prompt kept \aiderRet{} of the facts it was given, yet
 its agent answered \aiderCongAcc{} of the questions about schema-congruent facts correctly (\S\ref{sec:controlled}). Raw accuracy
-cannot tell this apart from remembering. Nor does sharing one reader model across systems make the prior cancel when
-they are compared: the reader is shared, but how much of each score the prior supplies depends on how often the memory
-fails to deliver the evidence and on how readily the reader guesses when it does, and both differ across systems
-(\S\ref{sec:audit}). The prior also settles conflicts: when a user's value changes away from what the
-model expects, an agent whose memory lost the update falls back to the old, expected value, while a change toward the
-expectation is answered correctly from the prior alone.
+cannot tell this apart from remembering. Nor does a shared reader make the prior cancel across systems: the prior's share
+of each score depends on how often the memory fails to deliver the evidence and how readily the reader then guesses, and
+both differ by system (\S\ref{sec:audit}). The prior also settles conflicts: when a user's value changes away from what the
+model expects, an agent whose memory lost the update falls back to the old, expected value.
 
-The worry is not new in other areas of NLP: question-only and hypothesis-only baselines exposed benchmarks that could
-be solved without the evidence \citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}, and recent memory
-benchmarks build fictional worlds or filter guessable items when they are created
-\citep{groundtruthfirst2026,memgym2026,longmemevalvtwo2026}. What is missing is a way to measure, for the benchmarks
-the field already reports, how much of a memory score is the prior; and a scoring procedure that removes it with
-explicit, testable assumptions. Because a guess can rescue a failure at any stage, such a procedure has to work from final
-answers alone, whatever the memory architecture. This paper provides both.
+Question-only and hypothesis-only baselines exposed benchmarks that could be solved without the evidence
+\citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}, and recent memory benchmarks build fictional
+worlds or filter guessable items \citep{groundtruthfirst2026,memgym2026,longmemevalvtwo2026}. Missing are a way to
+measure how much of a score on the benchmarks already in use is the prior, and a scoring procedure that removes it under
+explicit, testable assumptions; since a guess can rescue a failure at any stage, it must work from final answers alone,
+whatever the memory architecture. This paper provides both.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -34,8 +31,8 @@ reader ranges from \gFcMhPct{} to \gEventqaPct{} across task families (\S\ref{se
 \item \textbf{\pcme{}}, a prior-controlled evaluation procedure (\S\ref{sec:formulation}--\S\ref{sec:procedure}). It
 defines a primary memory score that needs only one assumption (accuracy on prior-resistant items, \cpr{}), a
 guess-corrected score for the full item set that is identified only under a forced-answer protocol, and a
-discrimination score for unanswerable items. We validate every metric with pre-registered property tests on rule-built
-reference systems and report the two tests that failed in the first version and how the procedure was changed.
+discrimination score for unanswerable items. Every metric is validated by pre-registered property tests on rule-built
+reference systems; we report the two tests that failed in the first version and how the procedure was changed.
 \item \textbf{A re-scoring} of twelve memory systems under three answer protocols (\S\ref{sec:audit}). Abstention, not
 memory, explains most raw-accuracy differences among memory-poor systems; standardising the protocol alone does not
 recover memory-based rankings; and LoCoMo's unanswerable category rewards forgetting.
@@ -43,9 +40,10 @@ recover memory-based rankings; and LoCoMo's unanswerable category rewards forget
 filtered by pre-registered gates on four model families, and a replication of the mechanism with two compactor
 families (\S\ref{sec:controlled}).
 \end{itemize}
-The audit and the controlled instrument answer complementary questions. The audit shows that scores on the benchmarks in
-use are inflated and confounded, but those benchmarks cannot reveal what each memory delivered; the controlled instrument
-supplies that ground truth, which we use to validate the correction and to locate where the prior enters.
-All analyses were pre-registered before the corresponding runs; deviations are listed in Appendix~\ref{app:deviations}.
+The audit shows that scores on the benchmarks in use are inflated and confounded, but cannot reveal what each memory
+delivered; the controlled instrument supplies that ground truth, which we use to validate the correction and to locate
+where the prior enters.
+All analyses not labelled exploratory were pre-registered before the corresponding runs; deviations are listed in
+Appendix~\ref{app:deviations}.
 Code, items, all prompts (verified byte-for-byte against the requests that produced the results) and model outputs
 will be released.

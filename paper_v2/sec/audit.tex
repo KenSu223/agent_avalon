@@ -5,10 +5,9 @@
 two ways: under prompts that ask for a best guess (mean over six draws of Qwen3-235B), which measures what the reader
 knows, and under the evaluation prompt with an empty memory (three draws), which is what enters a score
 (\S\ref{sec:procedure}). The second is clearly lower on the two conversational benchmarks, where the reader often abstains
-when its memory is empty, and about the same on the document tasks. The last column, the share of items answered
-correctly in at least one of seven guessing draws (six Qwen, one Llama-3.3-70B), grows with the number of draws (on LoCoMo
-from \singleLocomo{} with one draw to \everLocomo{} with seven), so it is only a lower bound on what a determined reader
-could guess.
+when its memory is empty, and about the same on the document tasks. The last column (correct in at least one of seven
+draws, six Qwen and one Llama-3.3-70B) grows with the number of draws (LoCoMo: \singleLocomo{} with one draw,
+\everLocomo{} with seven), so it is only a lower bound on what a determined reader could guess.
 
 \begin{table}[t]
 \centering\small
@@ -51,9 +50,8 @@ accuracy with its own \cpr{}; Table~\ref{tab:protocols} gives both versions.
 Their native-protocol abstention rate on answerable items ranges from \absRangeLo{} to \absRangeHi{}, and forcing an
 answer raises accuracy most for the systems that abstain most (Figure~\ref{fig:abstention}): Spearman $\rho=\hOneQaOne$
 [\hOneQaOneLo, \hOneQaOneHi] on QA1, $\hOneQaTwo$ on QA2 and $\hOneLocomo$ on LoCoMo (pre-registered primary test, Holm
-corrected). Aider's accuracy, for instance, moves from \aiderAccA{} to \aiderAccF{} with no change in its memory. In
-other words, a fixed backbone does not cancel the prior: the prior enters each system's score in proportion to its
-willingness to guess. How much this matters depends on how guessable the benchmark is: forcing an answer changes a
+corrected). Aider's accuracy, for instance, moves from \aiderAccA{} to \aiderAccF{} with no change in its memory. The
+prior thus enters each system's score in proportion to its willingness to guess. How much this matters depends on how guessable the benchmark is: forcing an answer changes a
 system's accuracy by at most \gainMaxLocomo{} on LoCoMo but by up to \gainMaxQaOne{} on RULER-QA1.
 
 \begin{figure}[t]

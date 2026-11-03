@@ -24,8 +24,8 @@ $\pm0.03$), and at most \leakMax{} of the resistant items are answered by chance
 was \floorMaLmeVten{} on LongMemEval and \floorMaLocomoVten{} on LoCoMo. The cause was that the instruction to guess is not
 obeyed when the memory block is empty: the reader still abstained on \noncompLme{} of LongMemEval and \noncompLocomo{} of
 LoCoMo items, so a $g$ estimated with a different prompt over-subtracts. Our pre-registered remedy, estimating $g$ with
-the evaluation prompt itself, fixed the floor; a second remedy (re-asking abstentions) was registered as an alternative
-and did not pass. The lesson generalises: \emph{forced answering cannot be enforced by instruction, and the guess rate
+the evaluation prompt itself, fixed the floor (a registered alternative did not; Appendix~\ref{app:deviations}). The
+lesson generalises: \emph{forced answering cannot be enforced by instruction, and the guess rate
 must be measured with exactly the prompt used for scoring.}
 
 \emph{Solvability.} Resistant items are answerable when the evidence is present: the Oracle's \cpr{} is

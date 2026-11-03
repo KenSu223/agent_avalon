@@ -124,6 +124,22 @@ for fam, name in (("s4qwen", "Qwen"), ("s4llama", "Llama")):
     put(f"dropNeutralRoll{name}", sy["neutral_roll"]["drop"])
 put("rhoRetFam", s4["P4_4"]["rho"])
 put("liDrLlama", s4["s4llama"]["systems"]["llamaindex_facts"]["dR"], "{:+.3f}")
+# step-4 item subset S4 (sessions_v2.in_s4): the items probed in both families
+probed ={json.loads(l)["item"] for f in sorted(F.glob("probed_*_s4qwen.jsonl")) for l in open(f)}
+assert len(probed) == 432, len(probed)   # the table caption states 432
+put("nSfour", len(probed), "{}")
+# exploratory: memory state x answer (framework_study/src/state_by_answer.py)
+sa = json.load(open(F / "state_by_answer.json"))
+for fam, name in (("s4qwen", "Qwen"), ("s4llama", "Llama")):
+    hid = [sa[fam]["systems"][s]["stats"]["hidden_C"]["point"] for s in ("codex", "aider", "anthropic_api")]
+    put(f"hidden{name}Lo", f"{100 * min(hid):.1f}\\%"); put(f"hidden{name}Hi", f"{100 * max(hid):.1f}\\%")
+    ov = sa[fam]["whole_memory"]["override_I"]
+    put(f"overrideI{name}", f"{100 * ov['point']:.1f}\\%"); put(f"overrideI{name}Hi", f"{100 * ov['ci'][1]:.1f}\\%")
+    put(f"overrideRet{name}", f"{100 * sa[fam]['retrieval']['override_I']['point']:.1f}\\%")
+# reference policies (appendix table): Empty and Oracle from the adopted property tests
+for g, key in (("Locomo", "LoCoMo"), ("Mab", "MemoryAgentBench")):
+    put(f"emptyAcc{g}", pa["P1"][key]["acc"]); put(f"emptyCpr{g}", pa["P1"][key]["cpr"], "{:.3f}")
+    put(f"emptyPcs{g}", pa["P1"][key]["pcs"], "{:+.3f}"); put(f"oracleAcc{g}", pa["P2"][key]["oracle_acc"])
 
 # loose end 5b (weak compactor)
 txt = (F / "step5b_analysis.txt").read_text()

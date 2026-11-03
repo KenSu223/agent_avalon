@@ -34,3 +34,45 @@ Confidence intervals are percentile intervals from 2{,}000 bootstrap resamples: 
 re-scoring, over conversations as a sensitivity analysis for LoCoMo, and over simulated users in the controlled study.
 Equivalence claims use two one-sided tests with a margin fixed in advance. Pairwise rank changes count as
 \emph{confirmed} only if the raw and the corrected differences both have intervals excluding zero with opposite signs.
+
+\input{tab_state}
+
+\section{Scores of fixed policies}
+\label{app:policies}
+Under the two-state model with A2 and A4, a system that delivers no evidence ($D=0$) gets the scores in the upper part
+of Table~\ref{tab:policies} whatever its reader does when the evidence is missing; only raw accuracy depends on that
+choice. The lower part gives the measured Empty and Oracle reference systems (\S\ref{sec:procedure}). Empty is a mixed
+policy: under $\pi_F$ its reader still abstained on \noncompLocomo{} of LoCoMo items, and its \cpr{} and \pcs{} are
+nonetheless near zero because $g$ is estimated with the evaluation prompt.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy & Acc & \cpr{} & \pcs{} & $J$ \\
+\midrule
+No evidence, abstains & 0 & 0 & -- & 0 \\
+No evidence, guesses & $\bar g$ & 0 & 0 & 0 \\
+All evidence, $p_i=1$ & 1 & 1 & 1 & $\le 1$ \\
+\midrule
+Empty, LoCoMo & \emptyAccLocomo & \emptyCprLocomo & \emptyPcsLocomo & -- \\
+Empty, MAB & \emptyAccMab & \emptyCprMab & \emptyPcsMab & -- \\
+Oracle, LoCoMo & \oracleAccLocomo & \cprOracleLocomo & -- & -- \\
+Oracle, MAB & \oracleAccMab & \cprOracleMab & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Scores of fixed policies. Upper part: expected values under the two-state model; \pcs{} is defined only under
+$\pi_F$, where abstaining is not allowed, and $J=1$ requires abstaining exactly on unanswerable items. Lower part:
+measured reference systems under $\pi_F$ (MAB: MemoryAgentBench); the Oracle's scores below 1 reflect reader difficulty
+($p_i<1$).}
+\label{tab:policies}
+\end{table}
+
+\section{Memory state and answer}
+\label{app:state}
+Table~\ref{tab:state} crosses each probe's memory state, coded by two judges from the stored memory, with the agent's
+answer. This breakdown was not pre-registered. For the six whole-memory systems the stored memory is what the reader
+sees; for Mem0 and Nemori a retained item may still not be retrieved. Pooled over these three systems, a retained
+incongruent item is answered congruently in \overrideRetQwen{} (Qwen) and \overrideRetLlama{} (Llama) of cases, against
+\overrideIQwen{} and \overrideILlama{} for the whole-memory systems.
+

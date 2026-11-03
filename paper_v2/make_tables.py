@@ -77,5 +77,41 @@ User-level bootstrap CIs are in the supplementary results.}
     (P / "tab_step4.tex").write_text(tex)
 
 
-tab_protocols(); tab_step4()
+def tab_state():
+    """Exploratory: memory state x answer per system (framework_study/src/state_by_answer.py)."""
+    sa = json.load(open(F / "state_by_answer.json"))
+    order = ["raw_history", "nemori", "mem0_v1", "mem0", "llamaindex_facts", "neutral_roll", "codex", "anthropic_api", "aider"]
+    rows = []
+    for s in order:
+        cells = []
+        for fam in ("s4qwen", "s4llama"):
+            o = sa[fam]["systems"][s]
+            cells += [f"{o['C']['RETAINED&KEPT']:.2f}", f"{o['C']['DROPPED&KEPT']:.2f}", f"{o['I']['RETAINED&KEPT']:.2f}",
+                      f"{o['I']['DROPPED&REVERTED']:.2f}", f"{o['I']['RETAINED&REVERTED']:.3f}"]
+        rows.append(f"{NAMES.get(s, s)} & " + " & ".join(cells) + r" \\")
+    tex = r"""\begin{table*}[t]
+\centering\small
+\begin{tabular}{l ccccc ccccc}
+\toprule
+& \multicolumn{5}{c}{Qwen3-235B as compactor and reader} & \multicolumn{5}{c}{Llama-3.3-70B as compactor and reader} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+& \multicolumn{2}{c}{C: correct} & \multicolumn{3}{c}{I} & \multicolumn{2}{c}{C: correct} & \multicolumn{3}{c}{I} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}
+System & kept & lost & correct & prior, lost & prior, kept & kept & lost & correct & prior, lost & prior, kept \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\caption{Where the agent's answers come from (exploratory; last checkpoint, non-neutral items, memory states on which both
+judges agree). Each cell is a share of the probes of one version. C, kept/lost: correct answer on a congruent item that the memory
+kept or had deleted. I, correct: correct answer on a retained incongruent item; prior, lost: congruent answer on a deleted
+incongruent item; prior, kept: congruent answer although the incongruent item is stored. The remainder are items flipped to
+the other version and the few correct answers on deleted items.}
+\label{tab:state}
+\end{table*}
+"""
+    (P / "tab_state.tex").write_text(tex)
+
+
+tab_protocols(); tab_step4(); tab_state()
 print("tables written")

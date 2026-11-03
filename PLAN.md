@@ -145,6 +145,12 @@
 ## 完成日志
 （按完成顺序记录：日期、子任务、结果文件、commit）
 - 2026-10-27 选项顺序检查预先登记 v1.0（`framework_study/ORDER_CHECK_DESIGN.md`），commit 4ef3baa；2026-11-03 补运行手册 `framework_study/ORDER_CHECK_RUNBOOK.md`。**待在 ubuntu 上运行**（≤ $15）。
+- 2026-11-03 第 8 项论文：借鉴两篇 agent abstention 论文（arXiv 2607.10059、2606.28733）做的零成本修改，$0，未提交。
+  - 新增探索性分析 `framework_study/src/state_by_answer.py`，结果在 `results/state_by_answer.{txt,json}`，记录见 FINDINGS §19；附录表 `tab_state`（`make_tables.py`）；新增宏由 `make_numbers.py` 生成，原有 132 个宏和两张旧表逐字节不变。
+  - 论文：§3 加"固定策略得不到 CPA/PCS/J"一句，新增附录 D 表；§6 写明最小对不变量和 S4 子集定义（432 由脚本断言）；相关工作引用这两篇。
+  - 为守住 8 页，删掉的内容在论文其他地方都还有：引言"向先验方向的更新靠先验答对"（§6 有）；§6"100 条人工审阅待完成"（Limitations 有）；§4 第二种补救方案的细节（附录 A 有）；§7 第 (5) 条的理由（同节末段有）；相关工作"Nemori 保留了全部条目"（§7 有）。其余是措辞压缩。
+  - 排版只用本机 tectonic（XeTeX）做了相对检查：正文比原稿短约 3 行，附录共 12 页。**正式的 8 页检查要在 ubuntu 上用 latexmk 编译**；仓库里的 `main.pdf` 尚未重新生成。
+  - 新数字来自 C 在前的探针，选项顺序检查跑完后要重跑（已写进 ORDER_CHECK_RUNBOOK 第 9 步）。
 - 2026-10-10 1.1 METHOD.md v1.0（预先登记），commit cec98e8
 - 2026-10-11 第 4 步完成：主检验 P4.3、P4.4 成立，P4.1 为 3/4，P4.5 不成立，P4.6、P4.7 成立；FINDINGS §16。
 - 2026-10-11 第 2 步全部完成（QA2 复现和稳健性检查都已补完，FINDINGS §14.5），第 2 步合计约 $85。

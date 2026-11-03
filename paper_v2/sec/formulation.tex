@@ -48,7 +48,9 @@ verified memory, memory failure, unverifiable credit, and \emph{prior interferen
 reader could have guessed, typically an abstention).
 \item \textbf{Unanswerable items} are scored by discrimination, $J_s=P(\text{abstain}\mid\mathcal{Q}^-)-P(\text{abstain}\mid\mathcal{Q}^+)$,
 and are never averaged into a memory score; $J$ is Youden's index \citep{youden1950index} with abstention as the
-positive decision. A system that keeps nothing abstains everywhere and gets $J\approx0$.
+positive decision. No fixed policy earns \cpr{}, \pcs{} or $J$ \citep[cf.][]{liu2026agentabstain}: without delivered
+evidence all three stay near zero whether the reader abstains or guesses, while raw accuracy can be anything in
+$[0,\bar g]$ (Appendix~\ref{app:policies}).
 \end{itemize}
 
 \paragraph{Assumptions and diagnostics.} Each estimand rests on stated assumptions, and each assumption has a diagnostic

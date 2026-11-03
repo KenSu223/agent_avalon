@@ -178,6 +178,7 @@ $PY analyse_order.py 2>&1 | tee ../logs/order_check/analysis.log
 4. **E4a 知识更新**：P4.6 在 B 下是否仍然成立；`\updQwen`、`\updLlama` 要不要改。
 5. **E0 和 E5**（探索性）：主要数字，标明"探索性"。
 6. **对论文的影响**：按设计文档 §5，列出要改的宏、表格、图和句子。**只列出，不改论文。**判定为 **D3** 的，在 §18.1 开头写明"需要 PI 决定"。
+   - 设计文档登记之后（2026-11-03）论文新增了一项探索性分解（FINDINGS §19）：`src/state_by_answer.py`，宏 `\hidden*`、`\overrideI*`、`\overrideRet*`，表 `tab_state`。它同样来自 C 在前的探针，所以也要列进来：用顺序平衡的答案重跑这个脚本，报告数值变化。这一项不属于预先登记的判定。
 7. 实际花费（`budget_after` 减 `budget_before`）、各步的补跑次数、最终缺行数和 UNPARSED 数。
 
 同时把 §18 开头的"**状态：没有运行**"改为"已运行（日期），结果见 §18.1"。
