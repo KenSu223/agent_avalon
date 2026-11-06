@@ -1,0 +1,16 @@
+{
+  "prototype_assignments": 60,
+  "full_assignments": 1018,
+  "shared_uid_count": 30,
+  "shared_uids_with_changed_AB_mapping": 13,
+  "shared_uids_with_changed_option_order": 18,
+  "same_app_and_guideline_version": true,
+  "full_items_per_reviewer": {
+    "R01": 206,
+    "R02": 203,
+    "R03": 203,
+    "R04": 203,
+    "R05": 203
+  },
+  "note": "Own temporary builds; original bundle, key, links and all existing databases remain untouched."
+}

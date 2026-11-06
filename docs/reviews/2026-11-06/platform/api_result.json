@@ -1,0 +1,16 @@
+{
+  "scope": "Real handler and decoder, local SQLite D1 adapter; no Cloudflare deployment tested",
+  "data": "AUTOMATION ONLY, not human observations",
+  "items": 12,
+  "checks": {
+    "isolated_session": true,
+    "unknown_link_rejected": true,
+    "incomplete_submission_rejected": true,
+    "invalid_ratings_rejected": true,
+    "sequential_save_roundtrip": true,
+    "decode_with_matching_key": true,
+    "complete_submission_accepted": true,
+    "post_submission_edits_rejected": true,
+    "submission_currently_possible_without_training": true
+  }
+}

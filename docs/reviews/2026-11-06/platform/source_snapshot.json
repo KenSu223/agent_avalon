@@ -1,0 +1,10 @@
+{
+  "human_validation/review_app/README.md": "84bc65155da33662d1ffee3f57bf493d09159d4cd48f36c87895cb929c06601a",
+  "human_validation/review_app/build_assignments.py": "78e13527217e50f74cad35ddd6fe7128c4ae7213c9b440821bde3488497464f9",
+  "human_validation/review_app/export_answers.py": "5db822774bca5caa999915a693f4f5cd829230b9818ec9cf3600d75d0670a6d9",
+  "human_validation/review_app/public/app.js": "17450e74ba7e5cd9e164ed2555af8ed58ac68e9c50a4fec322e481b68fdcbbd2",
+  "human_validation/review_app/public/style.css": "4b81f643249daa81e166b8dd8fd0197466547fbffd51ef42d4ddb1274f47707b",
+  "human_validation/review_app/functions/api/[[path]].js": "43ebe34b9f0eb66031e2353ce3caac669dbb946714828b88eb7c90ead3b8f7be",
+  "human_validation/review_app/schema.sql": "7c8bbbede3b3b231011bff5487a0090de81d3aec85adb96a5f386f153caa6a8e",
+  "human_validation/review_app/wrangler.toml": "2f6711a8d03362c49edcf76fc09f5fde0ba0dac0122d3ffe35674785a88a41c5"
+}

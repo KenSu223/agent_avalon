@@ -1,0 +1,8 @@
+{
+  "scenario": "Edit 1→5 while first request awaits response",
+  "persisted_value": 1,
+  "browser_value": 5,
+  "remaining_pending": [],
+  "displayed_save_state": "All changes saved",
+  "lost_edit_reproduced": true
+}
