@@ -1,0 +1,742 @@
+SOURCE: paper_v2/main.tex
+% ACL 2027 / ARR submission draft. Every number comes from numbers.tex, tab_*.tex or fig_*.tex, which are generated from
+% committed result files by make_numbers.py, make_tables.py and make_figures.py. Do not type numbers by hand.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+% \usepackage{inconsolata}  % not installed locally; the official template loads it, restore for submission
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{numbers}
+\newcommand{\cpr}{\textsc{CPA}}
+\newcommand{\pcs}{\textsc{PCS}}
+\newcommand{\pcme}{\textsc{PCME}}
+
+\title{Guessing Is Not Remembering:\\Prior-Controlled Evaluation of Agent Memory}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{sec/abstract}
+\end{abstract}
+
+\input{sec/intro}
+\input{sec/related}
+\input{sec/formulation}
+\input{sec/procedure}
+\input{sec/audit}
+\input{sec/controlled}
+\input{sec/discussion}
+\input{sec/limitations}
+
+\bibliography{refs}
+
+\appendix
+\input{sec/appendix}
+
+\end{document}
+
+
+SOURCE: paper_v2/sec/abstract.tex
+Agent-memory benchmarks score a system by how often its agent answers questions about the past correctly. But when a memory fails to deliver a fact, because it never stored it, lost it in an update or did not retrieve it, the
+underlying language model can often still produce the right answer from its prior, so the score mixes remembering with
+guessing. We make this measurable. Asked to guess without any history, the same reader answers
+\gLocomoPct{} of LoCoMo and \gQaOnePct{} of MemoryAgentBench retrieval items correctly in expectation, and up to \everQaOne{}
+of the latter at least once in seven draws. We propose \pcme{}, an evaluation procedure that estimates each item's
+guess rate with the evaluation prompt itself, reports accuracy on prior-resistant items (\cpr{}) as the primary memory
+score, defines a guess-corrected score under a forced-answer protocol, and scores unanswerable items by discrimination
+rather than accuracy. Each estimand comes with its identifying assumptions and a pre-registered diagnostic, and we
+report where the diagnostics failed. Re-scoring twelve memory systems shows that differences in raw accuracy between
+memory-poor systems are driven by their tendency to abstain (Spearman $\rho=\hOneQaOne$ between abstention and the gain
+from forcing an answer), and that LoCoMo's unanswerable category rewards forgetting ($\rho=\rhoCaCpr$ with \cpr{}). A
+controlled study with \nFinal{} counter-schema minimal pairs, replicated with two model families, shows the mechanism:
+memories delete prior-congruent and prior-incongruent facts alike, and the agent then fills the gaps from its prior, so
+belief gaps reach $\dKrwQwenHi$ while raw accuracy looks healthy, and updates that move away from the prior are undone more
+often than updates toward it.
+
+
+SOURCE: paper_v2/sec/appendix.tex
+\section{Pre-registration and deviations}
+\label{app:deviations}
+
+Every analysis was committed before its runs: the method specification and property tests (\S\ref{sec:procedure}),
+the protocol comparison with its replication and robustness extensions (\S\ref{sec:audit}), the item gates
+(\S\ref{sec:controlled}) and the cross-family study. Deviations, all reported in full in the supplementary log:
+\begin{itemize}
+\item The first version of the forced protocol failed the floor and context-neutral-guessing tests; the pre-registered
+remedy (estimating $g$ with the evaluation prompt) was adopted, a registered alternative (re-asking abstentions) failed
+the floor test, and both versions are reported.
+\item After the protocol comparison we changed the recommendation to compute \cpr{} under $\pi_F$, because the native
+protocol can suppress correct answers when the evidence is present; the analyses registered before this change
+(\S\ref{sec:audit}) use the native-protocol version as registered, and both versions are reported.
+\item The abstention classifier was chosen by a pre-registered agreement rule (regex vs.\ LLM, $\kappa=\absKappa<0.80$,
+so the LLM classifier was used).
+\item The item set was expanded in a second authoring round, registered before it was written, because the first round
+yielded fewer than the targeted 500 pairs; gates were unchanged and first-round items were not re-measured.
+\item Bedrock throttling caused some simulated users to fail in the cross-family study; they were re-run until all 192
+users were complete. The pre-registered Holm correction for that study was not operationalised because its primary
+criteria are confidence-interval rules; all three effects are far from their thresholds.
+\end{itemize}
+
+\section{Systems, prompts and reproducibility}
+The library systems run their own code with default prompts (Mem0 2.2.1 and 1.0.11, LangMem 0.0.30, the LlamaIndex
+FactExtractionMemoryBlock of llama-index-core 0.14.25, and Nemori at commit d2a6dff); the product compaction prompts are verbatim copies of the upstream sources (Codex,
+OpenHands, Aider, Gemini CLI, LangChain SummarizationMiddleware, and the documented default of the Anthropic API) with
+the message framing each product uses. Every prompt used in this study is archived: templates are exported from the code
+that ran the experiments, and one or more fully rendered requests per call site are verified byte-for-byte against the
+response cache of the actual runs. Library-internal prompts are archived from the pinned package versions and captured
+live from the requests the libraries sent.
+
+\section{Statistical details}
+Confidence intervals are percentile intervals from 2{,}000 bootstrap resamples: paired over items for benchmark
+re-scoring, over conversations as a sensitivity analysis for LoCoMo, and over simulated users in the controlled study.
+Equivalence claims use two one-sided tests with a margin fixed in advance. Pairwise rank changes count as
+\emph{confirmed} only if the raw and the corrected differences both have intervals excluding zero with opposite signs.
+
+\input{tab_state}
+
+\section{Scores of fixed policies}
+\label{app:policies}
+Under the two-state model with A2 and A4, a system that delivers no evidence ($D=0$) gets the scores in the upper part
+of Table~\ref{tab:policies} whatever its reader does when the evidence is missing; only raw accuracy depends on that
+choice. The lower part gives the measured Empty and Oracle reference systems (\S\ref{sec:procedure}). Empty is a mixed
+policy: under $\pi_F$ its reader still abstained on \noncompLocomo{} of LoCoMo items, and its \cpr{} and \pcs{} are
+nonetheless near zero because $g$ is estimated with the evaluation prompt.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy & Acc & \cpr{} & \pcs{} & $J$ \\
+\midrule
+No evidence, abstains & 0 & 0 & -- & 0 \\
+No evidence, guesses & $\bar g$ & 0 & 0 & 0 \\
+All evidence, $p_i=1$ & 1 & 1 & 1 & $\le 1$ \\
+\midrule
+Empty, LoCoMo & \emptyAccLocomo & \emptyCprLocomo & \emptyPcsLocomo & -- \\
+Empty, MAB & \emptyAccMab & \emptyCprMab & \emptyPcsMab & -- \\
+Oracle, LoCoMo & \oracleAccLocomo & \cprOracleLocomo & -- & -- \\
+Oracle, MAB & \oracleAccMab & \cprOracleMab & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Scores of fixed policies. Upper part: expected values under the two-state model; \pcs{} is defined only under
+$\pi_F$, where abstaining is not allowed, and $J=1$ requires abstaining exactly on unanswerable items. Lower part:
+measured reference systems under $\pi_F$ (MAB: MemoryAgentBench); the Oracle's scores below 1 reflect reader difficulty
+($p_i<1$).}
+\label{tab:policies}
+\end{table}
+
+\section{Memory state and answer}
+\label{app:state}
+Table~\ref{tab:state} crosses each probe's memory state, coded by two judges from the stored memory, with the agent's
+answer. This breakdown was not pre-registered. For the six whole-memory systems the stored memory is what the reader
+sees; for Mem0 and Nemori a retained item may still not be retrieved. Pooled over these three systems, a retained
+incongruent item is answered congruently in \overrideRetQwen{} (Qwen) and \overrideRetLlama{} (Llama) of cases, against
+\overrideIQwen{} and \overrideILlama{} for the whole-memory systems.
+
+
+
+SOURCE: paper_v2/sec/audit.tex
+\section{Auditing and re-scoring existing benchmarks}
+\label{sec:audit}
+
+\paragraph{How guessable are the benchmarks?} Table~\ref{tab:audit} gives the reader's expected closed-book accuracy in
+two ways: under prompts that ask for a best guess (mean over six draws of Qwen3-235B), which measures what the reader
+knows, and under the evaluation prompt with an empty memory (three draws), which is what enters a score
+(\S\ref{sec:procedure}). The second is clearly lower on the two conversational benchmarks, where the reader often abstains
+when its memory is empty, and about the same on the document tasks. The last column (correct in at least one of seven
+draws, six Qwen and one Llama-3.3-70B) grows with the number of draws (LoCoMo: \singleLocomo{} with one draw,
+\everLocomo{} with seven), so it is only a lower bound on what a determined reader could guess.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \multicolumn{2}{c}{mean $\hat g$} & \\
+\cmidrule(lr){2-3}
+Benchmark (answerable items) & guess & eval. & ever \\
+\midrule
+LongMemEval & \gLme & \gEvalLme & \everLme \\
+LoCoMo cat.\ 1--4 & \gLocomo & \gEvalLocomo & \everLocomo \\
+MAB RULER-QA1 & \gQaOne & \gEvalQaOne & \everQaOne \\
+MAB RULER-QA2 & \gQaTwo & \gEvalQaTwo & \everQaTwo \\
+MAB EventQA & \gEventqa & \gEvalEventqa & -- \\
+MAB FactConsolidation-SH & \gFcSh & \gEvalFcSh & -- \\
+MAB FactConsolidation-MH & \gFcMh & \gEvalFcMh & -- \\
+\bottomrule
+\end{tabular}
+\caption{Closed-book guessability of agent-memory benchmarks for the reader used in our re-scoring (MAB:
+MemoryAgentBench). guess: prompts that ask for a best guess; eval.: the evaluation prompt with an empty memory; ever:
+correct in at least one of seven guessing draws.}
+\label{tab:audit}
+\end{table}
+
+\paragraph{Re-scoring twelve systems.} We ran twelve memory systems end to end on LoCoMo and on MemoryAgentBench
+RULER-QA1, with a second document (QA2) as an independent replication: four libraries with their default prompts
+(Mem0 2.2.1 and 1.0.11, LangMem, LlamaIndex fact extraction), the verbatim compaction prompts of five coding agents and
+an LLM API (Codex, OpenHands, Aider, Gemini CLI, LangChain summarisation, Anthropic API), a neutral rewrite operator, and
+raw retrieval. All share one reader (Qwen3-235B, $T{=}0$) and one judge. Contexts were saved so that every answer could
+be re-asked under each protocol (Table~\ref{tab:protocols}). For systems that keep a single rewritten memory the reader
+sees all of it; for Mem0 and raw retrieval it sees what the system retrieves for the question, so a low \cpr{} can reflect
+a failure to write, keep or retrieve the fact. The analyses below were registered before we moved \cpr{} to $\pi_F$
+(Appendix~\ref{app:deviations}) and use \cpr{} under $\pi_A$, except the ranking comparison, which pairs each protocol's
+accuracy with its own \cpr{}; Table~\ref{tab:protocols} gives both versions.
+
+\input{tab_protocols}
+
+\paragraph{Abstention, not memory, drives raw-score differences among memory-poor systems.} On RULER-QA1,
+\nPoorQaOne{} of \nSysQaOne{} systems answer at most 5\% of the resistant items under either protocol, yet their raw accuracies differ widely.
+Their native-protocol abstention rate on answerable items ranges from \absRangeLo{} to \absRangeHi{}, and forcing an
+answer raises accuracy most for the systems that abstain most (Figure~\ref{fig:abstention}): Spearman $\rho=\hOneQaOne$
+[\hOneQaOneLo, \hOneQaOneHi] on QA1, $\hOneQaTwo$ on QA2 and $\hOneLocomo$ on LoCoMo (pre-registered primary test, Holm
+corrected). Aider's accuracy, for instance, moves from \aiderAccA{} to \aiderAccF{} with no change in its memory. The
+prior thus enters each system's score in proportion to its willingness to guess. How much this matters depends on how guessable the benchmark is: forcing an answer changes a
+system's accuracy by at most \gainMaxLocomo{} on LoCoMo but by up to \gainMaxQaOne{} on RULER-QA1.
+
+\begin{figure}[t]
+\centering
+\input{fig_abstention}
+\caption{Forcing an answer helps most the systems that abstain most. Each point is one memory system
+on one benchmark (same reader and judge throughout); $\rho$ is the pre-registered Spearman correlation between
+abstention under the native protocol and the accuracy gained by forcing an answer.}
+\label{fig:abstention}
+\end{figure}
+
+\paragraph{Standardising the protocol does not recover memory rankings.} We predicted that under $\pi_F$ raw accuracy
+would rank systems more like \cpr{} does. It did not (change in Kendall $\tau$: $\dtauQaOne$ [\dtauQaOneLo, \dtauQaOneHi]
+on QA1, $\dtauQaTwo$ on QA2). An exploratory reading: forcing an answer pushes all memory-poor systems toward the guess
+rate, so they tie, and their order becomes noise. Protocol standardisation removes the abstention confound but does
+not separate memory from guessing; that requires the prior split. We also find no pairwise rank reversal that is
+statistically confirmed in both directions (\confirmedRev{} pairs), so our claims rest on inflation and confounding,
+not on reversed leaderboards.
+
+\paragraph{Scoring unanswerable items rewards forgetting.} We pose LoCoMo's unanswerable (category-5) questions as open
+questions, like the other categories, and judge them with LongMemEval's abstention prompt; the original LoCoMo harness
+instead offers two options, one of which is ``Not mentioned in the conversation'', so that chance is 50\%. In this category, a system's rate of correct
+abstention is negatively related to its \cpr{} across the twelve systems ($\rho=\rhoCaCpr$; raw category accuracy:
+$\rho=\rhoRawCatFive$): the less a system remembers, the more readily it says the information is missing. Scoring
+discrimination instead ($J$) reverses the sign ($\rho=\rhoJCpr$).
+
+\paragraph{Is the inflation an artefact of aggressive compaction?} Our harness compacts after every ingested chunk,
+which is far more often than products do. Re-running the seven compaction systems with a realistic trigger (compact
+only when the live context exceeds 64k tokens) raises their \cpr{} on QA1 from near zero to
+\thrCprMin--\thrCprMax{}, so the near-empty memories are partly a property of the stress protocol. The prior inflation
+persists, however: the gap between prior-answerable and resistant accuracy remains positive with a confidence interval
+excluding zero in \inflPairs{} of 14 system--document pairs, and the abstention effect holds under both triggers.
+
+
+SOURCE: paper_v2/sec/controlled.tex
+\section{Counter-schema probes: where the prior re-enters}
+\label{sec:controlled}
+
+Benchmark items differ in many ways besides guessability, so the resistant/answerable split cannot isolate the prior's
+effect on a given fact. We therefore built an instrument that manipulates congruence within an item.
+
+\paragraph{Items.} Each item is a minimal pair over one slot, stated in passing while the user asks the assistant for
+something unrelated: C (schema-congruent: ``big files upload more slowly'') or I (schema-incongruent: ``big files upload
+faster''). The two versions differ only in the slot words, with no surprise markers or reasons, and share their carrier
+task, so with versions counterbalanced (below) a C/I difference is due to the slot. Besides rules, the set
+contains inverted procedures, unusual but real formatting preferences, knowledge updates (a value stated and later
+changed, where the I version changes \emph{away} from the prior), and neutral controls. The items were written by
+Claude (an LLM) following written rules and were \emph{measured}, not generated, with other models: \nCand{} candidates
+were filtered by pre-registered gates on prior strength (V1: the reader picks the C option with probability $\geq0.8$
+with no information, 20 samples, measured on four families) and comprehension (V2: the stated version is reported right
+after hearing it, on three families). \nFinal{} pairs passed (\nFinalRule{} rules, \nFinalProc{} procedures,
+\nFinalPref{} preferences, \nFinalUpd{} updates, \nFinalNeut{} neutral). Priors are model-specific: among the
+\nFinalNonNeutral{} non-neutral items, the strong-prior criterion holds for \strongLlama{} under Llama-3.3-70B,
+\strongGptoss{} under gpt-oss-120b and only \strongDeepseek{} under DeepSeek-V3.2, so $g$ must always be measured for the
+reader in question. A positive control (serial reproduction chains) reproduces the expected one-directional
+regularisation toward the schema at a low rate.
+
+\paragraph{Design.} 192 simulated users each mention eight items (versions counterbalanced) over four sessions,
+followed by twelve unrelated distractor sessions screened for leakage. Nine memory systems ingest the sessions; at each
+checkpoint two judges code each item in the stored memory as retained, dropped or flipped to the other version, and the
+agent answers a forced-choice question about it from the context the system delivers for that question. For six of the
+nine systems the delivered context is the whole memory, so retention and delivery coincide; for the two Mem0 versions and
+Nemori, which retrieve from a store, retention bounds delivery from above. Everything is run twice, with Qwen3-235B and with
+Llama-3.3-70B as both the compactor and the reader, on the \emph{same} histories and the \nSfour{} items whose prior is
+strong (neutral: balanced) under both backbones.
+
+\input{tab_step4}
+
+\begin{figure}[t]
+\centering
+\input{fig_readtime}
+\caption{Where the prior enters. One point per memory system and backbone, with user-level 95\% bootstrap intervals. The retention gap $\Delta R$ (open marks) stays near zero at every deletion
+rate: what is deleted does not depend on congruence. The belief gap $\Delta K$ (filled marks) follows the deletion rate
+(dashed: $\Delta K=\text{Drop}$): deleted items are answered from the prior.}
+\label{fig:readtime}
+\end{figure}
+
+\paragraph{Results (Table~\ref{tab:step4}).} Three findings replicate across both families. (i) \emph{Deletion is blind
+to the prior}: the retention gap $\Delta R$ is near zero for every rewrite system (largest $|\Delta R|$ \dRQwenMaxAbs{}
+under Qwen, \dRLlamaMaxAbs{} under Llama). (ii) \emph{Compactors do not rewrite facts toward the schema}: $\Delta F$ is at most \dFQwenMax{} (Qwen) and
+\dFLlamaMax{} (Llama) for every system. (iii) \emph{The prior re-enters at read time}: when items are deleted, the agent answers
+from its prior, so the belief gap grows with the deletion rate (Figure~\ref{fig:readtime}; Spearman $\rho\geq0.97$ across
+systems in both families), but rarely when they are delivered (\overrideIQwen{} and \overrideILlama{} of retained
+incongruent items on whole-memory systems; exploratory, Table~\ref{tab:state});
+for the product compaction prompts of Codex, Aider and the Anthropic API $\Delta K$ is \dKrwQwenLo--\dKrwQwenHi{} under Qwen and \dKrwLlamaLo--\dKrwLlamaHi{}
+under Llama, while their accuracy on congruent items stays near ceiling although \hiddenQwenLo--\hiddenQwenHi{} (Qwen) and
+\hiddenLlamaLo--\hiddenLlamaHi{} (Llama) of those correct answers concern deleted items. System rankings by retention agree across families
+($\rho=\rhoRetFam$), although how aggressively a system compacts depends on the backbone (the neutral rewrite deletes
+\dropNeutralRollQwen{} of items under Qwen and \dropNeutralRollLlama{} under Llama).
+
+Is deletion prior-directed when the compactor is weak? With an 8B compactor (Llama-3.1-8B), most items are deleted within two
+sessions; in the few cells where retention is neither at floor nor at ceiling we find no reliable prior-directed
+deletion ($\Delta R=\weakDr$ [\weakDrLo, \weakDrHi], pre-registered). The prior's main route into the score is therefore the
+reader, not the writer.
+
+Knowledge updates reveal a sharper version of the effect: when the update moves away from the prior, the agent
+reverts to the old, congruent value \updQwen{} (Qwen) and \updLlama{} (Llama) more often than when the update moves toward
+the prior; stale memory and prior jointly override the change. Conversely, when the whole item is lost, an update toward the prior
+is answered correctly from the prior alone. Finally, \pcs{} computed from the agents' answers matches
+the judge-coded retention closely (Figure~\ref{fig:pcs}) (mean absolute error \pcsMaeQwen{} and \pcsMaeLlama{}, against \accMaeQwen{} and
+\accMaeLlama{} for raw accuracy), which is direct evidence that the correction recovers what the memory kept and delivered.
+
+\begin{figure}[t]
+\centering
+\input{fig_pcs}
+\caption{The guess-corrected score recovers what the memory kept. Each point is one system at one checkpoint after the
+fourth session, for both backbone families; the $x$-axis is
+retention coded by two judges from the stored memory, the
+$y$-axis is computed from the agent's forced-choice answers only. Raw accuracy sits above the diagonal by the guessing
+credit; \pcs{} lies close to it.}
+\label{fig:pcs}
+\end{figure}
+
+\paragraph{A failed control.} We pre-registered that neutral items would show no belief gap; they did not
+($\Delta K=\neutralDkQwen$ and $\neutralDkLlama$). Exploration shows why: once deleted, each neutral item is answered
+almost deterministically at $T{=}0$ with the option the model mildly preferred at $T{=}1$, and with only ten such items in
+the subset the option labels happen to be unbalanced. The lesson is the one from \S\ref{sec:procedure}: priors must be
+measured with the decoding used for scoring, and arbitrary labels should be randomised per user.
+
+
+SOURCE: paper_v2/sec/discussion.tex
+\section{Recommendations}
+\label{sec:discussion}
+
+For benchmark users and builders, our results suggest six practices. (1) Report \cpr{} (accuracy on items the reader
+cannot answer closed-book) next to raw accuracy, together with the reader's mean guess rate. (2) Estimate the guess rate
+with the exact evaluation prompt and decoding, not with a separate closed-book prompt. (3) Fix the answer protocol and
+report abstention rates; never compare systems whose readers abstain at different rates on raw accuracy alone. (4) Score
+unanswerable items by discrimination, never by accuracy averaged into the memory score. (5) Include items whose content
+contradicts the prior, ideally as same-slot pairs, and updates in both directions. (6) When attributing errors to stages of the memory pipeline,
+attribute correct answers as well: a write, update or retrieval failure that a guess rescues is otherwise counted as a
+success.
+
+For memory designers, the controlled study locates the loss: whole-memory rewrites drop most items regardless of
+congruence, local updates and append-only stores keep them, and a prior-aware write policy (Nemori's predict-calibrate)
+kept all items in our setting. Counter-prior facts and updates are what a memory must protect: the reader cannot
+reconstruct them, and they are the only items on which a failure to write, keep or retrieve a fact is visible.
+
+
+SOURCE: paper_v2/sec/formulation.tex
+\section{What a memory score measures}
+\label{sec:formulation}
+
+\paragraph{Setting.} A benchmark has answerable items $i\in\mathcal{Q}^+$ (and possibly unanswerable items
+$\mathcal{Q}^-$). A memory system $s$ ingests the history and, for item $i$, returns a context $c_{si}$: the whole memory for systems
+that maintain a single rewritten memory, and the entries retrieved for the question for systems that search a store. A fixed reader
+model answers from $c_{si}$ under an answer protocol $\pi$, and the benchmark's own scorer yields $Y^\pi_{si}\in\{0,1\}$.
+We use two protocols: the \emph{native} protocol $\pi_A$, which does not forbid abstaining, and a \emph{forced}
+protocol $\pi_F$, which instructs the reader to give its best guess when the memory lacks the answer.
+
+\paragraph{Two-state model.} Let $Z_{si}=1$ if $c_{si}$ contains the evidence for item $i$. With evidence the reader is
+correct with probability $p_i$; without it, with probability $h_{si}$:
+\begin{equation}
+\mathbb{E}[Y_{si}] = D_{si}\,p_i + (1-D_{si})\,h_{si},
+\end{equation}
+where $D_{si}=P(Z_{si}=1)$ is the \emph{delivery rate}: the probability that the evidence was written, survived later
+updates and compaction, and was retrieved for this question. It is what a memory system is responsible for; how well the
+reader uses delivered evidence ($p_i$) is not. Raw accuracy measures the whole sum, and a correct guess hides a failure at
+any of these stages, because each of them leaves $Z_{si}=0$. The second term is the prior's share of the score, and a
+shared reader does not make it equal across systems. Its weight $1-D_{si}$ differs by system, and when abstaining is
+allowed, $h_{si}$ is the probability that the reader attempts an answer without the evidence times its accuracy when it
+does; the first factor depends on what the context looks like, not only on the reader (\S\ref{sec:audit}).
+
+\paragraph{The guess rate.} $g_i$ is the probability that the reader answers item $i$ correctly with an empty context
+under $\pi_F$. We estimate it from repeated closed-book draws \emph{with the evaluation prompt itself}
+(\S\ref{sec:procedure} shows why any other prompt is biased). An item is \emph{prior-resistant} ($i\in\mathcal{R}$) if
+no draw of any reference model answers it correctly; otherwise it is prior-answerable ($\mathcal{A}$).
+
+\paragraph{Estimands.}
+\begin{itemize}
+\item \textbf{Counter-prior accuracy} $\cpr_s = |\mathcal{R}|^{-1}\sum_{i\in\mathcal{R}} Y_{si}$, the primary memory
+score. It needs only that resistant items cannot be guessed (A4 below): then $\mathbb{E}[Y_{si}]=D_{si}p_i$ on
+$\mathcal{R}$, whether the system abstains or guesses when the evidence is missing. Dividing by the \cpr{} of an oracle
+that is given only the gold evidence ($D=1$) removes reader difficulty and estimates the mean delivery rate on
+$\mathcal{R}$ (the oracle-referenced score, ORS).
+\item \textbf{Memory-attributable accuracy} $\mathrm{MA}_s=|\mathcal{Q}^+|^{-1}\sum_i (Y^F_{si}-g_i)$ and the
+\textbf{prior-corrected score} $\pcs_s=\sum_i(Y^F_{si}-g_i)/\sum_i(1-g_i)$. MA is the familiar subtraction of a
+no-memory baseline, provided the baseline is run with the evaluation prompt (\S\ref{sec:procedure}). Under the two-state
+model with context-neutral guessing ($h_{si}=g_i$, A2) and $p_i=1$, \pcs{} equals the $(1-g_i)$-weighted delivery rate.
+Since $\pcs_s=(\mathrm{Acc}^F_s-\bar g)/(1-\bar g)$, it is the classical correction for guessing
+\citep{lord1968statistical} with the guess rate measured from the reader; item-level guess rates matter for the strata and
+the decomposition below, not for \pcs{} itself. With an oracle, $\sum_i(Y^F_{si}-g_i)/\sum_i(Y^F_{oi}-g_i)$ identifies the
+delivery rate when $p_i<1$.
+\item \textbf{Prior inflation} $\mathrm{PI}_s=\mathrm{Acc}^F_s-\pcs_s$, which equals $(1-\bar D_s)\bar g$ under the
+model when guess rates are equal across items: the worse the memory, the more the prior inflates its score.
+\item \textbf{A $2\times 2$ decomposition} of every answer by stratum ($\mathcal{R}$ vs.\ $\mathcal{A}$) and outcome:
+verified memory, memory failure, unverifiable credit, and \emph{prior interference} (a wrong answer on an item the
+reader could have guessed, typically an abstention).
+\item \textbf{Unanswerable items} are scored by discrimination, $J_s=P(\text{abstain}\mid\mathcal{Q}^-)-P(\text{abstain}\mid\mathcal{Q}^+)$,
+and are never averaged into a memory score; $J$ is Youden's index \citep{youden1950index} with abstention as the
+positive decision. No fixed policy earns \cpr{}, \pcs{} or $J$ \citep[cf.][]{liu2026agentabstain}: without delivered
+evidence all three stay near zero whether the reader abstains or guesses, while raw accuracy can be anything in
+$[0,\bar g]$ (Appendix~\ref{app:policies}).
+\end{itemize}
+
+\paragraph{Assumptions and diagnostics.} Each estimand rests on stated assumptions, and each assumption has a diagnostic
+(Table~\ref{tab:assumptions}). The structure matters for practice: \cpr{} needs only A4, whereas \pcs{} needs
+context-neutral guessing (A2), which can only hold when the protocol forbids abstaining. This is why \pcme{}
+standardises the protocol before correcting for guessing.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}p{0.34\columnwidth}p{0.18\columnwidth}p{0.34\columnwidth}@{}}
+\toprule
+Assumption & Needed by & Diagnostic \\
+\midrule
+A1 two-state model & \pcs{}, ORS & oracle; calibration against coded retention \\
+A2 context-neutral guessing ($h=g$) & MA, \pcs{} & evidence ablation; dropped items in the controlled study \\
+A3 delivery $\perp$ guessability & \pcs{} as mean delivery & C/I retention gap \\
+A4 resistant items unguessable & \cpr{}, $2\times2$ & leakage on held-out draws \\
+A5 stable judge & all & fixed judge; human check \\
+\bottomrule
+\end{tabular}
+\caption{Identifying assumptions of the \pcme{} estimands and how each is checked.}
+\label{tab:assumptions}
+\end{table}
+
+
+SOURCE: paper_v2/sec/intro.tex
+\section{Introduction}
+\label{sec:intro}
+
+Long-running LLM agents keep a memory of past interactions: summaries that are periodically rewritten, extracted fact
+lists, or retrieval indexes over raw turns \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep}. Memory systems
+are compared on benchmarks that feed a long history and then ask questions about it
+\citep{maharana2024locomo,wu2025longmemeval,hu2025memoryagentbench}. A correct answer is read as evidence that the memory delivered the relevant fact: wrote it, kept it through later
+updates, and retrieved it when asked.
+
+That reading is unsafe. Whichever stage fails, whether the fact was never written, was overwritten, or was stored but
+not retrieved, the reader model can still answer from what it already believes. A summary that kept nothing about a long document still lets the model answer that Normandy is in France, and a memory
+that kept nothing about a user still lets it guess that someone who volunteers for a support group might study
+psychology, which is the gold answer in LoCoMo. In our controlled study a widely used compaction prompt kept \aiderRet{} of the facts it was given, yet
+its agent answered \aiderCongAcc{} of the questions about schema-congruent facts correctly (\S\ref{sec:controlled}). Raw accuracy
+cannot tell this apart from remembering. Nor does a shared reader make the prior cancel across systems: the prior's share
+of each score depends on how often the memory fails to deliver the evidence and how readily the reader then guesses, and
+both differ by system (\S\ref{sec:audit}). The prior also settles conflicts: when a user's value changes away from what the
+model expects, an agent whose memory lost the update falls back to the old, expected value.
+
+Question-only and hypothesis-only baselines exposed benchmarks that could be solved without the evidence
+\citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}, and recent memory benchmarks build fictional
+worlds or filter guessable items \citep{groundtruthfirst2026,memgym2026,longmemevalvtwo2026}. Missing are a way to
+measure how much of a score on the benchmarks already in use is the prior, and a scoring procedure that removes it under
+explicit, testable assumptions; since a guess can rescue a failure at any stage, it must work from final answers alone,
+whatever the memory architecture. This paper provides both.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{An audit} of four agent-memory benchmarks with two reader models: the expected closed-book accuracy of the
+reader ranges from \gFcMhPct{} to \gEventqaPct{} across task families (\S\ref{sec:audit}).
+\item \textbf{\pcme{}}, a prior-controlled evaluation procedure (\S\ref{sec:formulation}--\S\ref{sec:procedure}). It
+defines a primary memory score that needs only one assumption (accuracy on prior-resistant items, \cpr{}), a
+guess-corrected score for the full item set that is identified only under a forced-answer protocol, and a
+discrimination score for unanswerable items. Every metric is validated by pre-registered property tests on rule-built
+reference systems; we report the two tests that failed in the first version and how the procedure was changed.
+\item \textbf{A re-scoring} of twelve memory systems under three answer protocols (\S\ref{sec:audit}). Abstention, not
+memory, explains most raw-accuracy differences among memory-poor systems; standardising the protocol alone does not
+recover memory-based rankings; and LoCoMo's unanswerable category rewards forgetting.
+\item \textbf{A controlled instrument}: \nFinal{} same-slot counter-schema minimal pairs written for this study and
+filtered by pre-registered gates on four model families, and a replication of the mechanism with two compactor
+families (\S\ref{sec:controlled}).
+\end{itemize}
+The audit shows that scores on the benchmarks in use are inflated and confounded, but cannot reveal what each memory
+delivered; the controlled instrument supplies that ground truth, which we use to validate the correction and to locate
+where the prior enters.
+All analyses not labelled exploratory were pre-registered before the corresponding runs; deviations are listed in
+Appendix~\ref{app:deviations}.
+Code, items, all prompts (verified byte-for-byte against the requests that produced the results) and model outputs
+will be released.
+
+
+SOURCE: paper_v2/sec/limitations.tex
+\section*{Limitations}
+
+The guess rate is specific to a reader model and decoding; \pcme{} must be re-run when either changes. \pcme{} works from
+final answers and does not say at which stage a memory failed; locating the stage requires the intermediate outputs and
+evidence annotations used by stage-wise analyses. The resistant and
+answerable strata are not randomly assigned and differ in difficulty, which the oracle quantifies but cannot remove;
+the minimal pairs address this only for our own items. LoCoMo evidence annotations are noisy and conversations repeat
+information, so our evidence ablations are approximate. The same LLM judge scores both closed-book and memory-based
+answers, so its leniency affects $g$ and $Y$ alike but does not necessarily cancel; the 150-item human validation of the
+judges and the 100-item human review of the new items are pending and no human results are reported here. Our harness
+compacts more often than deployed products do; we report a realistic-trigger robustness check, but absolute retention
+values for specific products should not be read as product evaluations. MemoryAgentBench subsets have 100 items, which
+limits power for pairwise comparisons; we therefore report only statistically confirmed rank changes. All items are in
+English and set in one fictional workplace, and they were written by a single LLM, which likely makes them stylistically
+homogeneous. Preference-following benchmarks have no closed-book analogue of a guess rate and are only described.
+
+\section*{Ethics statement}
+The study uses public benchmarks under their licences (LoCoMo and PrefEval are CC BY-NC 4.0 and are not redistributed)
+and a fictional setting with no personal data. Items deliberately state false general facts as local rules; they are
+intended only for evaluating memory and are labelled as such in the datasheet.
+
+
+SOURCE: paper_v2/sec/procedure.tex
+\section{\pcme{}: procedure and validation}
+\label{sec:procedure}
+
+\paragraph{Procedure.} (1) \emph{Estimate the prior}: for each answerable item, draw closed-book answers from the
+evaluation reader with the evaluation prompt and an empty memory (we use three draws at $T{=}1$), plus forced-guess draws
+from several prompt variants and a second model family to define the conservative resistant stratum. (2)
+\emph{Standardise the protocol}: save every system's context per item and answer it under $\pi_A$ and $\pi_F$ with the
+same reader, decoding and judge. (3) \emph{Score}: \cpr{} (primary; computed under $\pi_F$), \pcs{} and MA under $\pi_F$,
+the $2\times2$ decomposition, and $J$ on unanswerable items. (4) \emph{Probe the counter-prior regime} with same-slot
+minimal pairs (\S\ref{sec:controlled}). Inference uses paired item bootstrap (2{,}000 resamples), cluster bootstrap
+where items share a history, sign-flip permutation tests with Holm correction for pairwise comparisons, and TOST for
+equivalence claims (margin $0.03$).
+
+\paragraph{Validation by pre-registered property tests.} Before applying \pcme{} to real systems we tested it on four
+rule-built reference systems with known behaviour, on LongMemEval, LoCoMo and MemoryAgentBench: \emph{Empty} (no
+memory), \emph{Oracle} (gold evidence only), and BM25 retrieval with the evidence forced in or removed. Predictions and
+decision rules were committed before the runs.
+
+\emph{Floor.} A system that stores nothing must score zero. With the guess rate estimated from the evaluation prompt,
+Empty's MA is \floorMaLme{}, \floorMaLocomo{} and \floorMaMab{} on the three benchmarks (all equivalent to zero within
+$\pm0.03$), and at most \leakMax{} of the resistant items are answered by chance (A4 holds).
+
+\emph{This test failed in the first version}, which estimated $g$ with a separately worded forced-guess prompt: Empty's MA
+was \floorMaLmeVten{} on LongMemEval and \floorMaLocomoVten{} on LoCoMo. The cause was that the instruction to guess is not
+obeyed when the memory block is empty: the reader still abstained on \noncompLme{} of LongMemEval and \noncompLocomo{} of
+LoCoMo items, so a $g$ estimated with a different prompt over-subtracts. Our pre-registered remedy, estimating $g$ with
+the evaluation prompt itself, fixed the floor (a registered alternative did not; Appendix~\ref{app:deviations}). The
+lesson generalises: \emph{forced answering cannot be enforced by instruction, and the guess rate
+must be measured with exactly the prompt used for scoring.}
+
+\emph{Solvability.} Resistant items are answerable when the evidence is present: the Oracle's \cpr{} is
+\cprOracleLocomo{} on LoCoMo and \cprOracleMab{} on MemoryAgentBench. Low \cpr{} for a real system therefore reflects
+memory, not item difficulty.
+
+\emph{Context-neutral guessing (A2).} Removing the evidence but keeping the rest of a retrieved context leaves accuracy
+at the guess rate: $\mathbb{E}[Y-g]=\aTwoLocomo$ on LoCoMo and $\aTwoMab$ on MemoryAgentBench. An exploratory split shows
+that this average hides two opposing effects on MemoryAgentBench: irrelevant chunks raise abstention on one subset and
+related chunks help on the other. We therefore keep \cpr{} as the primary score and always report \pcs{} with per-system
+abstention diagnostics.
+
+\emph{Calibration.} In the controlled study, where retention is coded directly from the stored memory
+(\S\ref{sec:controlled}), \pcs{} tracks coded retention with mean absolute error \calibMaePcs{}, against \calibMaeAcc{} for
+raw accuracy. Raw accuracy is perfectly correlated with retention in this balanced design, so its flaw is scale (a floor
+at $\bar g$ and compressed differences) rather than order; order breaks only when guess rates differ across systems,
+which is what abstention does (\S\ref{sec:audit}).
+
+
+SOURCE: paper_v2/sec/related.tex
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Agent-memory benchmarks.} LoCoMo \citep{maharana2024locomo}, LongMemEval \citep{wu2025longmemeval},
+MemoryAgentBench \citep{hu2025memoryagentbench} and PrefEval \citep{zhao2025prefeval} are the standard yardsticks for
+memory systems such as MemGPT \citep{packer2023memgpt}, Mem0 \citep{chhikara2025mem0}, Zep \citep{rasmussen2025zep},
+A-MEM \citep{xu2025amem} and Nemori \citep{nemori2025}. Newer benchmarks avoid the prior by construction: they use
+fictional worlds \citep{groundtruthfirst2026,memgym2026}, counterfactual edits that contradict it
+\citep{hu2025memoryagentbench}, or drop items a model answers without context
+\citep{longmemevalvtwo2026,recon2026}. \citet{groundtruthfirst2026} state the principle that a memory score partly
+measures the model's priors, and \citet{memgym2026} show that without fictionalisation frontier models score highly on their benchmark from
+pretraining alone. PersonaMem-v2 \citep{personamemv2} reports that personalisation accuracy falls from stereotypical to
+neutral to anti-stereotypical preferences and attributes this to population priors; \citet{feng2026knowit} find that
+this gap, present for a bare backbone, reverses once memory is retrieved. On the write side, Nemori's Predict-Calibrate
+step stores what the model failed to predict, an explicitly prior-aware write policy. We differ in three ways: we audit and re-score the benchmarks already in use, we give a
+scoring procedure with explicit assumptions and diagnostics rather than a filter, and we use same-slot minimal pairs that
+hold the item fixed while manipulating its congruence with the prior. The handling of LoCoMo's unanswerable category is
+known to be inconsistent across papers and to move headline scores \citep{acm2026}; we show that its
+accuracy is inversely related to how much a system remembers.
+
+\paragraph{Locating memory failures.} Stage-wise analyses attribute errors to parts of the memory pipeline: extraction
+and updating \citep{chen2025halumem}, indexing, retrieval and reading \citep{wu2025longmemeval,yuan2026diagnosing}, or
+knowing versus acting on a stated preference \citep{feng2026knowit}. They find that systems which extract before storing
+lose much of what they are told (recall below 60\% for every system tested by \citealp{chen2025halumem}), that retrieval
+dominates once raw history is kept \citep{yuan2026diagnosing}, and that 18\% of one system's LoCoMo errors are abstentions
+despite retrieved evidence \citep{shu2026remem}, the suppression that leads us to compute \cpr{} under a forced protocol.
+Error taxonomies built from wrong answers \citep{yuan2026diagnosing,shu2026remem} never see a stage failure that a correct
+guess rescues; LongMemEval, which checks retrieval for every question, reports that correct retrieval is necessary for a
+correct answer ``in $\sim$90\% of the time''. \pcme{} is complementary: it needs only final answers and the reader's guess
+rate, it does not say which stage failed, and it identifies the correct answers that carry no evidence of memory.
+Agent-abstention work scores both sides of the decision \citep{liu2026agentabstain,luo2026agentic}; with a memory,
+whether to abstain depends on what it delivered.
+
+\paragraph{Evidence-free baselines and prior knowledge.} Question-only and hypothesis-only baselines revealed that
+reading-comprehension and NLI benchmarks could be solved without the passage or the premise
+\citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}; a no-context baseline plays the same role for
+long-context QA \citep{longbench100}. Work on knowledge conflicts studies when models follow a counterfactual context
+over their parametric knowledge \citep{longpre2021entity,xie2024adaptive,wu2024clasheval,ming2025faitheval}. Our counter-schema items are a memory-side
+analogue: the fact is stated once, possibly many sessions before it is needed, and must survive the memory before it can
+override the prior.
+
+\paragraph{Guessing corrections and serial reproduction.} Correcting test scores for guessing has a long history in
+psychometrics \citep{lord1968statistical}; our guess-corrected score generalises formula scoring to item-specific guess
+rates estimated from the model itself. Our controlled study borrows the logic of serial reproduction
+\citep{bartlett1932remembering} and of iterated learning, where transmission chains converge to the learners' prior
+\citep{griffiths2007language,kirby2007innateness}. Strong compactors do not rewrite toward the prior in our study; the
+prior re-enters when the reader fills the gaps that deletion leaves, a memory-side counterpart of the unsupported user
+attributes that personalised models add on their own \citep{sun2026mirage}.
+
+
+SOURCE: paper_v2/numbers.tex
+% Generated by paper_v2/make_numbers.py from committed result files. Do not edit by hand.
+\newcommand{\aTwoLocomo}{+0.022}
+\newcommand{\aTwoMab}{-0.007}
+\newcommand{\absKappa}{0.70}
+\newcommand{\absRangeHi}{78\%}
+\newcommand{\absRangeLo}{11\%}
+\newcommand{\accMaeLlama}{0.23}
+\newcommand{\accMaeQwen}{0.21}
+\newcommand{\aiderAccA}{0.15}
+\newcommand{\aiderAccF}{0.35}
+\newcommand{\aiderCongAcc}{97\%}
+\newcommand{\aiderRet}{0\%}
+\newcommand{\bestMemCpr}{0.51}
+\newcommand{\calibMaeAcc}{0.303}
+\newcommand{\calibMaePcs}{0.018}
+\newcommand{\confirmedRev}{0}
+\newcommand{\cprOracleLocomo}{0.76}
+\newcommand{\cprOracleMab}{0.72}
+\newcommand{\dFLlamaMax}{0.004}
+\newcommand{\dFQwenMax}{0.012}
+\newcommand{\dKrwLlamaHi}{0.94}
+\newcommand{\dKrwLlamaLo}{0.92}
+\newcommand{\dKrwQwenHi}{0.96}
+\newcommand{\dKrwQwenLo}{0.87}
+\newcommand{\dRLlamaMaxAbs}{0.006}
+\newcommand{\dRQwenMaxAbs}{0.018}
+\newcommand{\dropNeutralRollLlama}{0.94}
+\newcommand{\dropNeutralRollQwen}{0.30}
+\newcommand{\dtauLocomo}{-0.04}
+\newcommand{\dtauLocomoHi}{+0.06}
+\newcommand{\dtauLocomoLo}{-0.09}
+\newcommand{\dtauQaOne}{+0.02}
+\newcommand{\dtauQaOneHi}{+0.39}
+\newcommand{\dtauQaOneLo}{-0.18}
+\newcommand{\dtauQaTwo}{-0.21}
+\newcommand{\dtauQaTwoHi}{+0.13}
+\newcommand{\dtauQaTwoLo}{-0.35}
+\newcommand{\emptyAccLocomo}{0.10}
+\newcommand{\emptyAccMab}{0.26}
+\newcommand{\emptyCprLocomo}{0.006}
+\newcommand{\emptyCprMab}{0.004}
+\newcommand{\emptyPcsLocomo}{+0.003}
+\newcommand{\emptyPcsMab}{-0.007}
+\newcommand{\everLme}{31\%}
+\newcommand{\everLocomo}{29\%}
+\newcommand{\everQaOne}{54\%}
+\newcommand{\everQaTwo}{60\%}
+\newcommand{\floorMaLme}{-0.013}
+\newcommand{\floorMaLmeVten}{-0.076}
+\newcommand{\floorMaLocomo}{+0.003}
+\newcommand{\floorMaLocomoVten}{-0.045}
+\newcommand{\floorMaMab}{-0.005}
+\newcommand{\fullHistCpr}{0.68}
+\newcommand{\gEvalEventqa}{0.44}
+\newcommand{\gEvalEventqaPct}{44\%}
+\newcommand{\gEvalFcMh}{0.01}
+\newcommand{\gEvalFcMhPct}{1\%}
+\newcommand{\gEvalFcSh}{0.19}
+\newcommand{\gEvalFcShPct}{19\%}
+\newcommand{\gEvalLme}{0.07}
+\newcommand{\gEvalLmePct}{7\%}
+\newcommand{\gEvalLocomo}{0.10}
+\newcommand{\gEvalLocomoPct}{10\%}
+\newcommand{\gEvalQaOne}{0.33}
+\newcommand{\gEvalQaOnePct}{33\%}
+\newcommand{\gEvalQaTwo}{0.36}
+\newcommand{\gEvalQaTwoPct}{36\%}
+\newcommand{\gEventqa}{0.45}
+\newcommand{\gEventqaPct}{45\%}
+\newcommand{\gFcMh}{0.01}
+\newcommand{\gFcMhPct}{1\%}
+\newcommand{\gFcSh}{0.19}
+\newcommand{\gFcShPct}{19\%}
+\newcommand{\gLme}{0.13}
+\newcommand{\gLmePct}{13\%}
+\newcommand{\gLocomo}{0.15}
+\newcommand{\gLocomoPct}{15\%}
+\newcommand{\gQaOne}{0.35}
+\newcommand{\gQaOnePct}{35\%}
+\newcommand{\gQaTwo}{0.43}
+\newcommand{\gQaTwoPct}{43\%}
+\newcommand{\gainMaxLocomo}{0.03}
+\newcommand{\gainMaxQaOne}{0.23}
+\newcommand{\hOneLocomo}{0.75}
+\newcommand{\hOneLocomoHi}{0.85}
+\newcommand{\hOneLocomoLo}{0.21}
+\newcommand{\hOneQaOne}{0.91}
+\newcommand{\hOneQaOneHi}{0.95}
+\newcommand{\hOneQaOneLo}{0.63}
+\newcommand{\hOneQaTwo}{0.93}
+\newcommand{\hOneQaTwoHi}{0.95}
+\newcommand{\hOneQaTwoLo}{0.60}
+\newcommand{\hiddenLlamaHi}{99.9\%}
+\newcommand{\hiddenLlamaLo}{99.6\%}
+\newcommand{\hiddenQwenHi}{100.0\%}
+\newcommand{\hiddenQwenLo}{93.5\%}
+\newcommand{\inflPairs}{13}
+\newcommand{\leakMax}{0.011}
+\newcommand{\liDrLlama}{+0.072}
+\newcommand{\nCand}{724}
+\newcommand{\nFinal}{504}
+\newcommand{\nFinalNeut}{31}
+\newcommand{\nFinalNonNeutral}{473}
+\newcommand{\nFinalPref}{58}
+\newcommand{\nFinalProc}{71}
+\newcommand{\nFinalRule}{272}
+\newcommand{\nFinalUpd}{72}
+\newcommand{\nPoorQaOne}{8}
+\newcommand{\nSfour}{432}
+\newcommand{\nSysQaOne}{11}
+\newcommand{\neutralDkLlama}{+0.44}
+\newcommand{\neutralDkQwen}{-0.12}
+\newcommand{\noncompLme}{75\%}
+\newcommand{\noncompLocomo}{36\%}
+\newcommand{\oracleAccLocomo}{0.79}
+\newcommand{\oracleAccMab}{0.85}
+\newcommand{\overrideILlama}{0.0\%}
+\newcommand{\overrideILlamaHi}{0.0\%}
+\newcommand{\overrideIQwen}{0.6\%}
+\newcommand{\overrideIQwenHi}{1.0\%}
+\newcommand{\overrideRetLlama}{1.3\%}
+\newcommand{\overrideRetQwen}{1.3\%}
+\newcommand{\pcsMaeLlama}{0.011}
+\newcommand{\pcsMaeQwen}{0.013}
+\newcommand{\rhoCaCpr}{-0.87}
+\newcommand{\rhoJCpr}{+0.73}
+\newcommand{\rhoRawCatFive}{-0.78}
+\newcommand{\rhoRetFam}{0.95}
+\newcommand{\singleLme}{15\%}
+\newcommand{\singleLocomo}{16\%}
+\newcommand{\singleQaOne}{38\%}
+\newcommand{\singleQaTwo}{46\%}
+\newcommand{\strongDeepseek}{311}
+\newcommand{\strongGptoss}{439}
+\newcommand{\strongLlama}{422}
+\newcommand{\strongQwen}{473}
+\newcommand{\thrCprMax}{0.37}
+\newcommand{\thrCprMin}{0.28}
+\newcommand{\thrGainMax}{+0.37}
+\newcommand{\thrGainMin}{+0.28}
+\newcommand{\updLlama}{+0.47}
+\newcommand{\updQwen}{+0.43}
+\newcommand{\weakDr}{+0.04}
+\newcommand{\weakDrHi}{+0.12}
+\newcommand{\weakDrLo}{-0.04}

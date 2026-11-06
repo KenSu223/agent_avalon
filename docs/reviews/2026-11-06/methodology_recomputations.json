@@ -1,0 +1,39 @@
+{
+  "scope": "Read-only independent counting and arithmetic over saved files; no model calls; no source files changed",
+  "dataset": {
+    "candidates": 724,
+    "final": 504,
+    "gate_pass_ids_exact_match": true,
+    "final_types": {"rule":272,"procedure":71,"preference":58,"update":72,"neutral":31},
+    "s4":432,
+    "s4_types":{"rule":250,"procedure":63,"preference":42,"update":67,"neutral":10},
+    "first_option_is_C":504,
+    "original_items":39,
+    "normative":41,
+    "strong_prior_non_neutral":{"qwen":473,"llama":422,"gptoss":439,"deepseek":311},
+    "s4_occurrences_per_item":{"3":192,"4":240},
+    "s4_assignments":{"C":762,"I":774},
+    "s4_non_neutral_assignments":{"C":743,"I":758}
+  },
+  "s4qwen":{
+    "probe_rows":41472,"last_checkpoint_rows":13824,"users":192,
+    "judge_agreement_n":41058,"judge_agreement":0.9900173611111112,"judge_kappa":0.9779328918906127,
+    "update_reversion_C":0.019555555555555555,"update_reversion_I":0.453551912568306,"update_gap":0.43399635701275047,"update_n":2223,
+    "cells":18,"mae_raw":0.2051411874608319,"mae_pcs":0.013203255355912165,
+    "mae_fixed_half_guess_correction":0.011740328050358382,"mae_I_accuracy":0.019255856432712493,"interior_retention_cells":7
+  },
+  "s4llama":{
+    "probe_rows":41472,"last_checkpoint_rows":13824,"users":192,
+    "judge_agreement_n":40874,"judge_agreement":0.9855806327160493,"judge_kappa":0.9702392507338303,
+    "update_reversion_C":0.034666666666666665,"update_reversion_I":0.5018214936247724,"update_gap":0.4671548269581057,"update_n":2223,
+    "cells":18,"mae_raw":0.2340115948707682,"mae_pcs":0.011196090071188056,
+    "mae_fixed_half_guess_correction":0.011949371617978403,"mae_I_accuracy":0.021566065937170597,"interior_retention_cells":3
+  },
+  "calculation_notes":[
+    "Gate IDs recomputed from candidate JSONL and three saved V2/four saved V1 validation records, applying the declared Qwen V1 and Qwen/Llama/gpt-oss V2 thresholds.",
+    "S4 prior subset uses Llama >= .8 for non-neutral, [.3,.7] for neutral, after the final Qwen gates.",
+    "Judge agreement and kappa pool all nine systems and three checkpoints, including all original label categories; they are descriptive, not validity estimates or independent samples.",
+    "MAEs use checkpoints 4 and 12, valid agreed state labels and parsed beliefs, as analyse_step4.py; R is stored retention. Fixed-half correction is 2*accuracy-1; I accuracy uses the I subset but compares to pooled R. Interior means .1<R<.9.",
+    "These are independent file-level consistency calculations, not one of the review skill's four bounded statistical receipt procedures."
+  ]
+}

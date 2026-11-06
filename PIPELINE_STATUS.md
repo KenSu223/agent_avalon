@@ -166,3 +166,13 @@ retention), and I had quoted a bootstrap mean where a confidence-interval upper 
 - Every number in the paper is generated into `paper/numbers.tex` by `src/make_paper.py` from files
   in `results/`; no result number is typed by hand anywhere in the prose.
 - Human-validation sample archived unused in `human_validation/` per PI directive 4.
+
+## 2026-11-06: independent project and dataset review
+
+The current research direction is the PCME evaluation paper in `paper_v2/`; the earlier ledger above describes the original prior-drift study. Current project context is in `STATUS.md` and `PLAN.md`.
+
+- Completed a source-based review of the current manuscript, dataset construction, saved results, and related primary literature. Report: `docs/reviews/2026-11-06/project_dataset_review.md`; offline audit: `audit_current_dataset.py` and `dataset_audit.json` in that directory. Five role-separated assessments are retained, with their execution/validation limits disclosed in the report.
+- Independently verified 724 candidates, 504 final pairs, and the 432-pair S4 subset (only 10 neutral controls). All 504 pairs place C first in the explicit options; the registered order-check results remain absent from this checkout.
+- Recomputed calibration MAE: measured-prior PCS 0.01320 (Qwen) / 0.01120 (Llama); fixed `2*accuracy-1` baseline 0.01174 / 0.01195 on the same cells. This limits what balanced-binary calibration establishes about the prior estimator; it is not a statistical equivalence claim.
+- Review judgment: promising evaluation/audit contribution requiring substantive validity and scope repairs; the current dataset is a controlled diagnostic, not established evidence for general prior convergence or a comprehensive memory benchmark. Recommended next work: complete order/decoding controls, correct delivery estimands, strengthen calibration and judge validation, and bound claims by the selected population and tested resource regime.
+- No new model experiments or human work; no paper/source implementation changes. Bedrock spend for this review: **$0**. Cumulative spend was not refreshed; the last current-project record is $307.19 as of 2026-10-15 in `STATUS.md`.
