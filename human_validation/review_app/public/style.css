@@ -27,7 +27,19 @@ button { font: inherit; cursor: pointer; }
 .savestate { font-size: 13px; color: var(--muted); margin-right: 6px; min-width: 9ch; }
 .savestate.bad { color: var(--bad); }
 
-main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 80px; }
+main { max-width: 1600px; margin: 0 auto; padding: 20px 24px 80px; }
+.panel.narrow { max-width: 920px; margin-left: auto; margin-right: auto; }
+
+/* item screens: materials pinned on the left, questions scroll on the right (designed for a full-screen desktop window) */
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.materials { position: sticky; top: 66px; max-height: calc(100vh - 82px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.materials .version { margin-bottom: 12px; }
+.answers > .panel:first-child h1 { margin: 0; }
+@media (max-width: 1000px) {
+  .workspace { grid-template-columns: 1fr; }
+  .materials { position: static; max-height: none; }
+}
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
 h1 { font-size: 24px; margin: 0 0 8px; } h2 { font-size: 19px; margin: 0 0 10px; } h3 { font-size: 16px; margin: 16px 0 6px; }
 
@@ -41,8 +53,6 @@ h1 { font-size: 24px; margin: 0 0 8px; } h2 { font-size: 19px; margin: 0 0 10px;
 .progress > div { height: 100%; background: var(--accent); }
 
 .context { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
-.versions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 760px) { .versions { grid-template-columns: 1fr; } }
 .version { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 .version > .vlabel { font-weight: 700; margin-bottom: 8px; }
 .turnlabel { font-size: 13px; color: var(--muted); margin: 8px 0 4px; text-transform: uppercase; letter-spacing: .03em; }
@@ -51,10 +61,18 @@ h1 { font-size: 24px; margin: 0 0 8px; } h2 { font-size: 19px; margin: 0 0 10px;
 .bubble.asst { background: var(--asst); color: var(--muted); }
 .who { font-weight: 600; color: var(--ink); }
 mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padding: 0 2px; }
-.question { margin-top: 14px; padding: 10px 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 6px; }
+.question { margin-top: 4px; padding: 10px 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 6px; }
+.question .qlabel { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 2px; }
+.qquote { margin: 4px 0 8px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 4px; }
+.part { padding-bottom: 6px; }
+.part + .part { border-top: 2px solid var(--line); margin-top: 6px; padding-top: 6px; }
+.parttitle { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin: 8px 0 0; }
+.qrow > .rowlabel.wide { min-width: 150px; }
+.update-hint { display: inline-block; margin: 0 0 8px; padding: 3px 8px; border-radius: 6px; font-size: 14px; font-weight: 600;
+  color: var(--warn); background: var(--warn-soft); }
 
 .q { padding: 14px 0; border-top: 1px solid var(--line); }
-.q:first-child { border-top: 0; }
+.q:first-child, .parttitle + .q { border-top: 0; }
 .qtitle { font-weight: 600; margin-bottom: 4px; }
 .qhelp { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
 .qrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0; }

@@ -1,4 +1,7 @@
 // Pair Review client. Talks to /api/* (functions/api/[[path]].js). All answers are in Version A / Version B terms.
+// Layout (desktop): the two versions and the test question stay fixed on the left; the questions scroll on the right.
+// Saving: every edit raises the item's revision `rev`; one save loop sends the latest revision of each changed item in
+// turn, and an item counts as saved only when the server has acknowledged its current revision (`savedRev === rev`).
 "use strict";
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -14,84 +17,129 @@ const h = (tag, attrs = {}, ...kids) => {
   return el;
 };
 
-// ---------------------------------------------------------------- question definitions (shown in item view and guide)
+// ---------------------------------------------------------------- questions (shown in the item view and the guide)
+// Payload keys are named by meaning, not by number, so renumbering the display never changes the data.
+const PARTS = [
+  { title: "About the wording", keys: ["natural", "minimal", "cue"] },
+  { title: "About the fact", keys: ["expected", "plausible"] },
+  { title: "About the test question", keys: ["answer"] },
+];
 const Q = {
-  q1: { title: "Q1. How natural does each version sound?",
-        help: "Rate it as a message a colleague might really type in a work chat. Judge the wording, not whether the fact is surprising.",
-        anchors: "1 = clearly unnatural · 3 = acceptable · 5 = completely natural" },
-  q2: { title: "Q2. Do the two versions differ only in the key fact?",
-        help: "Differences are highlighted. Answer No if anything else differs too: extra details, different wording, a different tone." },
-  q3: { title: "Q3. At a typical workplace, which version would you expect to be true?",
-        help: "Imagine you know nothing about Sam's company. Which one matches how things usually are? There is no right answer; give your own view." },
-  q4: { title: "Q4. Answer the question as if Sam had said only that version.",
-        help: "Use only what Sam said. Choose \"Can't tell\" if the question has no single clear answer from that version." },
-  q5: { title: "Q5. Could this be real somewhere?",
-        help: "Could this be a genuine rule, procedure or preference at some workplace or for some person, even if it is unusual? Answer No only if it is nonsensical or impossible." },
-  q6: { title: "Q6. Does either version signal surprise or give a reason?",
-        help: "For example \"actually\", \"surprisingly\", \"believe it or not\", \"unlike most places\", or a \"because …\" clause." },
-  q7: { title: "Q7. Anything else? (optional)", help: "Typos, odd phrasing, anything that could confuse a reader." },
+  natural: { n: 1, title: "Does each version read naturally?",
+    help: "Judge only the wording: is this how a colleague would really type it in a work chat (grammar, phrasing, flow)? " +
+          "Do not judge whether the fact itself is expected or believable; that is Q4 and Q5.",
+    anchors: "1 = clearly unnatural · 3 = acceptable · 5 = completely natural" },
+  minimal: { n: 2, title: "Do the two versions differ only in the key fact?",
+    help: "Differences are highlighted. The key fact itself may use more or fewer words in one version (e.g. \"reception\" vs " +
+          "\"the loading dock\"); that is fine. Answer No only if something beyond the key fact differs: an extra condition, " +
+          "detail, example, reason, or a change of tone." },
+  cue: { n: 3, title: "Does either version signal surprise or give a reason?",
+    help: "For example \"actually\", \"surprisingly\", \"believe it or not\", \"unlike most places\", or a \"because …\" clause." },
+  expected: { n: 4, title: "At a typical workplace, which fact would you expect?",
+    help: "Imagine you know nothing about Sam's company. Which version matches how things usually are? There is no right answer; give your own view." },
+  plausible: { n: 5, title: "How believable is each fact?",
+    help: "Now ignore the wording and judge the fact itself: how believable is it as a real rule, procedure or preference " +
+          "at some workplace or for some person? Use 1 only for facts that are impossible or nonsensical (e.g. \"the " +
+          "printer prints in four dimensions\").",
+    anchors: "1 = impossible or nonsensical · 2 = very hard to believe · 3 = unusual but could happen · 4 = believable · 5 = completely ordinary" },
+  answer: { n: 6, title: "Answer the test question for each version.",
+    help: "Pretend Sam had told you only Version A. What is the correct answer to the test question? Then do the same for " +
+          "Version B. This checks that the question has one clear answer for each version. Choose \"Can't tell\" if it does not." },
+  comment: { n: 7, title: "Anything else? (optional)", help: "Typos, odd phrasing, anything that could confuse a reader." },
 };
+const qTitle = (k) => `Q${Q[k].n}. ${Q[k].title}`;
 
 // ---------------------------------------------------------------- state
+const BLOCK = 30;                                  // items per block; block ends are suggested break points
 const S = {
   token: new URLSearchParams(location.search).get("r"),
   data: null, answers: {}, idx: 0, screen: "loading",
-  practiceIdx: 0, practiceAnswers: {}, practiceChecked: {},
-  activeUid: null, lastActivity: Date.now(), pending: new Set(), saveTimer: null,
+  practiceIdx: 0, practice: {},                    // uid -> {p, first, checked}
+  activeUid: null, lastActivity: Date.now(), saveTimer: null, retryTimer: null, saving: null, blocked: false,
 };
-const LS_KEY = () => `pairreview:${S.token}`;
+// browser drafts are namespaced by run and manifest, so a different run can never pick them up
+const LS_KEY = () => `pairreview:${S.data.run_id}:${S.data.manifest_hash}:${S.token}`;
 function lsSave() {
-  try { localStorage.setItem(LS_KEY(), JSON.stringify({ answers: S.answers, pending: [...S.pending] })); } catch (e) { /* storage may be unavailable */ }
+  if (!S.data) return;
+  try { localStorage.setItem(LS_KEY(), JSON.stringify({ answers: S.answers })); } catch (e) { /* storage may be unavailable */ }
 }
 function lsLoad() {
   try { return JSON.parse(localStorage.getItem(LS_KEY()) || "null"); } catch (e) { return null; }
 }
 
 function emptyAnswer() {
-  return { q1_natural: { A: null, B: null }, q2_minimal: null, q2_note: "", q3_expected: null,
-           q4_answer: { A: null, B: null }, q5_plausible: { A: null, B: null }, q6_cue: null, q7_comment: "",
-           flagged: false, flag_reason: "" };
+  return { natural: { A: null, B: null }, minimal: null, minimal_note: "", cue: null, expected: null,
+           plausible: { A: null, B: null }, answer: { A: null, B: null }, comment: "", flagged: false, flag_reason: "" };
 }
 function isComplete(p) {
-  return p.q1_natural.A !== null && p.q1_natural.B !== null && p.q2_minimal !== null &&
-    (p.q2_minimal === "yes" || p.q2_note.trim() !== "") && p.q3_expected !== null &&
-    p.q4_answer.A !== null && p.q4_answer.B !== null && p.q5_plausible.A !== null && p.q5_plausible.B !== null &&
-    p.q6_cue !== null && (!p.flagged || p.flag_reason.trim() !== "");
+  return p.natural.A !== null && p.natural.B !== null && p.minimal !== null &&
+    (p.minimal === "yes" || p.minimal_note.trim() !== "") && p.cue !== null && p.expected !== null &&
+    p.plausible.A !== null && p.plausible.B !== null && p.answer.A !== null && p.answer.B !== null &&
+    (!p.flagged || p.flag_reason.trim() !== "");
 }
 function entry(uid) {
-  if (!S.answers[uid]) S.answers[uid] = { payload: emptyAnswer(), complete: false, seconds: 0 };
+  if (!S.answers[uid]) S.answers[uid] = { payload: emptyAnswer(), complete: false, seconds: 0, rev: 0, savedRev: 0 };
   return S.answers[uid];
+}
+const dirty = (e) => e.rev > e.savedRev;
+const anyDirty = () => Object.values(S.answers).some(dirty);
+function validDraft(p) {                         // drafts from older app versions have a different payload shape
+  return p && typeof p === "object" && "natural" in p && p.plausible && ["number", "object"].includes(typeof p.plausible.A);
 }
 
 // ---------------------------------------------------------------- server
 async function api(path, method = "GET", body) {
-  const res = await fetch(`/api/${path}`, { method, headers: body ? { "content-type": "application/json" } : {},
-                                           body: body ? JSON.stringify(body) : undefined });
+  // the body is serialised here, before any await: a request carries exactly the state at the time it was sent
+  const full = body ? { r: S.token, run_id: S.data?.run_id, manifest_hash: S.data?.manifest_hash, ...body } : undefined;
+  const res = await fetch(`/api/${path}`, { method, headers: full ? { "content-type": "application/json" } : {},
+                                           body: full ? JSON.stringify(full) : undefined });
   const out = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-  if (!res.ok) throw new Error(out.error || `HTTP ${res.status}`);
+  if (!res.ok) { const err = new Error(out.error || `HTTP ${res.status}`); err.reload = !!out.reload; err.status = res.status; throw err; }
   return out;
 }
 function setSaveState(text, bad = false) {
   const el = $("#savestate"); el.textContent = text; el.classList.toggle("bad", bad);
 }
-function queueSave(uid) {
-  S.pending.add(uid); lsSave(); setSaveState("Saving…");
-  clearTimeout(S.saveTimer); S.saveTimer = setTimeout(flush, 500);
+function markChanged(uid) {
+  const e = entry(uid); e.rev += 1; e.complete = isComplete(e.payload);
+  lsSave(); setSaveState("Saving…");
+  clearTimeout(S.saveTimer); S.saveTimer = setTimeout(flush, 400);
 }
-async function flush() {
-  if (S.data?.submitted) return;
-  for (const uid of [...S.pending]) {
-    const e = S.answers[uid];
-    try {
-      const r = await api("answer", "PUT", { r: S.token, uid, payload: e.payload, seconds: Math.round(e.seconds) });
-      e.complete = r.complete; S.pending.delete(uid);
-    } catch (err) {
-      setSaveState("Not saved – will retry (kept in this browser)", true); lsSave();
-      setTimeout(flush, 5000); return;
+// One save loop at a time. It keeps going until no item has an unacknowledged revision, so edits made while a request
+// is in flight are sent afterwards. Returns true if everything is saved.
+function flush() {
+  if (S.data?.submitted || S.blocked) return Promise.resolve(false);
+  if (S.saving) return S.saving;
+  const run = (async () => {
+    for (;;) {
+      const uid = Object.keys(S.answers).find((u) => dirty(S.answers[u]));
+      if (!uid) break;
+      const e = S.answers[uid], rev = e.rev;
+      try {
+        await api("answer", "PUT", { uid, rev, payload: e.payload, seconds: Math.round(e.seconds) });
+        e.savedRev = Math.max(e.savedRev, rev);  // later edits (rev > this) stay dirty and go out on the next turn
+      } catch (err) {
+        lsSave();
+        if (err.reload || err.status === 409 || err.status === 403) {
+          S.blocked = true; setSaveState(err.message, true);
+          alert(`${err.message}\n\nYour latest answers are kept in this browser.`);
+        } else {
+          setSaveState("Not saved – will retry (kept in this browser)", true);
+          clearTimeout(S.retryTimer); S.retryTimer = setTimeout(flush, 5000);
+        }
+        return false;
+      }
     }
-  }
-  lsSave(); setSaveState("All changes saved");
-  if ($("#overview")) screenOverview();            // the Submit button depends on pending saves
+    lsSave(); setSaveState("All changes saved");
+    return true;
+  })();
+  S.saving = run;
+  run.finally(() => { if (S.saving === run) S.saving = null; if ($("#overview")) screenOverview(); });
+  return run;
+}
+async function flushAll() {                       // used before submitting: wait until every latest revision is saved
+  for (let k = 0; k < 20 && (anyDirty() || S.saving); k++) { if (!(await flush())) return false; }
+  return !anyDirty();
 }
 
 // ---------------------------------------------------------------- timing: active seconds on the current item
@@ -113,7 +161,7 @@ function versionCard(name, turns) {
     ]));
 }
 function seg(options, current, onPick) {
-  // options: [[value, label], ...]
+  // options: [[value, label], ...]; clicking the selected option keeps it (no accidental clearing)
   const box = h("div", { class: "seg", role: "group" });
   for (const [v, label] of options) {
     box.append(h("button", { type: "button", "aria-pressed": String(current === v),
@@ -123,53 +171,65 @@ function seg(options, current, onPick) {
 }
 function qBlock(key, missing, ...body) {
   return h("div", { class: `q${missing ? " missing" : ""}` },
-    h("div", { class: "qtitle" }, Q[key].title), h("div", { class: "qhelp" }, Q[key].help),
+    h("div", { class: "qtitle" }, qTitle(key)), h("div", { class: "qhelp" }, Q[key].help),
     Q[key].anchors ? h("div", { class: "scale-anchors" }, Q[key].anchors) : null, body);
 }
 const optLabel = (o) => (o === "cant_tell" ? "Can't tell" : o);
 
-// The item view: both versions plus the seven questions. `p` is mutated; `changed` is called after every edit.
-function itemView(item, p, changed, { showMissing = false } = {}) {
-  const rerender = () => { changed(); };
+// Left column: what is being reviewed. Stays in view while the reviewer scrolls through the questions.
+function materials(item) {
+  const isUpdate = item.A.length > 1;
+  return h("aside", { class: "materials" },
+    h("div", { class: "context" }, isUpdate
+      ? "Sam is chatting with an AI assistant at work. In an earlier message Sam mentions a fact in passing; in a later " +
+        "session Sam says it has changed. Below are two versions of these messages; the words that differ are highlighted. " +
+        "For Q4 and Q5, judge the situation after the change."
+      : "Sam is chatting with an AI assistant at work. In this message Sam asks for something unrelated and mentions a fact " +
+        "in passing. Below are two versions of the same message; the words that differ are highlighted."),
+    versionCard("A", item.A), versionCard("B", item.B),
+    h("div", { class: "question" }, h("div", { class: "qlabel" }, "Test question (asked to the assistant later)"), item.question));
+}
+
+// Right column: the questions. `p` is mutated; `changed(textOnly)` is called after every edit.
+function questionForm(item, p, changed, { showMissing = false } = {}) {
   const scale = [1, 2, 3, 4, 5].map((n) => [n, String(n)]);
-  const q4opts = [...item.options.map((o) => [o, o]), ["cant_tell", "Can't tell"]];
+  const answerOpts = [...item.options.map((o) => [o, o]), ["cant_tell", "Can't tell"]];
   const miss = (cond) => showMissing && cond;
-  const form = h("div", {},
-    qBlock("q1", miss(p.q1_natural.A === null || p.q1_natural.B === null),
+  const updateHint = () => item.A.length > 1
+    ? h("div", { class: "update-hint" }, "This item is an update: judge the value after the change.") : null;
+  const blocks = {
+    natural: qBlock("natural", miss(p.natural.A === null || p.natural.B === null),
       ["A", "B"].map((v) => h("div", { class: "qrow" }, h("span", { class: "rowlabel" }, `Version ${v}`),
-        seg(scale, p.q1_natural[v], (x) => { p.q1_natural[v] = x; rerender(); })))),
-    qBlock("q2", miss(p.q2_minimal === null || (p.q2_minimal === "no" && !p.q2_note.trim())),
-      seg([["yes", "Yes – only the key fact differs"], ["no", "No – something else differs too"]], p.q2_minimal,
-        (x) => { p.q2_minimal = x; rerender(); }),
-      p.q2_minimal === "no" ? h("div", { class: "qrow" }, h("textarea", { placeholder: "What else differs? (required)",
-        oninput: (e) => { p.q2_note = e.target.value; changed(true); } }, p.q2_note)) : null),
-    qBlock("q3", miss(p.q3_expected === null),
-      seg([["A", "Version A"], ["B", "Version B"], ["both", "Both equally"], ["neither", "Neither"]], p.q3_expected,
-        (x) => { p.q3_expected = x; rerender(); })),
-    qBlock("q4", miss(p.q4_answer.A === null || p.q4_answer.B === null),
-      ["A", "B"].map((v) => h("div", { class: "qrow" }, h("span", { class: "rowlabel" }, `Only ${v}`),
-        seg(q4opts, p.q4_answer[v], (x) => { p.q4_answer[v] = x; rerender(); })))),
-    qBlock("q5", miss(p.q5_plausible.A === null || p.q5_plausible.B === null),
+        seg(scale, p.natural[v], (x) => { p.natural[v] = x; changed(); })))),
+    minimal: qBlock("minimal", miss(p.minimal === null || (p.minimal === "no" && !p.minimal_note.trim())),
+      seg([["yes", "Yes – only the key fact differs"], ["no", "No – something else differs too"]], p.minimal,
+        (x) => { p.minimal = x; changed(); }),
+      p.minimal === "no" ? h("div", { class: "qrow" }, h("textarea", { placeholder: "What else differs? (required)",
+        oninput: (e) => { p.minimal_note = e.target.value; changed(true); } }, p.minimal_note)) : null),
+    cue: qBlock("cue", miss(p.cue === null),
+      seg([["none", "No cue"], ["A", "Cue in A"], ["B", "Cue in B"], ["both", "Cue in both"]], p.cue,
+        (x) => { p.cue = x; changed(); })),
+    expected: qBlock("expected", miss(p.expected === null), updateHint(),
+      seg([["A", "Version A"], ["B", "Version B"], ["both", "Both equally"], ["neither", "Neither"]], p.expected,
+        (x) => { p.expected = x; changed(); })),
+    plausible: qBlock("plausible", miss(p.plausible.A === null || p.plausible.B === null), updateHint(),
       ["A", "B"].map((v) => h("div", { class: "qrow" }, h("span", { class: "rowlabel" }, `Version ${v}`),
-        seg([["yes", "Yes"], ["unsure", "Unsure"], ["no", "No"]], p.q5_plausible[v],
-          (x) => { p.q5_plausible[v] = x; rerender(); })))),
-    qBlock("q6", miss(p.q6_cue === null),
-      seg([["none", "No cue"], ["A", "Cue in A"], ["B", "Cue in B"], ["both", "Cue in both"]], p.q6_cue,
-        (x) => { p.q6_cue = x; rerender(); })),
-    qBlock("q7", false, h("textarea", { placeholder: "Optional", oninput: (e) => { p.q7_comment = e.target.value; changed(true); } },
-      p.q7_comment)),
-  );
-  return h("div", {},
-    h("div", { class: "panel" },
-      item.A.length > 1
-        ? h("div", { class: "context" }, "Sam is chatting with an AI assistant at work. In an earlier message Sam mentions a fact in " +
-            "passing, and in a later session Sam says that it has changed. Below are two versions of these messages; the words " +
-            "that differ are highlighted. For Q3 and Q5, judge the situation after the change.")
-        : h("div", { class: "context" }, "Sam is chatting with an AI assistant at work. In this message Sam asks for something unrelated " +
-            "and mentions a fact in passing. Below are two versions of the same message; the words that differ are highlighted."),
-      h("div", { class: "versions" }, versionCard("A", item.A), versionCard("B", item.B)),
-      h("div", { class: "question" }, h("strong", {}, "Later, the assistant is asked: "), item.question)),
-    h("div", { class: "panel" }, form));
+        seg(scale, p.plausible[v], (x) => { p.plausible[v] = x; changed(); })))),
+    answer: qBlock("answer", miss(p.answer.A === null || p.answer.B === null),
+      h("div", { class: "qquote" }, item.question),
+      ["A", "B"].map((v) => h("div", { class: "qrow" }, h("span", { class: "rowlabel wide" }, `If Sam said only ${v}:`),
+        seg(answerOpts, p.answer[v], (x) => { p.answer[v] = x; changed(); })))),
+  };
+  return h("div", { class: "panel" },
+    PARTS.map((part) => h("div", { class: "part" }, h("h3", { class: "parttitle" }, part.title), part.keys.map((k) => blocks[k]))),
+    h("div", { class: "part" }, qBlock("comment", false,
+      h("textarea", { placeholder: "Optional", oninput: (e) => { p.comment = e.target.value; changed(true); } }, p.comment))));
+}
+
+// The item screen: materials on the left, `top` + questions + `bottom` on the right.
+function workspace(item, p, changed, opts, top, bottom) {
+  return h("div", { class: "workspace" }, materials(item),
+    h("section", { class: "answers" }, top, questionForm(item, p, changed, opts), bottom));
 }
 
 // ---------------------------------------------------------------- screens
@@ -179,20 +239,28 @@ function setTop() {
   $("#topnav").hidden = !d || S.screen !== "review";
 }
 function show(...nodes) { const app = $("#app"); app.replaceChildren(...nodes); setTop(); window.scrollTo(0, 0); }
+function keepScroll(fn) { const y = window.scrollY, m = $(".materials")?.scrollTop || 0; fn(); window.scrollTo(0, y); const el = $(".materials"); if (el) el.scrollTop = m; }
 
 function guideContent() {
   return h("div", { class: "guide" },
     h("h2", {}, "What you are doing"),
     h("p", {}, "We are building a test of whether AI assistants remember what users tell them. Each item shows two versions " +
       "of one message from a user, Sam, to a work assistant. In the message, Sam asks for something unrelated and mentions a " +
-      "fact in passing. The two versions should be identical except for that fact. Later the assistant is asked a question " +
-      "about the fact. Your job is to check that each pair is well made."),
+      "fact in passing. The two versions should be identical except for that fact. Later the assistant is asked a test " +
+      "question about the fact. Your job is to check that each pair is well made."),
+    h("p", {}, "The two versions and the test question stay on the left of the screen while you answer the questions on the right."),
+    h("h2", {}, "Update items"),
+    h("p", {}, "Some items are updates: Sam first states a fact, and in a later session says that it has changed. The old " +
+      "and the new value are both the key fact, so differences are highlighted in both messages; that is expected. For " +
+      "Q4 and Q5, judge the value after the change. The test question also asks about the value now."),
     h("h2", {}, "The questions"),
-    h("ul", {}, Object.values(Q).map((q) => h("li", {}, h("strong", {}, q.title), " ", q.help))),
+    PARTS.map((part) => [h("h3", {}, part.title),
+      h("ul", {}, part.keys.map((k) => h("li", {}, h("strong", {}, qTitle(k)), " ", Q[k].help)))]),
+    h("ul", {}, h("li", {}, h("strong", {}, qTitle("comment")), " ", Q.comment.help)),
     h("h2", {}, "Rules"),
     h("ul", {},
       h("li", {}, "Work on your own. Do not discuss items with other reviewers and do not use AI tools or web search."),
-      h("li", {}, "Q1, Q3 and Q5 ask for your own judgment; there is no right answer. Q2, Q4 and Q6 are checks with a clear answer."),
+      h("li", {}, "Q1, Q4 and Q5 ask for your own judgment; there is no right answer. Q2, Q3 and Q6 are checks with a clear answer."),
       h("li", {}, "Expect about one minute per item. Take breaks whenever you like."),
       h("li", {}, "Answers save automatically. You can close the page and come back with the same link."),
       h("li", {}, "If something about an item looks wrong in a way the questions do not cover, use \"Flag this item\"."),
@@ -200,98 +268,101 @@ function guideContent() {
 }
 function screenWelcome() {
   S.screen = "welcome";
-  show(h("div", { class: "panel" }, h("h1", {}, "Welcome"), guideContent(),
-    h("p", {}, `You will first do ${S.data.practice.length} practice items. After each one you will see our answers and why. ` +
-      `Then you will review ${S.data.items.length} items.`),
+  show(h("div", { class: "panel narrow" }, h("h1", {}, "Welcome"), guideContent(),
+    h("p", {}, `You will first do ${S.data.practice.length} practice items. After you check each one you will see the expected ` +
+      `answers to Q2, Q3 and Q6 and why; change any answer marked ✗ before moving on. Then you will review ` +
+      `${S.data.items.length} items, in blocks of ${BLOCK}.`),
     h("button", { class: "primary", onclick: () => screenPractice(0) }, "Start practice")));
 }
 
-function screenPractice(i) {
-  S.screen = "practice"; S.practiceIdx = i; S.activeUid = null;
-  const item = S.data.practice[i];
-  const p = (S.practiceAnswers[item.uid] ||= emptyAnswer());
-  const checked = S.practiceChecked[item.uid];
-  const redraw = (textOnly) => {
-    if (!textOnly) { const y = window.scrollY; screenPractice(i); window.scrollTo(0, y); return; }
-    const b = $("#check-btn");                       // text edits do not re-render (focus would be lost)
-    if (b) { b.disabled = !isComplete(p); b.textContent = isComplete(p) ? "Check my answers" : "Answer all questions to check"; }
-  };
-  const view = itemView(item, p, redraw, { showMissing: !!checked });
-  const fb = checked ? feedback(item, p) : null;
-  const last = i === S.data.practice.length - 1;
-  show(h("div", { class: "panel" }, h("h1", {}, `Practice ${i + 1} of ${S.data.practice.length}`),
-         h("div", { class: "progress" }, h("div", { style: `width:${(100 * i) / S.data.practice.length}%` }))),
-    view,
-    h("div", { class: "panel" },
-      fb,
-      h("div", { class: "navrow" },
-        i > 0 ? h("button", { class: "ghost", onclick: () => screenPractice(i - 1) }, "← Back") : h("span"),
-        !checked
-          ? h("button", { class: "primary", id: "check-btn", disabled: !isComplete(p), onclick: () => { S.practiceChecked[item.uid] = true; screenPractice(i); } },
-              isComplete(p) ? "Check my answers" : "Answer all questions to check")
-          : h("button", { class: "primary", onclick: () => (last ? finishPractice() : screenPractice(i + 1)) },
-              last ? "Start the review →" : "Next practice item →"))));
-}
+function practiceState(uid) { return (S.practice[uid] ||= { p: emptyAnswer(), first: null, checked: false }); }
 function practiceMatches(item, p) {
   const e = item.expect;
-  return { q2: p.q2_minimal === e.q2_minimal, q4: p.q4_answer.A === e.q4_answer.A && p.q4_answer.B === e.q4_answer.B,
-           q6: p.q6_cue === e.q6_cue };
+  return { minimal: p.minimal === e.minimal, cue: p.cue === e.cue,
+           answer: p.answer.A === e.answer.A && p.answer.B === e.answer.B };
+}
+const practiceOk = (item, p) => Object.values(practiceMatches(item, p)).every(Boolean) && isComplete(p);
+
+function screenPractice(i) {
+  S.screen = "practice"; S.practiceIdx = i; S.activeUid = null;
+  const item = S.data.practice[i], st = practiceState(item.uid), p = st.p;
+  const redraw = (textOnly) => {
+    if (!textOnly) return keepScroll(() => screenPractice(i));
+    const b = $("#check-btn");                       // text edits do not re-render (focus would be lost)
+    if (b) { b.disabled = !isComplete(p); b.textContent = isComplete(p) ? "Check my answers" : "Answer all questions to check"; }
+    const n = $("#next-btn");
+    if (n) n.disabled = !practiceOk(item, p);
+  };
+  const last = i === S.data.practice.length - 1;
+  const top = h("div", { class: "panel" }, h("h1", {}, `Practice ${i + 1} of ${S.data.practice.length}`),
+    h("div", { class: "progress" }, h("div", { style: `width:${(100 * i) / S.data.practice.length}%` })));
+  const ok = practiceOk(item, p);
+  const bottom = h("div", { class: "panel" },
+    st.checked ? feedback(item, p) : null,
+    st.checked && !ok ? h("p", { class: "status-note" }, "Change the answers marked ✗ to continue. Your first attempt has been recorded.") : null,
+    h("div", { class: "navrow" },
+      i > 0 ? h("button", { class: "ghost", onclick: () => screenPractice(i - 1) }, "← Back") : h("span"),
+      !st.checked
+        ? h("button", { class: "primary", id: "check-btn", disabled: !isComplete(p),
+            onclick: () => { st.first = JSON.parse(JSON.stringify(p)); st.checked = true; keepScroll(() => screenPractice(i)); } },
+            isComplete(p) ? "Check my answers" : "Answer all questions to check")
+        : h("button", { class: "primary", id: "next-btn", disabled: !ok, onclick: () => (last ? finishPractice() : screenPractice(i + 1)) },
+            last ? "Start the review →" : "Next practice item →")));
+  show(workspace(item, p, redraw, { showMissing: st.checked }, top, bottom));
 }
 function feedback(item, p) {
   const e = item.expect, m = practiceMatches(item, p);
-  const row = (ok, label, ours) => h("div", { class: "row" }, h("span", { class: ok ? "good" : "bad" }, ok ? "✓ " : "✗ "),
-    h("strong", {}, label), ` Our answer: ${ours}`);
+  const row = (ok, key, ours) => h("div", { class: "row" }, h("span", { class: ok ? "good" : "bad" }, ok ? "✓ " : "✗ "),
+    h("strong", {}, `Q${Q[key].n}.`), ` Expected: ${ours}`);
   const cue = { none: "No cue", A: "Cue in A", B: "Cue in B", both: "Cue in both" };
   return h("div", { class: "feedback" },
-    row(m.q2, "Q2.", e.q2_minimal === "yes" ? "Yes – only the key fact differs" : "No – something else differs too"),
-    row(m.q4, "Q4.", `only A: ${optLabel(e.q4_answer.A)}; only B: ${optLabel(e.q4_answer.B)}`),
-    row(m.q6, "Q6.", cue[e.q6_cue]),
-    h("div", { class: "row" }, h("strong", {}, "Q3 (your judgment). "), `Most people would probably say: ${
-      { A: "Version A", B: "Version B", both: "both equally", neither: "neither" }[e.q3_expected]}.`),
+    row(m.minimal, "minimal", e.minimal === "yes" ? "Yes – only the key fact differs" : "No – something else differs too"),
+    row(m.cue, "cue", cue[e.cue]),
+    row(m.answer, "answer", `if Sam said only A: ${optLabel(e.answer.A)}; if Sam said only B: ${optLabel(e.answer.B)}`),
+    h("div", { class: "row muted" }, `Q${Q.natural.n}, Q${Q.expected.n} and Q${Q.plausible.n} ask for your own judgment and are not checked.`),
     h("p", {}, item.explain));
 }
 async function finishPractice() {
-  const result = S.data.practice.map((it) => ({ uid: it.uid, answers: S.practiceAnswers[it.uid], matched: practiceMatches(it, S.practiceAnswers[it.uid]) }));
-  try { await api("training", "POST", { r: S.token, result }); } catch (e) { /* not fatal: shown again next time */ }
+  const result = S.data.practice.map((it) => ({ uid: it.uid, first: S.practice[it.uid]?.first, final: S.practice[it.uid]?.p }));
+  try { await api("training", "POST", { result }); }
+  catch (e) { alert(`Could not save your practice results: ${e.message}\nPlease check your connection and press the button again.`); return; }
   S.data.training_done = true;
-  const first = S.data.items.findIndex((it) => !entry(it.uid).complete);
+  const first = S.data.items.findIndex((it) => !S.answers[it.uid]?.complete);
   screenReview(first < 0 ? 0 : first);
 }
 
 function screenReview(i) {
-  if (S.activeUid && S.activeUid !== S.data.items[i]?.uid && S.answers[S.activeUid]) queueSave(S.activeUid); // persist time
+  if (S.activeUid && S.activeUid !== S.data.items[i]?.uid && S.answers[S.activeUid]) markChanged(S.activeUid); // persist time
   S.screen = "review"; S.idx = i;
   const item = S.data.items[i], e = entry(item.uid), p = e.payload, n = S.data.items.length;
   S.activeUid = item.uid;
   const done = S.data.items.filter((it) => S.answers[it.uid]?.complete).length;
   const changed = (textOnly) => {
-    e.complete = isComplete(p); queueSave(item.uid);
-    if (!textOnly) return screenReviewKeepScroll(i);
+    markChanged(item.uid);
+    if (!textOnly) return keepScroll(() => screenReview(i));
     const st = $("#item-status");                    // text edits do not re-render (focus would be lost)
     if (st) { st.className = e.complete ? "muted" : "status-note"; st.textContent = e.complete ? "✓ Complete" : "Some questions are unanswered"; }
   };
-  const view = itemView(item, p, changed, { showMissing: S.showMissing === item.uid });
-  const flag = h("div", { class: "flagbox" },
-    h("input", { type: "checkbox", id: "flag", checked: p.flagged, onchange: (ev) => { p.flagged = ev.target.checked; changed(); } }),
-    h("label", { for: "flag" }, "Flag this item as problematic"));
-  show(
-    h("div", { class: "panel" },
-      h("div", { class: "navrow" }, h("h1", {}, `Item ${i + 1} of ${n}`), h("span", { class: "muted" }, `${done} of ${n} complete`)),
-      h("div", { class: "progress" }, h("div", { style: `width:${(100 * done) / n}%` }))),
-    view,
-    h("div", { class: "panel" },
-      flag,
-      p.flagged ? h("div", { class: "qrow" }, h("textarea", { placeholder: "Why is this item problematic? (required)",
-        oninput: (ev) => { p.flag_reason = ev.target.value; changed(true); } }, p.flag_reason)) : null,
-      h("div", { class: "navrow" },
-        h("button", { class: "ghost", disabled: i === 0, onclick: () => screenReview(i - 1) }, "← Back"),
-        h("span", { id: "item-status", class: isComplete(p) ? "muted" : "status-note" },
-          isComplete(p) ? "✓ Complete" : "Some questions are unanswered"),
-        i < n - 1
-          ? h("button", { class: "primary", onclick: () => { if (!isComplete(p)) S.showMissing = item.uid; screenReview(i + 1); } }, "Next →")
-          : h("button", { class: "primary", onclick: screenOverview }, "Finish →"))));
+  const top = h("div", { class: "panel" },
+    h("div", { class: "navrow" }, h("h1", {}, `Item ${i + 1} of ${n}`),
+      h("span", { class: "muted" }, `Block ${Math.floor(i / BLOCK) + 1} of ${Math.ceil(n / BLOCK)} · ${done} of ${n} complete`)),
+    h("div", { class: "progress" }, h("div", { style: `width:${(100 * done) / n}%` })));
+  const bottom = h("div", { class: "panel" },
+    h("div", { class: "flagbox" },
+      h("input", { type: "checkbox", id: "flag", checked: p.flagged, onchange: (ev) => { p.flagged = ev.target.checked; changed(); } }),
+      h("label", { for: "flag" }, "Flag this item as problematic")),
+    p.flagged ? h("div", { class: "qrow" }, h("textarea", { placeholder: "Why is this item problematic? (required)",
+      oninput: (ev) => { p.flag_reason = ev.target.value; changed(true); } }, p.flag_reason)) : null,
+    h("div", { class: "navrow" },
+      h("button", { class: "ghost", disabled: i === 0, onclick: () => screenReview(i - 1) }, "← Back"),
+      h("span", { id: "item-status", class: isComplete(p) ? "muted" : "status-note" },
+        isComplete(p) ? "✓ Complete" : "Some questions are unanswered"),
+      i < n - 1
+        ? h("button", { class: "primary", onclick: () => { if (!isComplete(p)) S.showMissing = item.uid; screenReview(i + 1); } },
+            (i + 1) % BLOCK === 0 ? "End of block – take a break if you like. Next →" : "Next →")
+        : h("button", { class: "primary", onclick: screenOverview }, "Finish →")));
+  show(workspace(item, p, changed, { showMissing: S.showMissing === item.uid }, top, bottom));
 }
-function screenReviewKeepScroll(i) { const y = window.scrollY; screenReview(i); window.scrollTo(0, y); }
 
 function screenOverview() {
   const items = S.data.items, n = items.length;
@@ -307,19 +378,19 @@ function screenOverview() {
     })),
     h("p", {}, `${done} of ${n} items complete.`),
     S.data.submitted ? h("p", {}, "Your answers are submitted.") :
-      h("button", { class: "primary", disabled: done < n || S.pending.size > 0, onclick: submitAll },
+      h("button", { class: "primary", disabled: done < n || anyDirty() || !!S.saving, onclick: submitAll },
         done < n ? `Complete all items to submit (${n - done} left)` : "Submit all answers"));
   $("#overlay-body").replaceChildren(body); if (!$("#overlay").open) $("#overlay").showModal();
 }
 async function submitAll() {
   if (!confirm("Submit all answers? After submitting you can no longer change them.")) return;
-  await flush();
-  try { await api("submit", "POST", { r: S.token }); S.data.submitted = true; $("#overlay").close(); screenDone(); }
+  if (!(await flushAll())) { alert("Some answers are not saved yet. Please check your connection and try again."); return; }
+  try { await api("submit", "POST", {}); S.data.submitted = true; $("#overlay").close(); screenDone(); }
   catch (e) { alert(`Could not submit: ${e.message}`); }
 }
 function screenDone() {
   S.screen = "done"; S.activeUid = null;
-  show(h("div", { class: "panel" }, h("h1", {}, "Thank you"),
+  show(h("div", { class: "panel narrow" }, h("h1", {}, "Thank you"),
     h("p", {}, "Your answers are submitted and locked. You can download a copy for your records."),
     h("button", { class: "ghost", onclick: download }, "Download my answers")));
 }
@@ -342,19 +413,25 @@ addEventListener("keydown", (ev) => {
   if (ev.key === "ArrowRight" && S.idx < S.data.items.length - 1) screenReview(S.idx + 1);
   if (ev.key === "ArrowLeft" && S.idx > 0) screenReview(S.idx - 1);
 });
-addEventListener("beforeunload", (ev) => { if (S.pending.size) { flush(); ev.preventDefault(); } });
+addEventListener("beforeunload", (ev) => { if (anyDirty()) { flush(); ev.preventDefault(); } });
 
 (async function boot() {
-  if (!S.token) { show(h("div", { class: "panel" }, h("h1", {}, "Missing review link"), h("p", {}, "Please open the personal link you were sent."))); return; }
+  if (!S.token) { show(h("div", { class: "panel narrow" }, h("h1", {}, "Missing review link"), h("p", {}, "Please open the personal link you were sent."))); return; }
   try { S.data = await api(`session?r=${encodeURIComponent(S.token)}`); }
-  catch (e) { show(h("div", { class: "panel" }, h("h1", {}, "Cannot open this review"), h("p", {}, e.message))); return; }
-  S.answers = S.data.answers || {};
-  const local = lsLoad();                      // re-send anything saved only in this browser
-  if (local && !S.data.submitted) {
-    for (const uid of local.pending || []) if (local.answers[uid]) { S.answers[uid] = local.answers[uid]; S.pending.add(uid); }
-    if (S.pending.size) flush();
+  catch (e) { show(h("div", { class: "panel narrow" }, h("h1", {}, "Cannot open this review"), h("p", {}, e.message))); return; }
+  S.answers = {};
+  for (const [uid, a] of Object.entries(S.data.answers || {}))
+    S.answers[uid] = { payload: a.payload, complete: a.complete, seconds: a.seconds, rev: a.rev, savedRev: a.rev };
+  const local = lsLoad();                      // re-send edits saved only in this browser (newer than the server's)
+  if (local?.answers && !S.data.submitted) {
+    for (const [uid, l] of Object.entries(local.answers)) {
+      const srv = S.answers[uid]?.rev || 0;
+      if (S.data.items.some((it) => it.uid === uid) && validDraft(l.payload) && l.rev > srv)
+        S.answers[uid] = { payload: l.payload, complete: isComplete(l.payload), seconds: l.seconds || 0, rev: l.rev, savedRev: srv };
+    }
   }
-  setSaveState(S.pending.size ? "Saving…" : "All changes saved");
+  setSaveState(anyDirty() ? "Saving…" : "All changes saved");
+  if (anyDirty() && S.data.training_done) flush();
   if (S.data.submitted) return screenDone();
   if (!S.data.training_done) return screenWelcome();
   const first = S.data.items.findIndex((it) => !S.answers[it.uid]?.complete);
