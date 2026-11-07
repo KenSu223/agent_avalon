@@ -258,11 +258,16 @@ def main():
     ap.add_argument("--run", required=True, help="immutable run id, e.g. demo, pilot-1, formal-1")
     ap.add_argument("--mode", choices=["prototype", "full"], default="prototype")
     ap.add_argument("--reviewers", type=int, default=5)
+    ap.add_argument("--names", default="", help="comma-separated reviewer names for R01, R02, ... in order; written only "
+                                                 "to the gitignored private/<run>/links.csv, never to the key or bundle")
     ap.add_argument("--per-item", type=int, default=2, help="reviewers per item in full mode")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", a.run):
         sys.exit("--run must be lowercase letters, digits and dashes")
+    names = [x.strip() for x in a.names.split(",") if x.strip()]
+    if names:
+        a.reviewers = len(names)
     rng = random.Random(f"{a.run}|{a.seed}")
 
     final = [json.loads(l) for l in open(ST / "items_v2_final.jsonl")]
@@ -355,12 +360,12 @@ def main():
     json.dump(key, open(key_path, "w"), ensure_ascii=False, indent=1)
     with open(links_path, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["reviewer", "token", "n_items", "local_link"])
-        for r, t, n in links:
-            w.writerow([r, t, n, f"http://localhost:8788/?r={t}"])
+        w.writerow(["reviewer", "name", "token", "n_items", "local_link"])
+        for k, (r, t, n) in enumerate(links):
+            w.writerow([r, names[k] if names else "", t, n, f"http://localhost:8788/?r={t}"])
     print(f"run {a.run}  manifest {manifest_hash}  key {key_path.relative_to(HERE)}")
-    for r, t, n in links:
-        print(f"{r}: {n} items  http://localhost:8788/?r={t}")
+    for k, (r, t, n) in enumerate(links):
+        print(f"{r}{' (' + names[k] + ')' if names else ''}: {n} items  http://localhost:8788/?r={t}")
 
 
 if __name__ == "__main__":
