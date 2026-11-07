@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / "framework_study/src"))
 import sessions_v2  # noqa: E402
 from sessions import FILLERS  # noqa: E402
 
-APP_VERSION = "0.3.2"
+APP_VERSION = "0.3.3"
 GUIDELINE_VERSION = "0.5"
 
 
@@ -262,6 +262,7 @@ def main():
                                                  "to the gitignored private/<run>/links.csv, never to the key or bundle")
     ap.add_argument("--per-item", type=int, default=2, help="reviewers per item in full mode")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--base-url", default="http://localhost:8788", help="site address used for the links in links.csv")
     a = ap.parse_args()
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", a.run):
         sys.exit("--run must be lowercase letters, digits and dashes")
@@ -349,9 +350,11 @@ def main():
     bundle = {"run_id": a.run, "manifest_hash": manifest_hash, "app_version": APP_VERSION,
               "guideline_version": GUIDELINE_VERSION, "practice": practice, "reviewers": {}}
     links = []
-    for r in reviewers:
+    for k, r in enumerate(reviewers):
         token = old_tokens.get(r) or secrets.token_urlsafe(12)
-        bundle["reviewers"][token] = {"reviewer": r, "items": shown_by_reviewer[r]}
+        # the name is shown to the reviewer on their own page; it is in the deployed bundle only (gitignored),
+        # never in the key or the manifest
+        bundle["reviewers"][token] = {"reviewer": r, "name": names[k] if names else "", "items": shown_by_reviewer[r]}
         links.append((r, token, len(shown_by_reviewer[r])))
 
     for d in (HERE / "data", HERE / "keys", links_path.parent):
@@ -360,12 +363,12 @@ def main():
     json.dump(key, open(key_path, "w"), ensure_ascii=False, indent=1)
     with open(links_path, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["reviewer", "name", "token", "n_items", "local_link"])
+        w.writerow(["reviewer", "name", "token", "n_items", "link"])
         for k, (r, t, n) in enumerate(links):
-            w.writerow([r, names[k] if names else "", t, n, f"http://localhost:8788/?r={t}"])
+            w.writerow([r, names[k] if names else "", t, n, f"{a.base_url.rstrip('/')}/?r={t}"])
     print(f"run {a.run}  manifest {manifest_hash}  key {key_path.relative_to(HERE)}")
     for k, (r, t, n) in enumerate(links):
-        print(f"{r}{' (' + names[k] + ')' if names else ''}: {n} items  http://localhost:8788/?r={t}")
+        print(f"{r}{' (' + names[k] + ')' if names else ''}: {n} items  {a.base_url.rstrip('/')}/?r={t}")
 
 
 if __name__ == "__main__":

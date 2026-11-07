@@ -8,11 +8,14 @@ What it measures: wording naturalness, whether a pair is minimal, surprise/reaso
 how believable each fact is, and whether the test question has one clear answer per version. It does **not** validate
 the LLM judges' memory-state labels or the experiments' option order; those need separate evidence.
 
-**Status: v0.3.2, guidelines v0.5.** Local `demo` run: 10 real items (stratified by type) + 8 catch items; each of 5
+**Status: v0.3.3, guidelines v0.5.** Local `demo` run: 10 real items (stratified by type) + 8 catch items; each of 5
 reviewers sees all 18. v0.3 addresses the platform review in `docs/reviews/2026-11-06/platform_readiness_review.md`.
 
 ## Changes
 
+- **v0.3.3**: each reviewer's page shows their name (the name is only in the deployed bundle, never in the key);
+  after submitting, reviewers can look through their answers read-only; `--base-url` writes the real site address
+  into `private/<run>/links.csv`. Items, questions and rules unchanged.
 - **v0.3.2 / guidelines v0.5**: update items (14% of the dataset) are explained on the welcome page, have their own
   practice item (T5: highlights in both messages are expected; Q4, Q5 and the test question concern the value after
   the change), and show a reminder directly under Q4 and Q5.

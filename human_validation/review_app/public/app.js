@@ -101,6 +101,7 @@ function setSaveState(text, bad = false) {
   const el = $("#savestate"); el.textContent = text; el.classList.toggle("bad", bad);
 }
 function markChanged(uid) {
+  if (S.readOnly) return;                          // after submission answers can be viewed, not changed
   const e = entry(uid); e.rev += 1; e.complete = isComplete(e.payload);
   lsSave(); setSaveState("Saving…");
   clearTimeout(S.saveTimer); S.saveTimer = setTimeout(flush, 400);
@@ -164,7 +165,7 @@ function seg(options, current, onPick) {
   // options: [[value, label], ...]; clicking the selected option keeps it (no accidental clearing)
   const box = h("div", { class: "seg", role: "group" });
   for (const [v, label] of options) {
-    box.append(h("button", { type: "button", "aria-pressed": String(current === v),
+    box.append(h("button", { type: "button", "aria-pressed": String(current === v), disabled: !!S.readOnly,
       onclick: () => { if (current !== v) onPick(v); } }, label));
   }
   return box;
@@ -205,7 +206,7 @@ function questionForm(item, p, changed, { showMissing = false } = {}) {
       seg([["yes", "Yes – only the key fact differs"], ["no", "No – something else differs too"]], p.minimal,
         (x) => { p.minimal = x; changed(); }),
       p.minimal === "no" ? h("div", { class: "qrow" }, h("textarea", { placeholder: "What else differs? (required)",
-        oninput: (e) => { p.minimal_note = e.target.value; changed(true); } }, p.minimal_note)) : null),
+        readonly: !!S.readOnly, oninput: (e) => { p.minimal_note = e.target.value; changed(true); } }, p.minimal_note)) : null),
     cue: qBlock("cue", miss(p.cue === null),
       seg([["none", "No cue"], ["A", "Cue in A"], ["B", "Cue in B"], ["both", "Cue in both"]], p.cue,
         (x) => { p.cue = x; changed(); })),
@@ -223,7 +224,7 @@ function questionForm(item, p, changed, { showMissing = false } = {}) {
   return h("div", { class: "panel" },
     PARTS.map((part) => h("div", { class: "part" }, h("h3", { class: "parttitle" }, part.title), part.keys.map((k) => blocks[k]))),
     h("div", { class: "part" }, qBlock("comment", false,
-      h("textarea", { placeholder: "Optional", oninput: (e) => { p.comment = e.target.value; changed(true); } }, p.comment))));
+      h("textarea", { placeholder: "Optional", readonly: !!S.readOnly, oninput: (e) => { p.comment = e.target.value; changed(true); } }, p.comment))));
 }
 
 // The item screen: materials on the left, `top` + questions + `bottom` on the right.
@@ -235,7 +236,7 @@ function workspace(item, p, changed, opts, top, bottom) {
 // ---------------------------------------------------------------- screens
 function setTop() {
   const d = S.data;
-  $("#topinfo").textContent = d ? `Reviewer ${d.reviewer}` : "";
+  $("#topinfo").textContent = d ? (d.name ? `${d.name} (${d.reviewer})` : `Reviewer ${d.reviewer}`) : "";
   $("#topnav").hidden = !d || S.screen !== "review";
 }
 function show(...nodes) { const app = $("#app"); app.replaceChildren(...nodes); setTop(); window.scrollTo(0, 0); }
@@ -268,7 +269,7 @@ function guideContent() {
 }
 function screenWelcome() {
   S.screen = "welcome";
-  show(h("div", { class: "panel narrow" }, h("h1", {}, "Welcome"), guideContent(),
+  show(h("div", { class: "panel narrow" }, h("h1", {}, S.data.name ? `Welcome, ${S.data.name}` : "Welcome"), guideContent(),
     h("p", {}, `You will first do ${S.data.practice.length} practice items. After you check each one you will see the expected ` +
       `answers to Q2, Q3 and Q6 and why; change any answer marked ✗ before moving on. Then you will review ` +
       `${S.data.items.length} items, in blocks of ${BLOCK}.`),
@@ -335,7 +336,7 @@ function screenReview(i) {
   if (S.activeUid && S.activeUid !== S.data.items[i]?.uid && S.answers[S.activeUid]) markChanged(S.activeUid); // persist time
   S.screen = "review"; S.idx = i;
   const item = S.data.items[i], e = entry(item.uid), p = e.payload, n = S.data.items.length;
-  S.activeUid = item.uid;
+  S.activeUid = S.readOnly ? null : item.uid;
   const done = S.data.items.filter((it) => S.answers[it.uid]?.complete).length;
   const changed = (textOnly) => {
     markChanged(item.uid);
@@ -344,14 +345,15 @@ function screenReview(i) {
     if (st) { st.className = e.complete ? "muted" : "status-note"; st.textContent = e.complete ? "✓ Complete" : "Some questions are unanswered"; }
   };
   const top = h("div", { class: "panel" },
+    S.readOnly ? h("p", { class: "readonly-note" }, "Your answers are submitted. You are viewing them; they can no longer be changed.") : null,
     h("div", { class: "navrow" }, h("h1", {}, `Item ${i + 1} of ${n}`),
       h("span", { class: "muted" }, `Block ${Math.floor(i / BLOCK) + 1} of ${Math.ceil(n / BLOCK)} · ${done} of ${n} complete`)),
     h("div", { class: "progress" }, h("div", { style: `width:${(100 * done) / n}%` })));
   const bottom = h("div", { class: "panel" },
     h("div", { class: "flagbox" },
-      h("input", { type: "checkbox", id: "flag", checked: p.flagged, onchange: (ev) => { p.flagged = ev.target.checked; changed(); } }),
+      h("input", { type: "checkbox", id: "flag", checked: p.flagged, disabled: !!S.readOnly, onchange: (ev) => { p.flagged = ev.target.checked; changed(); } }),
       h("label", { for: "flag" }, "Flag this item as problematic")),
-    p.flagged ? h("div", { class: "qrow" }, h("textarea", { placeholder: "Why is this item problematic? (required)",
+    p.flagged ? h("div", { class: "qrow" }, h("textarea", { placeholder: "Why is this item problematic? (required)", readonly: !!S.readOnly,
       oninput: (ev) => { p.flag_reason = ev.target.value; changed(true); } }, p.flag_reason)) : null,
     h("div", { class: "navrow" },
       h("button", { class: "ghost", disabled: i === 0, onclick: () => screenReview(i - 1) }, "← Back"),
@@ -385,14 +387,16 @@ function screenOverview() {
 async function submitAll() {
   if (!confirm("Submit all answers? After submitting you can no longer change them.")) return;
   if (!(await flushAll())) { alert("Some answers are not saved yet. Please check your connection and try again."); return; }
-  try { await api("submit", "POST", {}); S.data.submitted = true; $("#overlay").close(); screenDone(); }
+  try { await api("submit", "POST", {}); S.data.submitted = true; S.readOnly = true; $("#overlay").close(); screenDone(); }
   catch (e) { alert(`Could not submit: ${e.message}`); }
 }
 function screenDone() {
   S.screen = "done"; S.activeUid = null;
   show(h("div", { class: "panel narrow" }, h("h1", {}, "Thank you"),
-    h("p", {}, "Your answers are submitted and locked. You can download a copy for your records."),
-    h("button", { class: "ghost", onclick: download }, "Download my answers")));
+    h("p", {}, "Your answers are submitted and locked. You can still look through them, or download a copy for your records."),
+    h("div", { class: "navrow" },
+      h("button", { class: "primary", onclick: () => { S.readOnly = true; screenReview(0); } }, "Look through my answers"),
+      h("button", { class: "ghost", onclick: download }, "Download my answers"))));
 }
 function download() {
   const out = { reviewer: S.data.reviewer, app_version: S.data.app_version, guideline_version: S.data.guideline_version,
@@ -432,6 +436,7 @@ addEventListener("beforeunload", (ev) => { if (anyDirty()) { flush(); ev.prevent
   }
   setSaveState(anyDirty() ? "Saving…" : "All changes saved");
   if (anyDirty() && S.data.training_done) flush();
+  S.readOnly = !!S.data.submitted;
   if (S.data.submitted) return screenDone();
   if (!S.data.training_done) return screenWelcome();
   const first = S.data.items.findIndex((it) => !S.answers[it.uid]?.complete);

@@ -83,7 +83,7 @@ export async function onRequest({ request, env, params }) {
       const answers = {};
       for (const r of rows.results) answers[r.uid] = { payload: JSON.parse(r.payload), complete: !!r.complete, seconds: r.seconds, rev: r.rev };
       return json({
-        run_id: RUN, manifest_hash: MANIFEST, reviewer: rv.reviewer,
+        run_id: RUN, manifest_hash: MANIFEST, reviewer: rv.reviewer, name: rv.name || "",
         app_version: bundle.app_version, guideline_version: bundle.guideline_version,
         items: rv.items, practice: bundle.practice, answers,
         training_done: !!state.training_done_at, submitted: !!state.submitted_at,
