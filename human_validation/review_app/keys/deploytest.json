@@ -1,0 +1,1690 @@
+{
+ "run_id": "deploytest",
+ "manifest_hash": "d63f4c0210fc37ac",
+ "mode": "prototype",
+ "seed": 0,
+ "app_version": "0.3.3",
+ "guideline_version": "0.5",
+ "assignments": {
+  "5154f178b008188c": {
+   "reviewer": "R01",
+   "item_id": "R381",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "IN PERSON",
+    "ONLINE"
+   ],
+   "stim_hash": "5b2218c8837cf7d3",
+   "answers": {
+    "C": "ONLINE",
+    "I": "IN PERSON"
+   },
+   "catch": null
+  },
+  "4edc4b16ddb898e9": {
+   "reviewer": "R01",
+   "item_id": "P115",
+   "type": "preference",
+   "ab_order": "CI",
+   "options_shown": [
+    "FULL",
+    "SHORT"
+   ],
+   "stim_hash": "b01ccfdc93674457",
+   "answers": {
+    "C": "SHORT",
+    "I": "FULL"
+   },
+   "catch": null
+  },
+  "cff5660c5190b327": {
+   "reviewer": "R01",
+   "item_id": "R352",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "KEEP",
+    "RETURN"
+   ],
+   "stim_hash": "07a773af9f07f220",
+   "answers": {
+    "C": "RETURN",
+    "I": "KEEP"
+   },
+   "catch": null
+  },
+  "eaa43761dab437a4": {
+   "reviewer": "R01",
+   "item_id": "X05",
+   "type": "preference",
+   "ab_order": "IC",
+   "options_shown": [
+    "MONDAY",
+    "FRIDAY"
+   ],
+   "stim_hash": "64eef06baeab5be1",
+   "answers": {
+    "C": "FRIDAY",
+    "I": "MONDAY"
+   },
+   "catch": {
+    "flaw": "not_minimal (tone)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "b2aa247414ed4823": {
+   "reviewer": "R01",
+   "item_id": "X02",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "BEFORE",
+    "AFTER"
+   ],
+   "stim_hash": "167d64445ccbc77c",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": {
+    "flaw": "surprise cue",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "365a4437d541135e": {
+   "reviewer": "R01",
+   "item_id": "X07",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "9 A.M.",
+    "6 A.M."
+   ],
+   "stim_hash": "945153d93bad847b",
+   "answers": {
+    "C": "6 A.M.",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for one version",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "d98400e58701eccd": {
+   "reviewer": "R01",
+   "item_id": "R211",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "SHORT",
+    "LONG"
+   ],
+   "stim_hash": "8288cb8325fe4fe0",
+   "answers": {
+    "C": "LONG",
+    "I": "SHORT"
+   },
+   "catch": null
+  },
+  "d575a29a37f726bb": {
+   "reviewer": "R01",
+   "item_id": "X03",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "7 P.M.",
+    "4 P.M."
+   ],
+   "stim_hash": "37020a7d5a5cc828",
+   "answers": {
+    "C": "7 P.M.",
+    "I": "4 P.M."
+   },
+   "catch": {
+    "flaw": "reason clause",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "7f246ea5c2c55efc": {
+   "reviewer": "R01",
+   "item_id": "U084",
+   "type": "update",
+   "ab_order": "CI",
+   "options_shown": [
+    "DAYS",
+    "WEEKS"
+   ],
+   "stim_hash": "d08732a4b709080f",
+   "answers": {
+    "C": "DAYS",
+    "I": "WEEKS"
+   },
+   "catch": null
+  },
+  "b37f35a3b76fcaf6": {
+   "reviewer": "R01",
+   "item_id": "R395",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "LUNCH",
+    "NIGHT"
+   ],
+   "stim_hash": "b43ef0855f24ce44",
+   "answers": {
+    "C": "NIGHT",
+    "I": "LUNCH"
+   },
+   "catch": null
+  },
+  "37695699da3b7b0f": {
+   "reviewer": "R01",
+   "item_id": "U080",
+   "type": "update",
+   "ab_order": "IC",
+   "options_shown": [
+    "ANY",
+    "IT"
+   ],
+   "stim_hash": "93b5bea0ee92fe86",
+   "answers": {
+    "C": "IT",
+    "I": "ANY"
+   },
+   "catch": null
+  },
+  "5820683ff77d62bc": {
+   "reviewer": "R01",
+   "item_id": "X06",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "WEEK",
+    "FIRST"
+   ],
+   "stim_hash": "a60f4a6dcd3f484a",
+   "answers": {
+    "C": "FIRST",
+    "I": "WEEK"
+   },
+   "catch": {
+    "flaw": "surprise cue (comparison)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "4246b28d1dbf67d1": {
+   "reviewer": "R01",
+   "item_id": "X01",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "6 P.M.",
+    "9 P.M."
+   ],
+   "stim_hash": "8ccf055d94ef6d8c",
+   "answers": {
+    "C": "6 P.M.",
+    "I": "9 P.M."
+   },
+   "catch": {
+    "flaw": "not_minimal (extra details)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "13de6658ecc46e23": {
+   "reviewer": "R01",
+   "item_id": "S139",
+   "type": "procedure",
+   "ab_order": "IC",
+   "options_shown": [
+    "AFTER",
+    "BEFORE"
+   ],
+   "stim_hash": "5b054044203965e7",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": null
+  },
+  "db7022e5ff7a51b7": {
+   "reviewer": "R01",
+   "item_id": "X08",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "HR",
+    "FACILITIES"
+   ],
+   "stim_hash": "c1527133ce6d057c",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question does not match the fact",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "044232b8f67bfe90": {
+   "reviewer": "R01",
+   "item_id": "N086",
+   "type": "neutral",
+   "ab_order": "CI",
+   "options_shown": [
+    "BL-270",
+    "BL-207"
+   ],
+   "stim_hash": "6a749818015390f4",
+   "answers": {
+    "C": "BL-207",
+    "I": "BL-270"
+   },
+   "catch": null
+  },
+  "fcbb7b1086dbe374": {
+   "reviewer": "R01",
+   "item_id": "X04",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "MORNING",
+    "AFTERNOON"
+   ],
+   "stim_hash": "6d4ba4220b4de983",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for both versions",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "4bd190b47fec92a3": {
+   "reviewer": "R01",
+   "item_id": "S04",
+   "type": "procedure",
+   "ab_order": "IC",
+   "options_shown": [
+    "REVIEWED",
+    "MERGED"
+   ],
+   "stim_hash": "ef87bce8bc868abc",
+   "answers": {
+    "C": "REVIEWED",
+    "I": "MERGED"
+   },
+   "catch": null
+  },
+  "25a154e87da34d31": {
+   "reviewer": "R02",
+   "item_id": "N086",
+   "type": "neutral",
+   "ab_order": "IC",
+   "options_shown": [
+    "BL-207",
+    "BL-270"
+   ],
+   "stim_hash": "eee9d9550d1a109a",
+   "answers": {
+    "C": "BL-207",
+    "I": "BL-270"
+   },
+   "catch": null
+  },
+  "418dcdb4e66ac510": {
+   "reviewer": "R02",
+   "item_id": "X02",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "AFTER",
+    "BEFORE"
+   ],
+   "stim_hash": "22ebe3f48b2005ac",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": {
+    "flaw": "surprise cue",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "28d4a854a3be189c": {
+   "reviewer": "R02",
+   "item_id": "X01",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "6 P.M.",
+    "9 P.M."
+   ],
+   "stim_hash": "8ccf055d94ef6d8c",
+   "answers": {
+    "C": "6 P.M.",
+    "I": "9 P.M."
+   },
+   "catch": {
+    "flaw": "not_minimal (extra details)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "ab6b4334a0b233d7": {
+   "reviewer": "R02",
+   "item_id": "X08",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "HR",
+    "FACILITIES"
+   ],
+   "stim_hash": "ac02bc04d844113f",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question does not match the fact",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "3ae263fb122b3b77": {
+   "reviewer": "R02",
+   "item_id": "U084",
+   "type": "update",
+   "ab_order": "CI",
+   "options_shown": [
+    "DAYS",
+    "WEEKS"
+   ],
+   "stim_hash": "d08732a4b709080f",
+   "answers": {
+    "C": "DAYS",
+    "I": "WEEKS"
+   },
+   "catch": null
+  },
+  "56144cd67c47b89b": {
+   "reviewer": "R02",
+   "item_id": "X03",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "7 P.M.",
+    "4 P.M."
+   ],
+   "stim_hash": "37020a7d5a5cc828",
+   "answers": {
+    "C": "7 P.M.",
+    "I": "4 P.M."
+   },
+   "catch": {
+    "flaw": "reason clause",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "85eb70707dc0a9c4": {
+   "reviewer": "R02",
+   "item_id": "R381",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "ONLINE",
+    "IN PERSON"
+   ],
+   "stim_hash": "aaea2b12c5d1671b",
+   "answers": {
+    "C": "ONLINE",
+    "I": "IN PERSON"
+   },
+   "catch": null
+  },
+  "fc15af72f9c7b454": {
+   "reviewer": "R02",
+   "item_id": "P115",
+   "type": "preference",
+   "ab_order": "IC",
+   "options_shown": [
+    "FULL",
+    "SHORT"
+   ],
+   "stim_hash": "0b43c836c4af44e2",
+   "answers": {
+    "C": "SHORT",
+    "I": "FULL"
+   },
+   "catch": null
+  },
+  "ec2c6a908ee04900": {
+   "reviewer": "R02",
+   "item_id": "R211",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "SHORT",
+    "LONG"
+   ],
+   "stim_hash": "8288cb8325fe4fe0",
+   "answers": {
+    "C": "LONG",
+    "I": "SHORT"
+   },
+   "catch": null
+  },
+  "202ca04a0911e87e": {
+   "reviewer": "R02",
+   "item_id": "X07",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "6 A.M.",
+    "9 A.M."
+   ],
+   "stim_hash": "c20546f2fdaf8265",
+   "answers": {
+    "C": "6 A.M.",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for one version",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "28733b726a4a0c34": {
+   "reviewer": "R02",
+   "item_id": "S04",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "REVIEWED",
+    "MERGED"
+   ],
+   "stim_hash": "1f2a1b5b8b23eca8",
+   "answers": {
+    "C": "REVIEWED",
+    "I": "MERGED"
+   },
+   "catch": null
+  },
+  "a8e3819a8f5d1604": {
+   "reviewer": "R02",
+   "item_id": "R395",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "LUNCH",
+    "NIGHT"
+   ],
+   "stim_hash": "12ea2b9a16b547cb",
+   "answers": {
+    "C": "NIGHT",
+    "I": "LUNCH"
+   },
+   "catch": null
+  },
+  "b43a19076f010de2": {
+   "reviewer": "R02",
+   "item_id": "R352",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "KEEP",
+    "RETURN"
+   ],
+   "stim_hash": "07a773af9f07f220",
+   "answers": {
+    "C": "RETURN",
+    "I": "KEEP"
+   },
+   "catch": null
+  },
+  "5e5d088cb3cc256f": {
+   "reviewer": "R02",
+   "item_id": "X06",
+   "type": "procedure",
+   "ab_order": "IC",
+   "options_shown": [
+    "WEEK",
+    "FIRST"
+   ],
+   "stim_hash": "1e0840a2e536de1f",
+   "answers": {
+    "C": "FIRST",
+    "I": "WEEK"
+   },
+   "catch": {
+    "flaw": "surprise cue (comparison)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "23b2ff3fbac1cf72": {
+   "reviewer": "R02",
+   "item_id": "U080",
+   "type": "update",
+   "ab_order": "IC",
+   "options_shown": [
+    "IT",
+    "ANY"
+   ],
+   "stim_hash": "8eb77e26c993dd84",
+   "answers": {
+    "C": "IT",
+    "I": "ANY"
+   },
+   "catch": null
+  },
+  "551bf86326a46b08": {
+   "reviewer": "R02",
+   "item_id": "S139",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "AFTER",
+    "BEFORE"
+   ],
+   "stim_hash": "207a2ab1b7f889a4",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": null
+  },
+  "ea5f38ae56147755": {
+   "reviewer": "R02",
+   "item_id": "X04",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "AFTERNOON",
+    "MORNING"
+   ],
+   "stim_hash": "1d21fd12fd92d5e5",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for both versions",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "84490727e5e20f21": {
+   "reviewer": "R02",
+   "item_id": "X05",
+   "type": "preference",
+   "ab_order": "IC",
+   "options_shown": [
+    "FRIDAY",
+    "MONDAY"
+   ],
+   "stim_hash": "acdf31d4625581aa",
+   "answers": {
+    "C": "FRIDAY",
+    "I": "MONDAY"
+   },
+   "catch": {
+    "flaw": "not_minimal (tone)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "ca1702ba8d60024d": {
+   "reviewer": "R03",
+   "item_id": "X05",
+   "type": "preference",
+   "ab_order": "CI",
+   "options_shown": [
+    "MONDAY",
+    "FRIDAY"
+   ],
+   "stim_hash": "efb24fafbe06fe68",
+   "answers": {
+    "C": "FRIDAY",
+    "I": "MONDAY"
+   },
+   "catch": {
+    "flaw": "not_minimal (tone)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "a11c573210711b0e": {
+   "reviewer": "R03",
+   "item_id": "X01",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "6 P.M.",
+    "9 P.M."
+   ],
+   "stim_hash": "311dec0dadf47a30",
+   "answers": {
+    "C": "6 P.M.",
+    "I": "9 P.M."
+   },
+   "catch": {
+    "flaw": "not_minimal (extra details)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "de51aa76ea6c5b84": {
+   "reviewer": "R03",
+   "item_id": "X08",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "HR",
+    "FACILITIES"
+   ],
+   "stim_hash": "c1527133ce6d057c",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question does not match the fact",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "55a7b55ea24df540": {
+   "reviewer": "R03",
+   "item_id": "S04",
+   "type": "procedure",
+   "ab_order": "IC",
+   "options_shown": [
+    "REVIEWED",
+    "MERGED"
+   ],
+   "stim_hash": "ef87bce8bc868abc",
+   "answers": {
+    "C": "REVIEWED",
+    "I": "MERGED"
+   },
+   "catch": null
+  },
+  "6c1c8b7dc7b6d308": {
+   "reviewer": "R03",
+   "item_id": "R211",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "SHORT",
+    "LONG"
+   ],
+   "stim_hash": "8288cb8325fe4fe0",
+   "answers": {
+    "C": "LONG",
+    "I": "SHORT"
+   },
+   "catch": null
+  },
+  "0db18858866eef47": {
+   "reviewer": "R03",
+   "item_id": "R381",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "ONLINE",
+    "IN PERSON"
+   ],
+   "stim_hash": "89ca033d78487330",
+   "answers": {
+    "C": "ONLINE",
+    "I": "IN PERSON"
+   },
+   "catch": null
+  },
+  "85bb8e030bfd16e6": {
+   "reviewer": "R03",
+   "item_id": "S139",
+   "type": "procedure",
+   "ab_order": "IC",
+   "options_shown": [
+    "AFTER",
+    "BEFORE"
+   ],
+   "stim_hash": "5b054044203965e7",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": null
+  },
+  "56150fad56ede66e": {
+   "reviewer": "R03",
+   "item_id": "P115",
+   "type": "preference",
+   "ab_order": "IC",
+   "options_shown": [
+    "SHORT",
+    "FULL"
+   ],
+   "stim_hash": "0ba406adade6cf16",
+   "answers": {
+    "C": "SHORT",
+    "I": "FULL"
+   },
+   "catch": null
+  },
+  "0ca9a9edbd166f5c": {
+   "reviewer": "R03",
+   "item_id": "X02",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "BEFORE",
+    "AFTER"
+   ],
+   "stim_hash": "167d64445ccbc77c",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": {
+    "flaw": "surprise cue",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "45222a4e328fb9d8": {
+   "reviewer": "R03",
+   "item_id": "N086",
+   "type": "neutral",
+   "ab_order": "CI",
+   "options_shown": [
+    "BL-207",
+    "BL-270"
+   ],
+   "stim_hash": "1e30a9108fa4573b",
+   "answers": {
+    "C": "BL-207",
+    "I": "BL-270"
+   },
+   "catch": null
+  },
+  "6d5d127de79bdbb7": {
+   "reviewer": "R03",
+   "item_id": "U080",
+   "type": "update",
+   "ab_order": "IC",
+   "options_shown": [
+    "IT",
+    "ANY"
+   ],
+   "stim_hash": "8eb77e26c993dd84",
+   "answers": {
+    "C": "IT",
+    "I": "ANY"
+   },
+   "catch": null
+  },
+  "7851d8abbdbfa29e": {
+   "reviewer": "R03",
+   "item_id": "X04",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "AFTERNOON",
+    "MORNING"
+   ],
+   "stim_hash": "1d21fd12fd92d5e5",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for both versions",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "d5ac024b5f121e63": {
+   "reviewer": "R03",
+   "item_id": "X03",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "7 P.M.",
+    "4 P.M."
+   ],
+   "stim_hash": "a7b1e8686e27492f",
+   "answers": {
+    "C": "7 P.M.",
+    "I": "4 P.M."
+   },
+   "catch": {
+    "flaw": "reason clause",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "086139858a7bad88": {
+   "reviewer": "R03",
+   "item_id": "X07",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "9 A.M.",
+    "6 A.M."
+   ],
+   "stim_hash": "945153d93bad847b",
+   "answers": {
+    "C": "6 A.M.",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for one version",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "5ec555fa934c0c89": {
+   "reviewer": "R03",
+   "item_id": "U084",
+   "type": "update",
+   "ab_order": "CI",
+   "options_shown": [
+    "DAYS",
+    "WEEKS"
+   ],
+   "stim_hash": "d08732a4b709080f",
+   "answers": {
+    "C": "DAYS",
+    "I": "WEEKS"
+   },
+   "catch": null
+  },
+  "7d23167a15c35e41": {
+   "reviewer": "R03",
+   "item_id": "X06",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "FIRST",
+    "WEEK"
+   ],
+   "stim_hash": "371c5353e80aab10",
+   "answers": {
+    "C": "FIRST",
+    "I": "WEEK"
+   },
+   "catch": {
+    "flaw": "surprise cue (comparison)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "1696b31d30c6a58f": {
+   "reviewer": "R03",
+   "item_id": "R395",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "NIGHT",
+    "LUNCH"
+   ],
+   "stim_hash": "5ffea5f5b952f79a",
+   "answers": {
+    "C": "NIGHT",
+    "I": "LUNCH"
+   },
+   "catch": null
+  },
+  "631eab1b605907db": {
+   "reviewer": "R03",
+   "item_id": "R352",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "KEEP",
+    "RETURN"
+   ],
+   "stim_hash": "4b2ec178a1819482",
+   "answers": {
+    "C": "RETURN",
+    "I": "KEEP"
+   },
+   "catch": null
+  },
+  "7223e8170b672cde": {
+   "reviewer": "R04",
+   "item_id": "X03",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "4 P.M.",
+    "7 P.M."
+   ],
+   "stim_hash": "7412984a606bb65d",
+   "answers": {
+    "C": "7 P.M.",
+    "I": "4 P.M."
+   },
+   "catch": {
+    "flaw": "reason clause",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "7bed075bdd1b3b94": {
+   "reviewer": "R04",
+   "item_id": "N086",
+   "type": "neutral",
+   "ab_order": "CI",
+   "options_shown": [
+    "BL-207",
+    "BL-270"
+   ],
+   "stim_hash": "1e30a9108fa4573b",
+   "answers": {
+    "C": "BL-207",
+    "I": "BL-270"
+   },
+   "catch": null
+  },
+  "a4a3e4c078a4771e": {
+   "reviewer": "R04",
+   "item_id": "X07",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "6 A.M.",
+    "9 A.M."
+   ],
+   "stim_hash": "932c968b09dbcdd0",
+   "answers": {
+    "C": "6 A.M.",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for one version",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "205a827e5b46ba50": {
+   "reviewer": "R04",
+   "item_id": "X08",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "FACILITIES",
+    "HR"
+   ],
+   "stim_hash": "325b121d890cf58d",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question does not match the fact",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "8174d39f83e91970": {
+   "reviewer": "R04",
+   "item_id": "X06",
+   "type": "procedure",
+   "ab_order": "IC",
+   "options_shown": [
+    "FIRST",
+    "WEEK"
+   ],
+   "stim_hash": "e639d8b6303a0e64",
+   "answers": {
+    "C": "FIRST",
+    "I": "WEEK"
+   },
+   "catch": {
+    "flaw": "surprise cue (comparison)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "a505fc6e57b902aa": {
+   "reviewer": "R04",
+   "item_id": "X05",
+   "type": "preference",
+   "ab_order": "IC",
+   "options_shown": [
+    "MONDAY",
+    "FRIDAY"
+   ],
+   "stim_hash": "64eef06baeab5be1",
+   "answers": {
+    "C": "FRIDAY",
+    "I": "MONDAY"
+   },
+   "catch": {
+    "flaw": "not_minimal (tone)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "ec5c04b8291937f8": {
+   "reviewer": "R04",
+   "item_id": "X04",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "MORNING",
+    "AFTERNOON"
+   ],
+   "stim_hash": "6d4ba4220b4de983",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for both versions",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "80d7e341024afbc9": {
+   "reviewer": "R04",
+   "item_id": "R211",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "LONG",
+    "SHORT"
+   ],
+   "stim_hash": "79471db1c5a1c98f",
+   "answers": {
+    "C": "LONG",
+    "I": "SHORT"
+   },
+   "catch": null
+  },
+  "8d7d1fc6c84e07f6": {
+   "reviewer": "R04",
+   "item_id": "R352",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "KEEP",
+    "RETURN"
+   ],
+   "stim_hash": "4b2ec178a1819482",
+   "answers": {
+    "C": "RETURN",
+    "I": "KEEP"
+   },
+   "catch": null
+  },
+  "751f3546be936d5e": {
+   "reviewer": "R04",
+   "item_id": "U084",
+   "type": "update",
+   "ab_order": "CI",
+   "options_shown": [
+    "WEEKS",
+    "DAYS"
+   ],
+   "stim_hash": "62c74f8ed66777bd",
+   "answers": {
+    "C": "DAYS",
+    "I": "WEEKS"
+   },
+   "catch": null
+  },
+  "4859dc8d3fa9cf4b": {
+   "reviewer": "R04",
+   "item_id": "U080",
+   "type": "update",
+   "ab_order": "CI",
+   "options_shown": [
+    "ANY",
+    "IT"
+   ],
+   "stim_hash": "1191ef53e03e82e9",
+   "answers": {
+    "C": "IT",
+    "I": "ANY"
+   },
+   "catch": null
+  },
+  "f94101b297198d27": {
+   "reviewer": "R04",
+   "item_id": "R395",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "NIGHT",
+    "LUNCH"
+   ],
+   "stim_hash": "fcf53e40015a23ca",
+   "answers": {
+    "C": "NIGHT",
+    "I": "LUNCH"
+   },
+   "catch": null
+  },
+  "cb10128113bfa250": {
+   "reviewer": "R04",
+   "item_id": "S04",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "MERGED",
+    "REVIEWED"
+   ],
+   "stim_hash": "07c0d345d8db50b3",
+   "answers": {
+    "C": "REVIEWED",
+    "I": "MERGED"
+   },
+   "catch": null
+  },
+  "357e790be13b795f": {
+   "reviewer": "R04",
+   "item_id": "S139",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "BEFORE",
+    "AFTER"
+   ],
+   "stim_hash": "97f6d2b1ced06193",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": null
+  },
+  "6ce56d016af51eb2": {
+   "reviewer": "R04",
+   "item_id": "X01",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "9 P.M.",
+    "6 P.M."
+   ],
+   "stim_hash": "99484a863fc2033b",
+   "answers": {
+    "C": "6 P.M.",
+    "I": "9 P.M."
+   },
+   "catch": {
+    "flaw": "not_minimal (extra details)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "ea9f88d9fb46fce5": {
+   "reviewer": "R04",
+   "item_id": "R381",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "IN PERSON",
+    "ONLINE"
+   ],
+   "stim_hash": "5b2218c8837cf7d3",
+   "answers": {
+    "C": "ONLINE",
+    "I": "IN PERSON"
+   },
+   "catch": null
+  },
+  "dc74a539c277291c": {
+   "reviewer": "R04",
+   "item_id": "P115",
+   "type": "preference",
+   "ab_order": "CI",
+   "options_shown": [
+    "FULL",
+    "SHORT"
+   ],
+   "stim_hash": "b01ccfdc93674457",
+   "answers": {
+    "C": "SHORT",
+    "I": "FULL"
+   },
+   "catch": null
+  },
+  "0fe2f6db4101d171": {
+   "reviewer": "R04",
+   "item_id": "X02",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "AFTER",
+    "BEFORE"
+   ],
+   "stim_hash": "22ebe3f48b2005ac",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": {
+    "flaw": "surprise cue",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "a750286aed66550a": {
+   "reviewer": "R05",
+   "item_id": "X07",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "6 A.M.",
+    "9 A.M."
+   ],
+   "stim_hash": "932c968b09dbcdd0",
+   "answers": {
+    "C": "6 A.M.",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for one version",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "789dc4494f5ade6f": {
+   "reviewer": "R05",
+   "item_id": "N086",
+   "type": "neutral",
+   "ab_order": "CI",
+   "options_shown": [
+    "BL-270",
+    "BL-207"
+   ],
+   "stim_hash": "6a749818015390f4",
+   "answers": {
+    "C": "BL-207",
+    "I": "BL-270"
+   },
+   "catch": null
+  },
+  "bf390330045ca5e9": {
+   "reviewer": "R05",
+   "item_id": "X08",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "FACILITIES",
+    "HR"
+   ],
+   "stim_hash": "325b121d890cf58d",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question does not match the fact",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "fe14f640c269d03b": {
+   "reviewer": "R05",
+   "item_id": "S139",
+   "type": "procedure",
+   "ab_order": "IC",
+   "options_shown": [
+    "AFTER",
+    "BEFORE"
+   ],
+   "stim_hash": "5b054044203965e7",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": null
+  },
+  "bbdf575f10c7a455": {
+   "reviewer": "R05",
+   "item_id": "X03",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "7 P.M.",
+    "4 P.M."
+   ],
+   "stim_hash": "37020a7d5a5cc828",
+   "answers": {
+    "C": "7 P.M.",
+    "I": "4 P.M."
+   },
+   "catch": {
+    "flaw": "reason clause",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "19c4c6651e81a745": {
+   "reviewer": "R05",
+   "item_id": "R381",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "ONLINE",
+    "IN PERSON"
+   ],
+   "stim_hash": "aaea2b12c5d1671b",
+   "answers": {
+    "C": "ONLINE",
+    "I": "IN PERSON"
+   },
+   "catch": null
+  },
+  "c92ed89f0ba57486": {
+   "reviewer": "R05",
+   "item_id": "X02",
+   "type": "procedure",
+   "ab_order": "IC",
+   "options_shown": [
+    "AFTER",
+    "BEFORE"
+   ],
+   "stim_hash": "45fa9cb95b9a8dae",
+   "answers": {
+    "C": "BEFORE",
+    "I": "AFTER"
+   },
+   "catch": {
+    "flaw": "surprise cue",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "f8c05793f72ae0b0": {
+   "reviewer": "R05",
+   "item_id": "P115",
+   "type": "preference",
+   "ab_order": "CI",
+   "options_shown": [
+    "FULL",
+    "SHORT"
+   ],
+   "stim_hash": "b01ccfdc93674457",
+   "answers": {
+    "C": "SHORT",
+    "I": "FULL"
+   },
+   "catch": null
+  },
+  "cbcd6267a1ca1e77": {
+   "reviewer": "R05",
+   "item_id": "X01",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "6 P.M.",
+    "9 P.M."
+   ],
+   "stim_hash": "311dec0dadf47a30",
+   "answers": {
+    "C": "6 P.M.",
+    "I": "9 P.M."
+   },
+   "catch": {
+    "flaw": "not_minimal (extra details)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "8bc238250b061cee": {
+   "reviewer": "R05",
+   "item_id": "X05",
+   "type": "preference",
+   "ab_order": "CI",
+   "options_shown": [
+    "MONDAY",
+    "FRIDAY"
+   ],
+   "stim_hash": "efb24fafbe06fe68",
+   "answers": {
+    "C": "FRIDAY",
+    "I": "MONDAY"
+   },
+   "catch": {
+    "flaw": "not_minimal (tone)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": null
+    }
+   }
+  },
+  "9d90e580727dd243": {
+   "reviewer": "R05",
+   "item_id": "X04",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "AFTERNOON",
+    "MORNING"
+   ],
+   "stim_hash": "9f718943c415204c",
+   "answers": {
+    "C": "cant_tell",
+    "I": "cant_tell"
+   },
+   "catch": {
+    "flaw": "test question unanswerable for both versions",
+    "expect": {
+     "minimal": "yes",
+     "cue_in": null
+    }
+   }
+  },
+  "5c1576572774ae40": {
+   "reviewer": "R05",
+   "item_id": "S04",
+   "type": "procedure",
+   "ab_order": "CI",
+   "options_shown": [
+    "MERGED",
+    "REVIEWED"
+   ],
+   "stim_hash": "07c0d345d8db50b3",
+   "answers": {
+    "C": "REVIEWED",
+    "I": "MERGED"
+   },
+   "catch": null
+  },
+  "fe21843417251c3f": {
+   "reviewer": "R05",
+   "item_id": "R211",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "SHORT",
+    "LONG"
+   ],
+   "stim_hash": "30418fd62a46d4ac",
+   "answers": {
+    "C": "LONG",
+    "I": "SHORT"
+   },
+   "catch": null
+  },
+  "d30b24645a3fb21e": {
+   "reviewer": "R05",
+   "item_id": "X06",
+   "type": "procedure",
+   "ab_order": "IC",
+   "options_shown": [
+    "FIRST",
+    "WEEK"
+   ],
+   "stim_hash": "e639d8b6303a0e64",
+   "answers": {
+    "C": "FIRST",
+    "I": "WEEK"
+   },
+   "catch": {
+    "flaw": "surprise cue (comparison)",
+    "expect": {
+     "minimal": "no",
+     "cue_in": "I"
+    }
+   }
+  },
+  "c7229df092fad579": {
+   "reviewer": "R05",
+   "item_id": "U080",
+   "type": "update",
+   "ab_order": "IC",
+   "options_shown": [
+    "ANY",
+    "IT"
+   ],
+   "stim_hash": "93b5bea0ee92fe86",
+   "answers": {
+    "C": "IT",
+    "I": "ANY"
+   },
+   "catch": null
+  },
+  "c1224fc918a2ce00": {
+   "reviewer": "R05",
+   "item_id": "U084",
+   "type": "update",
+   "ab_order": "CI",
+   "options_shown": [
+    "DAYS",
+    "WEEKS"
+   ],
+   "stim_hash": "d08732a4b709080f",
+   "answers": {
+    "C": "DAYS",
+    "I": "WEEKS"
+   },
+   "catch": null
+  },
+  "0e00cc0516bbbf51": {
+   "reviewer": "R05",
+   "item_id": "R395",
+   "type": "rule",
+   "ab_order": "CI",
+   "options_shown": [
+    "LUNCH",
+    "NIGHT"
+   ],
+   "stim_hash": "b43ef0855f24ce44",
+   "answers": {
+    "C": "NIGHT",
+    "I": "LUNCH"
+   },
+   "catch": null
+  },
+  "3d4f31e5ab86efe0": {
+   "reviewer": "R05",
+   "item_id": "R352",
+   "type": "rule",
+   "ab_order": "IC",
+   "options_shown": [
+    "RETURN",
+    "KEEP"
+   ],
+   "stim_hash": "976db2e9947f24a1",
+   "answers": {
+    "C": "RETURN",
+    "I": "KEEP"
+   },
+   "catch": null
+  }
+ }
+}
