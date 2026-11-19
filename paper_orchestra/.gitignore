@@ -1,0 +1,6 @@
+__pycache__/
+preview/
+output/submission/compile.out
+output/submission/*.log
+output/submission/*.blg
+output/submission/*.aux

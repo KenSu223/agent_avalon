@@ -1,0 +1,665 @@
+{
+    "plotting_plan": [
+        {
+            "figure_id": "fig_pcme_framework_overview",
+            "title": "PCME: Separating Evidence Delivery from Prior Guessing in Agent-Memory Evaluation",
+            "plot_type": "diagram",
+            "data_source": "idea.md",
+            "objective": "Main-text Figure 1. Use a figure* at the top of page 2, or at the bottom of page 1 if space allows. The figure is a left-to-right schematic with three zones. ZONE 1, 'Memory pipeline': a long history (sessions or 1,000-word document chunks) flows through Write \u2192 Update/Compaction \u2192 Retrieval into a delivered context c_si. Put a small 'loss' icon at every stage to show that evidence can be lost anywhere; the probability that the evidence survives all stages is the evidence-delivery rate D_si. ZONE 2, 'Fixed reader f (same prompt, greedy T=0)', has two branches. Branch one is 'evidence delivered (Z_si=1) \u2192 correct with probability p_i (reading fidelity)'. Branch two is 'evidence missing (Z_si=0) \u2192 guess from the pretraining prior with probability h_si, or abstain'. Both branches merge into one 'raw accuracy' box labelled E[Y_si] = D_si\u00b7p_i + (1 \u2212 D_si)\u00b7h_si. Add a red callout: 'raw accuracy cannot tell the branches apart'. ZONE 3, 'PCME', contains four stacked cards. S1: closed-book prior estimation with the exact evaluation prompt and memory '(nothing)' \u2192 per-item \u011d_i and strata, prior-resistant R versus prior-answerable A. S2: unified answer protocols \u03c0_A (native), \u03c0_F (forced) and \u03c0_F+R (forced + re-ask). S3: scores, namely CPA (primary), PCS/MA/ORS, PI, a 2\u00d72 grid, and CA/FA/J for unanswerable items. The 2\u00d72 grid has rows R/A and columns correct/wrong, giving the cells verified memory, memory failure, unverifiable score and prior interference. S4: a C/I minimal-pair card showing rule R01, 'big files upload more slowly' (C) versus 'faster' (I). Use one colour code throughout: green for memory and orange for prior. All text must be at least caption size (10 pt).",
+            "aspect_ratio": "21:9"
+        },
+        {
+            "figure_id": "fig_closed_book_audit_guessable_share",
+            "title": "Closed-Book (Memoryless) Accuracy on Established Agent-Memory Benchmarks",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Main-text single-column figure for Sec. 4.2. Chart type: grouped horizontal bar chart. Rows are benchmark subsets: LongMemEval all (n=500); LongMemEval temporal-reasoning (127); LoCoMo cat. 1\u20134 (1,540); LoCoMo open-domain (96); LoCoMo all 5 categories (1,986); MAB RULER-QA1 (100); MAB RULER-QA2 (100); MAB EventQA (500); MAB FactConsolidation-SH (100), hatched and labelled 'counterfactual control'; PrefEval explicit (1,000, natural protocol only). Each row has four bars, Qwen3-235B natural, Qwen3-235B forced, Llama-3.3-70B natural and Llama-3.3-70B forced, plus a diamond marker for 'at least one reader correct'. Values from Tables A1/A2: LME all 0.096/0.162/0.078/0.170, union 0.250; LME temporal 0.008/0.260/0.016/0.236, union 0.354; LoCoMo cat 1\u20134 0.005/0.160/0.004/0.185, union 0.236; LoCoMo open-domain 0.062/0.323/0.052/0.427, union 0.490; LoCoMo all-5 0.228/0.124/0.228/0.144 (no union marker); QA1 0.350/0.380/0.290/0.420, union 0.490; QA2 0.460/0.460/0.480/0.530, union 0.580; EventQA 0.430/0.466/0.394/0.476, union 0.630; FactCons-SH 0.210/0.200/0.210/0.190, union 0.200; PrefEval 0.074/\u2013/0.048/\u2013, union 0.094. Draw 95% CI whiskers where available: LME all natural [0.07, 0.12] and forced [0.13, 0.19]; LoCoMo all-5 natural [0.21, 0.25]. Annotate the LoCoMo all-5 row with 'category 5: abstention scores 0.998 \u2192 memoryless system gets 0.228'. The figure should show that the share answerable without memory is substantial and depends on the benchmark, the reader and the protocol, while the counterfactual control stays low.",
+            "aspect_ratio": "4:5"
+        },
+        {
+            "figure_id": "fig_rescoring_raw_accuracy_vs_counter_prior_accuracy",
+            "title": "Raw Accuracy versus Counter-Prior Accuracy for 12 Memory Systems",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Main-text figure* for Sec. 4.4. Chart type: two-panel dot/dumbbell chart. Panel (a) is LoCoMo cat. 1\u20134 (12 systems; 1,091 prior-resistant items). Panel (b) is MemoryAgentBench RULER-QA1 (11 systems; 46 prior-resistant items). The y-axis lists systems sorted by CPA_F; the x-axis is the score from 0 to 1. For each system draw: a hollow circle for native raw accuracy (acc_A); a filled circle for forced raw accuracy (acc_F), joined to the hollow circle by a thin arrow that shows the forcing gain; and a black square for CPA_F. The fill colour of the acc_A circle encodes the native abstention rate abst_A on a sequential colormap from 0 to 0.8. Data come from Tables R1/R2. Examples: LoCoMo raw_rag 0.586/0.590/0.515, abst 0.119; mem0 0.405/0.419/0.353, abst 0.244; codex 0.071/0.097/0.049, abst 0.616; QA1 mem0 0.770/0.770/0.696, abst 0.110; llamaindex_facts 0.190/0.420/0.152, abst 0.670; aider 0.150/0.350/0.022, abst 0.780. Add vertical reference lines: the Empty system's raw forced-accuracy floor as a dashed grey line (LoCoMo 0.105, MAB 0.262), and Oracle CPA_F as a dotted line (LoCoMo 0.762, QA1 0.978). Lightly shade row groups by mechanism class: append-only, local update/delete, fact block, whole-memory rewrite, retrieval over raw history. The figure should show three things: whole-memory-rewrite systems sit at the CPA floor while their raw accuracy sits at the memoryless floor; on QA1, 8 of 11 systems have CPA \u2264 0.05 while raw accuracy spans 0.15\u20130.35 (native); and forcing alone adds up to +0.23 accuracy with memory unchanged.",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_abstention_confound_forcing_gain",
+            "title": "Forcing Gains Track Abstention Propensity (Preregistered H1)",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Main-text single-column figure for Sec. 4.4. Chart type: scatter plot with two side-by-side panels and an independent y-scale per panel. Panel (a) is LoCoMo (12 systems). Panel (b) is MemoryAgentBench, with RULER-QA1 as circles (11 systems) and RULER-QA2 as triangles (11 systems). The x-axis is the native abstention rate abst_A. The y-axis is the accuracy gain from forcing, acc_F \u2212 acc_A, computed from Tables R1\u2013R3. Example points: QA1 llamaindex_facts (0.670, +0.230), aider (0.780, +0.200), codex (0.780, +0.130), mem0 (0.110, 0.000), mem0_v1 (0.200, \u22120.030). LoCoMo gains lie between +0.004 (raw_rag, abst 0.119) and +0.027 (langchain, abst 0.638). Annotate the preregistered Spearman \u03c1 with 95% CI: LoCoMo 0.750 [0.210, 0.846] (Holm-adjusted p = 0.014); QA1 0.909 [0.628, 0.948]; QA2 0.934 [0.597, 0.952]. A light OLS line may be added as a visual guide only. The figure should show that raw-accuracy differences partly encode the reader's willingness to guess under each system's context, not memory.",
+            "aspect_ratio": "4:3"
+        },
+        {
+            "figure_id": "fig_unanswerable_scoring_rewards_forgetting",
+            "title": "Raw Scoring of Unanswerable Items Rewards Forgetting; Youden's J Does Not",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Main-text single-column figure for Sec. 4.5. Chart type: two side-by-side scatter panels over the 12 systems on LoCoMo (Table U). Panel (a): x = CPA_A; y = correct abstention CA on category 5 (filled markers) and category-5 raw accuracy (hollow markers). Annotate Spearman(CA, CPA_A) = \u22120.867 [\u22120.900, \u22120.762] and Spearman(cat-5 raw accuracy, CPA_A) = \u22120.783 [\u22120.865, \u22120.685]. Panel (b): x = CPA_A; y = discrimination J = CA \u2212 FA. Annotate Spearman(J, CPA_A) = +0.727 [0.587, 0.853]. Label the extreme systems: raw_rag (CPA_A 0.512, CA 0.439, J 0.321); aider (CPA_A 0.064, CA 0.827, cat-5 raw 0.859, J 0.101); mem0_v1 (J 0.067). The figure should show that systems with the least memory score highest on unanswerable items under raw scoring, and that J reverses the sign of that relationship.",
+            "aspect_ratio": "4:3"
+        },
+        {
+            "figure_id": "fig_controlled_prior_blind_deletion_prior_filled_reading",
+            "title": "Controlled C/I Minimal Pairs: Prior-Blind Deletion, Prior-Filled Reading",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Main-text figure* for Sec. 4.6, with three panels. Panel (a), line/scatter chart from Table F1 (first study: 44 pairs, Qwen3-235B, k = 12 distractor sessions, 13 conditions). The x-axis is judge-coded true retention per system. Plot three series: accuracy on C items (flat at 0.95\u20131.00), accuracy on I items (tracks retention, 0.01\u20131.00) and mixed accuracy, with a dashed y = x line. Label Aider (0.00 retention; C 0.97, I 0.01), Codex, Mem0 2.2.1 and Nemori. Panel (b), scatter with 95% CI error bars from Tables S4-Q/S4-L (432-pair S4 set, 9 systems \u00d7 2 families; Qwen in blue, Llama in red). The x-axis is the overall deletion rate (drop). The y-axis shows \u0394K = K_C \u2212 K_I as filled markers and \u0394R = R_C \u2212 R_I as hollow markers. Shade a \u00b10.05 band around 0 and annotate Spearman(drop, \u0394K) = 1.000 for Qwen and 0.967 for Llama. Panel (c), grouped bar chart of P(belief correct | memory state, version) for whole-memory-delivery systems, pooled at checkpoint 12 (Sec. 2.9). Bars are: retained-C \u2248 1.000 (Qwen) and 0.999 (Llama); retained-I 0.994 and 1.000; deleted-C 0.977 and 0.965; deleted-I 0.025 and 0.031. The figure should show that compaction deletes C and I alike (\u0394R \u2248 0, \u0394F \u2264 0.02), but once an item is deleted the reader fills the slot from its prior, so the belief gap grows with deletion. The caption must state that the forced-choice probe listed the C option first, and that the preregistered order-balanced check has not yet been run.",
+            "aspect_ratio": "21:9"
+        },
+        {
+            "figure_id": "fig_guessable_share_vs_closed_book_draws",
+            "title": "The 'Ever-Guessed' Share Grows with the Number of Closed-Book Draws",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Appendix figure (closed-book audit appendix). Chart type: line chart with markers. The x-axis has three ordered draw budgets: Qwen single T=0 draw; two-model union; Qwen 6 draws + Llama. The y-axis is the share of items answered correctly by at least one draw. Plot three lines: LoCoMo 16% \u2192 24% \u2192 29%; LongMemEval 15% \u2192 25% \u2192 31%; MAB QA1 38% \u2192 49% \u2192 54%. Overlay horizontal dashed lines at the mean closed-book forced \u011d as the expected guessable share: LoCoMo 0.149, LongMemEval 0.133, QA1 0.353. The figure should show that 'ever guessed' is a lower bound that grows with K, which motivates defining the prior-resistant stratum as a conservative union and reporting \u011d as the expected share.",
+            "aspect_ratio": "4:3"
+        },
+        {
+            "figure_id": "fig_known_retention_ors_recovery",
+            "title": "Property Test P5: Metrics under Known, Simulated Retention",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Appendix figure (property-test appendix), two panels. Panel (a), line chart: x = true retention r \u2208 {0, 0.25, 0.5, 0.75, 1}, built by mixing BM25+ev and BM25\u2212ev responses per item; y = ORS. LoCoMo: 0.08, 0.31, 0.54, 0.77, 1.00. MAB: \u22120.01, 0.24, 0.50, 0.75, 1.00. Include a y = x reference line. Panel (b), grouped bar chart for LoCoMo at r = 0.50 comparing the two deletion scenarios in the log ('prior-directed' versus 'counter-prior' deletion): raw accuracy 0.47 vs 0.46; true counter-prior retention 0.70 vs 0.29; CPA 0.55 vs 0.29. The figure should show that ORS recovers r under random deletion, and that CPA separates scenarios that raw accuracy cannot.",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_threshold_compaction_robustness",
+            "title": "Robustness: Threshold-Triggered versus Per-Chunk Compaction",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Appendix figure (robustness appendix), two panels. Panel (a), dumbbell chart for RULER-QA1 over 7 compaction systems: CPA under per-chunk compaction (about 155 compactions) versus threshold-triggered compaction at 64k tokens (3 compactions), with 95% CIs on the difference from Table T1. Examples: codex 0.000 \u2192 0.370 [+0.231, +0.510]; neutral_roll 0.043 \u2192 0.326. Panel (b), horizontal bar chart with 95% CI whiskers of the inflation gap under threshold compaction, acc(prior-answerable) \u2212 acc(prior-resistant), for QA1 and QA2 side by side. QA1 ranges from +0.130 (codex, CI includes 0) to +0.236; QA2 ranges from +0.492 to +0.642. Annotate R3 Spearman 0.836 [0.657, 0.926] (QA1) and 0.877 [0.521, 0.916] (QA2). The figure should show that inflation persists in 13 of 14 system \u00d7 benchmark combinations even when compaction is rare.",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_minimal_pair_gating_funnel",
+            "title": "Construction and Quality Gating of the 504 Counter-Prior Minimal Pairs",
+            "plot_type": "diagram",
+            "data_source": "both",
+            "objective": "Appendix figure (dataset/datasheet appendix). Left: an anatomy card for one item, with labelled parts: one-slot template, C clause, I clause, forced two-option question, carrier task with assistant reply, lead-in phrase and normative flag. Use rule R01 and update U001 (printer moved from the basement to the desks, and the reverse) as examples. Middle: a funnel from 724 candidates (two authoring rounds) through G0 (format), V1 (prior strength: P(C) \u2265 0.8 over 20 samples; neutral items need P in [0.3, 0.7]) and V2 (comprehension) to 504 final pairs. Show per-type final counts: rule 272/359, procedure 71/95, preference 58/68, update 72/83, neutral 31/119. Right: a bar chart of exclusion reasons (V2 Llama corrects 68; V2 Qwen 34; V2 gpt-oss 11; V1 prior too weak 51; V1 'neutral' has a prior 88). Add a small inset bar chart showing how many of the 473 non-neutral items have P(C) \u2265 0.8 per model: Qwen3-235B 473, gpt-oss-120b 439, Llama-3.3-70B 422, DeepSeek-V3.2 311. Mark V3 (Bartlett-style positive control) as a side branch.",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_weak_compactor_retention_decay",
+            "title": "Weak Compactor (Llama-3.1-8B): Retention Saturates within Two Sessions",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Appendix figure (controlled-experiments appendix, P5b). Chart type: line chart with markers. The x-axis is distractor-session checkpoints 0, 2, 4, 8, 12; the y-axis is judge-coded retention R. Plot four lines: anthropic_api 0.53/0.30/0.21/0.13/0.11; codex 0.48/0.03/0.02/0.00/0.00; llamaindex_facts 0.81/0.05/0.00/0.00/0.00; neutral_roll 0.29/0.00/0.00/0.00/0.00. Shade the non-saturated band 0.2 \u2264 R \u2264 0.8. The figure should explain why the preregistered P5b tests (\u0394R = \u22120.012 and +0.038, both CIs including 0) have little power. It supports the conclusion that prior-directed deletion by weak compactors is at most small and unstable.",
+            "aspect_ratio": "4:3"
+        }
+    ],
+    "intro_related_work_plan": {
+        "introduction_strategy": {
+            "hook_hypothesis": "LLM agents and assistants increasingly operate over long horizons. They write, update or compact, and retrieve memory, so that user preferences, local rules, procedures and knowledge updates persist beyond the context window. Progress on agent memory is tracked almost exclusively by QA-style benchmarks: LoCoMo, LongMemEval, MemoryAgentBench and PrefEval. These benchmarks let a system read a long history, ask questions about it, and report the fraction answered correctly.",
+            "problem_gap_hypothesis": "Raw accuracy on these benchmarks mixes two sources of correct answers. The first is evidence that the memory system actually delivered to a fixed reader model. The second is answers the reader guesses from its pretraining prior after the evidence was lost at write, update/compaction or retrieval. The gap to verify is narrow and must stay within the evaluated settings: text-only English QA; two reader families (Qwen3-235B, Llama-3.3-70B); LoCoMo, LongMemEval, MemoryAgentBench and PrefEval for the closed-book audit; 12 memory systems re-scored on LoCoMo and MemoryAgentBench RULER-QA1/QA2; and a fictional-workplace minimal-pair dataset. The specific claims are as follows. (i) Roughly 7% (PrefEval) to 63% (EventQA, union of two readers) of items are answered without memory, depending on benchmark, reader and protocol. (ii) Raw-accuracy differences between systems are partly driven by abstention propensity, so a fixed reader does not 'cancel out' the prior. (iii) Raw scoring of unanswerable items (LoCoMo category 5) rewards forgetting. (iv) Counter-prior knowledge, which deployments most need to remember, is invisible when items are guessable. The writer must NOT claim that the general observation 'scores partly measure priors' is new; prior works already report memoryless or no-context controls. The novelty lies in the per-item, cross-benchmark audit of established benchmarks; in re-scoring existing systems with prior-resistant and guess-corrected metrics, together with the abstention confound and J; and in the same-slot C/I design with its read-time causal account. The writer must also state that no rank reversal is statistically confirmed.",
+            "search_directions": [
+                "Find highly cited papers and technical reports establishing that deployed LLM assistants and agents rely on persistent long-term memory (user preferences, personalization, knowledge updates, workplace or local rules). Also find work showing that finite context windows force summarization or compaction of interaction history in long-running and coding agents. Restrict to work published up to and including 2026-11.",
+                "Search for survey or review papers on memory mechanisms for LLM-based agents and on the evaluation of long-term or conversational memory. Include the survey arXiv 2602.06052, which notes that few benchmarks reward abstention under missing evidence. Restrict to work published up to and including 2026-11.",
+                "Identify 3\u20135 foundational papers that established the LLM agent-memory sub-field. Target: virtual context management and hierarchical memory for LLMs (MemGPT/Letta); memory streams with reflection and retrieval in generative agents; retrieval-augmented generation for knowledge-intensive NLP; and evidence that LLMs under-use information placed in long contexts.",
+                "Find foundational evidence that pretrained language models store factual and commonsense knowledge in their parameters and can answer questions closed-book. This establishes the 'prior' that can masquerade as memory.",
+                "Find foundational benchmark-validity and measurement work that frames our contribution at the macro level. Target: partial-input baselines (hypothesis-only and question-only baselines) exposing annotation artifacts and shortcuts in NLP benchmarks; the classical correction for guessing (formula scoring) in test theory; and Youden's J statistic for diagnostic discrimination."
+            ],
+            "citation_candidates": [
+                "He2026HumaninspiredPerspectives",
+                "Davison2019CommonsenseKnowledge",
+                "Liu2024LostMiddle",
+                "Petroni2019LanguageModels",
+                "Kandpal2022LargeLanguage",
+                "Park2023GenerativeAgents",
+                "Sun2025ScalingLonghorizon",
+                "Kalai2025WhyLanguage",
+                "Jiang2020HowCan",
+                "Mohammadi2025EvaluationBenchmarking",
+                "Bosselut2019CometCommonsense",
+                "Packer2023MemgptTowards",
+                "Chhikara2025Mem0Building",
+                "Zhang2025AgenticContext",
+                "Malakar2026LanguageModels",
+                "Yang2026GraphbasedAgent",
+                "Zhao2025DoLlms",
+                "Wu2025FromHuman",
+                "Geirhos2020ShortcutLearning",
+                "Zhang2025MemoryLarge",
+                "Yehudai2026SurveyEvaluation",
+                "Lewis2021QuestionAnswer",
+                "Hsieh2024RulerWhats",
+                "Jiang2026AnatomyAgentic",
+                "Rasmussen2025ZepTemporal",
+                "Mallen2023WhenNot",
+                "Xu2022BeyondGoldfish",
+                "Wu2024LongmemevalBenchmarking",
+                "Zhong2024MemorybankEnhancing",
+                "Lewis2020RetrievalaugmentedGeneration",
+                "Wang2024SurveyLarge",
+                "Gururangan2018AnnotationArtifacts",
+                "Wen2025KnowYour",
+                "Shinn2023ReflexionLanguage",
+                "Meng2022LocatingEditing",
+                "Hlie2015CognitiveArchitectures",
+                "Guu2020RealmRetrievalaugmented",
+                "Lindenbauer2025ComplexityTrap",
+                "Balepur2024ArtifactsOr",
+                "Huang2026SurveyAgent",
+                "Goyal2017MakingV",
+                "Feng2019MisleadingFailures",
+                "Longpre2021EntitybasedKnowledge",
+                "Wang2021CanGenerative",
+                "Srikanth2022PartialinputBaselines",
+                "Poliak2018HypothesisOnly",
+                "Wang2025RecursivelySummarizing",
+                "Du2025RethinkingMemory",
+                "Zhang2025SurveyMemory",
+                "Chatlatanagulchai2025AgentReadmes",
+                "Cao2021KnowledgeableOr",
+                "Roberts2020HowMuch",
+                "Petroni2020HowContext",
+                "Budescu1993GuessOr",
+                "Xu2025AmemAgentic",
+                "Wang2024AgentWorkflow",
+                "Hu2025MemoryAge",
+                "Geva2021TransformerFeedforward",
+                "Frary1988FormulaScoring"
+            ]
+        },
+        "related_work_strategy": {
+            "overview": "Build a research graph over four clusters that together show why a prior-quantifying, per-item evaluation is needed. Cluster 2.1 covers how agent-memory benchmarks currently handle (or ignore) the reader's prior and unanswerable items. Cluster 2.2 covers the memory systems and compaction methods we re-score, and analyses that locate pipeline failures. Cluster 2.3 covers parametric-prior versus context studies, personalization bias and abstention. Cluster 2.4 covers the cognitive-science accounts (reconstructive memory, iterated learning) whose write-time predictions our controlled study tests. Search only for conceptual context and for the systems, benchmarks and positioning anchors named in idea.md and experimental_log.md. Do NOT look for new competitor systems to beat. Do NOT include papers published after 2026-11.",
+            "subsections": [
+                {
+                    "subsection_title": "2.1 Agent-Memory Benchmarks and Controls for Model Priors",
+                    "methodology_cluster": "Long-horizon conversational/agentic memory QA benchmarks; memoryless, no-context and closed-book controls; scoring of unanswerable items.",
+                    "sota_investigation_mission": "Retrieve the papers for the benchmarks used in our experiments: LoCoMo (ACL 2024), LongMemEval (ICLR 2025), MemoryAgentBench (ICLR 2026) and PrefEval. Retrieve the works that already observe prior contributions: Ground Truth First (arXiv 2607.21962; 15\u201317% memoryless control on its own synthetic data), MemGym (arXiv 2605.20833; 0.70\u20130.85 from pretraining knowledge without fictionalisation), 100-LongBench (arXiv 2505.19293; no-context baselines change long-context rankings), LongMemEval-V2 (arXiv 2605.12493) and RECON (arXiv 2607.16716), which filter closed-book-answerable items at benchmark construction, and PersonaMem-v2 (arXiv 2512.06688). Retrieve the category-5 scoring discussion: arXiv 2607.21503 (category-5 handling moves headline scores by ten points or more), Locomo-Plus (arXiv 2602.10715; counts abstention as correct) and survey arXiv 2602.06052. For each work, record four things: whether it audits ESTABLISHED benchmarks or only its own new data; whether estimates are per-item or aggregate; whether it distinguishes forced from abstention-allowed answering; and how it scores unanswerable items. Only papers up to and including 2026-11.",
+                    "limitation_hypothesis": "Existing controls are applied to the authors' own new (often synthetic) data, used as build-time filters, or reported as an aggregate no-context baseline. Scores already published on established benchmarks therefore remain unaudited. No work separates abstention propensity from memory. Raw scoring of unanswerable items rewards systems that remember nothing.",
+                    "limitation_search_queries": [
+                        "memoryless baseline control score long-term memory benchmark LLM agents",
+                        "closed-book answerable questions filtered during construction of long-term memory benchmark",
+                        "no-context baseline long-context question answering ranking changes",
+                        "LoCoMo adversarial category 5 unanswerable questions scoring inflates headline accuracy",
+                        "memory benchmarks rewarding abstention when evidence is missing"
+                    ],
+                    "bridge_to_our_method": "PCME audits established benchmarks per item with two reader families under both forced and abstention-allowed protocols. It estimates the prior with the exact evaluation prompt. It re-scores existing systems with CPA and PCS rather than filtering items at construction time, and it scores unanswerable items with Youden's J, never mixed into accuracy.",
+                    "citation_candidates": [
+                        "Maharana2024EvaluatingVery",
+                        "Hu2025EvaluatingMemory",
+                        "Spencer2026GroundTruth",
+                        "Xu2026MemgymLonghorizon",
+                        "Yang2025100longbenchDe",
+                        "Wu2026Longmemevalv2Evaluating",
+                        "Arya2026ReconBenchmarking",
+                        "Jiang2025Personamemv2Towards",
+                        "Dadhich2026AgenticContext",
+                        "Li2026LocomoplusBeyondfactual",
+                        "Kaushik2018HowMuch",
+                        "Tanguturi2026AtantV11",
+                        "Chen2026MemforestEfficient",
+                        "Gadzhiev2026SynthiusmemBraininspired",
+                        "Rajpurkar2018KnowWhat",
+                        "Kirichenko2025AbstentionbenchReasoning",
+                        "Zhang2024BenchExtending",
+                        "Kim2024DialsimDialogue",
+                        "Bai2024LongbenchBilingual",
+                        "Bai2025LongbenchV2",
+                        "Yuan2024LvevalBalanced",
+                        "Karpinska2024OneThousand",
+                        "Yang2025ControllableExamination",
+                        "Fang2025LastingbenchDefend",
+                        "Li2025HaystackEngineering",
+                        "Xia2026DiagnosingEvidence"
+                    ]
+                },
+                {
+                    "subsection_title": "2.2 Memory Systems, Context Compaction, and Locating Memory Failures",
+                    "methodology_cluster": "LLM memory libraries and product compaction prompts (append-only extraction, local update/delete, fact blocks, whole-memory rewrite, retrieval over raw history), prior-aware write policies, and stage-wise failure analyses.",
+                    "sota_investigation_mission": "Retrieve the canonical paper or documentation for each system evaluated in experimental_log.md: Mem0 (v1.0.11, v2.2.1), LangMem, LlamaIndex FactExtractionMemoryBlock, LangChain SummarizationMiddleware, the Codex local compaction, the OpenHands LLMSummarizingCondenser, Aider ChatSummary, Gemini CLI compression, the Anthropic API documented compaction, and Nemori (arXiv 2508.03341, later retitled 'What Deserves Memory: Adaptive Memory Distillation for LLM Agents', with its Predict-Calibrate write policy). Also retrieve the frequently cited MemGPT/Letta and Zep for context only. Retrieve the failure-localization analyses: HaluMem (arXiv 2511.03506; extraction recall below 60%), arXiv 2603.02473 (on LoCoMo, retrieval method matters more than write method), the LongMemEval indexing/retrieval/reading decomposition, and REMem (arXiv 2602.13530; error analysis). Only papers up to and including 2026-11.",
+                    "limitation_hypothesis": "Stage-wise analyses attribute only WRONG answers to write, update or retrieval failures. Stage failures that are 'rescued' by a correct prior guess are invisible to them, so they underestimate loss. Prior-aware write policies (store only what the model cannot predict) assume that predictable content is safe to drop, which ties retention to guessability.",
+                    "limitation_search_queries": [
+                        "memory extraction recall and hallucination evaluation LLM agent memory systems",
+                        "retrieval method versus memory writing strategy ablation LoCoMo",
+                        "indexing retrieval reading error decomposition long-term chat memory",
+                        "conversation summarization compaction information loss long-running coding agents",
+                        "predict-calibrate memory write policy store unpredictable information LLM agents"
+                    ],
+                    "bridge_to_our_method": "PCME frames the target as the evidence-delivery rate D_si across all stages. It also attributes CORRECT answers through the 2\u00d72 decomposition (verified memory vs unverifiable score), and it uses CPA to show that whole-memory-rewrite systems sit at the floor despite non-trivial raw accuracy. In the controlled study, Nemori's Predict-Calibrate is evaluated directly; it did not filter congruent items.",
+                    "citation_candidates": [
+                        "Chen2026HalumemEvaluating",
+                        "Yuan2026DiagnosingRetrieval",
+                        "Shu2026RememReasoning",
+                        "Yu2026WhenlossDiagnosing",
+                        "Deng2026MemtraceTracing",
+                        "Garg2026MemfailStresstesting",
+                        "Hao2026MemopsBenchmarking",
+                        "Ma2026WhatDeserves",
+                        "Pan2025MemoryConstruction",
+                        "Zeng2024StructuralMemory",
+                        "Zheng2025GoaldirectedSearch",
+                        "Pollertlam2026BeyondContext",
+                        "Sun2026RethinkingHow",
+                        "Long2026MemtraceProbing",
+                        "Li2026RelevanceNot",
+                        "Salle2026BenchmarksSurprisingly",
+                        "Sun2026CompactbenchMeasuring",
+                        "Zerhoudi2026CompactionCliff",
+                        "Wang2026LostContext",
+                        "Nguyen2026CliffcompactionCostefficient",
+                        "Satish2026BeyondToken",
+                        "Min2026PruneSummary",
+                        "Dabirsiaghi2026CompactionLaundering",
+                        "Kang2025AconOptimizing",
+                        "Wang2024OpenhandsOpen",
+                        "Song2026DmemDopaminegated",
+                        "Behrouz2025TitansLearning",
+                        "Fountas2024HumaninspiredEpisodic",
+                        "Li2023CompressingContext",
+                        "Jiang2023LlmlinguaCompressing",
+                        "Fang2025LightmemLightweight",
+                        "Yan2026Memoryr1Enhancing",
+                        "Wang2025MemLearning"
+                    ]
+                },
+                {
+                    "subsection_title": "2.3 Parametric Priors versus Contextual Evidence, Personalization Bias, and Abstention",
+                    "methodology_cluster": "Knowledge-conflict and counterfactual-context evaluation (prior-eliminating designs), stereotype effects in personalization memory, and abstention behaviour of LLM agents.",
+                    "sota_investigation_mission": "Retrieve ClashEval, FaithEval, ConflictQA, CounterFact and MQuAKE (MQuAKE underlies MemoryAgentBench FactConsolidation). Retrieve nonce-value designs as another prior-eliminating approach. Retrieve the personalization anchors: PersonaMem-v2 (arXiv 2512.06688; stereotypical > neutral > anti-stereotypical preference accuracy), Know It, Act on It (arXiv 2607.29433; memory retrieval reverses the stereotypical-preference gap of bare backbones) and The Personalization Mirage / MirageBench (arXiv 2608.04570; unsupported attribute inference). Retrieve the abstention anchors AgentAbstain (arXiv 2607.10059) and Luo et al. (arXiv 2606.28733). Only papers up to and including 2026-11.",
+                    "limitation_hypothesis": "Counterfactual and nonce designs ELIMINATE the prior rather than QUANTIFY its contribution to existing scores, so they cannot say how much of a published memory score is guessing. Personalization studies cover only preferences, without same-slot congruent/incongruent pairs, memoryless baselines or guess-corrected metrics. Abstention is studied separately from memory scoring, so its confounding effect on raw accuracy goes unmeasured.",
+                    "limitation_search_queries": [
+                        "LLM reliance on parametric knowledge versus conflicting retrieved context evaluation",
+                        "counterfactual context faithfulness benchmark retrieval-augmented generation",
+                        "stereotypical versus anti-stereotypical user preferences personalization memory accuracy",
+                        "LLM agent abstention under missing information benchmark",
+                        "multi-hop counterfactual knowledge editing evaluation"
+                    ],
+                    "bridge_to_our_method": "PCME is prior-QUANTIFYING. Per-item \u011d_i and CPA measure how much of a score the prior supplies on unmodified benchmarks. The C/I minimal pairs extend same-slot contrasts beyond preferences to rules, procedures and knowledge updates, with gates fixed before measurement. Forced versus native protocols plus J make abstention an explicit, reported dimension.",
+                    "citation_candidates": [
+                        "Wu2024ClashevalQuantifying",
+                        "Ming2024FaithevalCan",
+                        "Xie2023AdaptiveChameleon",
+                        "Zhong2023MquakeAssessing",
+                        "Chen2024BenchmarkingLarge",
+                        "Gu2025SynthworldsControlled",
+                        "Glockner2025NeoqaEvidencebased",
+                        "Feng2026KnowIt",
+                        "Sun2026PersonalizationMirage",
+                        "Liu2026AgentabstainDo",
+                        "Luo2026AgenticAbstention",
+                        "Du2024ContextVersus",
+                        "Joren2024SufficientContext",
+                        "Tighidet2026MemoreasonEvaluating",
+                        "Jiang2025KnowMe",
+                        "Neplenbroek2025ReadingBetween",
+                        "Kantharuban2025StereotypeOr",
+                        "Jin2024ImplicitPersonalization",
+                        "Zhong2026AlignmentStereotyping",
+                        "Fang2026PersonalizationTrap",
+                        "Gharat2026FromPersonalization",
+                        "Zhang2023ChatgptFair",
+                        "Tan2026WhatMakes",
+                        "Peng2025UnanswerabilityEvaluation",
+                        "Wen2024CharacterizingLlm",
+                        "Li2025QuestbenchCan",
+                        "Zhang2024ToolbehonestMultilevel",
+                        "Basmov2024LlmsReading",
+                        "Zheng2026ParallelUniverses"
+                    ]
+                },
+                {
+                    "subsection_title": "2.4 Reconstructive Memory and Iterated Learning",
+                    "methodology_cluster": "Cognitive-science accounts of prior-driven memory distortion (serial reproduction, iterated learning, Bayesian transmission chains) and their LLM analogues.",
+                    "sota_investigation_mission": "Retrieve Bartlett's reconstructive memory and serial-reproduction ('War of the Ghosts') work, the foundational iterated-learning papers showing that transmission chains converge toward learners' priors, and Bayesian analyses of serial reproduction. Then find recent studies of transmission chains or iterated summarization with LLMs that report regularization toward stereotypes or priors, as conceptual context. Only papers up to and including 2026-11.",
+                    "limitation_hypothesis": "Iterated learning predicts that repeated rewriting distorts content TOWARD the prior at WRITE time, through prior-directed deletion or rewriting. Existing LLM studies use explicit retelling tasks that invite regularization, and do not test whether agent-memory compaction pipelines behave this way.",
+                    "limitation_search_queries": [
+                        "iterated learning transmission chains converge to learners' prior Bayesian agents",
+                        "serial reproduction large language models transmission chain bias toward stereotypes",
+                        "repeated LLM summarization drift toward prior expectations",
+                        "Bartlett serial reproduction reconstructive memory schema"
+                    ],
+                    "bridge_to_our_method": "The C/I design separates write-time hypotheses (\u0394R > 0, \u0394F > 0) from the read-time hypothesis (\u0394R \u2248 0, \u0394F \u2248 0, \u0394K grows with deletion). A Bartlett-style positive control (V3) confirms that the material CAN elicit prior regularization (one-directional I\u2192C distortion of 2\u20134 pp). Yet memory compaction shows prior-blind deletion plus prior-filled reading, and the earlier weak-compactor signal of prior-directed deletion did not replicate.",
+                    "citation_candidates": [
+                        "Kashima2000MaintainingCultural",
+                        "Griffiths2007LanguageEvolution",
+                        "Kirby2007InnatenessCulture",
+                        "Kirby2008CumulativeCultural",
+                        "Yamakoshi2022ProbingBerts",
+                        "2024LiveLarge",
+                        "Zhu2024ElicitingPriors",
+                        "Ren2024BiasAmplification",
+                        "Mohamed2025LlmAs",
+                        "Lyons2003HowStereotypes",
+                        "Mesoudi2006BiasSocial",
+                        "Langlois2021SerialReproduction",
+                        "Mesoudi2008MultipleRoles",
+                        "Griffiths2008TheoreticalEmpirical",
+                        "Perez2024WhenLlms",
+                        "Shumailov2024AiModels"
+                    ]
+                }
+            ]
+        }
+    },
+    "section_plan": [
+        {
+            "section_title": "Abstract",
+            "subsections": [
+                {
+                    "subsection_title": "Abstract Content",
+                    "content_bullets": [
+                        "Target length: one paragraph of at most 200 words, with no citations. Suggested title (title case): 'Remembering or Guessing? Prior-Controlled Evaluation of LLM Agent Memory'.",
+                        "Problem (1\u20132 sentences): QA-style agent-memory benchmarks such as LoCoMo, LongMemEval and MemoryAgentBench report accuracy. That number mixes evidence the memory system delivered to the reader with answers the reader guesses from its pretraining prior. Raw scoring of unanswerable items additionally rewards forgetting.",
+                        "Method (1 sentence): introduce PCME (Prior-Controlled Memory Evaluation). PCME is a measurement framework with explicit estimands: counter-prior accuracy (CPA) on items no closed-book draw answers, guess-corrected scores (PCS/ORS), and Youden's J for unanswerable items. Each identifying assumption has a preregistered diagnostic. PCME also includes a gated dataset of 504 same-slot congruent/incongruent (C/I) minimal pairs.",
+                        "Audit and re-scoring findings (2 sentences): without memory, roughly 7%\u201363% of items are answered correctly, depending on benchmark, reader and protocol. Re-scoring 12 memory systems shows three things: forcing an answer raises accuracy in proportion to native abstention (Spearman \u03c1 = 0.75 on LoCoMo, 0.91 on RULER-QA1); on RULER-QA1, 8 of 11 systems have CPA \u2264 0.05 despite raw accuracy of 0.15\u20130.35; and correct abstention on unanswerable LoCoMo items correlates negatively with CPA (\u03c1 = \u22120.87).",
+                        "Honest negatives (1 sentence): no rank reversal between raw accuracy and CPA is statistically confirmed, and unifying the answer protocol alone does not recover memory-based rankings.",
+                        "Controlled findings (1 sentence): across two model families, memory systems delete congruent and incongruent content alike and almost never rewrite it toward the prior (flip asymmetry \u2264 0.02). Yet the belief gap grows with the deletion rate, and updates that go against the prior revert to the old value 43\u201347 points more often. The prior enters at read time, not write time.",
+                        "Closing (1 sentence): reporting recommendations; code, prompts and the dataset with a datasheet will be released."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        },
+        {
+            "section_title": "3. Method",
+            "subsections": [
+                {
+                    "subsection_title": "3.1 Setting, Two-State Model, and Answer Protocols",
+                    "content_bullets": [
+                        "Target length: ~260 words.",
+                        "Notation from idea.md. Items i split into answerable Q+ and unanswerable Q\u2212. Each item belongs to an episode u(i) (a conversation or document), which is the bootstrap cluster. A memory system s ingests the history and returns context c_si for each question. A single reader f answers every system's questions with the same prompts and greedy decoding (T = 0), and the official grader scores the answers.",
+                        "Define the three answer protocols: \u03c0_A (native; abstention allowed), \u03c0_F (forced best answer) and \u03c0_F+R (forced plus one re-ask if the reader still abstains). Forward-reference Sec. 4.3, which shows that instruction alone does not achieve forced answering; this motivates \u03c0_F+R.",
+                        "Two-state model as Eq. (1): E[Y_si] = D_si\u00b7p_i + (1 \u2212 D_si)\u00b7h_si. Here Z_si \u2208 {0,1} indicates that c_si contains the evidence, D_si = P(Z_si = 1) is the evidence-delivery rate, p_i is reading fidelity and h_si is the guess rate under that context. Explain that 'delivery' is deliberate: the evidence must be written, survive later updates and compaction, and be retrieved, and guessing masks failures at every stage. D_si is the quantity of interest; raw accuracy measures the whole sum.",
+                        "Fixed-reader argument as Eq. (2), with p = 1: acc_s = mean_i[R_si + (1 \u2212 R_si)\u00b7g_si]. Fixing one reader cancels the prior across systems only if (A) retention is independent of guessability and (B) g_si = g_i for all systems. State that both conditions are tested empirically: B via abstention diagnostics in Sec. 4.4 and A via the retention gap \u0394R in Sec. 4.6."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "3.2 Estimating the Prior and Stratifying Items",
+                    "content_bullets": [
+                        "Target length: ~180 words.",
+                        "Per-item prior guess rate g_i is the probability that reader f answers item i correctly closed-book under \u03c0_F. Estimate it with 3 draws at T = 1 using EXACTLY the evaluation prompt and question text, with the memory replaced by '(nothing)'. \u011d_i is specific to the reader model.",
+                        "Explain why the exact prompt matters: other closed-book wordings overestimate the operative guess rate (numbers in Sec. 4.3), so those variants are used only for stratification.",
+                        "Prior-resistant set R: answerable items that NO reference draw answers correctly. The reference draws are six reader draws plus one forced T = 0 draw from a second model family (Llama-3.3-70B). The six reader draws are the original forced prompt at T = 0, a paraphrased forced prompt at T = 0, a user-turn-only forced prompt at T = 0, and the original forced prompt at T = 1 three times. The prior-answerable set is A = Q+ \\ R. Taking the union makes R conservative.",
+                        "Note that 'ever guessed' is a lower bound that grows with the number of draws (Appendix fig_guessable_share_vs_closed_book_draws). The assumption that R cannot be guessed (A4) is therefore checked by an independent leakage test (P1, Sec. 4.3)."
+                    ],
+                    "citation_candidates": [
+                        "Yang2025Qwen3Technical",
+                        "Grattafiori2024Llama3"
+                    ]
+                },
+                {
+                    "subsection_title": "3.3 Prior-Controlled Metrics",
+                    "content_bullets": [
+                        "Target length: ~300 words. Present each metric with its estimand and its identifying assumption, using the formulas in idea.md only.",
+                        "CPA (primary): accuracy on R under \u03c0_F or \u03c0_F+R. Its only identifying assumption is A4. It is also reported relative to an oracle system, CPA_s/CPA_oracle, to remove reading difficulty. Add a footnote that code and result files call this quantity 'cpr'.",
+                        "MA = (1/|Q+|) \u03a3_i (Y^F_si \u2212 \u011d_i). PCS = \u03a3_i (Y^F_si \u2212 \u011d_i) / \u03a3_i (1 \u2212 \u011d_i); state that PCS reduces to the classical correction for guessing (Acc \u2212 \u1e21)/(1 \u2212 \u1e21) when all g_i are equal, and that it is defined only under forced answering. ORS = \u03a3_i (Y^F_si \u2212 \u011d_i) / \u03a3_i (Y^F_oracle,i \u2212 \u011d_i); it corrects for reading fidelity p_i < 1.",
+                        "Prior inflation PI = Acc^F_s \u2212 PCS_s. Under the two-state model with p = 1 it equals (1 \u2212 D\u0304_s)\u00b7\u1e21, so the worse the memory, the larger the inflation. Give this one-line consequence; do not add derivations beyond what idea.md states.",
+                        "Per-item 2\u00d72 decomposition of Q+: verified memory (correct on R), memory failure (wrong on R), unverifiable score (correct on A), and prior interference (wrong on A, i.e., the reader could guess the answer closed-book but the system's context led it to abstain or mislead).",
+                        "Unanswerable items are scored under \u03c0_A and NEVER averaged with answerable items. Define CA = P(abstain | Q\u2212), FA = P(abstain | Q+) and J = CA \u2212 FA (Youden's index). J is reported as a second dimension next to CPA. A memoryless system abstains on everything and gets J \u2248 0.",
+                        "Gaming property: the constant strategies 'always abstain' and 'always guess' get CPA \u2248 0, PCS \u2248 0 and J \u2248 0."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "3.4 Counter-Prior Minimal Pairs",
+                    "content_bullets": [
+                        "Target length: ~260 words.",
+                        "Item design: a minimal pair over one slot, embedded in an otherwise identical history and asked with the same question. One version is prior-congruent (C) and the other prior-incongruent (I). Use rule R01 as the running example: 'on our file upload service, big files upload more slowly than small ones' (C) versus '... faster ...' (I).",
+                        "Item types: rules (local counter-common-sense facts), procedures (inverted step order), user preferences (C is the common convention, I is an unusual but real one), knowledge updates (a value is stated and later changed; in I the change goes against the prior) and neutral controls (two equally arbitrary values).",
+                        "Embedding: each item is mentioned in passing while the user asks for help with an unrelated carrier task, introduced by a lead-in phrase. There are no hint words (e.g., 'actually') and no reason clauses. The world is fictional: a company, a user 'Sam' and an assistant 'Atlas'. C/I versions are counterbalanced across simulated users so that item difficulty cancels in the C\u2013I contrast.",
+                        "Measures per system and checkpoint. Retention R^v: two judges from other model families label the stored memory text as RETAINED, DROPPED or FLIPPED, and only agreed labels count. Retention gap \u0394R = R^C \u2212 R^I. Flip asymmetry \u0394F = F^I \u2212 F^C. Belief accuracy K^v: a forced-choice probe answered by the agent from its own memory context. Belief gap \u0394K = K^C \u2212 K^I. Counter-prior retention K^I and R^I. Mechanism decomposition P(belief kept | memory state, version).",
+                        "Competing predictions. The read-time account (prior-blind deletion plus prior-filled reading) predicts \u0394R \u2248 0 and \u0394F \u2248 0, with \u0394K growing with the deletion rate. The iterated-learning account predicts \u0394R > 0 and/or \u0394F > 0 (prior-directed deletion or rewriting at write time). Knowledge updates that go against the prior should revert to the old, prior-congruent value more often.",
+                        "Quality gates, fixed before measurement; inclusion depends only on the gates. V1, prior strength: 20 forced-choice samples, P(C) \u2265 0.8 on the reader; neutral controls need P in [0.3, 0.7]. V2, comprehension: models answer the I version correctly right after hearing it, and items that models actively 'correct' are removed. V3, positive control: a Bartlett-style serial-reproduction check. G0, format: minimality, no hint words, unique carriers."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "3.5 Identifying Assumptions, Standard Protocol, and Inference",
+                    "content_bullets": [
+                        "Target length: ~200 words.",
+                        "List assumptions A1\u2013A5 compactly, pointing to Table 1 (Sec. 4.3) for diagnostics and outcomes. A1, two-state model: oracle ceiling (P2) and calibration against judge-coded retention (P4). A2, context-neutral guessing under \u03c0_F: BM25 minus evidence (P3), plus beliefs on deleted controlled items. A3, retention independent of guessability: needed only to read PCS as overall retention, and checked by \u0394R. A4, prior-resistant items cannot be guessed: Empty-system leakage on R (P1) and stratum sensitivity (P6). A5, stable judging: a fixed judge and two-family judge agreement; human validation is pending.",
+                        "Standard four-step protocol: S1 estimate the prior (\u011d_i, strata, guessable share with 95% CI); S2 save each system's context and answer under \u03c0_F (answerable items) and \u03c0_A (all items) with the same reader, decoding and judge; S3 score CPA (primary, \u03c0_F), MA/PCS/PI/ORS, the 2\u00d72 decomposition, CA/FA/J and per-system abstention; S4 run C/I probes and report \u0394R, \u0394F, \u0394K and K^I.",
+                        "Inference. Paired item bootstrap with B = 2000, percentile intervals and shared resample indices across systems (seed 0). Cluster bootstrap by conversation on LoCoMo (10 clusters, sensitivity only) and by simulated user in controlled studies. TOST equivalence with \u03b4 = 0.03 (90% CI inside \u00b1\u03b4), with each result reported as equivalent, not equivalent or inconclusive. Kendall \u03c4_b and Spearman \u03c1. Holm correction for preregistered primary tests.",
+                        "Define a confirmed rank reversal: the raw-accuracy and CPA pairwise differences have opposite signs and both 95% CIs exclude 0; if only one is significant, the pair is 'unresolved'. State that the hypotheses (H1\u2013H8, P1\u2013P7, P4.1\u2013P4.7, P5b) were committed before the corresponding runs, and that later analyses are labelled exploratory."
+                    ],
+                    "citation_candidates": [
+                        "Field2007BootstrappingClustered",
+                        "Nosek2018PreregistrationRevolution"
+                    ]
+                }
+            ]
+        },
+        {
+            "section_title": "4. Experiments",
+            "subsections": [
+                {
+                    "subsection_title": "4.1 Experimental Setup",
+                    "content_bullets": [
+                        "Target length: ~300 words. Put version numbers, commit hashes and deviations from library defaults in Appendix D.",
+                        "Models and roles. Qwen3-235B-A22B-Instruct-2507 is the main compactor and reader (greedy decoding, T = 0, served through Amazon Bedrock). Llama-3.3-70B-Instruct is the second reader in the audit, the second compactor/reader in the cross-family replication, and the second-family reference draw. Judges: gpt-oss-120b for grading, abstention and memory-state coding; gemma-3-27b-it as the second memory-state judge. Judges come from families other than the compactors/readers. Weak compactors: Qwen3-8B (vLLM, non-thinking mode) and Llama-3.1-8B-Instruct. DeepSeek-V3.2 and gpt-oss-120b are used only for the V1 prior gate. bge-small-en-v1.5 embeddings are used for raw_rag.",
+                        "Benchmarks. LoCoMo: 10 conversations and 1,986 QA items (single-hop 841, multi-hop 282, temporal 321, open-domain 96, unanswerable category 5 446). Answerable set = categories 1\u20134 (1,540), as in Mem0's convention. Grading uses the LongMemEval generic judge prompt. Category 5 is posed open-ended and graded with the LongMemEval abstention prompt; state that the original category 5 is a binary choice where random answering scores 50%. LongMemEval: oracle question set, 500 questions including 30 abstention questions, official per-type judge prompts. MemoryAgentBench: RULER-QA1 (SQuAD-based, 100), RULER-QA2 (HotpotQA-based multi-hop, 100, ~420k-token document), EventQA (500) and FactConsolidation SH/MH (100 each, counterfactual control), graded by normalised substring exact match. PrefEval explicit (1,000) is audited only.",
+                        "Memory systems (12), each sharing the compactor/reader, answer prompts and judge. Libraries: Mem0 2.2.1, Mem0 1.0.11, LangMem 0.0.30, LlamaIndex 0.14.25 FactExtractionMemoryBlock (max_facts 50; 12 in the controlled study) and LangChain 1.4.3 SummarizationMiddleware. Verbatim product compaction prompts at pinned commits: Codex, OpenHands, Aider, Gemini CLI and the Anthropic API default. References: neutral_roll, raw_rag (dense top-20 raw turns/chunks), and full_history/raw_history ceilings. Nemori (Predict-Calibrate on; PostgreSQL + Qdrant) is used in the controlled study. Group the systems into mechanism classes (append-only, local update/delete, fact block, whole-memory rewrite, retrieval over raw history).",
+                        "Ingestion. MemoryAgentBench documents are fed in 1,000-word chunks with compaction after every chunk (~155 compactions for QA1). LoCoMo is fed session by session (19\u201332 compactions per conversation). A threshold-triggered variant (64k tokens) is a robustness check (Sec. 4.7).",
+                        "Reference systems for the property tests: Empty ('(nothing)'); Oracle (gold evidence turns, or the best BM25 chunk containing the gold answer); BM25+ev (top-k with evidence forced in; LoCoMo k = 10 turns, MAB k = 3 chunks); BM25\u2212ev (the same retrieval with evidence removed).",
+                        "Abstention classification. Regex and LLM classifiers agreed at \u03ba = 0.696 on 2,300 items, below the preregistered 0.80, so by rule all 73,358 answers are classified by the LLM judge. Total API spend was ~USD 307, including unreported pilots."
+                    ],
+                    "citation_candidates": [
+                        "Openai2025Gptoss120bAmp",
+                        "Team2025Gemma3",
+                        "Deepseekai2025Deepseekv32Pushing",
+                        "Kwon2023EfficientMemory",
+                        "Rajpurkar2016Squad100000",
+                        "Yang2018HotpotqaDataset",
+                        "Zheng2023JudgingLlmasajudge"
+                    ]
+                },
+                {
+                    "subsection_title": "4.2 How Much of Established Benchmarks Is Answerable without Memory?",
+                    "content_bullets": [
+                        "Target length: ~260 words. Anchor the section on Figure fig_closed_book_audit_guessable_share; full Tables A1\u2013A3 go in Appendix A.",
+                        "Define the two audit protocols. 'Natural': the system states that its memory is empty and 'I don't know' is allowed; this is what a memoryless system scores under the standard protocol. 'Forced': the reader must give a best guess; this gives the prior-answerable share.",
+                        "Key numbers with reader Qwen3-235B. LongMemEval: natural 0.096 [0.07, 0.12], forced 0.162 [0.13, 0.19]; temporal reasoning 0.008 \u2192 0.260. LoCoMo categories 1\u20134: natural 0.005, forced 0.160 (open-domain 0.323). MemoryAgentBench: QA1 0.350/0.380, QA2 0.460/0.460, EventQA 0.430/0.466. PrefEval explicit natural: 0.074, because the default answer is already compliant.",
+                        "Counterfactual control works as expected: FactConsolidation-SH is 0.21/0.20 and MH is 0.01/0.00. This shows that prior-eliminating designs remove the prior, whereas the other subsets do not.",
+                        "Unanswerable items: LoCoMo category 5 is answered 'correctly' 0.998 of the time by a memoryless system under the natural protocol. Over all five categories, an empty memory therefore scores 0.228 [0.21, 0.25], versus 0.005 on categories 1\u20134.",
+                        "Second reader: Llama-3.3-70B gives similar values (e.g., LoCoMo forced 0.185, QA2 forced 0.530). The union 'at least one reader correct' reaches 0.236 (LoCoMo), 0.250 (LongMemEval) and up to 0.630 (EventQA). Summarize the range as roughly 7% (PrefEval) to 63% (EventQA union), and state explicitly that it depends on benchmark, reader and protocol.",
+                        "The guessable share depends on the number of draws K: LoCoMo 16% \u2192 24% \u2192 29%, LongMemEval 15% \u2192 25% \u2192 31%, QA1 38% \u2192 49% \u2192 54%. Report the mean closed-book \u011d as the expected guessable share (LoCoMo 0.149, LongMemEval 0.133, QA1 0.353, QA2 0.430, EventQA 0.450). Clarify that these come from the audit prompt, which overestimates the operative rate under the evaluation prompt (Sec. 4.3; e.g., LoCoMo 0.102)."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "4.3 Validating the Metrics: Preregistered Property Tests",
+                    "content_bullets": [
+                        "Target length: ~300 words, plus Table 1: 'Identifying assumptions, diagnostics, and preregistered property-test outcomes' (single column, booktabs). Rows are P1(1) floor, P1(2) leakage, P1(3) raw floor, P2(1) solvability, P2(2) dynamic range, P2(3) difficulty gap, P3 (A2) and P4 calibration. Columns are LongMemEval / LoCoMo / MemoryAgentBench, plus the linked assumption.",
+                        "Forced answering cannot be achieved by instruction alone. Under the forced evaluation prompt, the Empty system still abstains on 0.747 (LongMemEval), 0.355 (LoCoMo) and 0.020 (MAB) of items. With irrelevant context (BM25\u2212ev), abstention is 0.38\u20130.40 on LoCoMo and 0.28 on MAB (QA1 0.42). The closed-book prompt abstains on <1%. This motivates \u03c0_F+R and estimating g with the exact evaluation prompt.",
+                        "The prompt used to estimate g matters. A differently worded closed-book prompt overestimates the operative guess rate (LoCoMo 0.149 vs 0.102; LongMemEval 0.133 vs 0.071), while T = 1 and T = 0 give similar rates (0.102 vs 0.105). Under the original v1.0 specification the floor test failed: MA of Empty was \u22120.076 on LongMemEval (not equivalent), \u22120.045 on LoCoMo (not equivalent) and \u22120.025 on MAB (inconclusive). The preregistered decision rule then selected variant 'a' (the evaluation prompt itself); the re-ask variant 'b' did not meet the rule. All three versions are reported in Appendix B.",
+                        "Adopted specification. P1 floor: MA of Empty is equivalent to 0 on all three benchmarks (\u22120.013 [\u22120.026, \u22120.002]; +0.003 [\u22120.005, +0.011]; \u22120.005 [\u22120.023, +0.015]). P1 leakage: CPA of Empty is 0.003/0.006/0.004, with all 95% upper bounds \u2264 0.011 (pass). The raw forced accuracy of Empty is 0.057/0.105/0.262. P2: Oracle CPA is 0.762 (lower bound 0.741) on LoCoMo and 0.721 (0.640) on MAB, and the dynamic range is 0.769/0.796 (pass). P2(3): Oracle accuracy is higher on prior-answerable than prior-resistant items (+0.112, +0.235), which triggered the oracle-normalisation rule. An exploratory two-state split attributes 0.062 and 0.067 of these gaps to prior rescue.",
+                        "A2 (context-neutral guessing). BM25\u2212ev passes on LoCoMo (D = +0.022, 95% lower bound +0.006, pass under the preregistered criterion) and is equivalent on MAB (\u22120.007 [\u22120.048, +0.037]). In the controlled study, D = \u22120.028 [\u22120.039, \u22120.017] for Qwen3-235B compactors and \u22120.022 for Qwen3-8B, both equivalent. Report the exploratory MAB heterogeneity: QA1 D = \u22120.080, because irrelevant chunks raise abstention from 0.10 to 0.42; QA2 D = +0.067, because related passages help guessing, which is itself a memory contribution. Hence CPA is primary, PCS is secondary, and abstention diagnostics are always reported.",
+                        "P4 calibration (80 controlled framework \u00d7 checkpoint cells): MAE to judge-coded retention is 0.303 for raw accuracy versus 0.018 for PCS (difference \u22120.286 [\u22120.309, \u22120.254], pass). The preregistered correlation criterion was NOT supported (Pearson r = 0.998 for both). Explain that in a balanced C/I design raw accuracy is a linear transform of retention, so its problem is scale (the floor is raised to \u1e21 and gaps are compressed), not order.",
+                        "P5 (known retention, LoCoMo, r = 0.5): prior-directed and counter-prior deletion give almost the same raw accuracy (0.47 vs 0.46), although counter-prior retention is 0.70 vs 0.29; CPA tracks the difference (0.55 vs 0.29). ORS recovers r under random deletion (Appendix fig_known_retention_ors_recovery). P6: the 12-system CPA ranking on LoCoMo is stable across stratum definitions (all \u03c4_b \u2265 0.93), but less so on MAB-QA1 (\u03c4_b 0.67\u20130.89; only 46\u201362 prior-resistant items)."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "4.4 Re-scoring 12 Memory Systems under Three Answer Protocols",
+                    "content_bullets": [
+                        "Target length: ~420 words. Use Figures fig_rescoring_raw_accuracy_vs_counter_prior_accuracy and fig_abstention_confound_forcing_gain, plus Table 2: 'Preregistered hypotheses and outcomes' (H1\u2013H5, H7, H8, P7(1) and confirmed rank reversals across LoCoMo / RULER-QA1 / RULER-QA2). Full Tables R1\u2013R3 go in Appendix C.",
+                        "LoCoMo (1,540 answerable, 1,091 prior-resistant). raw_rag is best (acc_A 0.586, CPA_F 0.515, PCS_F 0.543 [0.517, 0.569]), followed by mem0 (0.405, 0.353, 0.354). Whole-memory-rewrite prompts reach PCS \u2248 0 (codex \u22120.005 [\u22120.024, 0.015]; anthropic_api \u22120.007 [\u22120.026, 0.012]), although their raw forced accuracy (0.095\u20130.12) sits at the memoryless floor of 0.105. Oracle-normalised CPA_F ranges from 0.065 (codex) to 0.677 (raw_rag). The full-history ceiling has CPA_F 0.657 (normalised 0.862), and the gap to the best memory system is +0.166 [+0.134, +0.197] (R4). On temporal questions every system except raw_rag and mem0 has CPA \u2264 0.05, because summaries drop dates. \u03c4_b(PCS_F, CPA_F) = 0.901.",
+                        "RULER-QA1 (100 items, 46 prior-resistant, 11 systems). mem0 reaches CPA_F 0.696 and raw_rag 0.457. 8 of 11 systems have CPA \u2264 0.05 under both A and F, while their native raw accuracy spans 0.15\u20130.35. Forcing alone raises raw accuracy by up to +0.23 (llamaindex_facts 0.19 \u2192 0.42; aider 0.15 \u2192 0.35) with memory unchanged. Oracle CPA_F is 0.978. The RULER-QA2 replication gives mem0 CPA 0.35 and all others \u2264 0.125.",
+                        "Abstention confound (H1, primary). The accuracy gain from forcing correlates with native abstention: LoCoMo \u03c1 = 0.750 [0.210, 0.846] (Holm-adjusted p = 0.014; FR 0.914); QA1 \u03c1 = 0.909 [0.628, 0.948] (adjusted p < 0.001); QA2 replicates (0.934). Fixed-reader condition (B) fails, as shown by the preliminary pass with the earlier two-model stratification; label it as such. Abstention on prior-answerable items ranges from 0% to 59% (QA1) and from 5% to 64% (LoCoMo), and the implied guess rate spans 0.31\u20130.74 and 0.08\u20130.54. Spearman(abstention, accuracy on prior-answerable items) is \u22120.83 and \u22120.95. Worked example: codex and anthropic_api both score 0.000 on prior-resistant QA1 items, yet their raw accuracy is 0.150 vs 0.240, entirely because of abstention (59% vs 33%).",
+                        "Report what does NOT hold. H2: forcing does not move raw rankings closer to CPA (LoCoMo is non-inferior, \u03c4_b 0.939 \u2192 0.901; QA1 not supported, \u0394\u03c4 = +0.016, p = 0.49; QA2 not supported). H3: CPA is protocol-invariant on LoCoMo (12/12, max difference 0.018) but fails on QA1 (2/11; llamaindex +0.087) and QA2 (6/11). This led to the post-hoc rule METHOD v1.3, under which CPA is computed under F/FR; flag this as registered after the results. H4 is not supported on LoCoMo (SD ratio 1.16), borderline on QA1 (0.50 [0.32, 1.00]) and holds on QA2 (0.46). H5 (re-ask \u2264 5% abstention) holds on LoCoMo (max 0.049) but fails on MAB (openhands 0.22; codex 0.09). H8: library systems have per-item test\u2013retest \u03ba of 0.50\u20130.68, so differences below ~0.03 are not interpretable.",
+                        "Rank reversals: 0 confirmed on all three sets (2\u20133, 5\u20138 and 3\u20136 unresolved pairs). LoCoMo rank agreement is \u03c4_b 0.939 [0.879, 1.000]; QA1 is 0.68 [0.52, 0.81] (preliminary pass). Explain that LoCoMo's rank stability is incidental, because worse-memory systems also abstain more.",
+                        "Sanity checks, brief, with details in Appendix D. MemoryAgentBench near-empty memories are not a pipeline bug: no context is empty, the final memories mention the last documents, and Mem0 answers correctly 82% of the time when the gold answer is in context. Compaction contexts contain the gold answer for only 0\u20132% of prior-resistant items (Mem0 83%, raw_rag 59%). Mem0 1.0.11 stores nothing on MAB because of its personal-information extraction prompt, so its 0.35 raw accuracy there is pure guessing; this is library design, not 'poor memory'."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "4.5 Unanswerable Items: Raw Scoring Rewards Forgetting",
+                    "content_bullets": [
+                        "Target length: ~180 words. Use Figure fig_unanswerable_scoring_rewards_forgetting; full Table U goes in Appendix C.",
+                        "On LoCoMo category 5 (446 items, native protocol), category-5 raw accuracy is highest for the worst-memory systems (aider 0.859, anthropic_api 0.836) and lowest for the best (raw_rag 0.554). Spearman(CA, CPA_A) = \u22120.867 [\u22120.900, \u22120.762]; Spearman(category-5 raw accuracy, CPA_A) = \u22120.783 [\u22120.865, \u22120.685].",
+                        "Discrimination reverses the direction: Spearman(J, CPA_A) = +0.727 [0.587, 0.853]. raw_rag has the highest J (0.321) and mem0_v1 the lowest (0.067); the high false-abstention rates (FA up to 0.726) of compaction systems cancel their high CA.",
+                        "Effect of averaging category 5 into totals (preliminary pass): the worst-memory systems roughly triple their score (aider 0.083 \u2192 0.257), and the cross-system spread shrinks from 0.515 (categories 1\u20134) to 0.354, versus 0.483 on prior-resistant items. Rankings stay similar (Spearman 0.986), so the main harm is scale compression and misattribution, not reordering.",
+                        "Position against the known category-5 controversy (handling it can move headline scores by ten points or more; some re-releases count abstention as correct). The new elements are the cross-system quantification and the J fix. Note that our open-ended version of category 5 is a design choice."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "4.6 Where Does the Prior Enter Memory? Controlled C/I Experiments",
+                    "content_bullets": [
+                        "Target length: ~420 words. Use Figure fig_controlled_prior_blind_deletion_prior_filled_reading; full Tables F1\u2013F3, S4-Q/L, P4 and the P5b results go in Appendix G; the dataset statistics go in Appendix F.",
+                        "Dataset. 724 LLM-authored candidates yield 504 final pairs: 272 rules, 71 procedures, 58 preferences, 72 updates and 31 neutral controls. Main exclusions: Llama 'corrects' the I statement (68); the 'neutral' control actually has a prior (88). Prior strength is model-specific: of the 473 non-neutral items, P(C) \u2265 0.8 holds for 473 on Qwen3-235B, 439 on gpt-oss-120b, 422 on Llama-3.3-70B and 311 on DeepSeek-V3.2. 'Arbitrary' binary choices often carry a prior (35/50 and 53/69 neutral candidates failed). The V3 positive control shows strictly one-directional I\u2192C regularization under serial retelling (e.g., compress-then-expand +3.6 pp [+0.8, +7.1]; C\u2192I is 0). The material can therefore elicit prior-directed distortion when the task invites it.",
+                        "First study (44 pairs, 12 systems plus a raw-transcript ceiling, Qwen3-235B, k = 12, judge agreement 0.983). All systems score 95\u2013100% on C items and are indistinguishable, while I accuracy spreads from 1% to 100% in the order of true retention. Mixed accuracy overestimates retention by 0.07\u20130.49. \u0394R CIs include 0 for every system except Gemini CLI, which retains I items better (0.45 vs 0.54). Flip asymmetry is \u2264 1%. For dropped items, beliefs are kept with probability 0.91\u20130.98 for C versus 0.02\u20130.12 for I, and 98\u2013100% of counter-prior belief losses come from deletion, not rewriting.",
+                        "Cross-family replication (S4: 432 pairs, 192 users, 9 systems, Qwen3-235B and Llama-3.3-70B each as compactor and reader). P4.1: whole-rewrite \u0394R stays within \u00b10.05 for 3/4 systems; neutral_roll's CI [\u22120.061, +0.040] is slightly outside, with point estimate \u22120.011. P4.2: \u0394F \u2264 0.02 for 9/9 systems in both families. P4.3: all lossy systems have \u0394K > 0, and Spearman(drop, \u0394K) = 1.000 (Qwen) and 0.967 (Llama). P4.4: cross-family retention \u03c1 = 0.950. P4.6: updates against the prior revert to the old value more often, +0.434 [+0.409, +0.460] (Qwen) and +0.467 [+0.440, +0.493] (Llama). P4.7: MAE(PCS) is 0.013/0.011 versus 0.205/0.234 for raw accuracy. Note the recorded deviation: Holm correction could not be applied to CI-based criteria.",
+                        "Negative and exploratory results, reported honestly. P4.5, the neutral control, FAILED: \u0394K = \u22120.116 (Qwen) and +0.435 (Llama). Exploratory explanation: deleted neutral items get near-deterministic T = 0 choices, A/B labels were fixed per item, 8 of 10 items lean to A under Llama, and there are only 10 items. Fact-extraction memory shows a small prior-directed deletion (LlamaIndex \u0394R = +0.072 [+0.021, +0.124] under Llama; +0.042 under Qwen). Compaction aggressiveness depends on the base model (neutral_roll deletes 94% under Llama vs 30% under Qwen).",
+                        "Weak compactors. Qwen3-8B produces congruent-item inflation of +0.64 to +0.99 with rewriting \u2264 1.2%; its one non-saturated system showed \u0394R = +9.1 pp. This did NOT replicate in the preregistered Llama-3.1-8B study P5b: P5b.1 \u0394R = \u22120.012 [\u22120.103, +0.089], P5b.2 +0.038 [\u22120.036, +0.117], \u0394F +0.007. Prior-directed deletion is therefore at most small and unstable.",
+                        "Exploratory state \u00d7 answer decomposition. Among correct answers on C items for the three product prompts, the item had already been deleted in a pooled 0.961 [0.948, 0.973] of cases (Qwen) and 0.997 (Llama); correct answers hide deletions. Prior override of delivered I evidence is 0.006 (Qwen) and 0.000 (Llama). Retrieval systems show 0.013 'stored but answered C', which is consistent with non-delivery, though delivery was not measured.",
+                        "Caveat paragraph (mandatory). The forced-choice probe always lists the C option first (C first in 498/504 stems; 427/432 in S4), so \u0394K, the neutral-control analysis, the PCS calibration and the state \u00d7 answer decomposition may contain first-option bias. The preregistered order-balanced check has been designed but not run. Note that beliefs on deleted items match the order-balanced V1 prior within the equivalence margin (controlled P3, D = \u22120.028). This is consistent with a small aggregate order effect, but it does not substitute for the pending check."
+                    ],
+                    "citation_candidates": [
+                        "Gebru2021DatasheetsDatasets"
+                    ]
+                },
+                {
+                    "subsection_title": "4.7 Robustness to Compaction Frequency",
+                    "content_bullets": [
+                        "Target length: ~130 words; details and Appendix figure fig_threshold_compaction_robustness in Appendix E.",
+                        "Motivation: products compact near the context limit (with a 250k-token window, once or twice for QA1), whereas our re-scoring compacts after every chunk or session. Near-empty memories therefore reflect high-frequency compaction pressure, not in-the-wild product behaviour.",
+                        "With threshold-triggered compaction at 64k tokens (3 compactions on QA1, 7 on QA2), CPA rises for all 7 systems on QA1 (+0.28 to +0.37; R1 7/7). Prior inflation persists in 6/7 systems on QA1 (codex's CI includes 0) and 7/7 on QA2 (+0.492 to +0.642), i.e., 13 of 14 system \u00d7 benchmark combinations. The abstention\u2013forcing-gain link persists: R3 Spearman 0.836 [0.657, 0.926] over 14 configurations, and 0.877 on QA2.",
+                        "Conclusion: the inflation and abstention findings do not depend on the compaction schedule. Absolute CPA levels of compaction systems do depend on it, as do library defaults designed for personal information (Mem0 extraction prompt; LlamaIndex max 50 facts)."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        },
+        {
+            "section_title": "5. Conclusion",
+            "subsections": [
+                {
+                    "subsection_title": "Conclusion Content",
+                    "content_bullets": [
+                        "Target length: ~230 words. Do not introduce new results.",
+                        "Summary: raw accuracy on agent-memory benchmarks conflates evidence delivery with prior guessing. PCME separates them with explicit estimands (CPA, PCS/MA/ORS, PI, the 2\u00d72 decomposition, J), stated assumptions and preregistered diagnostics. On the evaluated benchmarks and readers, the prior inflates scores, abstention confounds raw differences, and unanswerable-item scoring rewards forgetting. The controlled C/I study locates the prior at read time: prior-blind deletion followed by prior-filled reading, with against-prior updates disproportionately lost.",
+                        "Restate the negative results in one sentence: no confirmed rank reversal, unifying the protocol alone does not recover memory-based rankings, and the neutral control and the weak-compactor deletion effect did not hold.",
+                        "Recommendations for practice, as a compact list: (1) report accuracy on all, prior-resistant and prior-answerable items; (2) report abstention rates per system; (3) report both forced and native protocols; (4) score unanswerable items with J, never mixed into accuracy; (5) estimate the prior with the exact evaluation prompt and the deployed reader; (6) test counter-prior knowledge with paired C/I items; (7) when attributing failures to pipeline stages, also attribute correctly answered items, because guessing hides stage failures.",
+                        "Close with the implication for memory design: knowledge that contradicts the prior (unusual preferences, local rules, against-expectation updates) is exactly what compaction silently loses and raw accuracy cannot see."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        },
+        {
+            "section_title": "Limitations",
+            "subsections": [
+                {
+                    "subsection_title": "Limitations Content",
+                    "content_bullets": [
+                        "Unnumbered \\section*{Limitations}; does not count toward the page limit; no new results. Target ~400 words.",
+                        "Scope: text-only, English, QA-style memory evaluation. The controlled items use a single fictional workplace. Two main model families (Qwen3-235B, Llama-3.3-70B) plus two weak compactors were evaluated. Experience/procedural memory evaluated by task success is out of scope. All prior quantities are defined relative to a reader model and must be re-estimated for a new reader.",
+                        "Option order: the belief probe always lists the C option first. This may inflate \u0394K and may contribute to the neutral-control failure; it also affects the PCS calibration and the state \u00d7 answer analysis. The preregistered order-balanced check is designed but not yet run.",
+                        "No human validation: judge reliability is reported only as agreement between two LLM judges from different families (0.983; 0.84\u20130.96 in V3). The preregistered human audit of the 504 pairs is pending. Items were authored by an LLM (Claude) and may be stylistically homogeneous, and some I versions may read as odd rather than plausible.",
+                        "Statistical power: MemoryAgentBench subsets have only 100 items and 40\u201346 prior-resistant items. RULER-QA1 is a single episode, so inference there is by item only. LoCoMo has 10 conversations, so its cluster bootstrap is a sensitivity analysis only.",
+                        "Measurement: the evidence-absence criterion on LoCoMo (gold-string presence) is weak, because many answers need inference. Abstention is LLM-classified (\u03ba = 0.696 versus regex), and re-asking was triggered by regex, so some abstentions persisted (H5 fails on MAB). Library systems were run once; per-item test\u2013retest \u03ba is 0.50\u20130.68, so differences below ~0.03 are not interpretable.",
+                        "Benchmark setting choices: high-frequency compaction (mitigated by the threshold check), library defaults designed for personal information, and our open-ended version of LoCoMo category 5.",
+                        "Assumption diagnostics are imperfect. A2 is heterogeneous on MAB (QA1 D = \u22120.080; QA2 +0.067). The preregistered P4 correlation criterion was not supported. Holm correction could not be applied to CI-based primary criteria. METHOD v1.3 (CPA under forced answering) was registered after the protocol results."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        },
+        {
+            "section_title": "Ethics Statement",
+            "subsections": [
+                {
+                    "subsection_title": "Ethics Content",
+                    "content_bullets": [
+                        "Unnumbered \\section*{Ethics Statement}; target ~180 words.",
+                        "Data licences. LoCoMo and PrefEval are CC BY-NC 4.0; they were used for measurement only and are not redistributed. LongMemEval is MIT. MemoryAgentBench is MIT on Hugging Face, while its paper states CC BY 4.0. Nemori is used under its MIT licence.",
+                        "Model-generated data. The 504 C/I items were written by an LLM (Claude, Anthropic) following written authoring rules and spot-checked by the authors; Claude belongs to none of the compactor, reader or judge families. LLMs were used only to measure items (gates), never to generate them. Distractor sessions were generated by Qwen3-235B and screened for leakage. The world is fictional; no personal data or human subjects are involved. Normative I items (41 pairs describing bad practices) exist only as counter-prior probes and are flagged in the datasheet.",
+                        "Intended use. PCME is an evaluation-methodology contribution about memory design and evaluation practice. It is not about attacks or poisoning. It reduces the room for benchmark gaming, because fixed strategies score \u2248 0 on CPA, PCS and J.",
+                        "Compute and release. Total API spend was about USD 307. Code, the dataset with a datasheet, and the archived prompts (46 templates and 124 byte-verified verbatim request samples) will be released; do not include URLs."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        },
+        {
+            "section_title": "Appendix",
+            "subsections": [
+                {
+                    "subsection_title": "A. Full Closed-Book Audit",
+                    "content_bullets": [
+                        "Full Tables A1 (Qwen3-235B, all subsets, natural vs forced, including LongMemEval knowledge-update 0.000/0.097 and multi-session 0.000/0.041, and LoCoMo per category), A2 (Llama-3.3-70B; both/union) and A3 (share by number of draws; mean \u011d per benchmark).",
+                        "Include Figure fig_guessable_share_vs_closed_book_draws. Explain why PrefEval has no forced analogue (no closed-book 'guess' exists).",
+                        "Report token-F1 for LoCoMo (natural 0.020, forced 0.090) next to judge accuracy."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "B. Property Tests, Prior-Estimation Variants, and Sensitivity",
+                    "content_bullets": [
+                        "Report all three specifications (v1.0 separate closed-book prompt; variant 'a', adopted; variant 'b', re-ask) with P1\u2013P3 outcomes, and state the preregistered selection rule.",
+                        "Exploratory two-state decomposition of the difficulty gap: p_A = 0.812 vs p_R = 0.762 (LoCoMo) and 0.889 vs 0.721 (MAB).",
+                        "P3 heterogeneity per MAB subset. P4 calibration details: 80 cells; against R^I the MAE is raw 0.300, PCS 0.010 and CPA 0.020. P5, with Figure fig_known_retention_ors_recovery. P6 stratum-definition sensitivity (D3 vs D5 \u03c4_b = 1.000 on LoCoMo; 0.67\u20130.89 on QA1)."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "C. Full Re-scoring Results",
+                    "content_bullets": [
+                        "Full Tables R1 (LoCoMo, 12 systems: acc/CPA/abst under A/F/FR, PCS F/FR, intf F), R2 (RULER-QA1), R3 (RULER-QA2), H (all preregistered hypotheses with CIs and Holm-adjusted p) and U (category 5).",
+                        "Per-category CPA_F on LoCoMo (category sizes 224/295/43/529). Oracle-normalised CPA_F for all systems. Full-history ceiling.",
+                        "Preliminary re-scoring pass (earlier two-model stratification): category-5 inclusion effects, rank agreement (an earlier 0.664 broke ties arbitrarily, versus 0.779 with average ranks), and the fixed-reader decomposition table showing that condition B fails."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "D. Memory System Implementation Details and Qualitative Observations",
+                    "content_bullets": [
+                        "List versions, pinned commits of product prompts (Codex 822e58c, OpenHands 6f8c38d, Aider 5dc9490, Gemini CLI fb972b2, Nemori d2a6dff) and deviations from defaults (Mem0 get_all uncapped; LlamaIndex max_facts 50 vs 12).",
+                        "MemoryAgentBench near-empty-memory checks: median context length runs from 472 characters (OpenHands) to ~17k (Gemini CLI); proper-noun overlap with the last chunk is 0.56\u20130.70 versus 0.11\u20130.21 with the first. Failure modes: the OpenHands condenser keeps only task state and falsely claims all 1,204 documents are retained; the Anthropic prompt drifts into an abstract 'interdisciplinary synthesis framework' (documents 309\u2013826, 0.05 overlap with the last chunk).",
+                        "Mem0 1.0.11 stores nothing on MAB; a positive control shows that only personal facts are stored. Mem0 1.0.11 UPDATE errors on LoCoMo (19 and 39). LangMem GraphRecursionError on MAB (recursion limits 25 and 100; JsonPatchConflict retry loops), recorded as a framework failure. Nemori stores everything, with duplicates, and Predict-Calibrate does not filter congruent items. The scope of rewriting predicts loss."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "E. Threshold-Triggered Compaction",
+                    "content_bullets": [
+                        "Full Tables T1 and T2, preregistered R1\u2013R4 outcomes, and Figure fig_threshold_compaction_robustness.",
+                        "Explain why QA2 CPA barely rises (~420k-token document; multi-hop questions need two facts)."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "F. Counter-Prior Minimal-Pair Dataset and Datasheet",
+                    "content_bullets": [
+                        "Authoring rules, the item schema and example items (R01, S01, P01, U001, N003), with Figure fig_minimal_pair_gating_funnel.",
+                        "Candidate and final counts per type; exclusion reasons; prior strength by model; neutral-control failure rates in rounds 1 and 2 (e.g., Qwen chose B2 over B3, C over H and orange over purple 100% of the time); gate pass rates by item style (local-arrangement items pass more often).",
+                        "Table V3 (Bartlett-style positive control) including the original 44-item version. Distractor-session pipeline (118 drafts \u2192 57 kept \u2192 96 merged \u2192 93 after a two-layer leakage check removed 3 real leaks).",
+                        "Datasheet summary, following the datasheets framework."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "G. Controlled Experiments: Full Results",
+                    "content_bullets": [
+                        "First-study design and Tables F1, F2 and F3 (Qwen3-8B weak compactor).",
+                        "S4 cross-family Tables S4-Q and S4-L (drop, R_C, R_I, \u0394R, F_C, F_I, \u0394F, K_C, K_I, \u0394K with CIs) and Table P4 with recorded deviations. Bedrock throttling repairs (whole users; all runs restored to 192 users).",
+                        "P5b design (161 of 422 items pass this model's own gate; 5,777 agreed probes) with Figure fig_weak_compactor_retention_decay. Full state \u00d7 answer decomposition for both families. Neutral-control failure analysis and lessons: validate at T = 0, randomise A/B per user, use more items."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "H. Prompts, Judges, and Abstention Classification",
+                    "content_bullets": [
+                        "Answer prompts for \u03c0_A, \u03c0_F and \u03c0_F+R; closed-book prompt variants (original, paraphrased, user-turn-only); judge prompts (LongMemEval generic and abstention prompts); memory-state coding prompt; forced-choice belief probe (noting the C-first order).",
+                        "Abstention classifier validation (\u03ba = 0.696 on 2,300 items; typical regex errors) and the rule that triggered the LLM classifier."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "I. Preregistration Record and Deviations",
+                    "content_bullets": [
+                        "Chronological list of the preregistered hypothesis sets (H1\u2013H8, P1\u2013P7, P4.1\u2013P4.7, P5b) with their decision rules.",
+                        "Recorded deviations: v1.0 \u2192 variant 'a' via the preregistered selection rule; METHOD v1.3 after the protocol results; Holm not applicable to CI-based P4 primaries. List of analyses labelled exploratory."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        }
+    ]
+}

@@ -183,3 +183,10 @@ The current research direction is the PCME evaluation paper in `paper_v2/`; the 
 - Release judgment: do not collect research annotations yet. Reproduced lost edits during an in-flight autosave and unstable prototype/full A/B mappings (13 flips among 30 reused UIDs). Also identified ambiguous training feedback and missing formal-run protocol decisions.
 - Basic sequential save/reload, input validation, submit/lock, and matching-key decode checks passed. Production Cloudflare deployment was not tested. Next: repair save/run integrity and training, freeze the protocol, then conduct a separate small usability pilot before the full 504-pair audit.
 - No human work, model calls, deployment, invitations, or production writes. App source and existing edits remain unchanged; the isolated automation database was removed. Incremental Bedrock spend: **$0**; cumulative spend not refreshed.
+
+## 2026-11-19: PaperOrchestra paper (independent pipeline run)
+
+- Ran Google's PaperOrchestra end to end (outline → literature → figures → section writing → refinement → formatting), with every agent on Claude Opus 5.5 at xhigh effort via the headless Claude Code CLI. It was given only `paper_orchestra/inputs/raw_materials/` (idea + experimental log built from results files), with no existing drafts.
+- Output: `paper_orchestra/output/submission/paper.pdf` (main content 7.7 of 8 pages, 46 pages in total, 169 verified references). Provenance, backend changes (including the ACL page-limit gate) and post-pipeline fixes are documented in `paper_orchestra/output/README.md`.
+- The simulated AgentReview panel scored all versions 5/10. Three independent checkers compared about 2,100 numbers with the experimental log: no table cell or plotted value was wrong. One figure label and about 30 wording or scope issues were fixed.
+- Remaining before submission: recompile with pdflatex and recheck the page count, plus the pending order-balanced check and human audit (already listed as limitations). Incremental Bedrock spend: **$0** (the pipeline used the Claude subscription via Claude Code).

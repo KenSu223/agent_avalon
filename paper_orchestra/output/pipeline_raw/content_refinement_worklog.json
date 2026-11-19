@@ -1,0 +1,232 @@
+{
+    "v1": {
+        "round": 1,
+        "agent_plan": {
+            "addressed_weaknesses": [
+                "W1 (findings that follow mechanically from the setup): Added a 'Mechanical implications' paragraph (Sec. 3.1). It shows that forcing gain is roughly abstention times the conditional guess rate, so H1 is now presented as a check of the model. Sec. 3.4 now states what the read-time account predicts (\u0394K \u2248 d\u00b7(K^C_del \u2212 K^I_del); against-prior updates revert to the prior-congruent old value) and calls these consistency checks. Sec. 4.6 sets the predicted \u0394K \u2248 0.95\u00d7deletion beside observed values (Aider 1.00\u21920.961; neutral_roll 0.30\u21920.284). Sec. 4.5 explains that the anti-correlation of category-5 abstention with CPA comes from global abstention in memory-poor contexts, which is the reason J is needed.",
+                "W2 (prior-blind deletion is under-powered): Replaced the claim 'prior-blind deletion' with a bounded statement. Saturated whole-rewrite cells (deletion 0.93\u20131.00) are now marked as partly a floor effect. The informative non-saturated cells are listed explicitly, including the significant LlamaIndex effect under Llama (+0.072 [+0.021, +0.124]) and neutral_roll's failed equivalence CI. Their upper bounds are compared with \u0394K in the same cells. The weak-compactor non-replication is reported with its pooled CI. Sec. 3.4 now gives the reason for the V2 gate, and Limitations states the selection scope.",
+                "W3 (option-order confound): The caveat now appears in Sec. 4.6, in the controlled-figure caption and in Limitations. Text states that both the belief probe and the judge prompt list C first and that the order-balanced check is pending. The only related evidence available (deleted-item beliefs match the V1 prior, which used balanced option rows) is described as not a substitute.",
+                "W4 (circular metric validation): Removed the PCS calibration result from the abstract and contributions. Sec. 4.3 now presents it as a scale check that holds only where the two-state structure holds by construction (r = 0.998 for both scores). A2 heterogeneity on RULER-QA1/QA2 is given as the reason CPA is primary.",
+                "W5 (limited practical consequence): The main harm is now stated as scale compression and misattribution in the abstract, intro, Sec. 4.4 and the conclusion. Rank-agreement figures use only main-pass \u03c4_b values (0.939/0.901; 0.565/0.582). Limitations states the scope: single re-scoring reader, LongMemEval not re-scored, published numbers not re-scored with their original readers.",
+                "W6 (heterogeneous 7\u201363% headline): Replaced it with protocol-specific single-reader numbers: forced 16% on LoCoMo and 38\u201347% on MemoryAgentBench; natural 0.005 on LoCoMo cat. 1\u20134 versus 0.228 with category 5. The multi-draw union is described as K-dependent.",
+                "W7 (CPA stratum is not neutral): Sec. 3.2 now states that R is reader-relative, harder to read, and changes category composition (295/321 temporal vs 43/96 open-domain items). It adds Oracle-normalized CPA, per-category CPA, stratum sensitivity, and PCS as the soft (non-thresholded) alternative. The leakage test is identified as an independent run. Limitations was expanded to match.",
+                "W8 (ecological validity): Near-floor CPA is now explicitly tied to per-chunk compaction in the abstract, Sec. 4.1, Sec. 4.4 and Sec. 4.7, where threshold compaction raises CPA by 0.283\u20130.370. Text also notes that Mem0 1.0.11 stores no document content because its default prompt targets personal information, and that LangMem failed to ingest the RULER-QA1 document.",
+                "W9 (no human validation): Clarified the abstention-classifier rule: \u03ba = 0.696 is regex\u2013LLM agreement, below the preregistered 0.80, so the LLM judge is used; re-asks were triggered by regex. Limitations now lists every LLM-based measurement that lacks a human audit.",
+                "W10 (moderate originality): Rewrote the intro positioning paragraph to list the established ingredients explicitly (no-context baselines, closed-book filters, formula scoring, SQuAD 2.0 abstention, known category-5 issues), which the paper does not claim. It then names the three missing pieces. Related Work now ends each paragraph with the specific contrast.",
+                "W11 (presentation, page budget, bibliography): Cut main content from about 16.7 pages to fit 8 pages. Moved the overview figure, audit figure, abstention and category-5 figures, and the property-test and hypothesis tables to appendices; only two figures stay in the main text. Converted bullet-heavy prose to compact paragraphs and dropped most hypothesis IDs from the main text. Preliminary-pass numbers are labelled as such. Spelled out LoCoMo category names (multi-hop = cat. 1, temporal = cat. 2, open-domain = cat. 3, single-hop = cat. 4). Removed citations whose bibliography entries are garbled (Malakar2026, 2024LiveLarge, Wang2025MemLearning, Zhang2024BenchExtending, Gadzhiev2026, Hlie2015). Removed numerical claims about cited works that their abstracts in the citation map do not support."
+            ],
+            "integrated_answers": [
+                "Q2: In Sec. 4.6, reconciled the deletion claim with the LlamaIndex effect, the neutral_roll CI and saturation by reporting all non-saturated cells and comparing their upper bounds with \u0394K. Sec. 3.4 gives the reason for the V2 gate. The requested pooled S4 equivalence test is not in the log, so it is not reported.",
+                "Q3: Sec. 4.6 now reports the predicted \u0394K (\u2248 0.95 \u00d7 deletion under Qwen, from deleted-C 0.977 vs deleted-I 0.025) next to observed values. Update reversion is framed as the expected consequence of lost updates. The (a)/(b) decomposition is not in the log and is not reported.",
+                "Q4: Sec. 4.4 shows that among systems with near-zero CPA, raw accuracy falls as abstention rises: main-pass example Mem0 1.0.11 0.35/0.20 vs Codex and Aider 0.15/0.78; first-pass \u03c1 = \u22120.73 over nine systems. Gold-answer presence in prior-resistant contexts is 0\u20132%. The Codex\u2013Anthropic paired CI is not in the log and is not reported.",
+                "Q5: Scope added to Limitations (single reader; LongMemEval audited but not re-scored; original readers not used). Native-protocol accuracy and CPA per system are pointed to in the appendix tables.",
+                "Q6: Sec. 3.2 and the appendix now cover K-dependence of the ever-guessed share (16/24/29% on LoCoMo), stratum sensitivity (\u03c4_b \u2265 0.93 on LoCoMo; 0.67\u20130.89 on RULER-QA1), PCS as the soft alternative (\u03c4_b(PCS, CPA) = 0.901), and the fact that the leakage test is an independent Empty run under the evaluation prompt.",
+                "Q7: Sec. 4.7 now reports which preregistered checks were re-run under threshold compaction: CPA increase, persistence of inflation in 13 of 14 combinations, and the abstention\u2013forcing-gain correlation (\u03c1 = 0.836 / 0.877).",
+                "Q8: Limitations states that no human audit of the judge, abstention classifier, memory-state codes or items has been conducted, and that only two-judge LLM agreement is available.",
+                "Q9: Sec. 3.5 and the preregistration appendix state that hypotheses were committed to the project repository before each corresponding run, i.e. before that study's data were collected, that later analyses are labelled exploratory, and that the records will be released with the code."
+            ],
+            "actions_taken": [
+                "Rewrote the abstract (~190 words) with protocol-specific numbers and qualifiers for per-chunk compaction and rank preservation.",
+                "Rewrote the Introduction as four prose paragraphs plus three contributions, with explicit novelty positioning and a note that some associations are model checks.",
+                "Condensed Related Work to three contrastive paragraphs; moved the full discussion into a new Extended Related Work appendix.",
+                "Restructured Method: two-state model with mechanical implications; prior estimation and the limits of the stratum; metrics with an assumption\u2192diagnostic mapping; minimal pairs with competing predictions; inference and preregistration timing.",
+                "Condensed Experiments into seven subsections; kept the re-scoring and controlled figures in the main text with shortened captions.",
+                "Moved the overview figure, audit figure, abstention and unanswerable figures, and the property-test table to appendices; the full hypothesis table stays in the appendix and is referenced from the main text.",
+                "Relabelled the LoCoMo per-category table with category names and per-category counts.",
+                "Expanded Limitations (stratum composition, write-time power and selection, single re-scoring reader, missing human audits) while keeping it consistent with the experimental log.",
+                "Removed citations with broken bibliography entries and unverifiable numerical claims about cited work."
+            ]
+        },
+        "scores_before": {
+            "Originality": 2.0,
+            "Quality": 3.0,
+            "Clarity": 2.0,
+            "Significance": 3.0,
+            "Soundness": 3.0,
+            "Presentation": 2.0,
+            "Contribution": 3.0,
+            "Overall": 5.0,
+            "Confidence": 4.0
+        },
+        "scores_after": {
+            "Originality": 2.0,
+            "Quality": 3.0,
+            "Clarity": 2.0,
+            "Significance": 2.0,
+            "Soundness": 3.0,
+            "Presentation": 2.0,
+            "Contribution": 2.0,
+            "Overall": 5.0,
+            "Confidence": 4.0
+        },
+        "deltas": {
+            "Originality": 0.0,
+            "Quality": 0.0,
+            "Clarity": 0.0,
+            "Significance": -1.0,
+            "Soundness": 0.0,
+            "Presentation": 0.0,
+            "Contribution": -1.0
+        },
+        "total_gain": 0.0,
+        "total_drop": 2.0,
+        "outcome": "ACCEPTED_PAGE_LIMIT",
+        "main_content_pages_before": 16.66,
+        "main_content_pages_after": 9.0
+    },
+    "v2": {
+        "round": 2,
+        "agent_plan": {
+            "addressed_weaknesses": [
+                "W1 (limited consequence, moderate originality): The intro now describes the contribution as an audit and synthesis. It lists the established ingredients we do not claim and names the two things they do not measure: the abstention confound under a shared reader, and write-time vs. read-time entry of the prior. Sec. 3.5 and Sec. 4.4 state that the reversal criterion is conservative and was not power-analyzed, so the absence of confirmed reversals does not show that rankings are stable. The demonstrated harms are stated as scale compression and misattribution, not reordering.",
+                "W2 (headline numbers from the exploratory pass): Removed the preliminary-pass 0-59% range and the -0.73 correlation from the abstract and contributions. The abstract now uses main-pass (K=7) numbers: among the 8 near-floor RULER-QA1 systems, native abstention spans 0.20-0.78 and raw accuracy 0.35-0.15 (Table R2). Sec. 4.4 leads with main-pass evidence (including Codex vs. Anthropic abstention 0.78 vs. 0.55) and labels the first-pass, prior-answerable-only numbers as exploratory. A new appendix paragraph lists the main-pass counterparts per system.",
+                "W3 (CPA identifying assumption too narrow): Sec. 3.3 restates CPA's assumption as context-neutral guessing restricted to R: no evidence-free context may lift the guess rate on R above zero. It notes that the Empty-leakage test covers only the empty context. Sec. 3.2 notes that R is built from closed-book draws whose prompt abstains on <1% of items. Sec. 4.3 says the Empty leakage test is weaker because Empty abstains often, reports the small positive LoCoMo ablation effect (D=+0.022), and identifies RULER-QA2 (D=+0.067) as the pattern that would inflate CPA.",
+                "W4 (J and the abstention framing): Sec. 3.3 and Sec. 4.5 state that J is not independent of memory because false abstention grows with memory loss. Its value is that a system cannot earn it by abstaining everywhere. Replaced 'rewards forgetting' with 'tracks the global abstention that memory loss induces'. Sec. 4.4 states our position: abstaining behind an empty memory is defensible behavior, but raw accuracy turns it into apparent memory differences. Imperfect forcing (regex-triggered re-ask, residual abstention up to 22%) is stated in Sec. 4.4 and Limitations.",
+                "W5 (threshold inflation vs. difficulty): Sec. 4.7 and Appendix G now compare the A-minus-R stratum gap under threshold compaction with the Oracle's own gap (+0.235 [+0.130, +0.338]). RULER-QA1 gaps (+0.130 to +0.236) lie within that interval, so they do not show prior inflation beyond difficulty. RULER-QA2 gaps (+0.492 to +0.642) exceed its upper bound. Renamed the quantity 'stratum gap' to avoid confusion with PI = Acc^F - PCS. This comparison is labelled exploratory in the preregistration appendix.",
+                "W6 (single reader): Expanded Limitations: R is defined largely by the reader's own draws, so CPA levels, the abstention confound and the J correlations may partly reflect this reader's abstention calibration and need confirmation with a second reader. No new re-scoring was added.",
+                "W7 (MemoryAgentBench external validity): Sec. 4.1 states that the MemoryAgentBench results for Mem0 1.0.11 and LlamaIndex describe their default configurations, not the libraries. Appendix F notes that Mem0 1.0.11 effectively acts as a second Empty system. Limitations lists the small R (40-46 items, one document), stratum sensitivity (tau_b 0.67-0.89), single runs, and the forced-CPA rule registered after the results were seen.",
+                "W8 (C/I read-time conclusion overclaimed): Reframed the claim in the abstract, contributions, Sec. 4.6 and the conclusion as 'write-time asymmetry small or undetectable, bounded only in a few cells', with belief gaps tracking deletion consistent with read-time filling. Sec. 3.4 says only Delta R and Delta F discriminate between the accounts, that Delta K-deletion tracking and update reversion are consistency checks, and that the comprehension gate largely guarantees the low override rate. Sec. 4.6 counts the four cells with intermediate deletion, reports the significant LlamaIndex/Llama effect, and notes that option order may also bias the memory-state codes.",
+                "W9 (missing validation): Limitations now states that no human audit exists for the judge, the abstention classifier, the memory-state codes or the items. It also states that the preregistration records are not yet public and will be released.",
+                "W10 (presentation density): Removed the test and assumption IDs (A1-A5, G0/V1-V3, H1-H8, P4.x, P5b) from the main text and used descriptive names; the appendix property table caption now defines A1/A2/A4. Converted the bullet lists in Method, Setup, Audit, Re-scoring and Conclusion into compact prose. The abstract and contributions now separate the 44- and 432-pair studies.",
+                "Page budget: Cut main content by about one page. Moved the controlled-study figure to Appendix I, condensed the Intro, Related Work and Method, merged the gate and assumption lists into prose, and reduced Figure 1 to 0.85 textwidth with a shorter caption. All reported numbers are kept, either in the main text or in the appendix."
+            ],
+            "integrated_answers": [
+                "Q1: The abstract now uses main-pass (K=7) counterparts: native abstention 0.20-0.78 and raw accuracy 0.35-0.15 among the 8 near-floor RULER-QA1 systems, and LoCoMo native abstention 0.119-0.726 in the appendix. Preliminary numbers are kept only as exploratory evidence restricted to prior-answerable items, which the main pass does not tabulate.",
+                "Q3: Sec. 4.6 and Appendix J now state that the C-first judge prompt may also bias the memory-state codes behind Delta R and Delta F. The order-balanced results are not in the log and remain pending.",
+                "Q4: Sec. 4.6 reports that 4 of the 18 cross-family cells have intermediate deletion (0.20-0.77) and gives each cell's Delta R with CI. A pooled Delta R over these cells and new compaction runs are not in the log, so they are not reported.",
+                "Q5: CPA's identifying assumption is restated as context-neutral guessing restricted to R (Sec. 3.3). A BM25-without-evidence CPA is not in the log, so it is not reported. The available aggregate ablation values (LoCoMo D=+0.022; RULER-QA2 D=+0.067) are reported as the relevant evidence.",
+                "Q6: Sec. 3.3 and Sec. 4.5 explain that J is partly mechanical and what J measures, and that raw_rag's low correct abstention need not reflect poor memory. Evidence-conditioned false abstention and risk-coverage curves are not in the log.",
+                "Q7: Threshold-compaction stratum gaps are now compared with the Oracle's difficulty gap (Sec. 4.7, Appendix G, Table 13 caption).",
+                "Q8: Sec. 3.5 and Sec. 4.4 state that the reversal criterion is conservative, was not power-analyzed, and that its null result does not establish rank stability. No bootstrap reversal probability is in the log.",
+                "Q10: Sec. 4.1 and Appendix F state that the Mem0 1.0.11 and LlamaIndex MemoryAgentBench findings concern default configurations, not the systems in general.",
+                "Q11: Sec. 3.2 and Sec. 4.4 state that a CPA difference can partly reflect date preservation, because R over-represents temporal items, and point to per-category CPA. Limitations notes that category-reweighted CPA and CIs for Oracle-normalized CPA are not reported.",
+                "Q12: Limitations states that no human validation is available.",
+                "Q13: The conclusion gives a single recommended protocol: forced answering with LLM-classifier-triggered re-ask; CPA with Oracle normalization, per-category CPA, all-item accuracy and PCS; native abstention; and J. It states the per-reader cost (K closed-book draws plus three g-hat draws per item, independent of the number of systems), and that on LoCoMo cheaper variants such as alternative strata or PCS preserve rankings (tau_b >= 0.93; 0.901) but not on RULER-QA1 (0.67-0.89). The cost breakdown (protocol comparison about USD 85; cross-family replication about USD 119) was added to the Setup."
+            ],
+            "actions_taken": [
+                "Rewrote the abstract (about 200 words) with main-pass numbers, the separate 44- and 432-pair studies, and a hedged C/I conclusion.",
+                "Rewrote the Introduction: compressed motivation, an explicit audit-and-synthesis positioning paragraph, tighter contributions, and a note on model checks.",
+                "Condensed Related Work to three short contrastive paragraphs.",
+                "Restructured Method: an abstention-as-system-property remark moved to Sec. 4.4; added a note on stratum construction; the metrics section gains the restricted CPA assumption and the J caveat; gates and accounts in Sec. 3.4 are written as prose, with discriminating checks separated from consistency checks; Sec. 3.5 gains the reversal-power caveat.",
+                "Condensed Experiments: setup, audit and validation rewritten as compact prose; Sec. 4.4 leads with main-pass evidence; Sec. 4.5 adds the J caveat; Sec. 4.6 is reframed and the controlled figure moved to Appendix I; Sec. 4.7 adds the Oracle-relative comparison.",
+                "Rewrote the Conclusion with a single recommended protocol and its cost.",
+                "Expanded Limitations: single reader and stratum assumption, abstention/J, rank-reversal power, option order affecting memory-state codes, write-time selection effects, default library configurations, threshold stratum gap vs. difficulty, and preregistration availability. Every statement is consistent with the experimental log.",
+                "Extended the Ethics Statement: normative items are flagged against use as training data, and derived annotations for CC BY-NC benchmarks will be released keyed by item ID without benchmark content.",
+                "Appendix updates: defined assumption labels in the property table caption; added main-pass counterparts to the re-scoring appendix; renamed 'inflation gap' to 'stratum gap' with the Oracle comparison in the threshold appendix (table and figure captions); defined the gate IDs in the dataset appendix; moved the controlled-study figure into the controlled appendix with an intermediate-deletion paragraph; extended the option-order note; added the new exploratory comparison to the preregistration record."
+            ]
+        },
+        "scores_before": {
+            "Originality": 2.0,
+            "Quality": 3.0,
+            "Clarity": 2.0,
+            "Significance": 2.0,
+            "Soundness": 3.0,
+            "Presentation": 2.0,
+            "Contribution": 2.0,
+            "Overall": 5.0,
+            "Confidence": 4.0
+        },
+        "scores_after": {
+            "Originality": 2.0,
+            "Quality": 3.0,
+            "Clarity": 2.0,
+            "Significance": 2.0,
+            "Soundness": 3.0,
+            "Presentation": 2.0,
+            "Contribution": 2.0,
+            "Overall": 5.0,
+            "Confidence": 4.0
+        },
+        "deltas": {
+            "Originality": 0.0,
+            "Quality": 0.0,
+            "Clarity": 0.0,
+            "Significance": 0.0,
+            "Soundness": 0.0,
+            "Presentation": 0.0,
+            "Contribution": 0.0
+        },
+        "total_gain": 0.0,
+        "total_drop": 0.0,
+        "outcome": "ACCEPTED_PAGE_LIMIT",
+        "main_content_pages_before": 9.0,
+        "main_content_pages_after": 7.62
+    },
+    "v3": {
+        "round": 3,
+        "agent_plan": {
+            "addressed_weaknesses": [
+                "W1 (limited demonstrated impact): Sec. 3.3 now proves that a per-item guessing correction keeps raw-accuracy differences intact up to a constant scale, so it cannot remove guessing that differs across systems. The intro uses this to separate PCME from formula scoring, which assumes all examinees share one guess rate. Sec. 4.4 now gives concrete consequences taken from the logged tables: a configuration that stores nothing ranks third by native raw accuracy on RULER-QA1; switching from native to forced answering moves LlamaIndex from seventh to third and Aider from joint last to joint fourth while memory is unchanged; PCS_F among the near-floor systems still spans -0.104 to +0.030. 'No confirmed reversal' remains the stated result.",
+                "W2 (moderate novelty): Intro and Related Work now place the contribution relative to formula scoring. In memory evaluation the reader guesses, not the examinee, and each system's context shifts how often the reader abstains. This is identified as the piece the existing tools do not measure. The audit-and-synthesis framing is kept.",
+                "W3 (artificial regime, product names): Sec. 4.1 now calls per-chunk compaction a 'stress schedule' and says product names stand for verbatim prompts, not products. The Fig. 1 caption labels panel (b) as a stress setting and gives the threshold-compaction CPA (0.28-0.37) next to it. Sec. 4.4 reports the threshold result in the same paragraph as the near-floor result. Sec. 4.4 also shows that the abstention spread survives without Mem0 1.0.11: the seven rewrite systems alone abstain 0.53-0.78 and score 0.25-0.15.",
+                "W4 (circular validation, g-hat bias): Sec. 3.1 now writes h_si=(1-a_si)gamma_si, so abstention appears explicitly in the model. Sec. 3.3 gives the upward bias of PCS/MA for contexts that abstain less than Empty: about (1-D)(h-g)/(1-g), at most about 0.02 at the re-ask rate (0.121 vs 0.102) and 0.05 at the closed-book rate (0.149) on LoCoMo; it is negligible on MemoryAgentBench, where Empty abstains on 0.020. The opposite (downward) bias for abstention-raising contexts is also stated. Sec. 4.3 says the Empty floor test is nearly guaranteed by construction and names the checks that are not (BM25 ablation, known retention, calibration). Limitations has a new 'Guess-corrected scores' paragraph.",
+                "W5 (CPA assumption untested on R): Sec. 4.4 adds an on-R bound from logged data. CPA counts every correct answer on R, so it is an upper bound on context-induced guessing. For the eight near-floor RULER-QA1 systems, whose contexts are topical but almost evidence-free (gold string present for 0-2% of R items), CPA_F <= 0.043, i.e., at most 2 of 46 items. Mem0 1.0.11, whose context is '(nothing)', answers 1 item. The LlamaIndex rise under forcing (0.065 to 0.152) is flagged as unresolved, and related raw passages are named as the open case.",
+                "W6 (single reader): Limitations now lists the cross-reader evidence that exists (Llama closed-book rates; cross-family retention ordering rho=0.950) and states that Llama was not used for re-scoring. No new re-scoring is claimed.",
+                "W7 (stratum bias, CPA naming): Sec. 3.3 clarifies that 'counter-prior' means the reader's prior does not produce the answer in K draws, so most such items are unguessable rather than contradicted by the prior. Appendix E adds category-reweighted CPA for the two systems whose per-category values are logged (about 0.52 and 0.37 vs 0.515 and 0.353; temporal items add about 0.01 to their gap). It is labelled as computed from rounded values.",
+                "W8 (C/I study overclaimed): The abstract and contributions now say write-time asymmetry is testable in only four cells and small there, with one significant effect. Sec. 3.4 states which results would have falsified the read-time account, including override of retained I evidence after twelve sessions, which the comprehension gate does not exclude because it tests right after hearing. Sec. 4.6 now explains how the option order could bias results: a C-first bias would inflate Delta R and Delta F rather than hide them, so it could contribute to the LlamaIndex effect but not to the null results. Sec. 4.6 is condensed so the study reads as secondary.",
+                "W9 (post hoc choices, imperfect forcing): disclosures kept. Sec. 4.3 now states plainly that the estimator change followed the failed floor test.",
+                "W10 (verification gaps): Sec. 3.5 and Appendix K state that the preregistration records will be released with their commit timestamps. Human validation remains disclosed as missing.",
+                "W11 (modelling simplifications): Sec. 3.1 now says distorted evidence counts as not delivered and partial multi-hop evidence raises the guess accuracy. Fixed the Z/D notation slip after Eq. 1 and in the fixed-reader table caption.",
+                "W12 (presentation density): Added a compact main-text Table 1 linking each metric to the assumption it needs and its diagnostic, replacing a dense paragraph. Moved the ORS and PI definitions to Appendix D so fewer acronyms appear in the main text. Condensed Related Work, the validation section and the C/I section."
+            ],
+            "integrated_answers": [
+                "Q3 (g-hat bias): bias formula and logged bounds (about 0.02/0.05 on LoCoMo; small on MemoryAgentBench) in Sec. 3.3 and Appendix D. The floor test is labelled near-tautological in Sec. 4.3, with the non-trivial checks named.",
+                "Q4 (excluding Mem0 1.0.11): the seven rewrite systems alone abstain 0.53-0.78 and score 0.25-0.15 (Sec. 4.4, Appendix E). LlamaIndex is not among the near-floor eight. Recomputing H1 on the subset and testing pairwise significance under threshold compaction are not in the log and are not reported.",
+                "Q5 (threshold as primary, Fig. 1 labelling): the per-chunk schedule is called a stress setting in Sec. 4.1, the Fig. 1 caption and Sec. 4.4, with threshold CPA reported alongside. The figure image itself is unchanged; threshold runs exist only for the seven rewrite systems on MemoryAgentBench.",
+                "Q6 (category reweighting): reweighted CPA for raw_rag and Mem0 2.2.1, and the temporal share of their gap, in Appendix E, summarised in Sec. 4.4. CIs for Oracle-normalized CPA are not in the log; this stays in Limitations.",
+                "Q7 (reversal power): Sec. 3.5 gives the paired CPA CI half-widths from the log (about 0.14 on RULER-QA1; PCS about 0.02-0.03 on LoCoMo), so the size of a reversal the criterion could confirm is stated.",
+                "Q8 (order-balanced arm, falsifiers): the arm has not been run (stated). Sec. 4.6 says which conclusions are exposed to option-order bias (Delta K, the read-time decomposition) and which are not (the write-time null). Sec. 3.4 lists the falsifiers.",
+                "Q10 (J vs. penalty rule): Sec. 4.5 explains that J is zero for any constant strategy and does not depend on the share of unanswerable items, whereas a penalised score mixes delivery and calibration at a cost the evaluator must choose. Both can be computed from per-item outputs, so we report CPA and J side by side.",
+                "Q11 (g-hat coarseness): Sec. 3.2 notes that MA and PCS are linear in g-hat_i, so coarseness adds variance but no bias, and that T=1 and T=0 rates match (0.102 vs 0.105).",
+                "Q12 (partial evidence): Sec. 3.1 says partial multi-hop evidence leaves Z=0 but raises the guess accuracy; CPA counts the resulting gain as a memory contribution.",
+                "Q13 (preregistration release): records with commit timestamps will be released with the code (Sec. 3.5, Appendix K).",
+                "Q1, Q2 (on-R BM25 ablation), Q9: second-reader re-scoring, the on-R BM25 ablation and re-scoring of published leaderboards are not in the log and are not reported. The available on-R bound is reported instead."
+            ],
+            "actions_taken": [
+                "Rewrote the abstract (about 200 words): the formula-scoring premise, the abstention confound as the main finding, 'per-chunk stress compaction', and a hedged C/I sentence.",
+                "Revised the Introduction (distinction from formula scoring; tighter contributions) and condensed Related Work.",
+                "Section 3: added the abstention-explicit two-state model, the partial/distorted-evidence note, the g-hat coarseness note, the CPA naming clarification, the scale-only property of per-item correction, the PCS/MA bias bound, the new Table 1 (metric-assumption-diagnostic), falsifiers for the read-time account, and reversal power from CI widths. Moved ORS/PI to Appendix D.",
+                "Section 4: added the stress-schedule wording and naming convention; the floor-test caveat; threshold CPA in the re-scoring paragraph; the seven-rewrite-system subset; protocol-induced reordering; PCS spread among near-floor systems; the on-R guessing bound and the LlamaIndex caveat; J vs. penalty scoring; option-order bias direction; and a condensed C/I section.",
+                "Conclusion: states that a shared guessing correction cannot remove the confound.",
+                "Limitations: added the 'Guess-corrected scores' paragraph, cross-reader evidence, option-order direction, and the open on-R case.",
+                "Appendices: ORS/PI definitions, floor-test scope and the g-hat bias derivation (App. D); category-reweighted CPA, the rewrite-only subset and protocol reordering (App. E); updated falsifier and option-order paragraph (App. I); option-order direction (App. J); timestamps and new exploratory analyses (App. K); fixed the Z/D notation in the fixed-reader caption."
+            ]
+        },
+        "scores_before": {
+            "Originality": 2.0,
+            "Quality": 3.0,
+            "Clarity": 2.0,
+            "Significance": 2.0,
+            "Soundness": 3.0,
+            "Presentation": 2.0,
+            "Contribution": 2.0,
+            "Overall": 5.0,
+            "Confidence": 4.0
+        },
+        "scores_after": {
+            "Originality": 2.0,
+            "Quality": 3.0,
+            "Clarity": 2.0,
+            "Significance": 2.0,
+            "Soundness": 3.0,
+            "Presentation": 2.0,
+            "Contribution": 2.0,
+            "Overall": 5.0,
+            "Confidence": 4.0
+        },
+        "deltas": {
+            "Originality": 0.0,
+            "Quality": 0.0,
+            "Clarity": 0.0,
+            "Significance": 0.0,
+            "Soundness": 0.0,
+            "Presentation": 0.0,
+            "Contribution": 0.0
+        },
+        "total_gain": 0.0,
+        "total_drop": 0.0,
+        "outcome": "REJECTED_PAGE_LIMIT",
+        "main_content_pages_before": 7.62,
+        "main_content_pages_after": 8.41
+    }
+}

@@ -1,0 +1,145 @@
+{
+    "v1": {
+        "outcome": "ACCEPTED_COMPILE_SUCCESS",
+        "formatting_feedback": {
+            "figure_and_tables": {
+                "Figure 1": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Figure 2": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Figure 3": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Figure 4": {
+                    "detected_issue": "The figure stays within its column, but its text is much smaller than the 10 pt caption: the axis labels, legend, data labels and annotations such as 'Ever guessed is a lower bound\u2026' are hard to read in print. This breaks the rule that figure text should not be smaller than the caption font.",
+                    "suggested_fix": "Re-export the plot at the final single-column size (about 7.7 cm wide) with larger fonts (at least about 9\u201310 pt), and cut the in-plot annotation text. Alternatively, make it a `figure*` at `\\textwidth`."
+                },
+                "Figure 5": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Figure 6": {
+                    "detected_issue": "Two panels with legends and boxed statistics are squeezed into one column. The tick labels, point labels, legend and Spearman/Holm boxes are far smaller than the caption font and nearly unreadable in print.",
+                    "suggested_fix": "Make it a `figure*` with `width=\\textwidth`, or stack the two panels vertically. Regenerate it with larger fonts and move the statistics boxes into the caption."
+                },
+                "Figure 7": {
+                    "detected_issue": "The two panels are rendered very small inside one column. The axis labels, system labels and correlation annotations are much smaller than the 10 pt caption text and hard to read.",
+                    "suggested_fix": "Regenerate the figure at column size with larger fonts (or stack the panels vertically), or use a `figure*` at `\\textwidth`. Move the \u03c1/CI annotations into the caption."
+                },
+                "Figure 8": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Figure 9": {
+                    "detected_issue": "This is a dense three-panel diagram (item anatomy, gating funnel, exclusion reasons). Almost all of its text is tiny, far below the caption font, so it is illegible when printed.",
+                    "suggested_fix": "Split it into separate figures (e.g., item anatomy and gating funnel), use a full page, and increase the font sizes to at least about 9 pt. Leave the detailed counts in the caption or in Table 13."
+                },
+                "Figure 10": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Figure 11": {
+                    "detected_issue": "In this single-column plot, the axis labels, data labels, legend and the large in-plot text box are much smaller than the caption font and hard to read.",
+                    "suggested_fix": "Regenerate the plot at column width with larger fonts (at least about 9 pt). Move the in-plot text box into the caption, or use a `figure*` at `\\textwidth`."
+                },
+                "Table 1": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 2": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 3": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 4": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 5": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 6": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 7": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 8": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 9": {
+                    "detected_issue": "On page 30 this single-column table is wider than the left column. Its rules and the last column ('single-hop (cat. 4)', '0.64', '0.07\u20130.45') run across the gutter into the right column's area.",
+                    "suggested_fix": "Wrap the tabular in `\\resizebox{\\columnwidth}{!}{...}`, or use `\\small` inside the table and shorten the headers (e.g., 'MH (1)', 'Temp. (2)', 'OD (3)', 'SH (4)'). Alternatively, make it a `table*`."
+                },
+                "Table 10": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 11": {
+                    "detected_issue": "On page 31 this full-width table is wider than `\\textwidth`. The last column ('RULER-QA2 (replication)') runs past the text block into the right page margin.",
+                    "suggested_fix": "Narrow the `p{}` column widths so they sum to `\\textwidth`, or use `tabularx` with `\\textwidth`. Alternatively, wrap it in `\\resizebox{\\textwidth}{!}{...}` or use `\\small` inside the `table*`."
+                },
+                "Table 12": {
+                    "detected_issue": "On page 35 this full-width table is much wider than the text block. The 'Stratum gap A \u2212 R (threshold)' columns, especially 'RULER-QA2', extend far into the right page margin.",
+                    "suggested_fix": "Wrap the tabular in `\\resizebox{\\textwidth}{!}{...}`. Alternatively, use `\\small` or `\\footnotesize` inside the `table*`, shorten the CI formatting, or split the table into two."
+                },
+                "Table 13": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 14": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 15": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 16": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 17": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                },
+                "Table 18": {
+                    "detected_issue": "None",
+                    "suggested_fix": "None"
+                }
+            },
+            "other_issues": [
+                {
+                    "page": 32,
+                    "element": "Appendix F, 'Versions and deviations' paragraph and its bullet list (left column)",
+                    "detected_issue": "The left column has very large gaps of white space: after the section heading, before 'Versions and deviations. The libraries are:', and between each bullet (Mem0 2.2.1, Mem0 1.0.11, LangMem, LlamaIndex, LangChain). The list is stretched over the whole column height, which leaves the layout badly broken.",
+                    "suggested_fix": "Remove any manual `\\vfill`/`\\vspace` or forced breaks around this list. Present the library versions as a compact table or inline list, or allow `\\raggedbottom` locally so the column is not stretched."
+                },
+                {
+                    "page": 23,
+                    "element": "All tables (Tables 1\u201318, main text and appendices)",
+                    "detected_issue": "Every table caption is placed below its table. The guidelines require table captions to go above the table.",
+                    "suggested_fix": "Move `\\caption{...}` (and `\\label`) before the `tabular` in every `table`/`table*` environment so the captions appear above the tables."
+                },
+                {
+                    "page": 14,
+                    "element": "References, OpenAI (2025) gpt-oss entry (right column)",
+                    "detected_issue": "The reference entry has a broken bibliography string: 'OpenAI, :, Sandhini Agarwal, \u2026' and the title 'gpt-oss-120b amp; gpt-oss-20b model card' contains a leftover HTML entity ('amp;').",
+                    "suggested_fix": "Fix the BibTeX entry by removing the stray ':' author token and replacing 'amp;' with '\\&' (e.g., 'gpt-oss-120b \\& gpt-oss-20b Model Card')."
+                }
+            ]
+        }
+    }
+}
