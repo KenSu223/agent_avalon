@@ -159,3 +159,4 @@
 - 2026-10-11 2.3 和 2.4（主体）：主分析和稳健性检查完成，FINDINGS §14；第 2 步目前花费约 $76。
 - 2026-10-10 1.3 性质检验：E1.1、E1.2、补救方案 (a) 和 (b) 都已跑完，按规则采纳 (a)。第 1 步花费 $3.58（$79.47 → $83.05）。结果在 `method/results/property_tests*.txt`，结论写进 FINDINGS §13，§11 的更正写进 §13.3。
 - 2026-10-10 1.2 pcme.py 和 test_pcme.py。工具在现有数据上跑通时发现一个问题：旧的 `summarise_rescore.py` 遇到并列名次时任意打破，导致 MemoryAgentBench-QA1 的 Spearman 被报告为 0.664。改用平均秩后是 0.779，Kendall τ_b = 0.68 [0.52, 0.81]，确认的排名反转为 0 对，未定 4 对。（更正已写进 FINDINGS §13.3。）
+- 2026-12-06 Track 0 零成本补充分析完成（`TRACK0_ZERO_COST_RUNBOOK.md`），$0，无模型调用；三项复现检查全部逐位通过。0.1 拒答转移分解：低 CPA 组拒答份额 LoCoMo 0.147（替补定义，触发收窄）、QA1 1.426、QA2 1.183；0.2 T=0 空记忆基线：max |ΔPCS| 0.021（> 0.02，两种 PCS 都报告），τ_b ≥ 0.991，T=0 泄漏 ≤ 0.006；0.3 早期检查点 ΔR：产品压缩提示只在第 0 个检查点可判定且等价未建立，LlamaIndex facts 偏向保留 C。结果：`method/results/abstention_transitions.*`、`greedy_baseline.*`、`framework_study/results/retention_by_ckpt.*`；FINDINGS §20；commit 见本条所在提交。

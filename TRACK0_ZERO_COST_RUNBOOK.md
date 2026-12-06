@@ -72,3 +72,16 @@ git commit -m "Track 0: abstention transitions, greedy empty baseline, retention
 
 ## 偏离记录
 （执行时填写：日期、项目、现象、处理方式。没有偏离就写"无"。）
+
+- **2026-12-06，路径**：
+  - 现象：本机没有 `/home/ubuntu/agent_avalon/memory_prior` 目录，仓库根目录 `/home/ubuntu/agent_avalon` 就是项目目录。
+  - 处理：所有命令在仓库根目录运行，第 4 节的 `cd` 相应改为仓库根目录。
+- **2026-12-06，运行环境**：
+  - 现象：旧代理机器已经停用，`/home/ubuntu/llm_infra/fw-env` 不存在。
+  - 处理：在同一路径用 uv 重建，只装分析所需的包：Python 3.12.16、numpy 2.5.5、pandas 3.1.2、scipy 1.18.1。三项复现检查逐位一致，环境差异不影响结果。
+- **2026-12-06，0.1 置信区间**：
+  - 现象：手册写"与 `protocol_analysis` 相同的按簇自助法"，但 `protocol_analysis.analyse` 实际调用 `pcme.bootstrap_weights(n, B)` 时没有传入簇，即配对逐题自助法（seed 0）。另外 RULER-QA1 和 QA2 各只有一个文档，簇只有 1 个，按簇自助法没有定义。
+  - 处理：主结果按代码实际做法，与 `protocol_analysis` 一致；LoCoMo（10 段对话）另报按对话聚类的区间作为敏感性分析。
+- **2026-12-06，开始时工作区不干净**：
+  - 现象：有本会话中重建预算代理时留下的未提交改动，PI 要求暂不提交：`CLAUDE.md`、`STATUS.md`、`COST_LOG.md`、`PIPELINE_STATUS.md`、`.claude/hooks/guard.py`，以及 `prompts/infra/` 下两个存档文件。都不是登记文件。
+  - 处理：本 Track 的提交只 `git add` 第 4 节列出的文件和本手册，不包含这些改动。

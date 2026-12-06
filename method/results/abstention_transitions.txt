@@ -1,0 +1,102 @@
+results dir /home/ubuntu/agent_avalon/method/results
+abstention classifier: validation n=2300 kappa=0.696 -> using llm; strata D5_union_all
+
+################ LoCoMo categories 1-4 ################
+systems 12  answerable items 1540  prior-resistant 1091  prior-answerable 449
+system                      acc_A  acc_F abst_A   d_acc =   X->C +   W->C -   C->X -   C->W   transitions A->F (rows A: C X W; cols F: C X W), answerable | resistant
+aider                       0.083  0.106  0.726  +0.023 =  0.027 +  0.002 -  0.000 -  0.006     53    0    5   32  176  106    1    3   73 |   66    0    4    9  553  241    2   11  205   (abstained but correct under pi_A: 1)
+anthropic_api               0.075  0.095  0.698  +0.021 =  0.023 +  0.009 -  0.000 -  0.012     58    0   12   24  175   82    6    4   88 |   39    0    6   12  585  193    8   14  234   (abstained but correct under pi_A: 4)
+codex                       0.071  0.097  0.616  +0.027 =  0.021 +  0.018 -  0.002 -  0.010     53    1   11   25   96  115   18    5  125 |   37    2    5    8  396  307    9   16  311   (abstained but correct under pi_A: 2)
+gemini_cli                  0.181  0.190  0.521  +0.010 =  0.017 +  0.008 -  0.002 -  0.014    117    3   10   17   99   75    7    5  116 |  137    0   11    9  424  176    6   16  312   (abstained but correct under pi_A: 2)
+langchain_summary           0.094  0.121  0.638  +0.027 =  0.026 +  0.012 -  0.001 -  0.010     74    1    7   28  100  110   13    2  114 |   53    1    9   12  446  284    6   13  267   (abstained but correct under pi_A: 3)
+langmem                     0.346  0.362  0.329  +0.016 =  0.014 +  0.023 -  0.000 -  0.021    212    0   13   12   57   32   19    2  102 |  288    0   20   10  266  125   16   13  353   (abstained but correct under pi_A: 5)
+llamaindex_facts_default    0.292  0.312  0.384  +0.020 =  0.020 +  0.012 -  0.001 -  0.011    170    0    7   20   79   53    9    3  108 |  262    1   10   11  304  120    9    5  369   (abstained but correct under pi_A: 5)
+mem0                        0.405  0.419  0.244  +0.014 =  0.020 +  0.014 -  0.001 -  0.019    243    0   16   11   50   27    7    1   94 |  350    1   14   20  149  115   15    8  419   (abstained but correct under pi_A: 4)
+mem0_v1                     0.206  0.218  0.471  +0.012 =  0.012 +  0.011 -  0.002 -  0.010    133    3    7   11  114   51   13    4  113 |  167    0    8    8  395  145    4   12  352   (abstained but correct under pi_A: 1)
+neutral_roll                0.150  0.171  0.578  +0.021 =  0.014 +  0.012 -  0.000 -  0.006    101    0    5   13  142   71    8    2  107 |  121    0    4    9  494  156   11   10  286   (abstained but correct under pi_A: 5)
+openhands                   0.095  0.119  0.634  +0.024 =  0.025 +  0.009 -  0.000 -  0.010     73    0    9   27  118  109    6    3  104 |   57    0    7   12  466  242    8   16  283   (abstained but correct under pi_A: 3)
+raw_rag                     0.586  0.590  0.119  +0.004 =  0.006 +  0.027 -  0.001 -  0.027    332    0   11    3   17    8   11    1   66 |  526    2   31    6   98   48   30   10  340   (abstained but correct under pi_A: 3)
+reproduction check vs protocol_analysis.json: max |diff| over acc_A, acc_F, abst_A = 0.000000 -> PASS
+apportionment of between-system differences in log acc_A (B = 2000, paired item bootstrap as in protocol_analysis; LoCoMo also episode-cluster bootstrap):
+  low-CPA group (FALLBACK: fewer than 4 systems with CPA_F <= 0.05, using the 5 lowest): ['codex', 'anthropic_api', 'langchain_summary', 'aider', 'openhands']
+  low-CPA group: 5 systems  share(abstention + cov/2) = 0.147 [-0.383, 0.770]  var(log acc_A) 0.0140 = var(log(1-abst_A)) 0.0166 + var(log acc_commit) 0.0265 + 2*cov -0.0291  [episode-cluster bootstrap CI -0.497, 0.979]
+  all systems: 12 systems  share(abstention + cov/2) = 0.494 [0.458, 0.527]  var(log acc_A) 0.4822 = var(log(1-abst_A)) 0.1255 + var(log acc_commit) 0.1316 + 2*cov +0.2252  [episode-cluster bootstrap CI 0.450, 0.548]
+
+################ MemoryAgentBench RULER-QA1 ################
+systems 11  answerable items 100  prior-resistant 46  prior-answerable 54
+system                      acc_A  acc_F abst_A   d_acc =   X->C +   W->C -   C->X -   C->W   transitions A->F (rows A: C X W; cols F: C X W), answerable | resistant
+aider                       0.150  0.350  0.780  +0.200 =  0.200 +  0.010 -  0.010 -  0.000     14    1    0   19    5   12    1    0    2 |    0    0    0    1   16   24    0    0    5   (abstained but correct under pi_A: 1)
+anthropic_api               0.240  0.300  0.550  +0.060 =  0.070 +  0.010 -  0.000 -  0.020     22    0    2    6    5    9    1    0    9 |    0    0    0    1   15   19    0    0   11
+codex                       0.150  0.280  0.780  +0.130 =  0.130 +  0.000 -  0.000 -  0.000     15    0    0   13   16    8    0    0    2 |    0    0    0    0   29   12    0    0    5
+gemini_cli                  0.180  0.290  0.670  +0.110 =  0.110 +  0.010 -  0.000 -  0.010     17    0    1   10   13    6    0    0    7 |    0    0    0    1   27   10    1    0    7
+langchain_summary           0.210  0.330  0.630  +0.120 =  0.120 +  0.010 -  0.010 -  0.000     20    1    0   11   10    6    1    0    5 |    0    0    0    1   19   16    0    0   10
+llamaindex_facts_default    0.190  0.420  0.670  +0.230 =  0.220 +  0.010 -  0.000 -  0.000     16    0    0   18    0   13    1    0    6 |    3    0    0    4    3   29    0    0    7
+mem0                        0.770  0.770  0.110  +0.000 =  0.000 +  0.010 -  0.000 -  0.010     45    0    0    0    2    1    0    0    6 |   31    0    1    0    5    3    1    0    5
+mem0_v1                     0.350  0.320  0.200  -0.030 =  0.010 +  0.010 -  0.000 -  0.050     30    0    5    1    0    1    0    0   17 |    0    0    0    0   11    7    1    0   27
+neutral_roll                0.250  0.350  0.530  +0.100 =  0.100 +  0.020 -  0.000 -  0.020     23    0    0   10    7    6    2    0    6 |    0    0    2    0    8   22    0    1   13
+openhands                   0.180  0.260  0.620  +0.080 =  0.060 +  0.030 -  0.000 -  0.010     17    0    1    6   15    6    3    0    6 |    0    0    0    0   30    5    0    1   10
+raw_rag                     0.490  0.520  0.370  +0.030 =  0.000 +  0.040 -  0.000 -  0.010     29    0    1    0   15    1    2    0    6 |   19    0    0    0   18    3    2    0    4
+reproduction check vs protocol_analysis.json: max |diff| over acc_A, acc_F, abst_A = 0.000000 -> PASS
+apportionment of between-system differences in log acc_A (B = 2000, paired item bootstrap as in protocol_analysis):
+  low-CPA group (CPA_F <= 0.05): ['aider', 'anthropic_api', 'codex', 'gemini_cli', 'langchain_summary', 'mem0_v1', 'neutral_roll', 'openhands']
+  low-CPA group: 8 systems  share(abstention + cov/2) = 1.426 [0.958, 1.808]  var(log acc_A) 0.0725 = var(log(1-abst_A)) 0.1555 + var(log acc_commit) 0.0213 + 2*cov -0.1043
+  all systems: 11 systems  share(abstention + cov/2) = 0.819 [0.648, 0.965]  var(log acc_A) 0.2433 = var(log(1-abst_A)) 0.1945 + var(log acc_commit) 0.0392 + 2*cov +0.0096
+
+################ MemoryAgentBench RULER-QA2 ################
+systems 11  answerable items 100  prior-resistant 40  prior-answerable 60
+system                      acc_A  acc_F abst_A   d_acc =   X->C +   W->C -   C->X -   C->W   transitions A->F (rows A: C X W; cols F: C X W), answerable | resistant
+aider                       0.280  0.410  0.460  +0.130 =  0.130 +  0.020 -  0.010 -  0.010     26    1    1   13    4    4    2    0    9 |    0    0    0    0    9   13    0    0   18   (abstained but correct under pi_A: 3)
+anthropic_api               0.380  0.450  0.430  +0.070 =  0.100 +  0.020 -  0.000 -  0.050     33    0    4   10    0    5    2    0    6 |    0    0    1    0    5   16    0    0   18   (abstained but correct under pi_A: 7)
+codex                       0.270  0.410  0.630  +0.140 =  0.170 +  0.000 -  0.000 -  0.030     24    0    3   17    7    3    0    0    6 |    0    0    0    0    9   18    0    1   12   (abstained but correct under pi_A: 9)
+gemini_cli                  0.300  0.430  0.460  +0.130 =  0.120 +  0.020 -  0.000 -  0.010     29    0    0   12    3    4    2    0   10 |    0    0    1    0    8   13    0    0   18   (abstained but correct under pi_A: 6)
+langchain_summary           0.440  0.450  0.290  +0.010 =  0.020 +  0.020 -  0.000 -  0.030     40    0    3    2    1    3    2    0    9 |    1    0    0    0    8    9    0    0   22   (abstained but correct under pi_A: 6)
+llamaindex_facts_default    0.210  0.390  0.690  +0.180 =  0.190 +  0.020 -  0.010 -  0.020     18    1    2   19    4    9    2    0    5 |    0    0    0    0   15   16    0    0    9   (abstained but correct under pi_A: 6)
+mem0                        0.700  0.690  0.090  -0.010 =  0.030 +  0.000 -  0.000 -  0.040     53    0    3    2    0    0    0    0    2 |   13    0    1    1    4    1    0    0   20   (abstained but correct under pi_A: 1)
+mem0_v1                     0.390  0.350  0.130  -0.040 =  0.010 +  0.020 -  0.010 -  0.060     32    1    6    1    0    2    2    0   16 |    0    0    0    0    6    4    0    0   30
+neutral_roll                0.380  0.400  0.390  +0.020 =  0.060 +  0.010 -  0.000 -  0.050     33    0    4    6    1    6    1    0    9 |    0    0    1    0    4   18    0    0   17   (abstained but correct under pi_A: 4)
+openhands                   0.300  0.380  0.470  +0.080 =  0.100 +  0.030 -  0.000 -  0.050     25    0    5   10    4    7    2    0    7 |    0    0    0    0    8   14    1    1   16   (abstained but correct under pi_A: 4)
+raw_rag                     0.440  0.490  0.150  +0.050 =  0.010 +  0.040 -  0.000 -  0.000     39    0    0    1    3    2    4    0   11 |    5    0    0    0    7    2    0    1   25
+reproduction check vs protocol_analysis.json: max |diff| over acc_A, acc_F, abst_A = 0.000000 -> PASS
+apportionment of between-system differences in log acc_A (B = 2000, paired item bootstrap as in protocol_analysis):
+  low-CPA group (CPA_F <= 0.05): ['aider', 'anthropic_api', 'codex', 'gemini_cli', 'langchain_summary', 'llamaindex_facts_default', 'mem0_v1', 'neutral_roll', 'openhands']
+  low-CPA group: 9 systems  share(abstention + cov/2) = 1.183 [0.744, 1.561]  var(log acc_A) 0.0480 = var(log(1-abst_A)) 0.0857 + var(log acc_commit) 0.0202 + 2*cov -0.0579
+  all systems: 11 systems  share(abstention + cov/2) = 0.936 [0.663, 1.188]  var(log acc_A) 0.0941 = var(log(1-abst_A)) 0.1061 + var(log acc_commit) 0.0242 + 2*cov -0.0362
+
+======== separate block: robustness configurations (@thr64k, full_history); not part of the main sets ========
+
+################ LoCoMo categories 1-4, full_history ################
+systems 1  answerable items 1540  prior-resistant 1091  prior-answerable 449
+system                      acc_A  acc_F abst_A   d_acc =   X->C +   W->C -   C->X -   C->W   transitions A->F (rows A: C X W; cols F: C X W), answerable | resistant
+full_history                0.734  0.716  0.027  -0.019 =  0.003 +  0.030 -  0.001 -  0.050    374    0   17    1    6    0   10    0   41 |  678    2   60    3   17   12   36    0  283   (abstained but correct under pi_A: 2)
+
+################ RULER-QA1, @thr64k ################
+systems 7  answerable items 100  prior-resistant 46  prior-answerable 54
+system                      acc_A  acc_F abst_A   d_acc =   X->C +   W->C -   C->X -   C->W   transitions A->F (rows A: C X W; cols F: C X W), answerable | resistant
+aider@thr64k                0.450  0.480  0.360  +0.030 =  0.010 +  0.040 -  0.020 -  0.000     28    1    0    1   11    2    3    2    6 |   15    1    0    0   20    1    1    1    7   (abstained but correct under pi_A: 1)
+anthropic_api@thr64k        0.480  0.480  0.380  +0.000 =  0.020 +  0.000 -  0.000 -  0.020     30    0    1    2   13    1    0    0    7 |   16    0    1    0   20    1    0    0    8   (abstained but correct under pi_A: 1)
+codex@thr64k                0.440  0.450  0.410  +0.010 =  0.010 +  0.010 -  0.010 -  0.000     26    1    0    1   14    5    1    0    6 |   17    0    0    0   20    1    0    1    7
+gemini_cli@thr64k           0.470  0.460  0.420  -0.010 =  0.020 +  0.000 -  0.000 -  0.030     28    0    3    1   13    4    0    0    5 |   16    0    0    1   19    3    0    0    7   (abstained but correct under pi_A: 1)
+langchain_summary@thr64k    0.410  0.410  0.420  +0.000 =  0.010 +  0.020 -  0.000 -  0.030     25    0    3    1   14    1    1    1    8 |   13    0    0    0   21    4    1    1    6   (abstained but correct under pi_A: 1)
+neutral_roll@thr64k         0.440  0.400  0.380  -0.040 =  0.000 +  0.020 -  0.010 -  0.050     25    1    3    0   13    2    1    1    8 |   13    0    2    0   19    4    1    0    7
+openhands@thr64k            0.410  0.400  0.400  -0.010 =  0.000 +  0.020 -  0.000 -  0.030     26    0    2    0   17    2    1    1    5 |   12    0    1    0   20    1    1    1   10
+apportionment of between-system differences in log acc_A (B = 2000, paired item bootstrap as in protocol_analysis):
+  low-CPA group (FALLBACK: fewer than 4 systems with CPA_F <= 0.05, using the 5 lowest): ['openhands@thr64k', 'langchain_summary@thr64k', 'neutral_roll@thr64k', 'aider@thr64k', 'anthropic_api@thr64k']
+  low-CPA group: 5 systems  share(abstention + cov/2) = 0.409 [-0.195, 0.866]  var(log acc_A) 0.0036 = var(log(1-abst_A)) 0.0011 + var(log acc_commit) 0.0018 + 2*cov +0.0007
+  all systems: 7 systems  share(abstention + cov/2) = 0.191 [-0.292, 0.733]  var(log acc_A) 0.0032 = var(log(1-abst_A)) 0.0012 + var(log acc_commit) 0.0032 + 2*cov -0.0012
+
+################ RULER-QA2, @thr64k ################
+systems 7  answerable items 100  prior-resistant 40  prior-answerable 60
+system                      acc_A  acc_F abst_A   d_acc =   X->C +   W->C -   C->X -   C->W   transitions A->F (rows A: C X W; cols F: C X W), answerable | resistant
+aider@thr64k                0.330  0.420  0.350  +0.090 =  0.060 +  0.040 -  0.000 -  0.010     31    0    1    6    6    2    4    0   10 |    1    0    0    0   14    4    0    1   20   (abstained but correct under pi_A: 3)
+anthropic_api@thr64k        0.380  0.400  0.340  +0.020 =  0.060 +  0.030 -  0.010 -  0.060     30    1    6    6    5    1    3    1    7 |    1    0    0    0   17    3    0    1   18   (abstained but correct under pi_A: 2)
+codex@thr64k                0.360  0.330  0.290  -0.030 =  0.020 +  0.000 -  0.010 -  0.040     30    1    4    2   10    1    0    1   11 |    1    0    0    0   12    2    0    2   23   (abstained but correct under pi_A: 2)
+gemini_cli@thr64k           0.410  0.420  0.270  +0.010 =  0.040 +  0.010 -  0.030 -  0.010     36    3    1    4    3    0    1    2   10 |    1    0    0    0   13    5    0    1   20   (abstained but correct under pi_A: 2)
+langchain_summary@thr64k    0.350  0.370  0.360  +0.020 =  0.050 +  0.020 -  0.020 -  0.030     29    2    3    5    8    1    2    0   10 |    1    0    0    0   15    4    0    0   20   (abstained but correct under pi_A: 3)
+neutral_roll@thr64k         0.390  0.370  0.210  -0.020 =  0.010 +  0.010 -  0.000 -  0.040     34    0    4    1    3    3    1    1   13 |    1    0    0    0    9    5    0    3   22
+openhands@thr64k            0.320  0.360  0.390  +0.040 =  0.070 +  0.010 -  0.010 -  0.030     27    1    3    7    5    3    1    0   13 |    1    0    0    0   14    7    0    0   18   (abstained but correct under pi_A: 3)
+apportionment of between-system differences in log acc_A (B = 2000, paired item bootstrap as in protocol_analysis):
+  low-CPA group (CPA_F <= 0.05): ['aider@thr64k', 'anthropic_api@thr64k', 'codex@thr64k', 'gemini_cli@thr64k', 'langchain_summary@thr64k', 'neutral_roll@thr64k', 'openhands@thr64k']
+  low-CPA group: 7 systems  share(abstention + cov/2) = 0.785 [0.159, 1.220]  var(log acc_A) 0.0069 = var(log(1-abst_A)) 0.0068 + var(log acc_commit) 0.0029 + 2*cov -0.0028
+  all systems: 7 systems  share(abstention + cov/2) = 0.785 [0.159, 1.220]  var(log acc_A) 0.0069 = var(log(1-abst_A)) 0.0068 + var(log acc_commit) 0.0029 + 2*cov -0.0028
+
+REPRODUCTION CHECK (all main benchmarks): max |diff| = 0.000000 -> PASS
