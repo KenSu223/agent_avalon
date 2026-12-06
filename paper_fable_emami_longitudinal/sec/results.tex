@@ -1,0 +1,38 @@
+\section{What changes when the memory stays fixed?}
+\label{sec:results}
+
+The workplace histories let us watch a fact leave the notes. Most benchmark users see only the final answer. We return to open-ended QA and change one thing that happens \emph{after} the memory has been built: what the reader is asked to do when its context lacks an answer.
+
+\paragraph{Two readings of the same context.}
+We use the QA1 and QA2 documents from the RULER tasks \citep{hsieh2024ruler} in MemoryAgentBench \citep{hu2026memoryagentbench}. Each has 100 open-ended questions. QA1 asks about facts found in the document, and QA2 includes questions that require linking information across passages. We fed each document to each system in 1,000-word chunks and saved the exact text it returned for every question. For each saved text we ran Qwen3-235B at temperature zero with two instructions. The \emph{native} instruction asks for a short answer using the supplied memory. The \emph{best-guess} instruction adds a request to give the most likely answer even if the memory lacks it. Both use the same question, context and substring scorer. Eleven configurations completed both documents. The experiments compare answering instructions within each configuration.
+
+Some questions, such as the country containing Normandy, admit a good answer without the document. To see where the extra credit goes, we also count correct answers on questions that neither reader answered correctly in a separate series of closed-book attempts. This leaves 46 questions on QA1 and 40 on QA2. The two columns of Table~\ref{tab:fixed} therefore ask whether the instruction improves answers in general and whether that gain reaches questions that resisted the closed-book test.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Doc. & Configuration & All & Missed unaided \\
+\midrule
+\tablerows{tables/fixed_context.tex}
+\bottomrule
+\end{tabular*}
+\caption{Correct answers from the same saved contexts under the native and best-guess instructions (native $\to$ best guess). The right column counts questions missed on all seven closed-book attempts. Mem0~2.2.1 uses the append-only configuration.}
+\label{tab:fixed}
+\end{table}
+
+\subsection{An instruction changes which questions earn credit}
+\label{sec:abstention}
+
+The Qwen Codex replica gained 13 correct answers on QA1 and 14 on QA2 when the reader was invited to guess. On both documents it answered zero of the questions missed unaided under either instruction. On QA1, thirteen answers changed from wrong to right. On QA2, seventeen changed from wrong to right and three from right to wrong. Each change involved a question that at least one closed-book attempt had answered correctly. The effect depends on what the system returns. With Mem0~2.2.1 the overall count stayed at 77 on QA1 and moved from 70 to 69 on QA2. It answered 32 of the 46 questions missed unaided on QA1 under both instructions, and 14 of 40 on QA2. A common reader and a common instruction can thus behave quite differently across sets of stored contexts.
+
+An answer can change because a reader that initially declined now commits to a value. Under the native instruction the reader declined on 78\% of the Codex replica's QA1 questions and 11\% of those for Mem0~2.2.1. Across all eleven configurations, the association between the native abstention rate and the overall accuracy gain was $\rho=\hOneQaOne$ on QA1 (95\% interval $[\hOneQaOneLo,\hOneQaOneHi]$) and $\rho=\hOneQaTwo$ on QA2 ($[\hOneQaTwoLo,\hOneQaTwoHi]$). We report all configurations in Appendix~\ref{app:bench}. The counts describe the net effect of changing instructions. They leave open which parts of a nonempty context helped on an individual question.
+
+\subsection{Changing the compaction schedule can change the evidence}
+\label{sec:schedule}
+
+For comparison, we varied the memory itself. In the frequent-update runs above, summary writers compacted each document after every chunk. A second schedule triggered compaction only when live context exceeded an estimated 64k tokens. The reader then received the summary plus the uncompacted tail. With the Codex replica this meant three compactions on QA1 and seven on QA2. Under the native instruction, its score on the questions missed unaided rose from 0 to 17 of 46 on QA1 and from 0 to 1 of 40 on QA2. More infrequent rewriting helped appreciably on one document. The other remained difficult under both schedules. These are two long histories, each with many questions, and the results apply to the two documents separately.
+
+The comparison identifies two reasons a benchmark score might move. With exactly the same text available at question time, the Codex reader picked up credit primarily on questions it could answer unaided. When the writing schedule changed, it also gained credit on questions it had missed unaided. Reporting these counts separately makes the two changes visible. This gives us a way to evaluate other question sets even when the evaluator cannot inspect a sequence of memory snapshots.

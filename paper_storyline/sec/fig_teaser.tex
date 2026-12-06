@@ -1,0 +1,41 @@
+\begin{tikzpicture}[
+    scale=0.92, every node/.style={transform shape},
+    box/.style={rectangle, draw=black!70, rounded corners=3pt, fill=blue!5, inner sep=6pt, text width=2.6cm, align=center, font=\footnotesize},
+    alertbox/.style={rectangle, draw=red!70, rounded corners=3pt, fill=red!5, inner sep=6pt, text width=2.6cm, align=center, font=\footnotesize},
+    greenbox/.style={rectangle, draw=green!60!black, rounded corners=3pt, fill=green!5, inner sep=6pt, text width=2.6cm, align=center, font=\footnotesize},
+    arrow/.style={->, >=stealth, thick, color=black!70},
+    dasharrow/.style={->, >=stealth, dashed, thick, color=black!60}
+]
+
+% Stage 1: Storage
+\node[draw=black!40, fill=gray!5, rounded corners=5pt, inner sep=8pt, text width=5.8cm, minimum height=4.8cm] (storage_bg) at (0, 0) {};
+\node[font=\bfseries\small, text=blue!80!black, anchor=north] at (storage_bg.north) {Stage 1: Memory Compaction (Storage)};
+
+\node[box] (c_in) at (-1.4, 0.9) {\textbf{Congruent ($C$)}\\e.g., standard port 443};
+\node[box] (i_in) at (-1.4, -1.1) {\textbf{Counter-Schema ($I$)}\\e.g., custom port 9191};
+
+\node[alertbox, text width=2.2cm] (compactor) at (1.4, -0.1) {\textbf{Compaction Operator}\\Pruning \& Summary\\$\Delta R \approx 0$ (Prior-Blind)\\\textit{Flips $\le 0.4\%$}};
+
+\draw[arrow] (c_in) -- (compactor);
+\draw[arrow] (i_in) -- (compactor);
+
+% Stage 2: Readout
+\node[draw=black!40, fill=gray!5, rounded corners=5pt, inner sep=8pt, text width=7.4cm, minimum height=4.8cm] (readout_bg) at (7.2, 0) {};
+\node[font=\bfseries\small, text=purple!80!black, anchor=north] at (readout_bg.north) {Stage 2: Model Query (Readout)};
+
+\node[box, fill=yellow!10, text width=2.5cm] (retained) at (5.0, 1.1) {\textbf{Evidence Retained}\\($Z = 1$)\\High Fidelity ($p \approx 1$)};
+\node[alertbox, text width=2.5cm] (dropped) at (5.0, -1.1) {\textbf{Evidence Dropped}\\($Z = 0$)\\Base Prior Defaults!};
+
+\draw[arrow] (compactor.east) -- ++(0.4, 0) |- (retained.west);
+\draw[arrow] (compactor.east) -- ++(0.4, 0) |- (dropped.west);
+
+\node[greenbox, text width=2.8cm] (c_out) at (9.2, 1.1) {\textbf{$C$ Accuracy: 97--99\%}\\$\bullet$ Retained: Correct (100\%)\\$\bullet$ Dropped: \textbf{Guessed (97\%)}\\\textit{\textbf{Phantom Retention!}}};
+
+\node[alertbox, text width=2.8cm] (i_out) at (9.2, -1.1) {\textbf{$I$ Accuracy: 2--12\%}\\$\bullet$ Retained: Correct (99\%)\\$\bullet$ Dropped: \textbf{Schema Fallback}\\\textit{\textbf{Catastrophic Amnesia}}};
+
+\draw[arrow] (retained.east) -- ++(0.3, 0) |- (c_out.west);
+\draw[arrow] (retained.east) -- ++(0.3, 0) |- (i_out.west);
+\draw[arrow] (dropped.east) -- ++(0.3, 0) |- (c_out.west);
+\draw[arrow] (dropped.east) -- ++(0.3, 0) |- (i_out.west);
+
+\end{tikzpicture}

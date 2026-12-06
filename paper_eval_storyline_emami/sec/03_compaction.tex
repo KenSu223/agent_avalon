@@ -1,0 +1,87 @@
+\section{Dissecting Compaction: Does Storage Regress to the Prior?}
+\label{sec:compaction}
+
+To test whether LLM memory compaction actively rewrites or selectively deletes counter-prior facts, we evaluate 12 memory systems (plus a full-history ceiling) across multi-session histories with unrelated, topic-scrubbed distractor sessions. In our main cross-family experiment on the \nSfour{}-pair $\mathcal{S}_4$ subset, we run 9 core systems across 192 simulated users per system and two model families---Qwen3-235B (\texttt{qwen3-235b-a22b-2507}) and Llama-3.3-70B (\texttt{llama-3.3-70b-instruct}) at $T=0$---with each model serving as both compactor and reader. Each user receives 8 items (balanced between $C$ and $I$) across 4 seeding sessions, followed by 12 distractor sessions with memory updated after every session (13,824 item-probes at checkpoint 12 per family). Two independent judges from distinct families (\texttt{gpt-oss-120b} and \texttt{gemma-3-27b}) code raw memory dumps into \textsc{Retained}, \textsc{Dropped}, or \textsc{Flipped} using only agreed labels (0.983 agreement in the initial 43-user study). The remaining three systems (Gemini CLI, OpenHands, LangChain) plus LangMem were evaluated in the initial 43-user Qwen3-235B study (Appendix~\ref{app:systems}).
+
+\subsection{Memory deletion is prior-blind across model families}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{5}{c}{\textbf{Qwen3-235B ($\mathcal{S}_4$, $n=192$ users)}} & \multicolumn{5}{c}{\textbf{Llama-3.3-70B ($\mathcal{S}_4$, $n=192$ users)}} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-11}
+\textbf{System} & \textbf{Drop} & $\boldsymbol{R_C / R_I}$ & $\boldsymbol{\Delta R}$ [95\% CI] & $\boldsymbol{\Delta F}$ & $\boldsymbol{\Delta K}$ & \textbf{Drop} & $\boldsymbol{R_C / R_I}$ & $\boldsymbol{\Delta R}$ [95\% CI] & $\boldsymbol{\Delta F}$ & $\boldsymbol{\Delta K}$ \\
+\midrule
+Raw History       & .00 & 1.00 / 1.00 & $+.000$ [$.000, .000$] & .000 & $+.003$ & .00 & 1.00 / 1.00 & $+.000$ [$.000, .000$] & .000 & $+.000$ \\
+Nemori            & .00 & 1.00 / 1.00 & $-.001$ [$-.007, .003$] & .001 & $+.004$ & .00 & 1.00 / 1.00 & $-.001$ [$-.007, .003$] & $-.001$ & $+.008$ \\
+Mem0 1.0.11       & .05 & .95 / .93 & $+.014$ [$-.010, .037$] & .012 & $+.068$ & .05 & .94 / .94 & $-.009$ [$-.034, .015$] & $.000$ & $+.058$ \\
+Mem0 2.2.1        & .20 & .79 / .78 & $+.016$ [$-.028, .058$] & .008 & $+.225$ & .00 & 1.00 / .99 & $+.001$ [$-.006, .009$] & $.000$ & $+.018$ \\
+Neutral Roll      & .30 & .70 / .71 & $-.011$ [$-.061, .040$] & .001 & $+.284$ & .94 & .06 / .06 & $-.006$ [$-.029, .018$] & $.000$ & $+.887$ \\
+LlamaIndex Facts  & .77 & .25 / .21 & $+.042$ [$-.002, .087$] & .004 & $+.755$ & .44 & .59 / .52 & $+.072$ [$+.021, +.124$] & .004 & $+.429$ \\
+Anthropic API     & .93 & .06 / .08 & $-.017$ [$-.040, .004$] & .004 & $+.872$ & .99 & .00 / .01 & $-.005$ [$-.013, .001$] & $-.001$ & $+.928$ \\
+Codex             & .94 & .05 / .07 & $-.018$ [$-.043, .005$] & .001 & $+.878$ & 1.00 & .00 / .00 & $+.000$ [$-.004, .004$] & $.000$ & $+.937$ \\
+Aider             & 1.00 & .00 / .00 & $+.000$ [$.000, .000$] & .000 & $+.961$ & 1.00 & .00 / .01 & $-.001$ [$-.009, .007$] & $.000$ & $+.923$ \\
+\bottomrule
+\end{tabular}
+\caption{Cross-family compaction audit at checkpoint 12 on $\mathcal{S}_4$ (13,824 item-probes per family). Deletion is prior-blind ($\Delta R = R_C - R_I \approx 0$), semantic flipping is near zero ($\Delta F = F_I - F_C \le 0.012$), and belief gap ($\Delta K = K_C - K_I$) scales with drop rate ($\rho = 1.000$ on Qwen, $\rho = 0.967$ on Llama).}
+\label{tab:compaction_s4}
+\end{table*}
+
+Table~\ref{tab:compaction_s4} reports retention, flipping, and belief gaps at checkpoint 12 across both model families. Contrary to the compaction-drift hypothesis, deletion does not selectively target counter-schema facts. Every system exhibits $\Delta R = R_C - R_I \approx 0$ with 95\% user-clustered bootstrap confidence intervals straddling zero, with one small exploratory exception: LlamaIndex Facts on Llama-3.3-70B ($\Delta R = +0.072$ [+0.021, +0.124]; $+0.042$ [-0.002, +0.087] on Qwen). Across whole-memory rewriters, Codex, Anthropic API, and Aider satisfy the pre-registered equivalence criterion ($|\Delta R| \le 0.05$) on both models, and Neutral Roll has point estimates of $-0.011$ (Qwen) and $-0.006$ (Llama). Memory storage forgets $C$ and $I$ symmetrically.
+
+\subsection{Semantic rewriting toward the prior is essentially absent}
+
+If compaction acted like Bartlett's gist reconstruction, retained counter-schema items would be rewritten into schema-congruent text ($I \to C$). We observe virtually none of this. Across all 9 systems, the flip asymmetry $\Delta F = F_I - F_C$ is at most 0.004 on Llama-3.3-70B and at most 0.012 on Qwen3-235B, passing the pre-registered $\Delta F \le 0.02$ threshold for 9 of 9 systems in both families. Production compactor prompts (Codex, Aider, Anthropic API) record $\Delta F \le 0.004$.
+
+\subsection{Rewriting scope governs retention, whereas deletion drives the belief gap}
+
+While compaction does not bias \emph{which} items survive, the \emph{scope} of rewriting determines how many items survive. Whole-memory rewriters that condense the entire state at every turn (Aider, Codex, Anthropic API) drop 93\%--100\% of items by session 12. In contrast, systems with localized updates or append-only storage---Mem0 1.0.11 (which edits only retrieved neighbors, 5\% drop) and Nemori (which appends episodic/semantic facts without capacity eviction, 0\% drop)---preserve nearly everything. Notably, Nemori's Predict-Calibrate mechanism does not filter out schema-congruent facts as redundant: both $C$ and $I$ are written with 1.00 retention.
+
+Crucially, although storage is prior-blind, the agent's \emph{belief} at probe time is strongly prior-skewed, and that skew tracks the system's drop rate almost monotonically (Figure~\ref{fig:drop_vs_dk}). Across the 9 systems, the Spearman correlation between drop rate and belief gap $\Delta K = K_C - K_I$ is $\rho = 1.000$ on Qwen3-235B and $\rho = 0.967$ on Llama-3.3-70B, while system retention rankings remain stable across families ($\rho = 0.950$). Aggressive compactors like Aider, Codex, and Anthropic API end up with $\Delta K = 0.872$--$0.961$, even though their memory text never drifted toward $C$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=4.8cm,
+    xlabel={Memory Drop Rate ($1 - R$)},
+    ylabel={Belief Gap ($\Delta K = K_C - K_I$)},
+    xmin=-0.04, xmax=1.05,
+    ymin=-0.05, ymax=1.05,
+    grid=both,
+    grid style={gray!20},
+    legend pos=south east,
+    legend style={font=\scriptsize, draw=gray!40},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+]
+\addplot[only marks, mark=*, blue!75!black, mark size=2.2pt] coordinates {
+    (0.00, 0.003) (0.00, 0.004) (0.05, 0.068) (0.20, 0.225)
+    (0.30, 0.284) (0.77, 0.755) (0.93, 0.872) (0.94, 0.878) (1.00, 0.961)
+};
+\addlegendentry{Qwen3-235B ($\rho = 1.000$)}
+
+\addplot[only marks, mark=triangle*, red!75!black, mark size=2.6pt] coordinates {
+    (0.00, 0.000) (0.00, 0.008) (0.05, 0.058) (0.00, 0.018)
+    (0.94, 0.887) (0.44, 0.429) (0.99, 0.928) (1.00, 0.937) (1.00, 0.923)
+};
+\addlegendentry{Llama-3.3-70B ($\rho = 0.967$)}
+
+\addplot[dashed, gray!70, domain=0:1] {x};
+\end{axis}
+\end{tikzpicture}
+\caption{Memory drop rate vs.\ belief gap ($\Delta K$) across 9 systems at checkpoint 12 ($\mathcal{S}_4$). The belief gap tracks deletion linearly across both model families.}
+\label{fig:drop_vs_dk}
+\end{figure}
+
+\subsection{Knowledge updates revert to the prior when old values conflict}
+
+The one setting where priors directly harm memory behavior inside the pipeline is knowledge updating. Across the 72 update pairs in $\mathcal{S}_4$ (where an initial fact is superseded in a later session), when the updated value is counter-schema ($I$), agents revert to the older, schema-congruent value at a rate $+43.4$\,pp higher (95\% CI [+40.9, +46.0]) on Qwen3-235B and $+46.7$\,pp higher ([+44.0, +49.3]) on Llama-3.3-70B than when the update is congruent. Here, stale congruent memory and the pretraining prior reinforce each other against the newer evidence.
+
+\subsection{Weak compactors drop more but show no reliable prior-directed deletion}
+
+To test whether smaller models exhibit the prior-directed deletion predicted by iterated learning, we first evaluated Qwen3-8B on 7 systems from the 44-pair set. Qwen3-8B drops far more items (forcing 6 of 7 systems near zero retention) and still rarely rewrites ($\Delta F \le 0.012$); on the sole non-flooring system (Neutral Roll, $R_C=0.37, R_I=0.28$), it shows $+9.1$\,pp prior-directed deletion ([+0.7, +18.4]). However, a pre-registered non-flooring replication with Llama-3.1-8B across 96 users and 4 systems (using the 161 items where Llama-3.1-8B holds a strong prior) did not replicate this effect: Neutral Roll at checkpoint 0 yields $\Delta R = -0.012$ [-0.103, +0.089], and pooling all 5 non-flooring cells ($R \in [0.2, 0.8]$) gives $\Delta R = +0.038$ [-0.036, +0.117] with $\Delta F = +0.007$ [-0.002, +0.019]. Thus, prior-directed deletion in weak compactors is at most small and inconsistent.

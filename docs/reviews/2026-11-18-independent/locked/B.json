@@ -1,0 +1,92 @@
+[
+  {
+    "id": "M10",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Section 3.4 and Table 4 make prompt matching an empirical result. On LongMemEval the empty-memory floor misses zero by −0.076 with the closed-book estimate and passes the ±0.03 equivalence test at −0.013 with the evaluation prompt. Table 1 usefully keeps both estimates visible.",
+    "concern": "The abstract’s claim that the prior enters at reading rests on a probe and judge prompts that always present the congruent option first (§6.2). The neutral control gives a +0.44 belief gap for Llama. A reader that defaults to the first option only after evidence disappears can produce the central pattern in Figure 1. The open-answer audit supports publication, but that experiment cannot resolve the mechanism behind the paper’s second headline.",
+    "edit": "Re-answer the saved contexts with both option and stem orders counterbalanced and estimate the congruence effect among deleted items. Until that result exists, describe Figure 1 as the response pattern under congruent-first probing."
+  },
+  {
+    "id": "M07",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4.5,
+    "strength": "Figure 1 makes the scoring error intelligible with a single upload-speed question, then Figure 3 shows both the storage and response gaps. Section 4.7 supplies an important deployment check. Switching to a 64k trigger raises the summarizers’ prior-resistant accuracy on QA1 to 0.28–0.37, while the longer QA2 remains at or below 0.025.",
+    "concern": "The abstract sizes the prior with 15% on LoCoMo, which Table 1 obtains from six closed-book draws. Section 2 recommends the evaluation-prompt estimate, and §4.5 shows why the distinction matters: the empty-memory reader scores 0.10 on LoCoMo under that prompt and still abstains on 36% of questions. A reviewer trying to quantify guessing in the reported scores could reasonably use the headline number for the wrong protocol.",
+    "edit": "Put native, generic forced-guess and evaluation-prompt rates in separate columns of Table 1. Use the evaluation-prompt quantity in the abstract and explain that the six-draw estimate describes what a prompted reader can guess."
+  },
+  {
+    "id": "M02",
+    "overall": 4,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4.5,
+    "strength": "Figure 1 follows one observed rack-light item through three users, the stored notes and the reader’s replies. Section 5.4 then asks whether item-specific priors earn their complexity. A fixed correction gives retention errors of 0.012 in both families, beside 0.013 and 0.011 for PCS. That comparison establishes exactly which part of the scoring method the controlled design tests.",
+    "concern": "Section 2.2 says a correct resistant-item answer has to come from memory. Sections 4.2 and 5.2 support a more limited attribution. Held-out attempts bound leakage in aggregate under empty context, oracle CPA is 0.76 on LoCoMo and 0.42 on multi-hop QA2, and the actual system contexts can provide partial clues. The paper presents a valuable score for successful answering on hard-to-guess items, but individual successes and failures cannot establish whether the required evidence arrived. That distinction matters for the proposed benchmark standard.",
+    "edit": "Define CPA as successful answering on the empirically resistant stratum. Retain the empty-context leakage bound and report oracle performance by subset alongside CPA in Table 2. Reserve item-level causal attribution for observations with an inspected delivered context."
+  },
+  {
+    "id": "M08",
+    "overall": 3,
+    "soundness": 3,
+    "excitement": 4,
+    "clarity": 3.5,
+    "strength": "Section 3 derives a quantitative prediction for the belief gap from deletion and the no-memory preference for the congruent answer. Figure 2a and Table 1 show what the prediction looks like across both families, including the rolling rewrite’s deletion rate of 0.30 with Qwen and 0.94 with Llama. The reader can see how the theory could fail.",
+    "concern": "Section 6.4 uses the label 'inflation persists' for 13 of 14 threshold-trigger comparisons. Table 9 defines this quantity as the accuracy difference between two sets of questions. Section 6.3 already finds oracle difficulty gaps of +0.11 and +0.24 between those sets. Even a system delivering sufficient evidence could show a positive stratum gap, so this comparison cannot establish how much guessing remains when deployed-style compaction restores QA1 accuracy. This weakens the main robustness claim.",
+    "edit": "Relabel Table 9’s measure as an accuracy difference between strata. To estimate how much guessing contributes under the 64k trigger, inspect delivered evidence or ablate it within the same threshold-run questions and report the paired change."
+  },
+  {
+    "id": "M13",
+    "overall": 3,
+    "soundness": 3,
+    "excitement": 3.5,
+    "clarity": 3.5,
+    "strength": "Table 3 displays native and forced accuracy and native and forced CPA side by side. The LlamaIndex QA1 row makes the protocol effect on supported answering visible: its resistant-item accuracy moves from 0.07 to 0.15. This helps explain the otherwise surprising choice to standardize the prompt even after stratifying questions.",
+    "concern": "Section 3 says that dividing CPA by the gold-evidence oracle’s CPA removes reader difficulty and estimates mean delivery. Even if oracle reading success carries over to the returned context, that ratio weights each item’s delivery by its reading success. Items a system tends to miss can also be the ones an oracle finds hard. Oracle CPA is only 0.72 on MemoryAgentBench (§4), so the distinction can matter in practice. The stronger identification claim is central to a paper presented as a measurement protocol.",
+    "edit": "Derive the oracle ratio as a reading-success-weighted delivery rate and state the extra conditions for the ordinary mean. Show what the metric returns in a two-item example where delivery and oracle reading success covary."
+  },
+  {
+    "id": "M01",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Section 4.2 exposes an easily missed failure of the evidence-ablation check. A pooled deviation of −0.007 on MemoryAgentBench hides −0.080 on QA1 and +0.067 on QA2. Appendix D also constructs two cases with nearly identical raw accuracy (0.47 and 0.46) but sharply different counter-prior retention (0.70 and 0.29). Together they motivate the primary score without relying on a leaderboard reversal.",
+    "concern": "The abstract leads with a belief gap of up to 0.96 as evidence of selective reconstruction. The Limitations section reports that all answer lists and 427 of 432 question stems place the congruent value first. Figure 1a’s dependence on deletion is also what one would see if a reader followed the evidence when available and otherwise chose the first-mentioned value. The failed neutral control (+0.44 for Llama, §3.3) makes this a material alternative to the lead explanation.",
+    "edit": "Counterbalance the position in both the stem and the answer list on identical saved memories. Show the crossed results for retained and deleted items in Figure 1a, and qualify the abstract’s attribution while that check is pending."
+  },
+  {
+    "id": "M03",
+    "overall": 4,
+    "soundness": 4,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Section 3 distinguishes successful memory-dependent answering from evidence delivery and derives the reading-success weighting implicit in oracle normalization. Section 6 and Appendix I apply the same care to updates: the observed +0.43 and +0.47 excess of old-value answers could come from stale evidence or the loss of both statements. This makes the benchmark and controlled results credible on their own terms.",
+    "concern": "The largest remaining uncertainty is the mechanism behind the 0.96 gap in Table 3. Section 6 explicitly describes the alignment between congruence and first position, and Appendix K reports a +0.44 gap in Llama’s ten neutral controls. The visual trend in Figure 2 can locate the appearance of a response bias after loss, but its magnitude cannot yet be assigned to the content of the prior. A conference recommendation rests primarily on the benchmark protocol and the directly inspected storage outcomes.",
+    "edit": "Complete the registered order-balanced re-probe on saved contexts. Report the semantic preference separately in each option order and memory state, with a no-memory run under identical decoding. Lead the abstract with what the audit and stored-text measurements establish."
+  },
+  {
+    "id": "M05",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Sections 5–7 keep several important qualifications next to their results. In particular, a change in ranking agreement of +0.02 with a [−0.18, +0.39] interval is treated as inconclusive, and §6 identifies the neutral rewrite as the equivalence test that lacks precision. The reader can distinguish a failed prediction from a precisely estimated absence.",
+    "concern": "Matching the scoring prompt and decoding is claimed as a distinction from earlier work in §2 and recommended again in §7. Section 4 estimates guess rates with three T=1 draws, whereas §5 scores the saved benchmark contexts at T=0. The floor tests validate an average on the tested empty contexts, but do not establish that those two decoding policies give the same default for a question. That mismatch weakens the paper’s stated methodological advance and its interpretation of PCS across readers.",
+    "edit": "Separate the multi-draw estimate used to characterize guessability from a baseline obtained at the scoring temperature. Report the greedy empty-memory baseline for the benchmark reader and the resulting change in PCS, or narrow the exact-match claim to the prompt."
+  },
+  {
+    "id": "M09",
+    "overall": 3,
+    "soundness": 3.5,
+    "excitement": 3.5,
+    "clarity": 3.5,
+    "strength": "The same-sentence manipulation is verified independently before measuring retention: §4.2 finds a +2.70 log-odds expectation shift in the intended direction for all 18 families. The authors report both judges’ estimates, bound unresolved cases, and explain why the original ±8 percentage-point equivalence target was out of reach. Those details make a negative result interpretable.",
+    "concern": "Section 4.3 shows that the expected-value frame also lowers judged importance by 0.69 and authority by 0.50 on five-point scales. Either could lower retention enough to offset a true benefit of expectation. The frame-free interquartile contrast in §4.4 has a [−9.3, +13.2] percentage-point interval, and the second family did not repeat the frame manipulation (§4.8). The paper therefore bounds the effect of these particular frames; the mechanism advertised in the introduction remains unresolved. That limits the payoff of its principal confirmatory experiment.",
+    "edit": "Make the net effect of the frame the estimand throughout, including the Figure 1 caption. To test a prior-specific effect, independently vary expectation and task importance, and validate both on a held-out set before repeating the survival experiment."
+  }
+]

@@ -1,0 +1,77 @@
+\section{The Readout Gap: How the Prior Masks Forgetting}
+\label{sec:readout}
+
+If compaction deletes $C$ and $I$ items symmetrically without rewriting them, why does agent behavior converge to the prior? To pinpoint where the prior enters, we perform an exploratory item-level decomposition crossing memory state (\textsc{Retained}, \textsc{Dropped}, \textsc{Flipped}) with probe answer (\textsc{Kept} vs.\ \textsc{Reverted}), inspired by execution-versus-abstention decompositions \citep{agentabstain2026,luo2026abstention}. Across the 13,367 (Qwen3-235B) and 13,366 (Llama-3.3-70B) coded non-neutral probes at checkpoint 12, we measure two quantities: (i) the \emph{hidden-memory illusion} $\mathbb{P}(\textsc{Dropped} \mid C, \textsc{Kept})$, the share of correct congruent answers produced when memory holds no record of the item; and (ii) the \emph{contextual override rate} $\mathbb{P}(\textsc{Reverted} \mid I, \textsc{Retained})$, the share of retained counter-schema items overridden by the prior at readout.
+
+\subsection{Correct congruent answers occur almost entirely without memory}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{Qwen3-235B}} & \multicolumn{2}{c}{\textbf{Llama-3.3-70B}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{System / Group} & \textbf{Hidden $C$} & \textbf{Over.\ $I$} & \textbf{Hidden $C$} & \textbf{Over.\ $I$} \\
+\midrule
+Raw History       & .000 & .003 & .000 & .000 \\
+Neutral Roll      & .300 & .004 & .940 & .000 \\
+LlamaIndex Facts  & .743 & .000 & .387 & .000 \\
+Codex             & .947 & .038 & .999 & .000 \\
+Anthropic API     & .935 & .050 & .997 & .000 \\
+Aider             & 1.000 & ---  & .996 & .000 \\
+\midrule
+\textit{Product Prompts} & \textbf{.961} & .045 & \textbf{.997} & .000 \\
+\textit{Whole-Mem Pooled} & .649 & \textbf{.006} & .716 & \textbf{.000} \\
+\textit{Retrieval Pooled} & .082 & .013 & .020 & .013 \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory state-by-answer decomposition at checkpoint 12 ($\mathcal{S}_4$). \textbf{Hidden $C$} ($\mathbb{P}(\textsc{Dropped} \mid C, \textsc{Kept})$) shows that 96.1\% (Qwen) and 99.7\% (Llama) of correct congruent answers in product prompts occur when the item was dropped. \textbf{Over.\ $I$} ($\mathbb{P}(\textsc{Reverted} \mid I, \textsc{Retained})$) shows that delivered counter-schema evidence is overridden $\le 0.6\%$ in whole-memory systems (Aider has $n=0$ retained $I$ on Qwen).}
+\label{tab:state_by_answer}
+\end{table}
+
+Table~\ref{tab:state_by_answer} and Figure~\ref{fig:readout_gap} expose a striking asymmetry. In the three product compaction prompts (Codex, Anthropic API, Aider), \textbf{96.1\%} [94.8\%, 97.3\%] ($n=2,155$) of correct congruent answers on Qwen3-235B and \textbf{99.7\%} [99.5\%, 100.0\%] ($n=2,148$) on Llama-3.3-70B occur when the item had already been deleted from memory. On Aider, 100.0\% (Qwen) and 99.6\% (Llama) of correct $C$ answers reflect zero retained evidence. Once an item is dropped in whole-memory systems, the reader defaults to the schema, answering $C$ correctly 97.7\% [96.8\%, 98.4\%] (Qwen) and 96.5\% [95.2\%, 97.7\%] (Llama) of the time, while answering $I$ correctly only 2.5\% [1.8\%, 3.4\%] and 3.1\% [2.1\%, 4.3\%] of the time.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=7pt,
+    width=\columnwidth,
+    height=4.5cm,
+    ymin=0, ymax=1.12,
+    ylabel={Rate},
+    symbolic x coords={Codex, Anthropic, Aider, LlamaIdx, NeutRoll, Retrieval},
+    xtick=data,
+    x tick label style={font=\scriptsize, rotate=20, anchor=east},
+    yticklabel style={font=\footnotesize},
+    ylabel style={font=\small},
+    legend style={at={(0.98,0.97)}, anchor=north east, font=\scriptsize, legend columns=1, draw=gray!40},
+    grid=major,
+    grid style={gray!20},
+]
+\addplot[fill=blue!65!black] coordinates {
+    (Codex, 0.947) (Anthropic, 0.935) (Aider, 1.000) (LlamaIdx, 0.743) (NeutRoll, 0.300) (Retrieval, 0.082)
+};
+\addlegendentry{Hidden $C$ (Qwen)}
+
+\addplot[fill=cyan!60!black] coordinates {
+    (Codex, 0.999) (Anthropic, 0.997) (Aider, 0.996) (LlamaIdx, 0.387) (NeutRoll, 0.940) (Retrieval, 0.020)
+};
+\addlegendentry{Hidden $C$ (Llama)}
+
+\addplot[fill=red!75!black] coordinates {
+    (Codex, 0.038) (Anthropic, 0.050) (Aider, 0.000) (LlamaIdx, 0.000) (NeutRoll, 0.004) (Retrieval, 0.013)
+};
+\addlegendentry{Override $I$ (Qwen)}
+\end{axis}
+\end{tikzpicture}
+\caption{Hidden-memory rate on correct congruent answers vs.\ prior override rate on retained counter-schema items. Prior regression enters through missing evidence, not through overriding delivered context.}
+\label{fig:readout_gap}
+\end{figure}
+
+\subsection{Delivered evidence is almost never overridden by the prior}
+
+Conversely, when a counter-schema item survives compaction and reaches the reader's prompt, the model obeys the context. Across all 6 whole-memory systems (which pass their full summary directly to the reader without a separate top-$k$ filter), the override rate $\mathbb{P}(\textsc{Reverted} \mid I, \textsc{Retained})$ is \textbf{0.6\%} [0.3\%, 1.0\%] ($n=1,553$) on Qwen3-235B and \textbf{0.0\%} [0.0\%, 0.0\%] ($n=1,202$) on Llama-3.3-70B. In the 3 retrieval-based systems (Mem0 2.2.1, Mem0 1.0.11, Nemori), the rate of stored-$I$-yet-reverted answers is slightly higher at \textbf{1.3\%} [0.8\%, 1.9\%] in both families (driven by Mem0 2.2.1 at 3.5\% on Qwen and 2.5\% on Llama), reflecting items stored in the database that failed to be retrieved at readout. Together, these results establish that prior regression in agent memory is a \emph{readout fallback} on undelivered evidence, not storage corruption or context override.

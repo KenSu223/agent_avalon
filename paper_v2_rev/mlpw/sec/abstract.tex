@@ -1,0 +1,15 @@
+Agent-memory benchmarks credit a system whenever its reader answers a question about the past correctly. But a reader
+can answer from its prior whichever memory stage failed, so raw accuracy mixes remembering with guessing. We introduce
+\pcme{}, a prior-controlled evaluation procedure, and use it to audit the benchmarks in use: asked to guess with an
+empty memory and the evaluation prompt, the reader in our re-scoring answers \gEvalLocomoPct{} of LoCoMo and
+\gEvalQaOnePct{} of MemoryAgentBench retrieval items correctly, and up to \everQaOne{} of the latter at least once in
+seven draws. \pcme{} estimates each item's guess rate with the evaluation prompt itself, reports accuracy on
+prior-resistant items (\cpr{}) as the primary memory score, defines a guess-corrected score that is identified only
+under a forced-answer protocol, and scores unanswerable items by discrimination. Each estimand has stated assumptions and a pre-registered diagnostic; we report the diagnostics that failed. Re-scoring twelve memory systems shows that
+raw-accuracy differences among systems with little resistant-item accuracy track how often they abstain (Spearman
+$\rho=\hOneQaOne$ with the gain from forcing an answer), and that scoring LoCoMo's unanswerable items by accuracy, under an open-question protocol, rewards systems
+that remember less ($\rho=\rhoCaCpr$ with \cpr{}). A controlled study with \nFinal{} same-slot minimal pairs,
+replicated on \nSfour{} pairs with two model families, locates where the prior enters in the tested regime:
+rewrite-based memories delete congruent and incongruent facts at similar rates and almost never rewrite a fact toward
+the prior, but once a fact is deleted the reader answers with the congruent version, so the gap between versions
+reaches $\dKrwQwenHi$ while accuracy on congruent facts stays near ceiling.

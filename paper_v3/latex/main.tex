@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{enumitem}
+\raggedbottom
+
+% Result macros, copied unchanged from paper_scratch/emami/ (numbers.tex is the project's
+% generated macro file; generated/*.tex come from paper_scratch/emami/scripts/make_numbers.py,
+% which reads only committed result files). No result number is typed by hand.
+\input{numbers.tex}
+\input{generated/signfix.tex}
+\input{generated/extra_numbers.tex}
+\input{generated/extra_v3.tex}
+
+\definecolor{cblue}{HTML}{0072B2}
+\definecolor{cverm}{HTML}{D55E00}
+\newcommand{\cpa}{\textsc{cpa}}
+\newcommand{\pcs}{\textsc{pcs}}
+% Visible placeholder for content that waits on an experiment (removed before submission).
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+
+\title{Remembered or Guessed? Separating Memory from the Prior\\in Agent Memory Evaluation}
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+\input{sections/00_abstract}
+
+% Sections are written one at a time and reviewed by the PI before the next (WRITING_CONTRACT.md 1).
+% Order of writing: OUTLINE.md 8. Unwritten sections are stubs that only carry their labels.
+\input{sections/01_intro}
+\input{sections/02_method}
+\input{sections/03_results}
+\input{sections/04_discussion}
+\input{sections/05_related}
+\input{sections/06_conclusion}
+
+% Placeholder: Limitations is written after the PI decides on the extra experiments (SECTION_LOG.md).
+\section*{Limitations}
+\pending{Not yet written. It waits on the decisions about the option-order check, a second reader, and the human reviews.}
+
+\bibliography{refs}
+
+% Appendix stubs: headings and labels only, until the appendix is written.
+\input{sections/stubs}
+
+\end{document}

@@ -1,0 +1,40 @@
+\section{\pcme{}: procedure and validation}
+\label{sec:procedure}
+
+\paragraph{Procedure.} (1) \emph{Estimate the no-evidence rate}: for each answerable item, draw closed-book answers
+from the evaluation reader with the evaluation prompt and an empty memory (three draws at $T{=}1$), plus forced-guess
+draws from several prompt variants and a second model family, which together define the conservative resistant
+stratum. (2) \emph{Standardise the protocol}: save every system's context per item and answer it under $\pi_A$ and
+$\pi_F$ with the same reader, decoding and judge. (3) \emph{Score}: \cpr{} (primary; computed under $\pi_F$), \pcs{}
+and MA under $\pi_F$, and $J$ on unanswerable items. (4) \emph{Probe the counter-prior regime} with same-slot minimal
+pairs (\S\ref{sec:controlled}). Inference uses paired item bootstrap (2{,}000 resamples), cluster bootstrap where
+items share a history, sign-flip permutation tests with Holm correction for pairwise comparisons, and TOST for
+equivalence claims (margin $0.03$).
+
+\paragraph{Validation by pre-registered property tests.} Before applying \pcme{} to real systems we tested it on four
+rule-built reference systems on LongMemEval, LoCoMo and MemoryAgentBench: \emph{Empty} (no memory), \emph{Oracle}
+(gold evidence only), and BM25 retrieval with the evidence forced in or removed; predictions and decision rules were
+committed before the runs.
+
+\emph{Floor.} A system that stores nothing must score zero. The first version, which estimated $g$ with a separately
+worded forced-guess prompt, failed this test: Empty's MA was \floorMaLmeVten{} on LongMemEval and \floorMaLocomoVten{}
+on LoCoMo, because the instruction to guess is not obeyed when the memory block is empty (the reader still abstained
+on \noncompLme{} and \noncompLocomo{} of items), so a $g$ estimated with another prompt over-subtracts. The
+pre-registered remedy, estimating $g$ with the evaluation prompt itself, gives MA of \floorMaLme{}, \floorMaLocomo{}
+and \floorMaMab{} (all equivalent to zero within $\pm0.03$), with at most \leakMax{} of resistant items answered by
+chance (A4 holds); a registered alternative did not pass (Appendix~\ref{app:deviations}). The lesson generalises:
+\emph{an instruction reduces abstention but does not remove it, and the no-evidence rate must be measured with exactly
+the prompt used for scoring.} With real contexts, abstention under $\pi_F$ is lower but remains and differs by system
+(\S\ref{sec:audit}).
+
+\emph{Solvability.} Resistant items are answerable when the evidence is delivered: the Oracle's \cpr{} is
+\cprOracleLocomo{} on LoCoMo and \cprOracleMab{} on MemoryAgentBench, so a near-zero \cpr{} cannot be blamed on the
+items; the Oracle's own errors show that reading failures remain, so a low \cpr{} is not non-delivery alone.
+
+\emph{Context-neutral guessing (A2).} Removing the evidence but keeping the rest of a retrieved context leaves
+accuracy at the no-evidence rate on average: $\mathbb{E}[Y-g]=\aTwoLocomo$ on LoCoMo and $\aTwoMab$ on
+MemoryAgentBench. Two qualifications. On LoCoMo the residual is positive because conversations repeat information: a
+context with the annotated evidence turn removed still answers a small share of resistant items, so empty-context
+resistance is not a guarantee for every context. On MemoryAgentBench an exploratory split shows two opposing effects
+behind the average: irrelevant chunks raise abstention on one subset and related chunks help on the other. We
+therefore keep \cpr{} as the primary score and always report \pcs{} with per-system abstention diagnostics.

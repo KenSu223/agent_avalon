@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{l ccccc ccccc}
+\toprule
+& \multicolumn{5}{c}{Qwen3-235B as compactor and reader} & \multicolumn{5}{c}{Llama-3.3-70B as compactor and reader} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+& \multicolumn{2}{c}{C: correct} & \multicolumn{3}{c}{I} & \multicolumn{2}{c}{C: correct} & \multicolumn{3}{c}{I} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}
+System & kept & lost & correct & prior, lost & prior, kept & kept & lost & correct & prior, lost & prior, kept \\
+\midrule
+Full history & 1.00 & 0.00 & 1.00 & 0.00 & 0.003 & 1.00 & 0.00 & 1.00 & 0.00 & 0.000 \\
+Nemori & 1.00 & 0.00 & 1.00 & 0.00 & 0.003 & 1.00 & 0.00 & 0.99 & 0.00 & 0.011 \\
+Mem0 (1.0.11) & 0.95 & 0.05 & 0.93 & 0.05 & 0.007 & 0.94 & 0.06 & 0.94 & 0.05 & 0.003 \\
+Mem0 (2.2.1) & 0.79 & 0.19 & 0.75 & 0.20 & 0.027 & 0.98 & 0.00 & 0.97 & 0.00 & 0.025 \\
+LlamaIndex facts & 0.25 & 0.73 & 0.21 & 0.77 & 0.000 & 0.60 & 0.38 & 0.52 & 0.45 & 0.000 \\
+Neutral rewrite & 0.70 & 0.30 & 0.71 & 0.28 & 0.003 & 0.06 & 0.91 & 0.06 & 0.92 & 0.000 \\
+Codex & 0.05 & 0.92 & 0.07 & 0.90 & 0.003 & 0.00 & 0.97 & 0.00 & 0.97 & 0.000 \\
+Anthropic API & 0.06 & 0.91 & 0.08 & 0.89 & 0.004 & 0.00 & 0.96 & 0.01 & 0.96 & 0.000 \\
+Aider & 0.00 & 0.98 & 0.00 & 0.98 & 0.000 & 0.00 & 0.96 & 0.01 & 0.96 & 0.000 \\
+\bottomrule
+\end{tabular}
+\caption{Where the reader's answers come from (exploratory; last checkpoint, non-neutral items, memory states on which both
+judges agree). Each cell is a share of the probes of one version. C, kept/lost: correct answer on a congruent item that the memory
+kept or had deleted. I, correct: correct answer on a retained incongruent item; prior, lost: congruent answer on a deleted
+incongruent item; prior, kept: congruent answer although the incongruent item is stored. The remainder are items flipped to
+the other version and the few correct answers on deleted items.}
+\label{tab:state}
+\end{table*}

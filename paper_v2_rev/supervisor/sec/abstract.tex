@@ -1,0 +1,17 @@
+Agent-memory benchmarks score a system by how often its agent answers questions about the past correctly. But when a
+memory fails to deliver a fact, because it never stored it, lost it in an update or did not retrieve it, the
+underlying language model can often still produce the right answer from its prior, so the score mixes remembering with
+guessing. We make this measurable. Asked under the evaluation prompt with an empty memory, the same reader answers
+\gEvalLocomoPct{} of LoCoMo and \gEvalQaOnePct{} of MemoryAgentBench RULER-QA1 items correctly in expectation, and
+\everQaOne{} of the latter at least once in seven draws. We propose \pcme{}, an evaluation procedure that estimates each
+item's guess rate with the evaluation prompt itself, reports accuracy on prior-resistant items (\cpr{}) as the primary
+memory score, defines a guess-corrected score under a forced-answer protocol, and scores unanswerable items by
+discrimination rather than accuracy. Each estimand comes with its identifying assumptions and a pre-registered
+diagnostic, and we report where the diagnostics failed. Re-scoring twelve memory systems shows that differences in raw
+accuracy between memory-poor systems are driven by their tendency to abstain (Spearman $\rho=\hOneQaOne$ between
+abstention and the gain from forcing an answer), and that LoCoMo's unanswerable category, scored as open questions,
+rewards forgetting ($\rho=\rhoCaCpr$ with \cpr{}). A controlled study with \nFinal{} same-slot minimal pairs, \nSfour{}
+of them replicated across two model families with the stored memory coded independently of the answer, locates the
+prior at the reading side: strong compactors rarely rewrite facts toward the prior and, with one exception, delete
+congruent and incongruent facts at similar rates; once a fact is deleted, however, the agent answers with the expected
+value, so belief gaps reach $\dKrwQwenHi$ while accuracy on expected facts looks healthy.

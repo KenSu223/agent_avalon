@@ -1,0 +1,18 @@
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{1}{c}{Native} & \multicolumn{2}{c}{Forced guess} & \multicolumn{1}{c}{Ever} \\
+\cmidrule(lr){3-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
+Subset & $n$ & Qwen & $\bar g$ Qwen & Llama & guessed \\
+\midrule
+LongMemEval & 470 & 4\% & 13\% & 18\% & 31\% \\
+LoCoMo 1--4 & 1540 & 1\% & 15\% & 19\% & 29\% \\
+RULER-QA1 & 100 & 35\% & 35\% & 42\% & 54\% \\
+RULER-QA2 & 100 & 46\% & 43\% & 53\% & 60\% \\
+EventQA & 500 & 43\% & 45\% & 48\% & 100\% \\
+FactCons.-SH & 100 & 21\% & 19\% & 19\% & 20\% \\
+FactCons.-MH & 100 & 1\% & 1\% & 2\% & 5\% \\
+\midrule
+LoCoMo 5 (unans.) & 446 & 99.8\% & -- & 0\% & -- \\
+PrefEval & 1000 & 7\% & -- & -- & -- \\
+\bottomrule
+\end{tabular}

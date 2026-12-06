@@ -1,0 +1,329 @@
+{
+  "input_sha256": {
+    "A.json": "46a7ad1adb7aa19567c8ca4218092b580122774d48b865980224b45d9199fa40",
+    "B.json": "e92327e34e16b7df88f237418daaa95115674cb7f344f94d9e595925b19aecf8",
+    "C.json": "541db34bacc1d437d2b40536cfbbcddc7f86b40f06f4927bf25b6278e65d83e4"
+  },
+  "reading_orders": {
+    "A": [
+      "M05",
+      "M10",
+      "M04",
+      "M12",
+      "M02",
+      "M09",
+      "M06",
+      "M11",
+      "M01"
+    ],
+    "B": [
+      "M10",
+      "M07",
+      "M02",
+      "M08",
+      "M13",
+      "M01",
+      "M03",
+      "M05",
+      "M09"
+    ],
+    "C": [
+      "M07",
+      "M11",
+      "M12",
+      "M08",
+      "M04",
+      "M13",
+      "M06",
+      "M03"
+    ]
+  },
+  "ranking": [
+    {
+      "id": "M06",
+      "scores": {
+        "A": {
+          "overall": 4,
+          "soundness": 4,
+          "clarity": 3.5,
+          "excitement": 4
+        },
+        "C": {
+          "overall": 4,
+          "soundness": 4,
+          "clarity": 4,
+          "excitement": 4
+        }
+      },
+      "overall": 4,
+      "soundness": 4,
+      "clarity": 3.75,
+      "excitement": 4,
+      "rank": 1
+    },
+    {
+      "id": "M04",
+      "scores": {
+        "A": {
+          "overall": 4,
+          "soundness": 3.5,
+          "clarity": 4.5,
+          "excitement": 4
+        },
+        "C": {
+          "overall": 4,
+          "soundness": 3.5,
+          "clarity": 4,
+          "excitement": 4
+        }
+      },
+      "overall": 4,
+      "soundness": 3.5,
+      "clarity": 4.25,
+      "excitement": 4,
+      "rank": 2
+    },
+    {
+      "id": "M03",
+      "scores": {
+        "B": {
+          "overall": 4,
+          "soundness": 4,
+          "clarity": 4,
+          "excitement": 4
+        },
+        "C": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 4,
+          "excitement": 4
+        }
+      },
+      "overall": 3.75,
+      "soundness": 3.75,
+      "clarity": 4,
+      "excitement": 4,
+      "rank": 3
+    },
+    {
+      "id": "M12",
+      "scores": {
+        "A": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 3.5,
+          "excitement": 4
+        },
+        "C": {
+          "overall": 4,
+          "soundness": 4,
+          "clarity": 3.5,
+          "excitement": 4
+        }
+      },
+      "overall": 3.75,
+      "soundness": 3.75,
+      "clarity": 3.5,
+      "excitement": 4,
+      "rank": 4
+    },
+    {
+      "id": "M02",
+      "scores": {
+        "A": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 4.5,
+          "excitement": 4
+        },
+        "B": {
+          "overall": 4,
+          "soundness": 3.5,
+          "clarity": 4.5,
+          "excitement": 4
+        }
+      },
+      "overall": 3.75,
+      "soundness": 3.5,
+      "clarity": 4.5,
+      "excitement": 4,
+      "rank": 5
+    },
+    {
+      "id": "M05",
+      "scores": {
+        "A": {
+          "overall": 4,
+          "soundness": 3.5,
+          "clarity": 4,
+          "excitement": 4
+        },
+        "B": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 4,
+          "excitement": 4
+        }
+      },
+      "overall": 3.75,
+      "soundness": 3.5,
+      "clarity": 4,
+      "excitement": 4,
+      "rank": 6
+    },
+    {
+      "id": "M07",
+      "scores": {
+        "B": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 4.5,
+          "excitement": 4
+        },
+        "C": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 4.5,
+          "excitement": 4
+        }
+      },
+      "overall": 3.5,
+      "soundness": 3.5,
+      "clarity": 4.5,
+      "excitement": 4,
+      "rank": 7
+    },
+    {
+      "id": "M11",
+      "scores": {
+        "A": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 4,
+          "excitement": 4
+        },
+        "C": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 4.5,
+          "excitement": 4
+        }
+      },
+      "overall": 3.5,
+      "soundness": 3.5,
+      "clarity": 4.25,
+      "excitement": 4,
+      "rank": 8
+    },
+    {
+      "id": "M10",
+      "scores": {
+        "A": {
+          "overall": 3.5,
+          "soundness": 3,
+          "clarity": 4,
+          "excitement": 4
+        },
+        "B": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 4,
+          "excitement": 4
+        }
+      },
+      "overall": 3.5,
+      "soundness": 3.25,
+      "clarity": 4,
+      "excitement": 4,
+      "rank": 9
+    },
+    {
+      "id": "M01",
+      "scores": {
+        "A": {
+          "overall": 3,
+          "soundness": 3,
+          "clarity": 4,
+          "excitement": 4
+        },
+        "B": {
+          "overall": 3.5,
+          "soundness": 3.5,
+          "clarity": 4,
+          "excitement": 4
+        }
+      },
+      "overall": 3.25,
+      "soundness": 3.25,
+      "clarity": 4,
+      "excitement": 4,
+      "rank": 10
+    },
+    {
+      "id": "M09",
+      "scores": {
+        "A": {
+          "overall": 3,
+          "soundness": 3.5,
+          "clarity": 3,
+          "excitement": 3.5
+        },
+        "B": {
+          "overall": 3,
+          "soundness": 3.5,
+          "clarity": 3.5,
+          "excitement": 3.5
+        }
+      },
+      "overall": 3,
+      "soundness": 3.5,
+      "clarity": 3.25,
+      "excitement": 3.5,
+      "rank": 11
+    },
+    {
+      "id": "M08",
+      "scores": {
+        "B": {
+          "overall": 3,
+          "soundness": 3,
+          "clarity": 3.5,
+          "excitement": 4
+        },
+        "C": {
+          "overall": 3,
+          "soundness": 3,
+          "clarity": 4,
+          "excitement": 4
+        }
+      },
+      "overall": 3,
+      "soundness": 3,
+      "clarity": 3.75,
+      "excitement": 4,
+      "rank": 12
+    },
+    {
+      "id": "M13",
+      "scores": {
+        "B": {
+          "overall": 3,
+          "soundness": 3,
+          "clarity": 3.5,
+          "excitement": 3.5
+        },
+        "C": {
+          "overall": 2.5,
+          "soundness": 2.5,
+          "clarity": 3.5,
+          "excitement": 3.5
+        }
+      },
+      "overall": 2.75,
+      "soundness": 2.75,
+      "clarity": 3.5,
+      "excitement": 3.5,
+      "rank": 13
+    }
+  ]
+}

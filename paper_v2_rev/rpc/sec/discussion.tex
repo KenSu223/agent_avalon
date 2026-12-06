@@ -1,0 +1,13 @@
+\section{What the evidence establishes}
+\label{sec:discussion}
+
+Three of our results limit the claims. Standardising the answer protocol did not make raw accuracy rank systems like \cpr{}: a forced protocol is necessary for \pcs{} but not sufficient to separate memory from guessing. The
+neutral control showed a belief gap it should not have, which, with the probes' fixed option order, leaves the
+size of the read-time effect provisional until the registered order-balanced re-probe is run; stored-memory findings are unaffected. And in a balanced binary design a fixed guessing correction does nearly as well as measured priors, so the calibration speaks to scale in that regime only.
+
+What stands is narrower than memory converging to the prior: correct answers can conceal
+missing evidence; how much they conceal depends on the benchmark's guessability and on the reader's abstention policy,
+which differs by system; and in the tested regimes the prior enters when the reader answers about a deleted fact, not
+when the compactor decides what to delete or rewrite. Benchmark users should report \cpr{} next to raw
+accuracy with the reader's mean guess rate, estimate the guess rate with the exact evaluation prompt and decoding, fix
+the answer protocol and report abstention rates, score unanswerable items by discrimination, include counter-prior items (same-slot pairs, randomised option order) and updates in both directions, and attribute correct answers to pipeline stages as well as errors, since a rescued failure is otherwise a success. For memory designers, whole-memory rewrites under frequent compaction drop most items regardless of congruence while local updates and append-only stores keep them; since storage budgets differ, this is neither a comparison at equal cost nor evidence for a prior-aware write policy. What it shows is what an evaluation must protect: counter-prior facts and updates, the only items on which a delivery failure is visible, because the reader cannot reconstruct them.

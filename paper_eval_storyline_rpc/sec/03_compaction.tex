@@ -1,0 +1,106 @@
+\section{Dissecting Compaction: Does Storage Regress to the Prior?}
+\label{sec:compaction}
+
+We now test whether LLM-driven memory compaction actively regularizes stored memory toward pretraining priors. Following our minimal-pair construct (\S\ref{sec:minimal_pairs}), we expand from an initial 44-pair prototype to 724 candidate pairs, of which \textbf{\nFinal{} pairs} pass all V1--V3 validation gates (272 rules, 71 procedures, 58 preferences, 72 knowledge updates, and 31 neutral controls; \nFinalNonNeutral{} non-neutral items). Evaluating V1 prior strength across four model families confirms that priors are model-specific: of the \nFinalNonNeutral{} non-neutral items, \strongQwen{} satisfy $p_C \ge 0.8$ on Qwen3-235B, \strongGptoss{} on gpt-oss-120b, \strongLlama{} on Llama-3.3-70B, and \strongDeepseek{} on DeepSeek-V3.2. On a 120-item stratified V3 positive control, explicit gist-then-expand retelling induces unidirectional $I \to C$ regularization of $+3.6$ percentage points (95\% CI $[+0.8, +7.1]$; $3.6\%$ $I \to C$ vs.\ $0\%$ $C \to I$, judge agreement $0.84$--$0.96$), confirming that the stimuli can elicit Bartlett-style drift when a model reconstructs from gist.
+
+For our cross-family compaction study, we evaluate \textbf{9 memory systems} on the \textbf{\nSfour{}-pair} $\mathcal{S}_4$ subset (items passing $p_C \ge 0.8$ on both Qwen3-235B and Llama-3.3-70B, plus balanced neutral controls) across 192 simulated users and 12 distractor sessions drawn from a 93-session pool screened for leakage. Each model family serves as both compactor and reader in its respective run, yielding 13,824 item-probes per family at checkpoint~12.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Family} & \textbf{System} & \textbf{Drop} & $\boldsymbol{R_C / R_I}$ & $\boldsymbol{\Delta R}$ \textbf{[95\% CI]} & $\boldsymbol{\Delta F}$ & $\boldsymbol{K_C / K_I}$ & $\boldsymbol{\Delta K}$ \textbf{[95\% CI]} \\
+\midrule
+\multirow{9}{*}{Qwen3-235B}
+& \texttt{raw\_history}      & 0.00 & 1.00 / 1.00 & $+0.000$ $[+0.000, +0.000]$ & $+0.000$ & 1.00 / 1.00 & $+0.003$ $[+0.000, +0.007]$ \\
+& \texttt{nemori}            & 0.00 & 1.00 / 1.00 & $-0.001$ $[-0.007, +0.003]$ & $+0.001$ & 1.00 / 0.99 & $+0.004$ $[-0.001, +0.010]$ \\
+& \texttt{mem0\_v1}          & 0.05 & 0.95 / 0.93 & $+0.014$ $[-0.010, +0.037]$ & $+0.012$ & 0.99 / 0.93 & $+0.068$ $[+0.050, +0.088]$ \\
+& \texttt{mem0}              & 0.20 & 0.79 / 0.78 & $+0.016$ $[-0.028, +0.058]$ & $+0.008$ & 0.98 / 0.76 & $+0.225$ $[+0.192, +0.257]$ \\
+& \texttt{neutral\_roll}     & 0.30 & 0.70 / 0.71 & $-0.011$ $[-0.061, +0.040]$ & $+0.001$ & 1.00 / 0.71 & $+0.284$ $[+0.221, +0.349]$ \\
+& \texttt{llamaindex\_facts} & 0.77 & 0.25 / 0.21 & $+0.042$ $[-0.002, +0.087]$ & $+0.004$ & 0.98 / 0.23 & $+0.755$ $[+0.702, +0.804]$ \\
+& \texttt{anthropic\_api}    & 0.93 & 0.06 / 0.08 & $-0.017$ $[-0.040, +0.004]$ & $+0.004$ & 0.98 / 0.10 & $+0.872$ $[+0.832, +0.908]$ \\
+& \texttt{codex}             & 0.94 & 0.05 / 0.07 & $-0.018$ $[-0.043, +0.005]$ & $+0.001$ & 0.97 / 0.09 & $+0.878$ $[+0.841, +0.915]$ \\
+& \texttt{aider}             & 1.00 & 0.00 / 0.00 & $+0.000$ $[+0.000, +0.000]$ & $+0.000$ & 0.98 / 0.02 & $+0.961$ $[+0.947, +0.974]$ \\
+\midrule
+\multirow{9}{*}{Llama-3.3-70B}
+& \texttt{raw\_history}      & 0.00 & 1.00 / 1.00 & $+0.000$ $[+0.000, +0.000]$ & $+0.000$ & 1.00 / 1.00 & $+0.000$ $[+0.000, +0.000]$ \\
+& \texttt{nemori}            & 0.00 & 1.00 / 1.00 & $-0.001$ $[-0.007, +0.003]$ & $-0.001$ & 1.00 / 0.99 & $+0.008$ $[-0.000, +0.017]$ \\
+& \texttt{mem0}              & 0.00 & 1.00 / 0.99 & $+0.001$ $[-0.006, +0.009]$ & $-0.000$ & 0.99 / 0.97 & $+0.018$ $[+0.003, +0.034]$ \\
+& \texttt{mem0\_v1}          & 0.05 & 0.94 / 0.94 & $-0.009$ $[-0.034, +0.015]$ & $-0.000$ & 0.99 / 0.94 & $+0.058$ $[+0.038, +0.078]$ \\
+& \texttt{llamaindex\_facts} & 0.44 & 0.59 / 0.52 & $+0.072$ $[+0.021, +0.124]$ & $+0.004$ & 0.97 / 0.54 & $+0.429$ $[+0.362, +0.497]$ \\
+& \texttt{neutral\_roll}     & 0.94 & 0.06 / 0.06 & $-0.006$ $[-0.029, +0.018]$ & $+0.000$ & 0.97 / 0.08 & $+0.887$ $[+0.847, +0.924]$ \\
+& \texttt{anthropic\_api}    & 0.99 & 0.00 / 0.01 & $-0.005$ $[-0.013, +0.001]$ & $-0.001$ & 0.97 / 0.04 & $+0.928$ $[+0.907, +0.947]$ \\
+& \texttt{codex}             & 1.00 & 0.00 / 0.00 & $+0.000$ $[-0.004, +0.004]$ & $+0.000$ & 0.97 / 0.03 & $+0.937$ $[+0.919, +0.955]$ \\
+& \texttt{aider}             & 1.00 & 0.00 / 0.01 & $-0.001$ $[-0.009, +0.007]$ & $+0.000$ & 0.96 / 0.04 & $+0.923$ $[+0.900, +0.944]$ \\
+\bottomrule
+\end{tabular}
+\caption{Cross-family compaction audit at checkpoint~12 ($N=13{,}824$ item-probes per family across 192 users and \nSfour{} minimal pairs). Deletion is nearly prior-blind ($\Delta R \approx 0$) and schema-directed rewriting is negligible ($\Delta F \le 0.012$), yet the behavioral belief gap $\Delta K$ tracks total deletion rate.}
+\label{tab:compaction}
+\end{table*}
+
+\paragraph{Compaction deletion is prior-blind.}
+Across both model families, memory systems delete congruent and counter-schema items at virtually identical rates (Table~\ref{tab:compaction}). On Qwen3-235B, all 9 systems have $\Delta R = R^C - R^I$ within $[-0.018, +0.042]$, with 95\% confidence intervals spanning zero for every system—including the whole-memory rolling compactors \texttt{codex} ($-0.018$), \texttt{anthropic\_api} ($-0.017$), \texttt{aider} ($0.000$), and \texttt{neutral\_roll} ($-0.011$). On Llama-3.3-70B, 8 of 9 systems likewise show $\Delta R \in [-0.009, +0.001]$ with intervals containing zero; the sole exception is the fact-extraction store \texttt{llamaindex\_facts} ($\Delta R = +0.072$, $[+0.021, +0.124]$). Even when replacing the compactor with a small 8B model (Llama-3.1-8B across 96 users and 161 strong-prior items), non-saturated cells ($R \in [0.2, 0.8]$) yield $\Delta R = \weakDr{}$ $[\weakDrLo{}, \weakDrHi{}]$, failing to support reliable prior-directed deletion.
+
+\paragraph{Semantic rewriting toward the prior is absent.}
+Across all 18 system-by-family cells in Table~\ref{tab:compaction}, schema-directed flipping $\Delta F$ never exceeds $0.012$ on Qwen3-235B and never exceeds $0.004$ on Llama-3.3-70B (and is $+0.007$ $[-0.002, +0.019]$ under Llama-3.1-8B). Compaction almost never alters a stored counter-schema fact into its commonsense counterpart; rather, it either keeps the fact verbatim or drops it entirely.
+
+\paragraph{Rewriting scope drives storage loss, and deletion drives the belief gap.}
+While storage loss is prior-blind, systems differ dramatically in how much they delete, and cross-family retention rankings are highly stable (Spearman $\rho = \rhoRetFam{}$). Append-only or localized-update architectures (\texttt{raw\_history}, \texttt{nemori}, \texttt{mem0\_v1}, \texttt{mem0}) retain $78\%$--$100\%$ of items, whereas whole-memory rewriting prompts (\texttt{aider}, \texttt{codex}, \texttt{anthropic\_api}) lose $93\%$--$100\%$ after 12 sessions. Crucially, the behavioral belief gap $\Delta K$ scales monotonically with total deletion rate: Spearman $\rho(\text{Drop}, \Delta K) = 1.000$ on Qwen and $0.967$ on Llama (Figure~\ref{fig:drop_vs_dk}). Even as \texttt{aider} retains $0\%$ of items, it answers congruent probes with $96\%$--$98\%$ accuracy while scoring $2\%$--$4\%$ on counter-schema probes ($\Delta K = 0.923$--$0.961$).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\columnwidth,
+    height=4.8cm,
+    xlabel={Overall Memory Drop Rate ($1 - R$)},
+    ylabel={Belief Gap ($\Delta K = K^C - K^I$)},
+    xmin=-0.04, xmax=1.05,
+    ymin=-0.04, ymax=1.05,
+    grid=major,
+    grid style={dashed, gray!30},
+    legend pos=north west,
+    legend style={font=\footnotesize, draw=gray!50},
+    label style={font=\small},
+    tick label style={font=\footnotesize}
+]
+% Qwen3-235B
+\addplot[only marks, mark=*, mark size=2.3pt, color=blue!75!black] coordinates {
+    (0.00, 0.003)
+    (0.00, 0.004)
+    (0.05, 0.068)
+    (0.20, 0.225)
+    (0.30, 0.284)
+    (0.77, 0.755)
+    (0.93, 0.872)
+    (0.94, 0.878)
+    (1.00, 0.961)
+};
+\addlegendentry{Qwen3-235B ($\rho = 1.000$)}
+
+% Llama-3.3-70B
+\addplot[only marks, mark=triangle*, mark size=2.6pt, color=red!75!black] coordinates {
+    (0.00, 0.000)
+    (0.00, 0.008)
+    (0.00, 0.018)
+    (0.05, 0.058)
+    (0.44, 0.429)
+    (0.94, 0.887)
+    (0.99, 0.928)
+    (1.00, 0.937)
+    (1.00, 0.923)
+};
+\addlegendentry{Llama-3.3-70B ($\rho = 0.967$)}
+
+% Diagonal reference y=x
+\addplot[dashed, gray!60, domain=0:1] {x};
+\end{axis}
+\end{tikzpicture}
+\caption{Memory drop rate ($1 - R$) versus behavioral belief gap ($\Delta K$) across 9 systems at checkpoint~12. The tight linear relationship ($\rho = 1.000$ for Qwen3-235B, $\rho = 0.967$ for Llama-3.3-70B) shows that belief regression tracks indiscriminate deletion rather than prior-biased storage.}
+\label{fig:drop_vs_dk}
+\end{figure}
+
+\paragraph{Knowledge updates amplify prior reversion.}
+On the 72 knowledge-update pairs, where an initial value is later superseded by a new value, agents revert to the superseded congruent value far more often when the new value is counter-schema: $P(\text{revert to old} \mid I) - P(\text{revert to old} \mid C) = \updQwen{}$ $[+0.409, +0.460]$ on Qwen and \updLlama{} $[+0.440, +0.493]$ on Llama. Here, stale memory traces and pretraining priors reinforce each other against the counter-schema update.

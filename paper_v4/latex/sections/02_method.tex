@@ -1,0 +1,64 @@
+\section{Measuring memory apart from the prior}
+\label{sec:method}
+
+\subsection{Two sources of a correct answer}
+\label{sec:twosources}
+
+To separate what a memory system retains from what the reader already knows, we decompose the probability that a reader answers a benchmark question correctly. After ingesting a conversation or document history, a memory system returns a context for each query, from which a fixed reader model generates an answer. Let the \emph{delivery rate} $D$ denote the probability that this context contains the evidence needed to answer the question---that is, the evidence was written to memory, survived any subsequent updates or compaction, and was retrieved. The probability of a correct answer is then
+\begin{equation}
+\begin{split}
+&\Pr(\text{correct}) = D\,\Pr(\text{correct}\mid\text{evidence})\\
+&\quad+(1-D)\,\Pr(\text{correct}\mid\text{no evidence}).
+\end{split}
+\label{eq:twosources}
+\end{equation}
+Standard benchmarks credit both terms to the memory system. Yet the second term reflects the reader answering from its pretraining prior; when memory is empty, we call this quantity the question's \emph{guess rate} $g$.
+
+Holding the reader fixed across systems is often assumed to cancel this second term. That assumption rests on two conditions: that the reader guesses at the same rate $g$ regardless of the context a system returns, and that delivery $D$ is independent of $g$. Neither holds by design. A reader presented with an irrelevant or heavily compressed summary may abstain rather than guess, so two systems that deliver no evidence can score anywhere between zero and the mean guess rate. Conversely, if repeated rewriting through a language model preferentially preserves plausible facts---as an iterated-learning account predicts \citep{griffiths2007language}---then delivery itself depends on $g$.
+
+\subsection{Prior-controlled scores}
+\label{sec:scores}
+
+\paragraph{Guess rates and prior-resistant questions.}
+We estimate each answerable question's guess rate $\hat g$ as the mean correctness of three sampled answers from the reader when given the evaluation prompt itself with the memory replaced by ``(nothing).'' To isolate questions that the reader cannot solve without memory, we define a question as \emph{prior-resistant} if none of seven closed-book reference answers is correct: six answers from the reader across varied prompts and samples, plus one from a second model family (Appendix~\ref{app:guess}). Requiring all seven draws to fail makes the prior-resistant subset conservative. All remaining answerable questions are \emph{prior-answerable}; we define the \emph{inflation} of a system's score as its accuracy on prior-answerable questions minus its accuracy on prior-resistant ones.
+
+\paragraph{Answering protocols.}
+Because abstention varies across systems' contexts, we evaluate every system under two protocols that differ in a single instruction (Appendix~\ref{app:prompts}). Under the \emph{native} protocol, the reader may decline to answer when the memory appears insufficient. Under the \emph{forced} protocol, the prompt additionally instructs the reader to give its best guess if the memory lacks the answer, holding everything else fixed across systems.
+
+\paragraph{Metrics.}
+We introduce two complementary scores for answerable questions (see Appendix~\ref{app:glossary} for a full glossary). \emph{Counter-prior accuracy} (\cpa{}) is accuracy under the forced protocol on prior-resistant questions; because the reader cannot guess these items, a correct answer requires delivered evidence. To use all answerable questions rather than a subset, the \emph{prior-corrected score} (\pcs{}) adjusts forced accuracy for each question's estimated guess rate:
+\begin{equation}
+\pcs = \frac{\sum_i \bigl(Y_i - \hat g_i\bigr)}{\sum_i \bigl(1 - \hat g_i\bigr)},
+\label{eq:pcs}
+\end{equation}
+where $Y_i \in \{0,1\}$ indicates whether the reader's forced answer to question $i$ is correct. Like classical corrections for guessing \citep{frary1988formula}, \pcs{} equals $0$ in expectation for an empty memory and $1$ when every answer is correct; when guessing is independent of context, it recovers the delivery rate weighted toward harder-to-guess questions. Unanswerable questions are scored separately under the native protocol using Youden's index \citep{youden1950index}---the abstention rate on unanswerable questions minus the abstention rate on answerable ones---so a system that declines indiscriminately scores near zero. Alongside every score, we report the system's native abstention rate.
+
+\paragraph{Calibration at the extremes.}
+Both metrics behave as intended at the floor and ceiling. With an empty memory, forced accuracy minus $\hat g$ is near zero across all three benchmarks (\floorMaLme{} on LongMemEval, \floorMaLocomo{} on LoCoMo, and \floorMaMab{} on MemoryAgentBench). Conversely, a reader given only the gold evidence reaches a \cpa{} of \cprOracleLocomo{} on LoCoMo and \cprOracleMab{} on MemoryAgentBench, confirming that a low \cpa{} reflects missing memory rather than unsolvable questions. Because prior-resistant questions are also somewhat harder even with gold evidence (\xDiffGapLocomo{} lower oracle accuracy on LoCoMo and \xDiffGapMab{} lower on MemoryAgentBench overall; we disaggregate the two RULER subsets in \S\ref{sec:robust}), part of any raw inflation reflects item difficulty. In the controlled study below, \pcs{} tracks judge-coded memory retention far more closely than raw accuracy does (Appendix~\ref{app:checks}).
+
+\subsection{Counter-prior minimal pairs}
+\label{sec:pairs}
+
+Questions in existing benchmarks differ in topic, phrasing, and difficulty, making it difficult to isolate where in the memory lifecycle the prior enters. To hold the question and context constant, we construct same-slot minimal pairs (Figure~\ref{fig:example}): each pair defines a single factual slot with a \emph{congruent} value~C that aligns with the reader's prior and an \emph{incongruent} value~I that contradicts it. The two versions differ only in the slot words, contain no contrastive cue such as ``actually,'' and are mentioned in passing during an unrelated user request. Each simulated user states one version, balanced across users, alongside neutral control items that carry no strong prior. Two judges from other model families label each item in the stored memory as retained, dropped, or flipped into the opposite version, and the agent answers a two-option probe from its own memory context.
+
+From these annotations we compute two directional gaps, defined so that prior-driven bias is positive. The \emph{retention gap} $\Delta R$ is the share of C items retained in memory minus the share of I items retained; the \emph{belief gap} $\Delta K$ is the share of C users answered with~C minus the share of I users answered with~I. These two quantities separate the competing accounts from \S\ref{sec:intro}. If repeated compaction causes stored memory to drift toward the prior, we should observe $\Delta R > 0$ or I items flipping into~C. If compaction instead deletes facts without regard to the prior and the prior enters only at read time, then $\Delta R \approx 0$ while $\Delta K$ grows with the deletion rate, because a deleted C item is still answered correctly whereas a deleted I item is not.
+% TODO(order-check): the two-option probe lists C first. The numbers in sec:controlled and the
+% PCS calibration numbers (Appendix D) may change after the option-order check (framework_study/ORDER_CHECK_DESIGN.md 5).
+
+\subsection{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Benchmarks.}
+Our prior audit spans four agent-memory benchmarks: LongMemEval \citep[\xNLme{} answerable questions;][]{wu2025longmemeval}; LoCoMo \citep{maharana-etal-2024-evaluating}, comprising \xNLocomo{} answerable questions (categories~1--4) and \xNCatFive{} unanswerable questions (category~5); MemoryAgentBench's accurate-retrieval subsets \citep{hu2026memoryagentbench}, together with its counterfactual subsets as a sanity check; and PrefEval \citep{zhao2025prefeval}. We rescore memory systems on LoCoMo and RULER-QA1, and replicate the rescoring on RULER-QA2.
+
+\paragraph{Memory systems.}
+The twelve rescored systems span three architectural families. Three retrieve stored entries per query: retrieval over raw turns (\emph{raw retrieval}), \emph{Mem0 (append-only)}, and \emph{Mem0 (update)}, in which the model may also edit or delete stored facts \citep{chhikara2025mem0}. Two maintain a structured fact list: LangMem and LlamaIndex fact extraction. Seven maintain a rolling summary: LangChain's summarization middleware, a neutral rewrite prompt of our own, and the compaction prompts of Codex CLI, OpenHands \citep{wang2025openhands}, Aider, Gemini CLI, and the Anthropic API, reproduced verbatim without the rest of each product. In the main runs, summary systems compact after every LoCoMo session and every 1,000-word chunk of a MemoryAgentBench document; \S\ref{sec:robust} tests threshold-triggered compaction near the context limit (Appendix~\ref{app:systems}).
+
+\paragraph{Models.}
+Qwen3-235B-A22B serves as both the memory model and the reader under greedy decoding. Llama-3.3-70B provides the seventh closed-book reference answer and serves as the second model family in the controlled study. Free-form benchmark answers and abstentions are judged by gpt-oss-120b (MemoryAgentBench uses substring matching); gpt-oss-120b and Gemma-3-27B jointly label memory states.
+
+\paragraph{Controlled study.}
+An LLM (Claude) generated \nCand{} candidate pairs under fixed templates, of which \nFinal{} passed filters for prior strength, comprehension, and neutrality on control items (Appendix~\ref{app:examples}). The main controlled study uses the \nSfour{} pairs that elicit a strong prior in both model families across \xNSysFour{} systems: full conversation history as a ceiling, Nemori \citep{nan2025nemori} (which stores what the model fails to predict), and seven of the systems above (Appendix~\ref{app:controlled}). Each of \xNUsersFour{} simulated users per system mentions eight items over four sessions, followed by twelve unrelated sessions; we probe after 0, 4, and 12 unrelated sessions. The two memory-state judges agree on \xJudgeAgree{} of labels (Cohen's $\kappa = \xJudgeKappa{}$), and we analyze only agreed labels.
+
+\paragraph{Statistics.}
+Confidence intervals are 95\% paired bootstrap intervals over questions (or over users in the controlled study). Rank agreement is measured by Kendall's $\tau_b$, and primary tests are Holm-corrected. Hypotheses and decision rules were registered before the runs (Appendix~\ref{app:prereg}).

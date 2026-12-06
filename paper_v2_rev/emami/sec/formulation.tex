@@ -1,0 +1,65 @@
+\section{What a memory score measures}
+\label{sec:formulation}
+
+\paragraph{Setting.} A benchmark has answerable items $i\in\mathcal{Q}^+$ (and possibly unanswerable items
+$\mathcal{Q}^-$). A memory system $s$ ingests the history and, for item $i$, returns a context $c_{si}$: the whole
+memory for systems that keep a single rewritten memory, the retrieved entries for systems that search a store. A fixed
+reader answers from $c_{si}$ under an answer protocol $\pi$, and the benchmark's own scorer yields
+$Y^\pi_{si}\in\{0,1\}$. The \emph{native} protocol $\pi_A$ does not forbid abstaining; the \emph{forced} protocol
+$\pi_F$ instructs the reader to give its best guess when the memory lacks the answer.
+
+\paragraph{Two-state model.} Let $Z_{si}=1$ if $c_{si}$ contains the evidence for item $i$. With evidence the reader is
+correct with probability $p_{si}$; without it, with probability $h_{si}$:
+\begin{equation}
+\mathbb{E}[Y_{si}] = D_{si}\,p_{si} + (1-D_{si})\,h_{si},
+\label{eq:twostate}
+\end{equation}
+where $D_{si}=P(Z_{si}=1)$ is the \emph{delivery rate}: the probability that the evidence was written, survived later
+updates and compaction, and was retrieved for this question. Reading
+success $p_{si}$ carries a system index because an isolated gold sentence is easier to use than the same fact among
+many entries. The decomposition is descriptive: the first term counts correct answers given while the evidence was
+present and does not by itself say that the evidence caused them. Raw accuracy measures the whole sum, so a correct
+guess hides a failure at any stage. The second term is the prior's share, and a shared reader does not equalise it:
+its weight $1-D_{si}$ differs by system, and when abstaining is allowed $h_{si}$ is the probability of attempting an
+answer times the accuracy of the attempt, both of which depend on what the context looks like (\S\ref{sec:audit}).
+
+\paragraph{The no-evidence rate.} $g_i$ is the probability that the reader answers item $i$ correctly with an empty
+context under $\pi_F$. We estimate it from repeated closed-book draws \emph{with the evaluation prompt itself}
+(\S\ref{sec:procedure}). An item is \emph{prior-resistant} ($i\in\mathcal{R}$) if
+no draw of any reference model answers it correctly; otherwise it is prior-answerable ($\mathcal{A}$). Resistance is an
+empirical criterion: it bounds the measured closed-book success without making an item impossible to guess, so we
+check its leakage on held-out draws (A4 below).
+
+\paragraph{Estimands.}
+\begin{itemize}
+\item \textbf{Counter-prior accuracy} $\cpr_s = |\mathcal{R}|^{-1}\sum_{i\in\mathcal{R}} Y_{si}$, the primary memory
+score. It needs only A4 (resistant items are not answered without evidence): then
+$\mathbb{E}[\cpr_s]=|\mathcal{R}|^{-1}\sum_{i\in\mathcal{R}} D_{si}p_{si}$, the rate of correct answers that depended
+on delivered evidence, whether the system abstains or guesses when the evidence is missing. It is accuracy on a
+subset and still contains reading success; dividing by the \cpr{} of an oracle given only the gold evidence yields
+$\sum D_{si}p_{si}/\sum p_{oi}$, a reading-success-weighted delivery rate rather than the mean, and we report that
+ratio (ORS) only with this reading.
+\item \textbf{Guess-corrected scores} under $\pi_F$: memory-attributable accuracy
+$\mathrm{MA}_s=|\mathcal{Q}^+|^{-1}\sum_i (Y^F_{si}-g_i)$ and the prior-corrected score
+$\pcs_s=\sum_i(Y^F_{si}-g_i)/\sum_i(1-g_i)=(\mathrm{Acc}^F_s-\bar g)/(1-\bar g)$, the classical correction for
+guessing \citep{lord1968statistical} with the guess rate measured from the reader. On a shared item set \pcs{} is an
+affine function of forced accuracy, so it cannot reorder systems; it corrects the scale, moving the floor from
+$\bar g$ to zero. Under the two-state model with context-neutral guessing ($h_{si}=g_i$, A2) and $p_{si}=1$, its
+expectation is the $(1-g_i)$-weighted delivery rate; reading it as a mean delivery rate needs in addition that delivery
+does not depend on guessability (A3). A reliably negative estimate signals that A2 fails for that system. Item-level rates matter for the strata, not
+for \pcs{} itself.
+\item \textbf{Unanswerable items} are scored by discrimination,
+$J_s=P(\text{abstain}\mid\mathcal{Q}^-)-P(\text{abstain}\mid\mathcal{Q}^+)$, Youden's index \citep{youden1950index}
+with abstention as the positive decision, and are never averaged into a memory score. Without delivered evidence
+\cpr{}, \pcs{} and $J$ all stay near zero whether the reader abstains or guesses, while raw accuracy can be anything
+in $[0,\bar g]$ (Appendix~\ref{app:policies}; cf.\ \citealp{liu2026agentabstain}).
+\end{itemize}
+
+\paragraph{Assumptions and diagnostics.} Each estimand rests on stated assumptions, and each has a diagnostic:
+A1, the two-state model with reading success that transports from the oracle's context to a system's (\pcs{}, ORS;
+checked with the oracle and by calibration against judge-coded retention); A2, context-neutral guessing, $h=g$ (MA,
+\pcs{}; checked by evidence ablation and on deleted items in the controlled study); A3, delivery independent of
+guessability (\pcs{} read as mean delivery; checked by the C/I retention gap); A4, resistant items not answered
+without evidence (\cpr{}; checked by leakage on held-out draws); A5, a stable judge (all scores; fixed judge,
+two-judge agreement, human check pending). \cpr{} needs only A4, whereas \pcs{} needs A2, which can only hold when
+the protocol forbids abstaining; this is why \pcme{} standardises the protocol before correcting for guessing.

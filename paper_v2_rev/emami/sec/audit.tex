@@ -1,0 +1,79 @@
+\section{Auditing and re-scoring existing benchmarks}
+\label{sec:audit}
+
+\paragraph{How guessable are the benchmarks?} Table~\ref{tab:audit} gives the reader's expected closed-book accuracy
+under best-guess prompts (six draws of Qwen3-235B), which measures what it knows, and under the evaluation prompt
+with an empty memory (three draws), which is what enters a score; the latter is lower on the conversational
+benchmarks, where the reader often abstains with an empty memory. The ``ever'' column (correct in at least one of
+seven draws, six Qwen and one Llama-3.3-70B) grows with the number of draws (LoCoMo: \singleLocomo{} with one,
+\everLocomo{} with seven) and is only a lower bound.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \multicolumn{2}{c}{mean $\hat g$} & \\
+\cmidrule(lr){2-3}
+Benchmark (answerable items) & guess & eval. & ever \\
+\midrule
+LongMemEval & \gLme & \gEvalLme & \everLme \\
+LoCoMo cat.\ 1--4 & \gLocomo & \gEvalLocomo & \everLocomo \\
+MAB RULER-QA1 & \gQaOne & \gEvalQaOne & \everQaOne \\
+MAB RULER-QA2 & \gQaTwo & \gEvalQaTwo & \everQaTwo \\
+MAB EventQA & \gEventqa & \gEvalEventqa & -- \\
+MAB FactConsolidation-SH & \gFcSh & \gEvalFcSh & -- \\
+MAB FactConsolidation-MH & \gFcMh & \gEvalFcMh & -- \\
+\bottomrule
+\end{tabular}
+\caption{Closed-book guessability of agent-memory benchmarks for the reader used in our re-scoring (MAB:
+MemoryAgentBench). guess: prompts that ask for a best guess; eval.: the evaluation prompt with an empty memory; ever:
+correct in at least one of seven guessing draws.}
+\label{tab:audit}
+\end{table}
+
+\paragraph{Re-scoring twelve systems.} We ran twelve memory systems end to end on LoCoMo and eleven on
+MemoryAgentBench RULER-QA1 (LangMem fails while ingesting the documents), with a second document (QA2) as an
+independent replication: four libraries with their default prompts, six verbatim product compaction prompts, a
+neutral rewrite operator and raw retrieval (the rows of Table~\ref{tab:protocols}; versions in
+Appendix~\ref{app:systems}). A product name denotes that product's prompt run in our harness, not the deployed
+product. All share one reader (Qwen3-235B, $T{=}0$) and one
+judge, and contexts were saved so that every answer could be re-asked under each protocol (Table~\ref{tab:protocols}).
+The analyses below were registered before we moved \cpr{} to $\pi_F$ and use \cpr{} under $\pi_A$
+(Appendix~\ref{app:deviations}), except the ranking comparison, which pairs each protocol's accuracy with its own
+\cpr{}; Table~\ref{tab:protocols} gives both.
+
+\input{tab_protocols}
+
+\paragraph{Raw-score differences among memory-poor systems track abstention.} On RULER-QA1, \nPoorQaOne{} of
+\nSysQaOne{} systems answer at most 5\% of the resistant items under either protocol, yet their raw accuracies differ
+widely. Their native-protocol abstention rate on answerable items ranges from \absRangeLo{} to \absRangeHi{}, and
+forcing an answer raises accuracy most for the systems that abstain most (Figure~\ref{fig:abstention},
+Appendix~\ref{app:state}): Spearman $\rho=\hOneQaOne$ [\hOneQaOneLo, \hOneQaOneHi] on QA1, $\hOneQaTwo$ on QA2 and
+$\hOneLocomo$ on LoCoMo (pre-registered primary test, Holm corrected). Aider's accuracy, for instance, moves from
+\aiderAccA{} to \aiderAccF{} with no change in its memory. Two cautions: forcing can also change answers that were
+already given (Mem0 1.0.11 loses accuracy on QA1, Table~\ref{tab:protocols}), so the gain is not a count of rescued
+abstentions, and the instruction leaves a system-dependent residue of abstention. The effect scales with guessability: forcing changes accuracy by at most \gainMaxLocomo{} on LoCoMo but by
+up to \gainMaxQaOne{} on RULER-QA1.
+
+\paragraph{Standardising the protocol does not make raw rankings agree better with \cpr{}.} We predicted that under
+$\pi_F$ raw accuracy would rank systems more like \cpr{} does. The prediction was not supported: the change in Kendall
+$\tau$ is $\dtauQaOne$ [\dtauQaOneLo, \dtauQaOneHi] on QA1 and $\dtauQaTwo$ [\dtauQaTwoLo, \dtauQaTwoHi] on QA2, both
+intervals including zero, so we can neither claim an improvement nor rule out a change (an exploratory reading:
+forcing pushes the memory-poor systems toward the no-evidence rate, where they nearly tie). Standardising the protocol
+removes the abstention confound but does not separate memory from guessing; that requires the prior split. We also find no pairwise rank reversal confirmed in both directions (\confirmedRev{}
+pairs), so our claims rest on inflation and confounding, not on reversed leaderboards.
+
+\paragraph{Scoring unanswerable items by correct abstention rewards forgetting.} We pose LoCoMo's unanswerable
+(category-5) questions, whose handling varies across papers \citep{acm2026}, as open questions like the other
+categories, and judge them with LongMemEval's abstention
+prompt; the original harness instead offers a two-way choice that includes ``Not mentioned in the conversation'', so our
+result concerns the open-question scoring. In this category, a system's rate of correct abstention is
+negatively related to its \cpr{} across the twelve systems ($\rho=\rhoCaCpr$; raw category accuracy:
+$\rho=\rhoRawCatFive$), and scoring discrimination instead ($J$) reverses the sign ($\rho=\rhoJCpr$).
+
+\paragraph{The inflation survives a realistic compaction trigger.} Our harness compacts after every ingested chunk,
+far more often than products do. Compacting the seven compaction systems only when the live context exceeds 64k
+tokens raises their \cpr{} on QA1 from near zero to \thrCprMin--\thrCprMax{}, so the near-empty memories are partly a
+property of the stress protocol; but the gap between prior-answerable and resistant accuracy stays positive with an
+interval excluding zero in \inflPairs{} of 14 system--document pairs, and the abstention effect holds under both
+triggers.

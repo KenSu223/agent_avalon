@@ -1,0 +1,30 @@
+\section{\pcme{}: procedure and validation}
+\label{sec:procedure}
+
+\paragraph{Procedure.} (1) \emph{Estimate the prior}: for each answerable item, draw closed-book answers from the
+evaluation reader with the evaluation prompt and an empty memory (three draws at $T{=}1$), plus forced-guess draws from
+several prompt variants and a second model family, whose union defines the conservative resistant stratum. (2)
+\emph{Standardise the protocol}: save every system's context per item and answer it under $\pi_A$ and $\pi_F$ with the
+same reader, decoding and judge. (3) \emph{Score}: \cpr{} (primary; under $\pi_F$), \pcs{} and MA under $\pi_F$, the
+$2\times2$ decomposition, and $J$ on unanswerable items under $\pi_A$. (4) \emph{Probe the counter-prior regime} with
+same-slot minimal pairs whose stored memory is inspected (\S\ref{sec:controlled}). Inference uses paired or clustered bootstrap, sign-flip permutation tests with Holm correction for pairwise comparisons, and TOST for equivalence (Appendix~\ref{app:stats}).
+
+\paragraph{Validation by pre-registered property tests.} We first tested \pcme{} on four rule-built reference systems on LongMemEval, LoCoMo and MemoryAgentBench: \emph{Empty} (no memory), \emph{Oracle} (gold evidence only), and BM25 retrieval with the evidence forced in or removed; predictions and decision rules were committed before the runs.
+
+\emph{Floor.} A system that stores nothing must score zero. With the guess rate estimated from the evaluation prompt,
+Empty's MA is \floorMaLme{}, \floorMaLocomo{} and \floorMaMab{} on the three benchmarks (all equivalent to zero within
+$\pm0.03$), and at most \leakMax{} of the resistant items are answered by chance, so A4 holds on average under the empty-context protocol, not as a per-item guarantee. \emph{This test failed in the first version}, which
+estimated $g$ with a separately worded forced-guess prompt (Empty's MA: \floorMaLmeVten{} on LongMemEval,
+\floorMaLocomoVten{} on LoCoMo): the instruction to guess is not obeyed when the memory block is empty, the reader still abstaining on \noncompLme{} of LongMemEval and \noncompLocomo{} of LoCoMo items, so a $g$ estimated with a different prompt over-subtracts. The pre-registered remedy, estimating $g$ with the evaluation prompt itself, fixed the
+floor (a registered alternative did not; Appendix~\ref{app:deviations}). \emph{Forced answering cannot be enforced by instruction, and the guess rate must be measured with exactly the prompt used for scoring}; even with non-empty contexts a system-dependent share of answers under $\pi_F$ remain abstentions, so \pcs{} is always reported with abstention diagnostics.
+
+\emph{Solvability.} The Oracle's \cpr{} is \cprOracleLocomo{} on LoCoMo and \cprOracleMab{} on MemoryAgentBench, so resistant items are answerable when the evidence is present and a near-zero \cpr{} is not explained by unanswerable items; its shortfall from one shows that reading failures remain part of any \cpr{}, which the oracle ratio weights rather than removes.
+
+\emph{Context-neutral guessing (A2).} Removing the evidence but keeping the rest of a retrieved context leaves accuracy
+at the guess rate on average ($\mathbb{E}[Y-g]=\aTwoLocomo$ on LoCoMo, $\aTwoMab$ on MemoryAgentBench). An exploratory
+split shows that the MemoryAgentBench average hides opposing effects of irrelevant and related chunks, and the positive
+LoCoMo value means that non-evidence context can carry part of an answer, so empty-context resistance does not close every route to a correct answer.
+
+\emph{Calibration.} In the first round of the controlled study (original item set, strong and weak compactors), \pcs{} tracked retention coded from the stored memory by two judges with mean absolute error
+\calibMaePcs{}, against \calibMaeAcc{} for raw accuracy (\S\ref{sec:controlled} repeats the check on the expanded set).
+Raw accuracy is perfectly correlated with retention in this balanced design, so its flaw is scale (a floor at $\bar g$, compressed differences), not order, which breaks only when guess rates differ across systems, as abstention makes them (\S\ref{sec:audit}). The same balance limits the check: the mean guess rate is close to one half, and a fixed correction assuming that rate tracks retention about as closely as \pcs{}, so the calibration validates the scale correction in this regime, not the need for item-level guess rates or recovery of delivery on open-answer benchmarks.

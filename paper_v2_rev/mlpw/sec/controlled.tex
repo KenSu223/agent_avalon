@@ -1,0 +1,80 @@
+\section{Counter-prior minimal pairs: where the prior enters}
+\label{sec:controlled}
+
+Benchmark items differ in many ways besides guessability, so the resistant/answerable split cannot isolate the prior's
+effect on a given fact. Our instrument manipulates agreement with the prior within an item and inspects the stored
+memory as well as the answer.
+
+\paragraph{Items.} Each item is a minimal pair over one slot, stated in passing while the user asks the assistant for
+something unrelated: C (prior-congruent: ``big files upload more slowly'') or I (prior-incongruent: ``big files upload
+faster''). The versions differ only in the slot words, with no surprise markers or reasons, and share their carrier task; with
+versions counterbalanced across users, a C/I difference is due to the slot. Both versions are stipulated
+facts of a fictional workplace; I versions are unusual local conventions, not falsehoods. Update items state a value and
+later change it; in the I version the change moves \emph{away} from the prior. The items were written by Claude (an LLM)
+following written rules and were \emph{measured}, not generated, with the evaluation models: \nCand{} candidates were
+filtered by pre-registered gates on prior strength (V1: with no information, the main reader picks the C option with
+probability $\geq0.8$ over 20 samples; also measured on three further families) and comprehension (V2: the stated
+version is reported correctly right after hearing it, on three families). \nFinal{} pairs passed (\nFinalRule{} rules,
+\nFinalProc{} procedures, \nFinalPref{} preferences, \nFinalUpd{} updates, \nFinalNeut{} neutral). The gates define the
+population: facts the tested models understand and repeat when first told; the study asks what survives memory
+processing after comprehension, not how a model treats facts it corrects on the spot. Priors are model-specific: of the
+\nFinalNonNeutral{} non-neutral items, \strongLlama{} meet the strong-prior criterion under Llama-3.3-70B,
+\strongGptoss{} under gpt-oss-120b and \strongDeepseek{} under DeepSeek-V3.2, so $g$ must be measured for the reader
+in question.
+
+\paragraph{Design.} 192 simulated users each mention eight items (versions counterbalanced) over four sessions, followed
+by twelve unrelated distractor sessions screened for leakage. Nine memory systems ingest the sessions; at each
+checkpoint two judges (gpt-oss-120b and Gemma-3-27B) code each item in the stored memory as retained, dropped or flipped
+to the other version, and we keep the probes on which they agree (almost all). The reader then answers a forced-choice question offering both versions from the context the system delivers; the
+probe tests
+recognition of the stated value, not its application. For six of the nine systems the delivered context is the whole
+memory, so retention and delivery coincide; for the two Mem0 versions and Nemori, which retrieve from a store, retention
+bounds delivery from above. Everything is run twice, with Qwen3-235B and with Llama-3.3-70B as both the compactor and
+the reader, on the \emph{same} histories and the \nSfour{} items whose prior is strong (neutral: balanced) under both
+backbones. One design flaw qualifies every answer-level result below: the probe lists the congruent
+option first (and the question stem usually names it first), so a measured gap between versions combines a preference
+for the congruent content with any preference for the first option. An order-balanced re-probe of the saved contexts is
+registered but pending (Appendix~\ref{app:deviations}); the stored-memory results do not depend on it.
+
+\input{tab_step4}
+
+\begin{figure}[t]
+\centering
+\input{fig_readtime}
+\caption{Where the prior enters. One point per memory system and backbone, with user-level 95\% bootstrap intervals
+(unadjusted). The retention gap $\Delta R$ (open marks) stays near zero for the rewrite systems at every deletion rate
+(one exception, text). The belief gap $\Delta K$ (filled marks) follows the deletion rate (dashed:
+$\Delta K=\text{Drop}$): deleted items are answered with the congruent version, which the probes list first (text).}
+\label{fig:readtime}
+\end{figure}
+
+\paragraph{Results (Table~\ref{tab:step4}).} Three findings replicate across both families. (i) \emph{Deletion is
+largely blind to the prior in the tested rewrite systems}: the retention gap $\Delta R$ is near zero for the rewrite
+systems under both backbones (largest $|\Delta R|$ \dRQwenMaxAbs{} under Qwen, \dRLlamaMaxAbs{} under Llama). The
+pre-registered equivalence margin of $\pm0.05$ is met by every Qwen rewrite system except the neutral rewrite, whose
+interval is wider, and fact extraction (LlamaIndex) under Llama retains congruent facts more often
+($\Delta R=\liDrLlama$, interval excluding zero), the one exception. Floor cells cannot show selection either way, so the result is a small or undetected effect in the measured regimes, not independence in general. (ii)
+\emph{Compactors almost never rewrite a fact toward the prior}: $\Delta F$ is at most \dFQwenMax{} (Qwen) and
+\dFLlamaMax{} (Llama) for every system. (iii) \emph{Once a fact is deleted, the answer is the congruent one}: the belief
+gap $\Delta K$ grows with the deletion rate (Figure~\ref{fig:readtime}; Spearman $\rho\geq0.97$ across systems in both
+families), while a retained incongruent fact is answered congruently in only \overrideIQwen{} (Qwen) and
+\overrideILlama{} (Llama) of probes on whole-memory systems (exploratory, Table~\ref{tab:state}). For the compaction
+prompts of Codex, Aider and the Anthropic API, $\Delta K$ is \dKrwQwenLo--\dKrwQwenHi{} under Qwen and
+\dKrwLlamaLo--\dKrwLlamaHi{} under Llama, while their accuracy on congruent items stays near ceiling although
+\hiddenQwenLo--\hiddenQwenHi{} (Qwen) and \hiddenLlamaLo--\hiddenLlamaHi{} (Llama) of those correct answers concern
+deleted items. System rankings by retention agree across families ($\rho=\rhoRetFam$), although how aggressively a
+system compacts depends on the backbone (Table~\ref{tab:step4}, Drop). In this regime, then, the prior enters the score at reading, when the reader fills a gap the memory left, not at writing; a weaker 8B compactor deletes faster but shows no reliable prior-directed
+deletion either (Appendix~\ref{app:weak}). A pre-registered neutral control failed ($\Delta K=\neutralDkQwen$ and
+$\neutralDkLlama$; Appendix~\ref{app:neutral}): its ten items do not isolate a cause, but the lesson repeats
+\S\ref{sec:procedure}: measure priors under the scoring prompt and decoding, and randomise option labels per user.
+
+\paragraph{Updates.} When a value is updated away from the prior, the reader gives the old value \updQwen{} (Qwen) and
+\updLlama{} (Llama) more often than when the update moves toward it. This is an asymmetry in answers, not an identified
+mechanism: in the I version the old value and the congruent value coincide, so a reader that lost both statements
+would produce the same pattern as one holding a stale entry (Appendix~\ref{app:updates}).
+
+\paragraph{Calibration.} \pcs{} computed from the readers' answers tracks judge-coded retention (mean absolute error
+\pcsMaeQwen{} and \pcsMaeLlama{}, against \accMaeQwen{} and \accMaeLlama{} for raw accuracy; Appendix~\ref{app:calib}).
+This validates the scale of the correction in a balanced binary regime, no more: the mean guess rate is close to one
+half, so a fixed correction of twice accuracy minus one performs about as well; many cells sit at complete retention or
+deletion; and for the three retrieval systems the target is stored retention, an upper bound on delivery.

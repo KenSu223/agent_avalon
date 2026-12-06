@@ -1,0 +1,1251 @@
+      Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in
+                       Natural Language Inference
+
+                  R. Thomas McCoy,1 Ellie Pavlick,2 & Tal Linzen1
+             1
+               Department of Cognitive Science, Johns Hopkins University
+                 2
+                   Department of Computer Science, Brown University
+    tom.mccoy@jhu.edu, ellie pavlick@brown.edu, tal.linzen@jhu.edu
+
+
+
+                      Abstract                               example, neural networks trained to recognize ob-
+                                                             jects are misled by contextual heuristics: a net-
+    A machine learning system can score well on              work that is able to recognize monkeys in a typ-
+    a given test set by relying on heuristics that are       ical context with high accuracy may nevertheless
+    effective for frequent example types but break           label a monkey holding a guitar as a human, since
+    down in more challenging cases. We study this
+                                                             in the training set guitars tend to co-occur with hu-
+    issue within natural language inference (NLI),
+    the task of determining whether one sentence             mans but not monkeys (Wang et al., 2018). Sim-
+    entails another. We hypothesize that statisti-           ilar heuristics arise in visual question answering
+    cal NLI models may adopt three fallible syn-             systems (Agrawal et al., 2016).
+    tactic heuristics: the lexical overlap heuristic,           The current paper addresses this issue in the do-
+    the subsequence heuristic, and the constituent           main of natural language inference (NLI), the task
+    heuristic. To determine whether models have              of determining whether a premise sentence entails
+    adopted these heuristics, we introduce a con-
+                                                             (i.e., implies the truth of) a hypothesis sentence
+    trolled evaluation set called HANS (Heuris-
+    tic Analysis for NLI Systems), which contains            (Condoravdi et al., 2003; Dagan et al., 2006; Bow-
+    many examples where the heuristics fail. We              man et al., 2015). As in other domains, neural NLI
+    find that models trained on MNLI, including              models have been shown to learn shallow heuris-
+    BERT, a state-of-the-art model, perform very             tics, in this case based on the presence of specific
+    poorly on HANS, suggesting that they have                words (Naik et al., 2018; Sanchez et al., 2018). For
+    indeed adopted these heuristics. We conclude             example, a model might assign a label of contra-
+    that there is substantial room for improvement           diction to any input containing the word not, since
+    in NLI systems, and that the HANS dataset can
+    motivate and measure progress in this area.
+                                                             not often appears in the examples of contradiction
+                                                             in standard NLI training sets.
+                                                                The focus of our work is on heuristics that are
+1   Introduction                                             based on superficial syntactic properties. Con-
+                                                             sider the following sentence pair, which has the
+Neural networks excel at learning the statistical            target label entailment:
+patterns in a training set and applying them to
+test cases drawn from the same distribution as               (1) Premise: The judge was paid by the actor.
+the training examples. This strength can also be                 Hypothesis: The actor paid the judge.
+a weakness: statistical learners such as standard            An NLI system that labels this example correctly
+neural network architectures are prone to adopting           might do so not by reasoning about the meanings
+shallow heuristics that succeed for the majority of          of these sentences, but rather by assuming that the
+training examples, instead of learning the underly-          premise entails any hypothesis whose words all
+ing generalizations that they are intended to cap-           appear in the premise (Dasgupta et al., 2018; Naik
+ture. If such heuristics often yield correct outputs,        et al., 2018). Crucially, if the model is using this
+the loss function provides little incentive for the          heuristic, it will predict entailment for (2) as well,
+model to learn to generalize to more challenging             even though that label is incorrect in this case:
+cases as a human performing the task would.
+   This issue has been documented across domains             (2) Premise: The actor was paid by the judge.
+in artificial intelligence. In computer vision, for              Hypothesis: The actor paid the judge.
+
+                                                         3428
+       Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, pages 3428–3448
+              Florence, Italy, July 28 - August 2, 2019. c 2019 Association for Computational Linguistics
+  Heuristic          Definition                                        Example
+  Lexical overlap    Assume that a premise entails all hypothe-        The doctor was paid by the actor.
+                     ses constructed from words in the premise         −−−−−→ The doctor paid the actor.
+                                                                        WRONG
+
+  Subsequence        Assume that a premise entails all of its          The doctor near the actor danced.
+                     contiguous subsequences.                          −−−−−→ The actor danced.
+                                                                        WRONG
+
+  Constituent        Assume that a premise entails all complete        If the artist slept, the actor ran.
+                     subtrees in its parse tree.                       −−−−−→ The artist slept.
+                                                                        WRONG
+
+Table 1: The heuristics targeted by the HANS dataset, along with examples of incorrect entailment predictions that
+these heuristics would lead to.
+
+
+We introduce a new evaluation set called HANS              2     Syntactic Heuristics
+(Heuristic Analysis for NLI Systems), designed to
+                                                           We focus on three heuristics: the lexical overlap
+diagnose the use of such fallible structural heuris-
+                                                           heuristic, the subsequence heuristic, and the con-
+tics.1 We target three heuristics, defined in Ta-
+                                                           stituent heuristic, all defined in Table 1. These
+ble 1. While these heuristics often yield correct
+                                                           heuristics form a hierarchy: the constituent heuris-
+labels, they are not valid inference strategies be-
+                                                           tic is a special case of the subsequence heuristic,
+cause they fail on many examples. We design our
+                                                           which in turn is a special case of the lexical over-
+dataset around such examples, so that models that
+                                                           lap heuristic. Table 2 in the next page gives exam-
+employ these heuristics are guaranteed to fail on
+                                                           ples where each heuristic succeeds and fails.
+particular subsets of the dataset, rather than sim-
+                                                              There are two reasons why we expect these
+ply show lower overall accuracy.
+                                                           heuristics to be adopted by a statistical learner
+   We evaluate four popular NLI models, includ-
+                                                           trained on standard NLI training datasets such as
+ing BERT, a state-of-the-art model (Devlin et al.,
+                                                           SNLI (Bowman et al., 2015) or MNLI (Williams
+2019), on the HANS dataset. All models per-
+                                                           et al., 2018b). First, the MNLI training set con-
+formed substantially below chance on this dataset,
+                                                           tains far more examples that support the heuristics
+barely exceeding 0% accuracy in most cases. We
+                                                           than examples that contradict them:2
+conclude that their behavior is consistent with the
+hypothesis that they have adopted these heuristics.            Heuristic            Supporting         Contradicting
+                                                                                    Cases              Cases
+Contributions: This paper has three main con-
+tributions. First, we introduce the HANS dataset,              Lexical overlap      2,158              261
+an NLI evaluation set that tests specific hypotheses           Subsequence          1,274              72
+about invalid heuristics that NLI models are likely            Constituent          1,004              58
+to learn. Second, we use this dataset to illumi-
+nate interpretable shortcomings in state-of-the-art        Even the 261 contradicting cases in MNLI may not
+models trained on MNLI (Williams et al., 2018b);           provide strong evidence against the heuristics. For
+these shortcoming may arise from inappropriate             example, 133 of these cases contain negation in
+model inductive biases, from insufficient signal           the premise but not the hypothesis, as in (3). In-
+provided by training datasets, or both. Third, we          stead of using these cases to overrule the lexical
+show that these shortcomings can be made less se-          overlap heuristic, a model might account for them
+vere by augmenting a model’s training set with the         by learning to assume that the label is contradic-
+types of examples present in HANS. These results           tion whenever there is negation in the premise but
+indicate that there is substantial room for improve-       not the hypothesis (McCoy and Linzen, 2019):
+ment for current NLI models and datasets, and that
+                                                           (3) a. I don’t care. 9 I care.
+HANS can serve as a tool for motivating and mea-
+                                                               b. This is not a contradiction. 9 This is a
+suring progress in this area.
+                                                                  contradiction.
+  1                                                           2
+    GitHub repository with data and code: https://              In this table, the lexical overlap counts include the sub-
+github.com/tommccoy1/hans                                  sequence counts, which include the constituent counts.
+
+                                                      3429
+    Heuristic      Premise                                          Hypothesis                           Label
+    Lexical        The banker near the judge saw the actor.         The banker saw the actor.              E
+    overlap        The lawyer was advised by the actor.             The actor advised the lawyer.          E
+    heuristic      The doctors visited the lawyer.                  The lawyer visited the doctors.        N
+                   The judge by the actor stopped the banker.       The banker stopped the actor.          N
+    Subsequence    The artist and the student called the judge.     The student called the judge.          E
+    heuristic      Angry tourists helped the lawyer.                Tourists helped the lawyer.            E
+                   The judges heard the actors resigned.            The judges heard the actors.           N
+                   The senator near the lawyer danced.              The lawyer danced.                     N
+    Constituent    Before the actor slept, the senator ran.         The actor slept.                       E
+    heuristic      The lawyer knew that the judges shouted.         The judges shouted.                    E
+                   If the actor slept, the judge saw the artist.    The actor slept.                       N
+                   The lawyers resigned, or the artist slept.       The artist slept.                      N
+
+Table 2: Examples of sentences used to test the three heuristics. The label column shows the correct label for the
+sentence pair; E stands for entailment and N stands for non-entailment. A model relying on the heuristics would
+label all examples as entailment (incorrectly for those marked as N).
+
+
+There are some examples in MNLI that contradict            plates for examples that contradict it. Below is
+the heuristics in ways that are not easily explained       one template for the subsequence heuristic; see
+away by other heuristics; see Appendix A for ex-           Appendix B for a full list of templates.
+amples. However, such cases are likely too rare
+to discourage a model from learning these heuris-          (4) The N1 P the N2 V. 9 The N2 V.
+tics. MNLI contains data from multiple genres,                 The lawyer by the actor ran. 9 The actor ran.
+so we conjecture that the scarcity of contradicting
+examples is not just a property of one genre, but          We generated 1,000 examples from each template,
+rather a general property of NLI data generated            for a total of 10,000 examples per heuristic. Some
+in the crowdsourcing approach used for MNLI.               heuristics are special cases of others, but we made
+We thus hypothesize that any crowdsourced NLI              sure that the examples for one heuristic did not
+dataset would make our syntactic heuristics attrac-        also fall under a more narrowly defined heuris-
+tive to statistical learners without strong linguistic     tic. That is, for lexical overlap cases, the hy-
+priors.                                                    pothesis was not a subsequence or constituent of
+   The second reason we might expect current NLI           the premise; for subsequence cases, the hypothe-
+models to adopt these heuristics is that their in-         sis was not a constituent of the premise.
+put representations may make them susceptible to
+these heuristics. The lexical overlap heuristic dis-       3.1 Dataset Controls
+regards the order of the words in the sentence and         Plausibility: One advantage of generating ex-
+considers only their identity, so it is likely to be       amples from templates—instead of, e.g., modify-
+adopted by bag-of-words NLI models (e.g., Parikh           ing naturally-occurring examples—is that we can
+et al. 2016). The subsequence heuristic considers          ensure the plausibility of all generated sentences.
+linearly adjacent chunks of words, so one might            For example, we do not generate cases such as
+expect it to be adopted by standard RNNs, which            The student read the book 9 The book read the
+process sentences in linear order. Finally, the con-       student, which could ostensibly be solved using a
+stituent heuristic appeals to components of the            hypothesis-plausibility heuristic. To achieve this,
+parse tree, so one might expect to see it adopted          we drew our core vocabulary from Ettinger et al.
+by tree-based NLI models (Bowman et al., 2016).            (2018), where every noun was a plausible subject
+                                                           of every verb or a plausible object of every transi-
+3     Dataset Construction
+                                                           tive verb. Some templates required expanding this
+For each heuristic, we generated five templates for        core vocabulary; in those cases, we manually cu-
+examples that support the heuristic and five tem-          rated the additions to ensure plausibility.
+
+                                                      3430
+Selectional criteria: Some of our example types          BERT: The Bidirectional Encoder Representa-
+depend on the availability of lexically-specific         tions from Transformers model (BERT; Devlin
+verb frames. For example, (5) requires aware-            et al., 2019) is a Transformer model that uses
+ness of the fact that believed can take a clause (the    attention, rather than recurrence, to process sen-
+lawyer saw the officer) as its complement:               tences. We use the bert-base-uncased pre-
+                                                         trained model and fine-tune it on MNLI.
+(5) The doctor believed the lawyer saw the officer.
+    9 The doctor believed the lawyer.                    Implementation and evaluation: For DA and
+                                                         ESIM, we used the implementations from Al-
+It is arguably unfair to expect a model to under-        lenNLP (Gardner et al., 2017). For SPINN3 and
+stand this example if it had only ever encountered       BERT,4 we used code from the GitHub reposito-
+believe with a noun phrase object (e.g., I believed      ries for the papers introducing those models.
+the man). To control for this issue, we only chose          We trained all models on MNLI. MNLI uses
+verbs that appeared at least 50 times in the MNLI        three labels (entailment, contradiction, and neu-
+training set in all relevant frames.                     tral). We chose to annotate HANS with two la-
+                                                         bels only (entailment and non-entailment) because
+4   Experimental Setup                                   the distinction between contradiction and neutral
+Since HANS is designed to probe for structural           was often unclear for our cases.5 For evaluating a
+heuristics, we selected three models that exem-          model on HANS, we took the highest-scoring la-
+plify popular strategies for representing the in-        bel out of entailment, contradiction, and neutral;
+put sentence: DA, a bag-of-words model; ESIM,            we then translated contradiction or neutral labels
+which uses a sequential structure; and SPINN,            to non-entailment. An alternate approach would
+which uses a syntactic parse tree. In addition to        have been to add the contradiction and neutral
+these three models, we included BERT, a state-           scores to determine a score for non-entailment; we
+of-the-art model for MNLI. The following para-           found little difference between these approaches,
+graphs provide more details on these models.             since the models almost always assigned more
+                                                         than 50% of the label probability to a single label.6
+DA: The Decomposable Attention model (DA;
+Parikh et al., 2016) uses a form of attention to align   5       Results
+words in the premise and hypothesis and to make          All models achieved high scores on the MNLI test
+predictions based on the aggregation of this align-      set (Figure 1a), replicating the accuracies found
+ment. It uses no word order information and can          in past work (DA: Gururangan et al. 2018; ESIM:
+thus be viewed as a bag-of-words model.                  Williams et al. 2018b; SPINN: Williams et al.
+                                                         2018a; BERT: Devlin et al. 2019). On the HANS
+ESIM: The Enhanced Sequential Inference
+                                                         dataset, all models almost always assigned the cor-
+Model (ESIM; Chen et al., 2017) uses a modified
+                                                         rect label in the cases where the label is entail-
+bidirectional LSTM to encode sentences. We use
+                                                         ment, i.e., where the correct answer is in line with
+the variant with a sequential encoder, rather than
+                                                         the hypothesized heuristics. However, they all per-
+the tree-based Hybrid Inference Model (HIM).
+                                                         formed poorly—with accuracies less than 10% in
+SPINN: The             Stack-augmented        Parser-    most cases, when chance is 50%—on the cases
+Interpreter Neural Network (SPINN; Bowman                where the heuristics make incorrect predictions
+et al., 2016) is tree-based: it encodes sentences by         3
+                                                               https://github.com/stanfordnlp/spinn;
+combining phrases based on a syntactic parse. We         we used the NYU fork at https://github.com/
+use the SPINN-PI-NT variant, which takes a parse         nyu-mll/spinn.
+                                                             4
+                                                               https://github.com/google-research/
+tree as an input (rather than learning to parse). For    bert
+MNLI, we used the parses provided in the MNLI                5
+                                                               For example, with The actor was helped by the judge 9
+release; for HANS, we used parse templates that          The actor helped the judge, it is possible that the actor did
+                                                         help the judge, pointing to a label of neutral; yet the premise
+we created based on parses from the Stanford             does pragmatically imply that the actor did not help the judge,
+PCFG Parser 3.5.2 (Klein and Manning, 2003),             meaning that this pair could also fit the non-strict definition
+the same parser used to parse MNLI. Based on             of contradiction used in NLI annotation.
+                                                             6
+                                                               We also tried training the models on MNLI with neutral
+manual inspection, this parser generally provided        and contradiction collapsed into non-entailment; this gave
+correct parses for HANS examples.                        similar results as collapsing after training (Appendix D) .
+
+                                                     3431
+                 100%                                             Lexical overlap    Subsequence    Constituent
+                                                           100%
+                                                           75%
+
+                                                                                                                  Entailed
+                 75%
+                                                           50%
+
+
+      Accuracy
+                                                           25%
+
+
+                                                Accuracy
+                 50%                                         0%
+                                                           100%
+
+
+
+                                                                                                                  Non−entailed
+                                                           75%
+                 25%
+                                                           50%
+                                                           25%
+                  0%                                        0%
+                         ESDA                                      ESDA              ESDA           ESDA
+                        SPINIM                                    SP M
+                                                                    INI             SP M
+                                                                                      INI          SP M
+                                                                                                     INI
+                         BERTN                                     BERT N            BERT N         BERT N
+
+
+                         (a)                                                          (b)
+
+Figure 1: (a) Accuracy on the MNLI test set. (b) Accuracies on six sub-components of the HANS evaluation
+set; each sub-component is defined by its correct label and the heuristic it addresses. The dashed lines indicate
+chance performance. All models behaved as we would expect them to if they had adopted the heuristics targeted
+by HANS. That is, they nearly always predicted entailment for the examples in HANS, leading to near-perfect
+accuracy when the true label is entailment, and near-zero accuracy when the true label is non-entailment.
+
+
+(Figure 1b). Thus, despite their high scores on the                poorly than all other models at both the constituent
+MNLI test set, all four models behaved in a way                    and lexical overlap cases (though it was still far
+consistent with the use of the heuristics targeted in              below chance). Its performance particularly stood
+HANS, and not with the correct rules of inference.                 out for the lexical overlap cases, suggesting that
+                                                                   some of BERT’s success at MNLI may be due to a
+Comparison of models: Both DA and ESIM
+                                                                   greater tendency to incorporate word order infor-
+had near-zero performance across all three heuris-
+                                                                   mation compared to other models.
+tics. These models might therefore make no dis-
+tinction between the three heuristics, but instead                 Analysis of particular example types: In the
+treat them all as the same phenomenon, i.e. lexi-                  cases where a model’s performance on a heuris-
+cal overlap. Indeed, for DA, this must be the case,                tic was perceptibly above zero, accuracy was not
+as this model does not have access to word order;                  evenly spread across subcases (for case-by-case
+ESIM does in theory have access to word order in-                  results, see Appendix C). For example, within the
+formation but does not appear to use it here.                      lexical overlap cases, BERT achieved 39% accu-
+   SPINN had the best performance on the sub-                      racy on conjunction (e.g., The actor and the doctor
+sequence cases. This might be due to the tree-                     saw the artist 9 The actor saw the doctor) but 0%
+based nature of its input: since the subsequences                  accuracy on subject/object swap (The judge called
+targeted in these cases were explicitly chosen not                 the lawyer 9 The lawyer called the judge). Within
+to be constituents, they do not form cohesive units                the constituent heuristic cases, BERT achieved
+in SPINN’s input in the way they do for sequential                 49% accuracy at determining that a clause embed-
+models. SPINN also outperformed DA and ESIM                        ded under if and other conditional words is not en-
+on the constituent cases, suggesting that SPINN’s                  tailed (If the doctor resigned, the lawyer danced
+tree-based representations moderately helped it                    9 The doctor resigned), but 0% accuracy at iden-
+learn how specific constituents contribute to the                  tifying that the clause outside of the conditional
+overall sentence. Finally, SPINN did worse than                    clause is also not entailed (If the doctor resigned,
+the other models on constituent cases where the                    the lawyer danced 9 The lawyer danced).
+correct answer is entailment. This moderately
+greater balance between accuracy on entailment                     6      Discussion
+and non-entailment cases further indicates that
+SPINN is less likely than the other models to as-                  Independence of heuristics: Though each
+sume that constituents of the premise are entailed;                heuristic is most closely related to one class of
+this harms its performance in cases where that as-                 model (e.g., the constituent heuristic is related
+sumption happens to lead to the correct answer.                    to tree-based models), all models failed on cases
+   BERT did slightly worse than SPINN on the                       illustrating all three heuristics. This finding is un-
+subsequence cases, but performed noticeably less                   surprising since these heuristics are closely related
+
+                                                             3432
+to each other, meaning that an NLI model may               tence (Linzen et al., 2016; Gulordava et al., 2018;
+adopt all of them, even the ones not specifically          Marvin and Linzen, 2018). Despite this evidence
+targeting that class of model. For example, the            that BERT has access to relevant syntactic infor-
+subsequence and constituent heuristics are special         mation, its accuracy was 0% on the subject-object
+cases of the lexical overlap heuristic, so all models      swap cases (e.g., The doctor saw the lawyer 9
+can fail on cases illustrating all heuristics, because     The lawyer saw the doctor). We believe it is un-
+all models have access to individual words.                likely that our fine-tuning step on MNLI, a much
+   Though the heuristics form a hierarchy—the              smaller corpus than the corpus BERT was trained
+constituent heuristic is a subcase of the subse-           on, substantially changed the model’s representa-
+quence heuristic, which is a subcase of the lexical        tional capabilities. Even though the model most
+overlap heuristic—this hierarchy does not neces-           likely had access to information about subjects and
+sarily predict the performance of our models. For          objects, then, MNLI did not make it clear how that
+example, BERT performed worse on the subse-                information applies to inference. Supporting this
+quence heuristic than on the constituent heuristic,        conclusion, McCoy et al. (2019) found little evi-
+even though the constituent heuristic is a special         dence of compositional structure in the InferSent
+case of the subsequence heuristic. Such behavior           model, which was trained on SNLI, even though
+has two possible causes. First, it could be due to         the same model type (an RNN) did learn clear
+the specific cases we chose for each heuristic: the        compositional structure when trained on tasks that
+cases chosen for the subsequence heuristic may be          underscored the need for such structure. These re-
+inherently more challenging than the cases cho-            sults further suggest that the models’ poor compo-
+sen for the constituent heuristic, even though the         sitional behavior arises more because of the train-
+constituent heuristic as a whole is a subset of the        ing set than because of model architecture.
+subsequence one. Alternately, it is possible for a            Finally, our BERT-based model differed from
+model to adopt a more general heuristic (e.g., the         the other models in that it was pretrained on a
+subsequence heuristic) but to make an exception            massive amount of data on a masking task and a
+for some special cases (e.g., the cases to which the       next-sentence classification task, followed by fine-
+constituent heuristic could apply).                        tuning on MNLI, while the other models were only
+                                                           trained on MNLI; we therefore cannot rule out
+Do the heuristics arise from the architecture              the possibility that BERT’s comparative success at
+or the training set? The behavior of a trained             HANS was due to the greater amount of data it has
+model depends on both the training set and the             encountered rather than any architectural features.
+model’s architecture. The models’ poor results
+on HANS could therefore arise from architectural           Is the dataset too difficult? To assess the dif-
+limitations, from insufficient signal in the MNLI          ficulty of our dataset, we obtained human judg-
+training set, or from both.                                ments on a subset of HANS from 95 participants
+   The fact that SPINN did markedly better at the          on Amazon Mechanical Turk as well as 3 expert
+constituent and subsequence cases than ESIM and            annotators (linguists who were unfamiliar with
+DA, even though the three models were trained on           HANS: 2 graduate students and 1 postdoctoral re-
+the same dataset, suggests that MNLI does con-             searcher). The average accuracy was 76% for Me-
+tain some signal that can counteract the appeal of         chanical Turk participants and 97% for expert an-
+the syntactic heuristics tested by HANS. SPINN’s           notators; further details are in Appendix F.
+structural inductive biases allow it to leverage this         Our Mechanical Turk results contrast with those
+signal, but the other models’ biases do not.               of Nangia and Bowman (2019), who report an ac-
+   Other sources of evidence suggest that the mod-         curacy of 92% in the same population on examples
+els’ failure is due in large part to insufficient signal   from MNLI; this indicates that HANS is indeed
+from the MNLI training set, rather than the mod-           more challenging for humans than MNLI is. The
+els’ representational capacities alone. The BERT           difficulty of some of our examples is in line with
+model we used (bert-base-uncased) was                      past psycholinguistic work in which humans have
+found by Goldberg (2019) to achieve strong results         been shown to incorrectly answer comprehension
+in syntactic tasks such as subject-verb agreement          questions for some of our subsequence subcases.
+prediction, a task that minimally requires a distinc-      For example, in an experiment in which partici-
+tion between the subject and direct object of a sen-       pants read the sentence As Jerry played the violin
+
+                                                       3433
+gathered dust in the attic, some participants an-                                   Lexical overlap    Subsequence    Constituent
+                                                                             100%
+swered yes to the question Did Jerry play the vio-
+                                                                             75%
+
+                                                                                                                                    Entailed
+lin? (Christianson et al., 2001).                                            50%
+
+   Crucially, although Mechanical Turk annotators                            25%
+
+
+                                                                  Accuracy
+                                                                               0%
+found HANS to be harder overall than MNLI, their                             100%
+
+
+
+                                                                                                                                    Non−entailed
+accuracy was similar whether the correct answer                              75%
+                                                                             50%
+was entailment (75% accuracy) or non-entailment                              25%
+(77% accuracy). The contrast between the balance                              0%
+
+in the human errors across labels and the stark im-                                  ESDA
+                                                                                    SP M
+                                                                                      IN
+                                                                                     BE
+                                                                                        I
+                                                                                          N
+                                                                                                       ESDA
+                                                                                                      SP M
+                                                                                                        IN
+                                                                                                       BE
+                                                                                                          I
+                                                                                                            N
+                                                                                                                      ESDA
+                                                                                                                     SP M
+                                                                                                                       IN
+                                                                                                                      BE
+                                                                                                                         I
+                                                                                                                           N
+                                                                                       RT                RT             RT
+balance in the models’ errors (Figure 1b) indicates
+that human errors are unlikely to be driven by the             Figure 2: HANS accuracies for models trained on
+heuristics targeted in the current work.                       MNLI plus examples of all 30 categories in HANS.
+
+7       Augmenting the training data with
+        HANS-like examples                                     Transfer across HANS subcases: The positive
+                                                               results of the HANS-like augmentation experi-
+The failure of the models we tested raises the ques-           ment are compatible with the possibility that the
+tion of what it would take to do well on HANS.                 models simply memorized the templates that made
+One possibility is that a different type of model              up HANS’s thirty subcases. To address this, we re-
+would perform better. For example, a model based               trained our models on MNLI augmented with sub-
+on hand-coded rules might handle HANS well.                    sets of the HANS cases (withholding some cases;
+However, since most models we tested are in the-               see Appendix E for details), then tested the models
+ory capable of handling HANS’s examples but                    on the withheld cases.
+failed to do so when trained on MNLI, it is likely                The results of one of the transfer experiments,
+that performance could also be improved by train-              using BERT, are shown in Table 3. There were
+ing the same architectures on a dataset in which               some successful cases of transfer; e.g., BERT
+these heuristics are less successful.                          performed well on the withheld categories with
+   To test that hypothesis, we retrained each model            sentence-initial adverbs, regardless of whether the
+on the MNLI training set augmented with a dataset              correct label was non-entailment or entailment.
+structured exactly like HANS (i.e. using the same              Such successes suggest that BERT is able to learn
+thirty subcases) but containing no specific exam-              from some specific subcases that it should rule
+ples that appeared in HANS. Our additions com-                 out the broader heuristics; in this case, the non-
+prised 30,000 examples, roughly 8% of the size                 withheld cases plausibly informed BERT not to
+of the original MNLI training set (392,702 ex-                 indiscriminately follow the constituent heuristic,
+amples). In general, the models trained on the                 encouraging it to instead base its judgments on
+augmented MNLI performed very well on HANS                     the specific adverbs in question (e.g., certainly vs.
+(Figure 2); the one exception was that the DA                  probably). However, the models did not always
+model performed poorly on subcases for which                   transfer successfully; e.g., BERT had 0% accu-
+a bag-of-words representation was inadequate.7                 racy on entailed passive examples when such ex-
+This experiment is only an initial exploration and             amples were withheld, likely because the training
+leaves open many questions about the conditions                set still included many non-entailed passive exam-
+under which a model will successfully avoid a                  ples, meaning that BERT may have learned to as-
+heuristic; for example, how many contradicting                 sume that all sentences with passive premises are
+examples are required? At the same time, these                 cases of non-entailment. Thus, though the models
+results do suggest that, to prevent a model from               do seem to be able to rule out the broadest ver-
+learning a heuristic, one viable approach is to use            sions of the heuristics and transfer that knowledge
+a training set that does not support this heuristic.           to some new cases, they may still fall back to the
+                                                               heuristics for other cases. For further results in-
+    7
+     The effect on MNLI test set performance was less clear;   volving withheld categories, see Appendix E.
+the augmentation with HANS-like examples improved MNLI
+test set performance for BERT (84.4% vs. 84.1%) and ESIM
+(77.6% vs 77.3%) but hurt performance for DA (66.0% vs.        Transfer to an external dataset: Finally, we
+72.4%) and SPINN (63.9% vs. 67.0%).                            tested models on the comp same short and
+
+                                                           3434
+ Withheld category                               Results                                            Short        Long
+                                                 100%                                      100%
+ Lexical overlap: Conjunctions (9)                                                         75%
+
+                                                                                                                            Entailed
+                                                  50%
+    The doctor saw the author and the tourist.                                             50%
+    9 The author saw the tourist.
+
+
+                                                                                Accuracy
+                                                   0%                                      25%
+                                                        MNLI MNLI+
+                                                                                             0%
+                                                 100%
+ Lexical overlap: Passives (→)                                                             100%
+
+
+
+                                                                                                                            Non−entailed
+    The authors were helped by the actor.         50%                                      75%
+    → The actor helped the authors.                                                        50%
+                                                   0%
+                                                        MNLI MNLI+                         25%
+                                                 100%                                       0%
+ Subsequence: NP/Z (9)                                                                            MNLI MNLI+   MNLI MNLI+
+                                                  50%
+   Before the actor moved the doctor arrived.
+   9 The actor moved the doctor.                   0%
+                                                        MNLI MNLI+      Figure 3: Results on the lexical overlap cases from
+                                                 100%                   Dasgupta et al. (2018) for BERT fine-tuned on MNLI
+ Subsequence: PP on object (→)
+   The authors saw the judges by the doctor.      50%                   or on MNLI augmented with HANS-like examples.
+   → The authors saw the judges.                   0%
+                                                        MNLI MNLI+
+                                                 100%
+ Constituent: Adverbs (9)                                               8   Related Work
+                                                  50%
+   Probably the artists helped the authors.
+   9 The artists helped the authors.               0%                   8.1 Analyzing trained models
+                                                        MNLI MNLI+
+
+
+ Constituent: Adverbs (→)
+                                                 100%
+                                                                        This project relates to an extensive body of re-
+   Certainly the lawyers shouted.                 50%                   search on exposing and understanding weaknesses
+   → The lawyers shouted.                          0%                   in models’ learned behavior and representations.
+                                                        MNLI MNLI+
+                                                                        In the NLI literature, Poliak et al. (2018b) and
+Table 3: Accuracies for BERT fine-tuned on basic                        Gururangan et al. (2018) show that, due to bi-
+MNLI and on MNLI+, which is MNLI augmented with                         ases in NLI datasets, it is possible to achieve
+most HANS categories except withholding the cate-                       far better than chance accuracy on those datasets
+gories in this table. The two lexical overlap cases                     by only looking at the hypothesis. Other recent
+shown here are adversarial in that MNLI+ contains
+                                                                        works address possible ways in which NLI models
+cases superficially similar to them but with opposite la-
+bels (namely, the Conjunctions (→) and Passives (9)                     might use fallible heuristics, focusing on semantic
+cases from Table 4 in the Appendix). The remaining                      phenomena, such as lexical inferences (Glockner
+cases in this table are not adversarial in this way.                    et al., 2018) or quantifiers (Geiger et al., 2018),
+                                                                        or biases based on specific words (Sanchez et al.,
+                                                                        2018). Our work focuses instead on structural
+comp same long datasets from Dasgupta et al.                            phenomena, following the proof-of-concept work
+(2018), which consist of lexical overlap cases:                         done by Dasgupta et al. (2018). Our focus on
+(6) the famous and arrogant cat is not more nasty                       using NLI to address how models capture struc-
+    than the dog with glasses in a white dress. 9                       ture follows some older work about using NLI for
+    the dog with glasses in a white dress is not                        the evaluation of parsers (Rimell and Clark, 2010;
+    more nasty than the famous and arrogant cat.                        Mehdad et al., 2010).
+                                                                           NLI has been used to investigate many other
+This dataset differs from HANS in at least three                        types of linguistic information besides syntactic
+important ways: it is based on a phenomenon not                         structure (Poliak et al., 2018a; White et al., 2017).
+present in HANS (namely, comparatives); it uses a                       Outside NLI, multiple projects have used classifi-
+different vocabulary from HANS; and many of its                         cation tasks to understand what linguistic and/or
+sentences are semantically implausible.                                 structural information is present in vector encod-
+   We used this dataset to test both BERT fine-                         ings of sentences (e.g., Adi et al., 2017; Ettinger
+tuned on MNLI, and BERT fine-tuned on MNLI                              et al., 2018; Conneau et al., 2018). We instead
+augmented with HANS-like examples. The aug-                             choose the behavioral approach of using task per-
+mentation improved performance modestly for the                         formance on critical cases. Unlike the classifica-
+long examples and dramatically for the short ex-                        tion approach, this approach is agnostic to model
+amples, suggesting that training with HANS-like                         structure; our dataset could be used to evaluate
+examples has benefits that extend beyond HANS.8                         a symbolic NLI system just as easily as a neu-
+   8
+     We hypothesize that HANS helps more with short exam-
+                                                                        ral one, whereas typical classification approaches
+ples because most HANS sentences are short.                             only work for models with vector representations.
+
+                                                                     3435
+8.2 Structural heuristics                                        learned. This effect can arise not just from differ-
+Similar to our lexical overlap heuristic, Dasgupta               ent architectures but also from different initializa-
+et al. (2018), Nie et al. (2018), and Kim et al.                 tions of the same architecture (Weber et al., 2018).
+(2018) also tested NLI models on specific phe-
+                                                                 9   Conclusions
+nomena where word order matters; we use a larger
+set of phenomena to study a more general notion                  Statistical learners such as neural networks closely
+of lexical overlap that is less dependent on the                 track the statistical regularities in their training
+properties of a single phenomenon, such as pas-                  sets. This process makes them vulnerable to
+sives. Naik et al. (2018) also find evidence that                adopting heuristics that are valid for frequent cases
+NLI models use a lexical overlap heuristic, but our              but fail on less frequent ones. We have inves-
+approach is substantially different from theirs.9                tigated three such heuristics that we hypothesize
+   This work builds on our pilot study in McCoy                  NLI models are likely to learn. To evaluate
+and Linzen (2019), which studied one of the sub-                 whether NLI models do behave consistently with
+cases of the subsequence heuristic. Several of                   these heuristics, we have introduced the HANS
+our subsequence subcases are inspired by psy-                    dataset, on which models using these heuristics
+cholinguistics research (Bever, 1970; Frazier and                are guaranteed to fail. We find that four exist-
+Rayner, 1982; Tabor et al., 2004); these works                   ing NLI models perform very poorly on HANS,
+have aims similar to ours but are concerned with                 suggesting that their high accuracies on NLI test
+the representations used by humans rather than                   sets may be due to the exploitation of invalid
+neural networks.                                                 heuristics rather than deeper understanding of lan-
+   Finally, all of our constituent heuristic subcases            guage. However, these models performed sig-
+depend on the implicational behavior of specific                 nificantly better on both HANS and on a sepa-
+words. Several past works (Pavlick and Callison-                 rate structure-dependent dataset when their train-
+Burch, 2016; Rudinger et al., 2018; White et al.,                ing data was augmented with HANS-like exam-
+2018; White and Rawlins, 2018) have studied such                 ples. Overall, our results indicate that, despite
+behavior for verbs (e.g., He knows it is raining en-             the impressive accuracies of state-of-the-art mod-
+tails It is raining, while He believes it is raining             els on standard evaluations, there is still much
+does not). We extend that approach by including                  progress to be made and that targeted, challenging
+other types of words with specific implicational                 datasets, such as HANS, are important for deter-
+behavior, namely conjunctions (and, or), preposi-                mining whether models are learning what they are
+tions that take clausal arguments (if, because), and             intended to learn.
+adverbs (definitely, supposedly). MacCartney and
+Manning (2009) also discuss the implicational be-                Acknowledgments
+havior of these various types of words within NLI.
+                                                                 We are grateful to Adam Poliak, Benjamin Van
+8.3 Generalization                                               Durme, Samuel Bowman, the members of the
+                                                                 JSALT General-Purpose Sentence Representation
+Our work suggests that test sets drawn from the                  Learning team, and the members of the Johns
+same distribution as the training set may be inade-              Hopkins Computation and Psycholinguistics Lab
+quate for assessing whether a model has learned to               for helpful comments, and to Brian Leonard for
+perform the intended task. Instead, it is also neces-            assistance with the Mechanical Turk experiment.
+sary to evaluate on a generalization set that departs            Any errors remain our own.
+from the training distribution. McCoy et al. (2018)                 This material is based upon work supported
+found a similar result for the task of question for-             by the National Science Foundation Graduate
+mation; different architectures that all succeeded               Research Fellowship Program under Grant No.
+on the test set failed on the generalization set in              1746891 and the 2018 Jelinek Summer Workshop
+different ways, showing that the test set alone was              on Speech and Language Technology (JSALT).
+not sufficient to determine what the models had                  Any opinions, findings, and conclusions or recom-
+   9
+    Naik et al. (2018) diagnose the lexical overlap heuristic    mendations expressed in this material are those of
+by appending and true is true to existing MNLI hypotheses,       the authors and do not necessarily reflect the views
+which decreases lexical overlap but does not change the sen-
+tence pair’s label. We instead generate new sentence pairs for   of the National Science Foundation or the JSALT
+which the words in the hypothesis all appear in the premise.     workshop.
+
+                                                             3436
+References                                                   ternational Conference on Machine Learning Chal-
+                                                             lenges: Evaluating Predictive Uncertainty Visual
+Yossi Adi, Einat Kermany, Yonatan Belinkov, Ofer             Object Classification, and Recognizing Textual En-
+  Lavi, and Yoav Goldberg. 2017. Fine-grained anal-          tailment, MLCW’05, pages 177–190, Berlin, Hei-
+  ysis of sentence embeddings using auxiliary predic-        delberg. Springer-Verlag.
+  tion tasks. In International Conference on Learning
+  Representations.                                        Ishita Dasgupta, Demi Guo, Andreas Stuhlmüller,
+                                                             Samuel J. Gershman, and Noah D. Goodman. 2018.
+Aishwarya Agrawal, Dhruv Batra, and Devi Parikh.             Evaluating compositionality in sentence embed-
+  2016. Analyzing the behavior of visual question an-        dings. In Proceedings of the 40th Annual Confer-
+  swering models. In Proceedings of the 2016 Con-            ence of the Cognitive Science Society, pages 1596–
+  ference on Empirical Methods in Natural Language           1601, Madison, WI.
+  Processing, pages 1955–1960. Association for Com-
+  putational Linguistics.                                 Jacob Devlin, Ming-Wei Chang, Kenton Lee, and
+                                                             Kristina Toutanova. 2019. BERT: Pre-training of
+Thomas G. Bever. 1970. The cognitive basis for lin-          deep bidirectional transformers for language under-
+  guistic structures.                                        standing. In Proceedings of the 2019 Conference
+                                                             of the North American Chapter of the Association
+Samuel R. Bowman, Gabor Angeli, Christopher Potts,
+                                                             for Computational Linguistics: Human Language
+  and Christopher D. Manning. 2015. A large anno-
+                                                             Technologies, Volume 1 (Long and Short Papers),
+  tated corpus for learning natural language inference.
+                                                             pages 4171–4186, Minneapolis, Minnesota. Associ-
+  In Proceedings of the 2015 Conference on Empiri-
+                                                             ation for Computational Linguistics.
+  cal Methods in Natural Language Processing, pages
+  632–642, Lisbon, Portugal. Association for Compu-       Allyson Ettinger, Ahmed Elgohary, Colin Phillips, and
+  tational Linguistics.                                     Philip Resnik. 2018. Assessing composition in sen-
+                                                            tence vector representations. In Proceedings of
+Samuel R. Bowman, Jon Gauthier, Abhinav Ras-                the 27th International Conference on Computational
+  togi, Raghav Gupta, Christopher D. Manning, and           Linguistics, pages 1790–1801. Association for Com-
+  Christopher Potts. 2016. A fast unified model for         putational Linguistics.
+  parsing and sentence understanding. In Proceed-
+  ings of the 54th Annual Meeting of the Association      Lyn Frazier and Keith Rayner. 1982. Making and cor-
+  for Computational Linguistics (Volume 1: Long Pa-         recting errors during sentence comprehension: Eye
+  pers), pages 1466–1477. Association for Computa-          movements in the analysis of structurally ambiguous
+  tional Linguistics.                                       sentences. Cognitive Psychology, 14(2):178–210.
+Qian Chen, Xiaodan Zhu, Zhen-Hua Ling, Si Wei, Hui        Matt Gardner, Joel Grus, Mark Neumann, Oyvind
+  Jiang, and Diana Inkpen. 2017. Enhanced LSTM for         Tafjord, Pradeep Dasigi, Nelson F. Liu, Matthew
+  natural language inference. In Proceedings of the        Peters, Michael Schmitz, and Luke S. Zettlemoyer.
+  55th Annual Meeting of the Association for Compu-        2017. AllenNLP: A Deep Semantic Natural Lan-
+  tational Linguistics (Volume 1: Long Papers), pages      guage Processing Platform. In Proceedings of the
+  1657–1668. Association for Computational Linguis-        Workshop for NLP Open Source Software (NLP-
+  tics.                                                    OSS).
+Kiel Christianson, Andrew Hollingworth, John F Hal-       Atticus Geiger, Ignacio Cases, Lauri Karttunen,
+  liwell, and Fernanda Ferreira. 2001. Thematic roles       and Christopher Potts. 2018. Stress-testing neu-
+  assigned along the garden path linger. Cognitive          ral models of natural language inference with
+  Psychology, 42(4):368–407.                                multiply-quantified sentences.   arXiv preprint
+                                                            arXiv:1810.13033.
+Cleo Condoravdi, Dick Crouch, Valeria de Paiva, Rein-
+  hard Stolle, and Daniel G. Bobrow. 2003. Entail-        Max Glockner, Vered Shwartz, and Yoav Goldberg.
+  ment, intensionality and text understanding. In Pro-     2018. Breaking NLI Systems with Sentences that
+  ceedings of the HLT-NAACL 2003 Workshop on Text          Require Simple Lexical Inferences. In Proceed-
+  Meaning.                                                 ings of the 56th Annual Meeting of the Associa-
+                                                           tion for Computational Linguistics (Volume 2: Short
+Alexis Conneau, Germán Kruszewski, Guillaume              Papers), pages 650–655. Association for Computa-
+  Lample, Loı̈c Barrault, and Marco Baroni. 2018.          tional Linguistics.
+  What you can cram into a single vector: Probing
+  sentence embeddings for linguistic properties. In       Yoav Goldberg. 2019. Assessing BERT’s syntactic
+  Proceedings of the 56th Annual Meeting of the As-         abilities. arXiv preprint arXiv:1901.05287.
+  sociation for Computational Linguistics (Volume 1:
+  Long Papers), pages 2126–2136. Association for          Kristina Gulordava, Piotr Bojanowski, Edouard Grave,
+  Computational Linguistics.                                Tal Linzen, and Marco Baroni. 2018. Colorless
+                                                            green recurrent networks dream hierarchically. In
+Ido Dagan, Oren Glickman, and Bernardo Magnini.             Proceedings of the 2018 Conference of the North
+   2006. The PASCAL Recognising Textual Entail-             American Chapter of the Association for Computa-
+   ment Challenge. In Proceedings of the First In-          tional Linguistics: Human Language Technologies,
+
+                                                      3437
+  Volume 1 (Long Papers), pages 1195–1205. Associ-        Aakanksha Naik, Abhilasha Ravichander, Norman
+  ation for Computational Linguistics.                      Sadeh, Carolyn Rose, and Graham Neubig. 2018.
+                                                            Stress test evaluation for natural language inference.
+Suchin Gururangan, Swabha Swayamdipta, Omer                 In Proceedings of the 27th International Conference
+  Levy, Roy Schwartz, Samuel Bowman, and Noah A.            on Computational Linguistics, pages 2340–2353.
+  Smith. 2018. Annotation artifacts in natural lan-         Association for Computational Linguistics.
+  guage inference data. In Proceedings of the 2018
+  Conference of the North American Chapter of the         Nikita Nangia and Samuel R. Bowman. 2019. Human
+  Association for Computational Linguistics: Human          vs. muppet: A conservative estimate of human per-
+  Language Technologies, Volume 2 (Short Papers),           formance on the GLUE benchmark.
+  pages 107–112. Association for Computational Lin-
+  guistics.                                               Yixin Nie, Yicheng Wang, and Mohit Bansal. 2018.
+                                                            Analyzing compositionality-sensitivity of NLI mod-
+Juho Kim, Christopher Malon, and Asim Kadav. 2018.          els. arXiv preprint arXiv:1811.07033.
+  Teaching syntax by adversarial distraction. In Pro-
+  ceedings of the First Workshop on Fact Extraction       Ankur Parikh, Oscar Täckström, Dipanjan Das, and
+  and VERification (FEVER), pages 79–84. Associa-           Jakob Uszkoreit. 2016. A decomposable attention
+  tion for Computational Linguistics.                       model for natural language inference. In Proceed-
+                                                            ings of the 2016 Conference on Empirical Methods
+Dan Klein and Christopher D. Manning. 2003. Ac-             in Natural Language Processing, pages 2249–2255.
+  curate unlexicalized parsing. In Proceedings of the       Association for Computational Linguistics.
+  41st Annual Meeting of the Association for Compu-
+                                                          Ellie Pavlick and Chris Callison-Burch. 2016. Tense
+  tational Linguistics.
+                                                             manages to predict implicative behavior in verbs.
+Tal Linzen, Emmanuel Dupoux, and Yoav Goldberg.              In Proceedings of the 2016 Conference on Empiri-
+  2016. Assessing the ability of LSTMs to learn              cal Methods in Natural Language Processing, pages
+  syntax-sensitive dependencies. Transactions of the         2225–2229. Association for Computational Linguis-
+  Association for Computational Linguistics, 4:521–          tics.
+  535.                                                    Adam Poliak, Aparajita Haldar, Rachel Rudinger,
+                                                            J. Edward Hu, Ellie Pavlick, Aaron Steven White,
+Bill MacCartney and Christopher D Manning. 2009.            and Benjamin Van Durme. 2018a. Collecting di-
+   Natural language inference. Ph.D. thesis, Stanford       verse natural language inference problems for sen-
+   University.                                              tence representation evaluation. In Proceedings of
+                                                            the 2018 Conference on Empirical Methods in Natu-
+Rebecca Marvin and Tal Linzen. 2018. Targeted syn-          ral Language Processing, pages 67–81. Association
+  tactic evaluation of language models. In Proceed-         for Computational Linguistics.
+  ings of the 2018 Conference on Empirical Methods
+  in Natural Language Processing, pages 1192–1202.        Adam Poliak, Jason Naradowsky, Aparajita Haldar,
+  Association for Computational Linguistics.                Rachel Rudinger, and Benjamin Van Durme. 2018b.
+                                                            Hypothesis only baselines in natural language in-
+R. Thomas McCoy, Robert Frank, and Tal Linzen.              ference. In Proceedings of the Seventh Joint Con-
+  2018. Revisiting the poverty of the stimulus: Hi-         ference on Lexical and Computational Semantics,
+  erarchical generalization without a hierarchical bias     pages 180–191. Association for Computational Lin-
+  in recurrent neural networks. In Proceedings of the       guistics.
+  40th Annual Conference of the Cognitive Science
+  Society, pages 2093–2098, Madison, WI.                  Laura Rimell and Stephen Clark. 2010. Cambridge:
+                                                            Parser evaluation using textual entailment by gram-
+R. Thomas McCoy and Tal Linzen. 2019. Non-entailed          matical relation comparison. In Proceedings of the
+   subsequences as a challenge for natural language in-     5th International Workshop on Semantic Evaluation,
+   ference. In Proceedings of the Society for Computa-      pages 268–271. Association for Computational Lin-
+   tion in Linguistics, volume 2.                           guistics.
+R. Thomas McCoy, Tal Linzen, Ewan Dunbar, and             Rachel Rudinger, Aaron Steven White, and Benjamin
+  Paul Smolensky. 2019. RNNs implicitly imple-              Van Durme. 2018. Neural models of factuality. In
+  ment tensor-product representations. In Interna-          Proceedings of the 2018 Conference of the North
+  tional Conference on Learning Representations.            American Chapter of the Association for Computa-
+                                                            tional Linguistics: Human Language Technologies,
+Yashar Mehdad, Alessandro Moschitti, and Fabio Mas-         Volume 1 (Long Papers), pages 731–744. Associa-
+  simo Zanzotto. 2010. Syntactic/semantic structures        tion for Computational Linguistics.
+  for textual entailment recognition. In Human Lan-
+  guage Technologies: The 2010 Annual Conference          Ivan Sanchez, Jeff Mitchell, and Sebastian Riedel.
+  of the North American Chapter of the Association           2018. Behavior analysis of NLI models: Uncov-
+  for Computational Linguistics, pages 1020–1028.            ering the influence of three factors on robustness.
+  Association for Computational Linguistics.                 In Proceedings of the 2018 Conference of the North
+
+                                                      3438
+  American Chapter of the Association for Computa-        heuristics. The full set of all 261 contra-
+  tional Linguistics: Human Language Technologies,        dicting examples in the MNLI training set
+  Volume 1 (Long Papers), pages 1975–1985. Associ-
+                                                          may be viewed at https://github.com/
+  ation for Computational Linguistics.
+                                                          tommccoy1/hans/blob/master/mnli_
+Whitney Tabor, Bruno Galantucci, and Daniel Richard-      contradicting_examples.
+ son. 2004. Effects of merely local syntactic coher-
+ ence on sentence processing. Journal of Memory           (7) a. A subcategory of accuracy is consistency.
+ and Language, 50(4):355–370.
+                                                                 9 Accuracy is a subcategory of consis-
+Jianyu Wang, Zhishuai Zhang, Cihang Xie, Yuyin                   tency.
+   Zhou, Vittal Premachandran, Jun Zhu, Lingxi Xie,           b. At the same time, top Enron executives
+   and Alan Yuille. 2018. Visual concepts and com-               were free to exercise their stock options,
+   positional voting. Annals of Mathematical Sciences
+   and Applications, 3(1):151–188.                               and some did. 9 Top Enron executives
+                                                                 were free to exercise.
+Noah Weber, Leena Shekhar, and Niranjan Balasubra-            c. She was chagrined at The Nation’s recent
+  manian. 2018. The fine line between linguistic gen-
+  eralization and failure in seq2seq-attention models.           publication of a column by conservative
+  In Proceedings of the Workshop on Generalization               education activist Ron Unz arguing that
+  in the Age of Deep Learning, pages 24–27. Associa-             liberal education reform has been an un-
+  tion for Computational Linguistics.                            mitigated failure. 9 Liberal education re-
+Aaron Steven White, Pushpendre Rastogi, Kevin Duh,               form has been an unmitigated failure.
+  and Benjamin Van Durme. 2017. Inference is ev-
+  erything: Recasting semantic resources into a uni-      B Templates
+  fied evaluation framework. In Proceedings of the
+  Eighth International Joint Conference on Natural        Tables 4, 5, and 6 contain the templates for the
+  Language Processing (Volume 1: Long Papers),            lexical overlap heuristic, the subsequence heuris-
+  pages 996–1005. Asian Federation of Natural Lan-
+  guage Processing.                                       tic, and the constituent heuristic, respectively.
+                                                             In some cases, a given template has multiple
+Aaron Steven White and Kyle Rawlins. 2018. The role       versions, such as one version where a noun phrase
+  of veridicality and factivity in clause selection. In
+  Proceedings of the 48th Annual Meeting of the North     modifier attaches to the subject and another where
+  East Linguistic Society.                                the modifier attaches to the object. For clarity, we
+                                                          have only listed one version of each template here.
+Aaron Steven White, Rachel Rudinger, Kyle Rawlins,
+  and Benjamin Van Durme. 2018. Lexicosyntactic           The full list of templates can be viewed in the code
+  inference in neural models. In Proceedings of the       on GitHub.10
+  2018 Conference on Empirical Methods in Natural
+  Language Processing, pages 4717–4724. Associa-          C Fine-grained results
+  tion for Computational Linguistics.
+                                                          Table 7 shows the results by subcase for models
+Adina Williams, Andrew Drozdov, and Samuel R.
+  Bowman. 2018a. Do latent tree learning models           trained on MNLI for the subcases where the cor-
+  identify meaningful structure in sentences? Trans-      rect answer is entailment. Table 8 shows the re-
+  actions of the Association of Computational Linguis-    sults by subcase for these models for the subcases
+  tics, 6:253–267.                                        where the correct answer is non-entailment.
+Adina Williams, Nikita Nangia, and Samuel Bowman.
+  2018b. A broad-coverage challenge corpus for sen-       D Results for models trained on MNLI
+  tence understanding through inference. In Proceed-        with neutral and contradiction merged
+  ings of the 2018 Conference of the North American
+  Chapter of the Association for Computational Lin-       Table 9 shows the results on HANS for models
+  guistics: Human Language Technologies, Volume 1
+  (Long Papers), pages 1112–1122. Association for
+                                                          trained on MNLI with the labels neutral and con-
+  Computational Linguistics.                              tradiction merged in the training set into the sin-
+                                                          gle label non-entailment. The results are similar
+A MNLI examples that contradict the                       to the results obtained by merging the labels after
+  HANS heuristics                                         training, with the models generally outputting en-
+                                                          tailment for all HANS examples, whether that was
+The sentences in (7) show examples from
+                                                          the correct answer or not.
+the MNLI training set that contradict the lex-
+                                                             10
+ical overlap, subsequence, and constituent                        https://github.com/tommccoy1/hans
+
+                                                      3439
+Subcase               Template                                Example
+
+Entailment:           The N1 who the N2 V1 V2 the N3          The athlete who the judges admired
+Untangling relative   → The N2 V1 the N1 .                    called the manager.
+clauses                                                       → The judges admired the athlete.
+Entailment:           The N1 P the N2 V the N3                The tourists by the actor recommended
+Sentences with PPs    → The N1 V the N3                       the authors.
+                                                              → The tourists recommended the au-
+                                                              thors.
+Entailment:           The N1 that V2 V1 the N2                The actors that danced saw the author.
+Sentences with        → The N1 V1 the N2                      → The actors saw the author.
+relative clauses
+Entailment:           The N1 V the N2 and the N3              The secretaries encouraged the scien-
+Conjunctions          → The N1 V the N3                       tists and the actors.
+                                                              → The secretaries encouraged the ac-
+                                                              tors.
+Entailment:           The N1 were V by the N2                 The authors were supported by the
+Passives              → The N1 V the N2                       tourists.
+                                                              → The tourists supported the authors.
+
+Non-entailment:       The N1 V the N2 .                       The senators mentioned the artist.
+Subject-object swap   9 The N2 V the N1 .                     9 The artist mentioned the senators.
+Non-entailment:       The N1 P the N2 V the N3                The judge behind the manager saw the
+Sentences with PPs    9 The N3 V the N2                       doctors.
+                                                              9 The doctors saw the manager.
+Non-entailment:       The N1 V1 the N2 who the N3 V2          The actors advised the manager who
+Sentences with        9 The N2 V1 the N3                      the tourists saw.
+relative clauses                                              9 The manager advised the tourists.
+Non-entailment:       The N1 V the N2 and the N3              The doctors advised the presidents and
+Conjunctions          9 The N2 V the N3                       the tourists.
+                                                              9 The presidents advised the tourists.
+Non-entailment:       The N1 were V by the N2                 The senators were recommended by
+Passives              9 The N1 V the N2                       the managers.
+                                                              9 The senators recommended the
+                                                              managers.
+
+                       Table 4: Templates for the lexical overlap heuristic
+
+
+
+
+                                              3440
+Subcase                      Template                             Example
+
+Entailment:                  The N1 and the N2 V the N3           The actor and the professor mentioned
+Conjunctions                 → The N2 V the N3                    the lawyer.
+                                                                  → The professor mentioned the lawyer.
+Entailment:                  Adj N1 V the N2                      Happy professors mentioned the
+Adjectives                   → N1 V the N2                        lawyer.
+                                                                  → Professors mentioned the lawyer.
+Entailment:                  The N1 V the N2                      The author read the book.
+Understood argument          → The N1 V                           → The author read.
+Entailment:                  The N1 V1 the N2 that V2 the N3      The artists avoided the senators that
+Relative clause on object    → The N1 V1 the N2                   thanked the tourists.
+                                                                  → The artists avoided the senators.
+Entailment:                  The N1 V the N2 P the N3             The authors supported the judges in
+PP on object                 → The N1 V the N2                    front of the doctor.
+                                                                  → The authors supported the judges.
+
+Non-entailment:              The N1 V1 the N2 V2 the N3           The managers heard the secretary en-
+NP/S                         9 The N1 V1 the N2                   couraged the author.
+                                                                  9 The managers heard the secretary.
+Non-entailment:              The N1 P the N2 V                    The managers near the scientist re-
+PP on subject                9 The N2 V                           signed.
+                                                                  9 The scientist resigned.
+Non-entailment:              The N1 that V1 the N2 V2 the N3      The secretary that admired the senator
+Relative clause on subject   9 The N2 V2 the N3                   saw the actor.
+                                                                  9 The senator saw the actor.
+Non-entailment:              The N1 V1 P the N2 V2                The senators paid in the office danced.
+MV/RR                        9 The N1 V1 P the N2                 9 The senators paid in the office.
+Non-entailment:              P the N1 V1 the N2 V2 the N3         Before the actors presented the profes-
+NP/Z                         9 The N1 V1 the N2                   sors advised the manager.
+                                                                  9 The actors presented the professors.
+
+                             Table 5: Templates for the subsequence heuristic
+
+
+
+
+                                                  3441
+Subcase                   Template                             Example
+
+Entailment:               P the N1 V1 , the N2 V2 the N3       Because the banker ran, the doctors
+Embedded under preposi-   → The N1 V1                          saw the professors.
+tion                                                           → The banker ran.
+Entailment:               P the N1 V1 the N2 , the N3 V2       Although the secretaries recommended
+Outside embedded clause   the N4                               the managers, the judges supported the
+                          → The N3 V2 the N4                   scientist.
+                                                               → The judges supported the scientist.
+Entailment:               The N1 V1 that the N2 V2             The president remembered that the ac-
+Embedded under verb       → The N2 V2                          tors performed.
+                                                               → The actors performed.
+Entailment:               The N1 V1 , and the N2 V2 the        The lawyer danced, and the judge sup-
+Conjunction               N3 .                                 ported the doctors.
+                          → The N2 V2 the N3                   → The judge supported the doctors.
+Entailment:               Adv the N V                          Certainly the lawyers resigned.
+Adverbs                   → The N V                            → The lawyers resigned.
+
+Non-entailment:           P the N1 V1 , the N2 V2 the N2       Unless the senators ran, the professors
+Embedded under preposi-   9 The N1 V1                          recommended the doctor.
+tion                                                           9 The senators ran.
+Non-entailment:           P the N1 V1 the N2 , the N3 V2       Unless the authors saw the students, the
+Outside embedded clause   the N4                               doctors helped the bankers.
+                          9 The N3 V2 the N4                   9 The doctors helped the bankers.
+Non-entailment:           The N1 V1 that the N2 V2 the N3      The tourists said that the lawyer saw
+Embedded under verb       9 The N2 V2 the N3                   the banker.
+                                                               9 The lawyer saw the banker.
+Non-entailment:           The N1 V1 , or the N2 V2 the N3      The judges resigned, or the athletes
+Disjunction               9 The N2 V2 the N3                   mentioned the author.
+                                                               9 The athletes mentioned the author.
+Non-entailment:           Adv the N1 V the N2                  Probably the artists saw the authors.
+Adverbs                   9 The N1 V the N2                    9 The artists saw the authors.
+
+                          Table 6: Templates for the constituent heuristic
+
+
+
+
+                                               3442
+Heuristic     Subcase                                DA     ESIM      SPINN      BERT
+Lexical       Untangling relative clauses       0.97 0.95        0.88    0.98
+overlap       The athlete who the judges saw called the manager. → The judges saw the athlete.
+
+              Sentences with PPs                   1.00 1.00       1.00      1.00
+              The tourists by the actor called the authors. → The tourists called the authors.
+
+              Sentences with relative clauses  0.98 0.97       0.97      0.99
+              The actors that danced encouraged the author. → The actors encouraged the author.
+
+              Conjunctions                        1.00 1.00        1.00     0.77
+              The secretaries saw the scientists and the actors. → The secretaries saw the actors.
+
+              Passives                          1.00 1.00        0.95      1.00
+              The authors were supported by the tourists. → The tourists supported the authors.
+
+Subsequence   Conjunctions                      1.00 1.00       1.00     0.98
+              The actor and the professor shouted. → The professor shouted.
+
+              Adjectives                       1.00 1.00       1.00     1.00
+              Happy professors mentioned the lawyer. → Professors mentioned the lawyer.
+
+              Understood argument              1.00 1.00                0.84      1.00
+              The author read the book. → The author read.
+
+              Relative clause on object           0.98 0.99      0.95       0.99
+              The artists avoided the actors that performed. → The artists avoided the actors.
+
+              PP on object                       1.00 1.00       1.00     1.00
+              The authors called the judges near the doctor. → The authors called the judges.
+
+Constituent   Embedded under preposition        0.99 0.99        0.85     1.00
+              Because the banker ran, the doctors saw the professors. → The banker ran.
+
+              Outside embedded clause              0.94 1.00      0.95     1.00
+              Although the secretaries slept, the judges danced. → The judges danced.
+
+              Embedded under verb               0.92 0.94       0.99    0.99
+              The president remembered that the actors performed. → The actors performed.
+
+              Conjunction                       0.99 1.00       0.89     1.00
+              The lawyer danced, and the judge supported the doctors. → The lawyer danced.
+
+              Adverbs                            1.00 1.00      0.98     1.00
+              Certainly the lawyers advised the manager. → The lawyers advised the manager.
+
+
+                Table 7: Results for the subcases where the correct label is entailment.
+
+
+
+                                                 3443
+Heuristic     Subcase                               DA     ESIM      SPINN      BERT
+Lexical       Subject-object swap                0.00 0.00       0.03      0.00
+overlap       The senators mentioned the artist. 9 The artist mentioned the senators.
+
+              Sentences with PPs              0.00 0.00        0.01     0.25
+              The judge behind the manager saw the doctors. 9 The doctors saw the manager.
+
+              Sentences with relative clauses   0.04 0.04         0.06    0.18
+              The actors called the banker who the tourists saw. 9 The banker called the tourists.
+
+              Conjunctions                      0.00 0.00         0.01     0.39
+              The doctors saw the presidents and the tourists. 9 The presidents saw the tourists.
+
+              Passives                         0.00 0.00       0.00     0.00
+              The senators were helped by the managers. 9 The senators helped the managers.
+
+Subsequence   NP/S                              0.04 0.02      0.09    0.02
+              The managers heard the secretary resigned. 9 The managers heard the secretary.
+
+              PP on subject                     0.00 0.00       0.00      0.06
+              The managers near the scientist shouted. 9 The scientist shouted.
+
+              Relative clause on subject        0.03 0.04         0.05    0.01
+              The secretary that admired the senator saw the actor. 9 The senator saw the actor.
+
+              MV/RR                               0.04 0.03      0.03      0.00
+              The senators paid in the office danced. 9 The senators paid in the office.
+
+              NP/Z                               0.02 0.01        0.11     0.10
+              Before the actors presented the doctors arrived. 9 The actors presented the doctors.
+
+Constituent   Embedded under preposition          0.14 0.02     0.29      0.50
+              Unless the senators ran, the professors recommended the doctor. 9 The senators ran.
+
+              Outside embedded clause           0.01 0.00          0.02    0.00
+              Unless the authors saw the students, the doctors resigned. 9 The doctors resigned.
+
+              Embedded under verb                 0.00 0.00       0.01     0.22
+              The tourists said that the lawyer saw the banker. 9 The lawyer saw the banker.
+
+              Disjunction                         0.01 0.03        0.20    0.01
+              The judges resigned, or the athletes saw the author. 9 The athletes saw the author.
+
+              Adverbs                            0.00 0.00         0.00    0.08
+              Probably the artists saw the authors. 9 The artists saw the authors.
+
+
+              Table 8: Results for the subcases where the correct label is non-entailment.
+
+
+
+                                                 3444
+                                          Correct: Entailment         Correct: Non-entailment
+            Model     Model class      Lexical Subseq. Const. Lexical Subseq. Const.
+            DA        Bag-of-words       1.00      1.00       0.98     0.00      0.00     0.03
+            ESIM      RNN                0.99      1.00       1.00     0.00      0.01     0.00
+            SPINN     TreeRNN            0.94      0.96       0.93     0.06      0.14     0.11
+            BERT      Transformer        0.98      1.00       0.99     0.04      0.02     0.20
+
+Table 9: Results for models trained on MNLI with neutral and contradiction merged into a single label, non-
+entailment.
+
+
+E Results with augmented training with                    onds per example, while the participants we dis-
+  some subcases withheld                                  carded spent 4.2 seconds per example. The total
+                                                          amount of time from a participant accepting the
+For each model, we ran five experiments, each one         experiment to completing the experiment averaged
+having 6 of the 30 subcases withheld. Each trained        17.6 minutes. This included 9.1 minutes answer-
+model was then evaluated on the categories that           ing the prompts (6.4 minutes for discarded partic-
+had been withheld from it. The results of these           ipants and 12.1 minutes for retained participants)
+experiments are in Tables 10, 11, 12, 13 and 14.          and roughly one minute spent between prompts (1
+                                                          second after each prompt). The remaining time
+F Human experiments                                       was spent reading the consent form, reading the
+                                                          instructions, or waiting to start (Mechanical Turk
+To obtain human results, we used Amazon Me-
+                                                          participants often wait several minutes between
+chanical Turk. We subdivided HANS into 114
+                                                          accepting an experiment and beginning the exper-
+different categories of examples, covering all pos-
+                                                          iment).
+sible variations of the template used to generate
+                                                             The expert annotators were three native English
+the example and the specific word around which
+                                                          speakers who had a background in linguistics but
+the template was built. For example, for the con-
+                                                          who had not heard about this project before pro-
+stituent heuristic subcase of clauses embedded un-
+                                                          viding judgments. Two of them were graduate stu-
+der verbs (e.g. The doctor believed the lawyer
+                                                          dents and one was a postdoctoral researcher. Each
+danced 9 The lawyer danced), each possible verb
+                                                          expert annotator labeled 124 examples (one exam-
+under which the clause could be embedded (e.g.
+                                                          ple from each of the 114 categories, plus 10 con-
+believed, thought, or assumed) counted as a dif-
+                                                          trols).
+ferent category.
+   For each of these 114 categories, we chose 20
+examples from HANS and obtained judgments
+from 5 human participants for each of those 20
+examples. Each participant provided judgments
+for 57 examples plus 10 controls (67 stimuli to-
+tal) and was paid $2.00. The controls consisted
+of 5 examples where the premise and hypothesis
+were the same (e.g. The doctor saw the lawyer
+→ The doctor saw the lawyer) and 5 examples of
+simple negation (e.g. The doctor saw the lawyer
+9 The doctor did not see the lawyer). For analyz-
+ing the data, we discarded any participants who
+answered any of these controls incorrectly; this
+led to 95 participants being retained and 105 be-
+ing rejected (participants were still paid regardless
+of whether they were retained or filtered out). On
+average, each participant spent 6.5 seconds per ex-
+ample; the participants we retained spent 8.9 sec-
+
+                                                    3445
+ Heuristic       Subcase                            DA     ESIM    SPINN     BERT
+ Lexical         Subject-object swap                0.01 1.00       1.00      1.00
+ overlap         The senators mentioned the artist. 9 The artist mentioned the senators.
+
+ Lexical         Untangling relative clauses       0.34 0.23        0.23    0.20
+ overlap         The athlete who the judges saw called the manager. → The judges saw the athlete.
+
+ Subsequence     NP/S                              0.27 0.00      0.00    0.10
+                 The managers heard the secretary resigned. 9 The managers heard the secretary.
+
+ Subsequence     Conjunctions                      0.49 0.38       0.38     0.38
+                 The actor and the professor shouted. → The professor shouted.
+
+ Constituent     Embedded under preposition          0.51 0.51     0.51      1.00
+                 Unless the senators ran, the professors recommended the doctor. 9 The senators ran.
+
+ Constituent     Embedded under preposition        1.00 0.06        1.00     0.03
+                 Because the banker ran, the doctors saw the professors. → The banker ran.
+
+
+Table 10: Accuracies for models trained on MNLI augmented with most HANS example categories except with-
+holding the categories in this table (experiment 1/5 for the withheld category investigation).
+
+
+
+
+  Heuristic      Subcase                             DA     ESIM     SPINN     BERT
+  Lexical        Sentences with PPs              0.00 0.96        0.71     0.97
+  overlap        The judge behind the manager saw the doctors. 9 The doctors saw the manager.
+
+  Lexical        Sentences with PPs                   1.00 1.00       0.94      1.00
+  overlap        The tourists by the actor called the authors. → The tourists called the authors.
+
+  Subsequence    PP on subject                     0.00 0.07       0.57      0.39
+                 The managers near the scientist shouted. 9 The scientist shouted.
+
+  Subsequence    Adjectives                       0.71 0.99       0.64     1.00
+                 Happy professors mentioned the lawyer. → Professors mentioned the lawyer.
+
+  Constituent    Outside embedded clause           0.78 1.00          1.00    0.17
+                 Unless the authors saw the students, the doctors resigned. 9 The doctors resigned.
+
+  Constituent    Outside embedded clause              0.78 0.78      0.78     0.97
+                 Although the secretaries slept, the judges danced. → The judges danced.
+
+
+Table 11: Accuracies for models trained on MNLI augmented with most HANS example categories except with-
+holding the categories in this table (experiment 2/5 for the withheld category investigation).
+
+
+
+                                                 3446
+ Heuristic       Subcase                             DA    ESIM     SPINN     BERT
+ Lexical         Sentences with relative clauses   0.00 0.04         0.02    0.84
+ overlap         The actors called the banker who the tourists saw. 9 The banker called the tourists.
+
+ Lexical         Sentences with relative clauses  1.00 0.97       1.00      1.00
+ overlap         The actors that danced encouraged the author. → The actors encouraged the author.
+
+ Subsequence     Relative clause on subject        0.00 0.04         0.00    0.93
+                 The secretary that admired the senator saw the actor. 9 The senator saw the actor.
+
+ Subsequence     Understood argument              0.28 1.00          0.81      0.94
+                 The author read the book. → The author read.
+
+ Constituent     Embedded under verb                 0.00 0.00       0.05     0.98
+                 The tourists said that the lawyer saw the banker. 9 The lawyer saw the banker.
+
+ Constituent     Embedded under verb               1.00 0.94       0.98    0.43
+                 The president remembered that the actors performed. → The actors performed.
+
+
+Table 12: Accuracies for models trained on MNLI augmented with most HANS example categories except with-
+holding the categories in this table (experiment 3/5 for the withheld category investigation).
+
+
+
+
+  Heuristic      Subcase                             DA     ESIM     SPINN     BERT
+  Lexical        Passives                         0.00 0.00       0.00     0.00
+  overlap        The senators were helped by the managers. 9 The senators helped the managers.
+
+  Lexical        Conjunctions                        0.05 0.51        0.52     1.00
+  overlap        The secretaries saw the scientists and the actors. → The secretaries saw the actors.
+
+  Subsequence    MV/RR                               0.76 0.44      0.32      0.07
+                 The senators paid in the office danced. 9 The senators paid in the office.
+
+  Subsequence    Relative clause on object           0.72 1.00      0.99       0.99
+                 The artists avoided the actors that performed. → The artists avoided the actors.
+
+  Constituent    Disjunction                         0.11 0.29        0.51    0.44
+                 The judges resigned, or the athletes saw the author. 9 The athletes saw the author.
+
+  Constituent    Conjunction                       0.99 1.00       0.74     1.00
+                 The lawyer danced, and the judge supported the doctors. → The lawyer danced.
+
+
+Table 13: Accuracies for models trained on MNLI augmented with most HANS example categories except with-
+holding the categories in this table (experiment 4/5 for the withheld category investigation).
+
+
+
+                                                 3447
+ Heuristic       Subcase                             DA    ESIM     SPINN     BERT
+ Lexical         Conjunctions                      0.00 0.44         0.00     0.08
+ overlap         The doctors saw the presidents and the tourists. 9 The presidents saw the tourists.
+
+ Lexical         Passives                          0.00 0.00        0.00      0.00
+ overlap         The authors were supported by the tourists. → The tourists supported the authors.
+
+ Subsequence     NP/Z                               0.00 0.10        0.18     0.57
+                 Before the actors presented the doctors arrived. 9 The actors presented the doctors.
+
+ Subsequence     PP on object                       0.04 0.76       0.04     0.98
+                 The authors called the judges near the doctor. → The authors called the judges.
+
+ Constituent     Adverbs                            0.76 0.33         0.20    0.84
+                 Probably the artists saw the authors. 9 The artists saw the authors.
+
+ Constituent     Adverbs                            0.66 1.00      0.59     0.96
+                 Certainly the lawyers advised the manager. → The lawyers advised the manager.
+
+
+Table 14: Accuracies for models trained on MNLI augmented with most HANS example categories except with-
+holding the categories in this table (experiment 5/5 for the withheld category investigation).
+
+
+
+
+                                                 3448
+

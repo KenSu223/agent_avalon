@@ -1,0 +1,1546 @@
+{
+ "EMNLP2018/templates": {
+  "long_vp_coord": {
+   "n_total": 400,
+   "subcases": {
+    "sing_MS_LMV_LMV": 200,
+    "plur_MS_LMV_LMV": 200
+   },
+   "example": {
+    "sing_MS_LMV_LMV": [
+     "the author knows many different foreign languages and likes to watch television shows",
+     "the author knows many different foreign languages and like to watch television shows"
+    ],
+    "plur_MS_LMV_LMV": [
+     "the authors know many different foreign languages and like to watch television shows",
+     "the authors know many different foreign languages and likes to watch television shows"
+    ]
+   }
+  },
+  "npi_across_anim": {
+   "n_total": 4800,
+   "subcases": {
+    "past": 2400,
+    "future": 2400
+   },
+   "example": {
+    "past": [
+     "no authors that the security guards like have ever been popular",
+     "the authors that no security guards like have ever been popular",
+     "most authors that the security guards like have ever been popular"
+    ],
+    "future": [
+     "no authors that the security guards like will ever be popular",
+     "the authors that no security guards like will ever be popular",
+     "most authors that the security guards like will ever be popular"
+    ]
+   }
+  },
+  "npi_across_inanim": {
+   "n_total": 5760,
+   "subcases": {
+    "past": 2880,
+    "future": 2880
+   },
+   "example": {
+    "past": [
+     "no movies that the security guards like have ever been seen",
+     "the movies that no security guards like have ever been seen",
+     "most movies that the security guards like have ever been seen"
+    ],
+    "future": [
+     "no movies that the security guards like will ever be seen",
+     "the movies that no security guards like will ever be seen",
+     "most movies that the security guards like will ever be seen"
+    ]
+   }
+  },
+  "obj_rel_across_anim": {
+   "n_total": 11200,
+   "subcases": {
+    "plur_MS_MV_sing_ES_EV": 2800,
+    "plur_MS_MV_plur_ES_EV": 2800,
+    "sing_MS_MV_sing_ES_EV": 2800,
+    "sing_MS_MV_plur_ES_EV": 2800
+   },
+   "example": {
+    "plur_MS_MV_sing_ES_EV": [
+     "the authors that the security guard likes laugh",
+     "the authors that the security guard likes laughs"
+    ],
+    "plur_MS_MV_plur_ES_EV": [
+     "the authors that the security guards like laugh",
+     "the authors that the security guards like laughs"
+    ],
+    "sing_MS_MV_sing_ES_EV": [
+     "the author that the security guard likes laughs",
+     "the author that the security guard likes laugh"
+    ],
+    "sing_MS_MV_plur_ES_EV": [
+     "the author that the security guards like laughs",
+     "the author that the security guards like laugh"
+    ]
+   }
+  },
+  "obj_rel_across_inanim": {
+   "n_total": 11200,
+   "subcases": {
+    "plur_IS_IV_sing_ES_EV": 2800,
+    "sing_IS_IV_plur_ES_EV": 2800,
+    "sing_IS_IV_sing_ES_EV": 2800,
+    "plur_IS_IV_plur_ES_EV": 2800
+   },
+   "example": {
+    "plur_IS_IV_sing_ES_EV": [
+     "the movies that the security guard likes are good",
+     "the movies that the security guard likes is good"
+    ],
+    "sing_IS_IV_plur_ES_EV": [
+     "the movie that the security guards like is good",
+     "the movie that the security guards like are good"
+    ],
+    "sing_IS_IV_sing_ES_EV": [
+     "the movie that the security guard likes is good",
+     "the movie that the security guard likes are good"
+    ],
+    "plur_IS_IV_plur_ES_EV": [
+     "the movies that the security guards like are good",
+     "the movies that the security guards like is good"
+    ]
+   }
+  },
+  "obj_rel_no_comp_across_anim": {
+   "n_total": 11200,
+   "subcases": {
+    "plur_MS_MV_sing_ES_EV": 2800,
+    "plur_MS_MV_plur_ES_EV": 2800,
+    "sing_MS_MV_sing_ES_EV": 2800,
+    "sing_MS_MV_plur_ES_EV": 2800
+   },
+   "example": {
+    "plur_MS_MV_sing_ES_EV": [
+     "the authors the security guard likes laugh",
+     "the authors the security guard likes laughs"
+    ],
+    "plur_MS_MV_plur_ES_EV": [
+     "the authors the security guards like laugh",
+     "the authors the security guards like laughs"
+    ],
+    "sing_MS_MV_sing_ES_EV": [
+     "the author the security guard likes laughs",
+     "the author the security guard likes laugh"
+    ],
+    "sing_MS_MV_plur_ES_EV": [
+     "the author the security guards like laughs",
+     "the author the security guards like laugh"
+    ]
+   }
+  },
+  "obj_rel_no_comp_across_inanim": {
+   "n_total": 11200,
+   "subcases": {
+    "plur_IS_IV_sing_ES_EV": 2800,
+    "sing_IS_IV_plur_ES_EV": 2800,
+    "sing_IS_IV_sing_ES_EV": 2800,
+    "plur_IS_IV_plur_ES_EV": 2800
+   },
+   "example": {
+    "plur_IS_IV_sing_ES_EV": [
+     "the movies the security guard likes are good",
+     "the movies the security guard likes is good"
+    ],
+    "sing_IS_IV_plur_ES_EV": [
+     "the movie the security guards like is good",
+     "the movie the security guards like are good"
+    ],
+    "sing_IS_IV_sing_ES_EV": [
+     "the movie the security guard likes is good",
+     "the movie the security guard likes are good"
+    ],
+    "plur_IS_IV_plur_ES_EV": [
+     "the movies the security guards like are good",
+     "the movies the security guards like is good"
+    ]
+   }
+  },
+  "obj_rel_no_comp_within_anim": {
+   "n_total": 11200,
+   "subcases": {
+    "sing_ES_EV_sing_MS_MV": 2800,
+    "plur_ES_EV_sing_MS_MV": 2800,
+    "plur_ES_EV_plur_MS_MV": 2800,
+    "sing_ES_EV_plur_MS_MV": 2800
+   },
+   "example": {
+    "sing_ES_EV_sing_MS_MV": [
+     "the author the security guard likes laughs",
+     "the author the security guard like laughs"
+    ],
+    "plur_ES_EV_sing_MS_MV": [
+     "the author the security guards like laughs",
+     "the author the security guards likes laughs"
+    ],
+    "plur_ES_EV_plur_MS_MV": [
+     "the authors the security guards like laugh",
+     "the authors the security guards likes laugh"
+    ],
+    "sing_ES_EV_plur_MS_MV": [
+     "the authors the security guard likes laugh",
+     "the authors the security guard like laugh"
+    ]
+   }
+  },
+  "obj_rel_no_comp_within_inanim": {
+   "n_total": 11200,
+   "subcases": {
+    "plur_ES_EV_plur_IS_IV": 2800,
+    "plur_ES_EV_sing_IS_IV": 2800,
+    "sing_ES_EV_plur_IS_IV": 2800,
+    "sing_ES_EV_sing_IS_IV": 2800
+   },
+   "example": {
+    "plur_ES_EV_plur_IS_IV": [
+     "the movies the security guards like are good",
+     "the movies the security guards likes are good"
+    ],
+    "plur_ES_EV_sing_IS_IV": [
+     "the movie the security guards like is good",
+     "the movie the security guards likes is good"
+    ],
+    "sing_ES_EV_plur_IS_IV": [
+     "the movies the security guard likes are good",
+     "the movies the security guard like are good"
+    ],
+    "sing_ES_EV_sing_IS_IV": [
+     "the movie the security guard likes is good",
+     "the movie the security guard like is good"
+    ]
+   }
+  },
+  "obj_rel_within_anim": {
+   "n_total": 11200,
+   "subcases": {
+    "sing_ES_EV_sing_MS_MV": 2800,
+    "plur_ES_EV_sing_MS_MV": 2800,
+    "plur_ES_EV_plur_MS_MV": 2800,
+    "sing_ES_EV_plur_MS_MV": 2800
+   },
+   "example": {
+    "sing_ES_EV_sing_MS_MV": [
+     "the author that the security guard likes laughs",
+     "the author that the security guard like laughs"
+    ],
+    "plur_ES_EV_sing_MS_MV": [
+     "the author that the security guards like laughs",
+     "the author that the security guards likes laughs"
+    ],
+    "plur_ES_EV_plur_MS_MV": [
+     "the authors that the security guards like laugh",
+     "the authors that the security guards likes laugh"
+    ],
+    "sing_ES_EV_plur_MS_MV": [
+     "the authors that the security guard likes laugh",
+     "the authors that the security guard like laugh"
+    ]
+   }
+  },
+  "obj_rel_within_inanim": {
+   "n_total": 11200,
+   "subcases": {
+    "plur_ES_EV_plur_IS_IV": 2800,
+    "plur_ES_EV_sing_IS_IV": 2800,
+    "sing_ES_EV_plur_IS_IV": 2800,
+    "sing_ES_EV_sing_IS_IV": 2800
+   },
+   "example": {
+    "plur_ES_EV_plur_IS_IV": [
+     "the movies that the security guards like are good",
+     "the movies that the security guards likes are good"
+    ],
+    "plur_ES_EV_sing_IS_IV": [
+     "the movie that the security guards like is good",
+     "the movie that the security guards likes is good"
+    ],
+    "sing_ES_EV_plur_IS_IV": [
+     "the movies that the security guard likes are good",
+     "the movies that the security guard like are good"
+    ],
+    "sing_ES_EV_sing_IS_IV": [
+     "the movie that the security guard likes is good",
+     "the movie that the security guard like is good"
+    ]
+   }
+  },
+  "prep_anim": {
+   "n_total": 16800,
+   "subcases": {
+    "sing_MS_MV_sing_ES": 4200,
+    "plur_MS_MV_sing_ES": 4200,
+    "sing_MS_MV_plur_ES": 4200,
+    "plur_MS_MV_plur_ES": 4200
+   },
+   "example": {
+    "sing_MS_MV_sing_ES": [
+     "the author next to the security guard laughs",
+     "the author next to the security guard laugh"
+    ],
+    "plur_MS_MV_sing_ES": [
+     "the authors next to the security guard laugh",
+     "the authors next to the security guard laughs"
+    ],
+    "sing_MS_MV_plur_ES": [
+     "the author next to the security guards laughs",
+     "the author next to the security guards laugh"
+    ],
+    "plur_MS_MV_plur_ES": [
+     "the authors next to the security guards laugh",
+     "the authors next to the security guards laughs"
+    ]
+   }
+  },
+  "prep_inanim": {
+   "n_total": 5600,
+   "subcases": {
+    "sing_IS_IV_sing_ES": 1400,
+    "sing_IS_IV_plur_ES": 1400,
+    "plur_IS_IV_sing_ES": 1400,
+    "plur_IS_IV_plur_ES": 1400
+   },
+   "example": {
+    "sing_IS_IV_sing_ES": [
+     "the movie from the security guard is good",
+     "the movie from the security guard are good"
+    ],
+    "sing_IS_IV_plur_ES": [
+     "the movie from the security guards is good",
+     "the movie from the security guards are good"
+    ],
+    "plur_IS_IV_sing_ES": [
+     "the movies from the security guard are good",
+     "the movies from the security guard is good"
+    ],
+    "plur_IS_IV_plur_ES": [
+     "the movies from the security guards are good",
+     "the movies from the security guards is good"
+    ]
+   }
+  },
+  "reflexive_sent_comp": {
+   "n_total": 3360,
+   "subcases": {
+    "plur_MS_ANPHR_plur_BS": 840,
+    "plur_MS_ANPHR_sing_BS": 840,
+    "sing_MS_ANPHR_sing_BS": 840,
+    "sing_MS_ANPHR_plur_BS": 840
+   },
+   "example": {
+    "plur_MS_ANPHR_plur_BS": [
+     "the mechanics said the authors hurt themselves",
+     "the mechanics said the authors hurt himself"
+    ],
+    "plur_MS_ANPHR_sing_BS": [
+     "the mechanic said the authors hurt themselves",
+     "the mechanic said the authors hurt himself"
+    ],
+    "sing_MS_ANPHR_sing_BS": [
+     "the mechanic said the author hurt himself",
+     "the mechanic said the author hurt themselves"
+    ],
+    "sing_MS_ANPHR_plur_BS": [
+     "the mechanics said the author hurt himself",
+     "the mechanics said the author hurt themselves"
+    ]
+   }
+  },
+  "reflexives_across": {
+   "n_total": 22400,
+   "subcases": {
+    "plur_MS_ANPHR_sing_ES_EV": 5600,
+    "sing_MS_ANPHR_plur_ES_EV": 5600,
+    "sing_MS_ANPHR_sing_ES_EV": 5600,
+    "plur_MS_ANPHR_plur_ES_EV": 5600
+   },
+   "example": {
+    "plur_MS_ANPHR_sing_ES_EV": [
+     "the authors that the security guard likes hurt themselves",
+     "the authors that the security guard likes hurt himself"
+    ],
+    "sing_MS_ANPHR_plur_ES_EV": [
+     "the author that the security guards like hurt himself",
+     "the author that the security guards like hurt themselves"
+    ],
+    "sing_MS_ANPHR_sing_ES_EV": [
+     "the author that the security guard likes hurt himself",
+     "the author that the security guard likes hurt themselves"
+    ],
+    "plur_MS_ANPHR_plur_ES_EV": [
+     "the authors that the security guards like hurt themselves",
+     "the authors that the security guards like hurt himself"
+    ]
+   }
+  },
+  "sent_comp": {
+   "n_total": 1680,
+   "subcases": {
+    "plur_MS_MV_plur_BS": 420,
+    "sing_MS_MV_sing_BS": 420,
+    "sing_MS_MV_plur_BS": 420,
+    "plur_MS_MV_sing_BS": 420
+   },
+   "example": {
+    "plur_MS_MV_plur_BS": [
+     "the mechanics said the authors laugh",
+     "the mechanics said the authors laughs"
+    ],
+    "sing_MS_MV_sing_BS": [
+     "the mechanic said the author laughs",
+     "the mechanic said the author laugh"
+    ],
+    "sing_MS_MV_plur_BS": [
+     "the mechanics said the author laughs",
+     "the mechanics said the author laugh"
+    ],
+    "plur_MS_MV_sing_BS": [
+     "the mechanic said the authors laugh",
+     "the mechanic said the authors laughs"
+    ]
+   }
+  },
+  "simple_agrmt": {
+   "n_total": 140,
+   "subcases": {
+    "sing_MS_MV": 70,
+    "plur_MS_MV": 70
+   },
+   "example": {
+    "sing_MS_MV": [
+     "the author laughs",
+     "the author laugh"
+    ],
+    "plur_MS_MV": [
+     "the authors laugh",
+     "the authors laughs"
+    ]
+   }
+  },
+  "simple_npi_anim": {
+   "n_total": 120,
+   "subcases": {
+    "past": 60,
+    "future": 60
+   },
+   "example": {
+    "past": [
+     "no authors have ever been popular",
+     "the authors have ever been popular",
+     "most authors have ever been popular"
+    ],
+    "future": [
+     "no authors will ever be popular",
+     "the authors will ever be popular",
+     "most authors will ever be popular"
+    ]
+   }
+  },
+  "simple_npi_inanim": {
+   "n_total": 144,
+   "subcases": {
+    "past": 72,
+    "future": 72
+   },
+   "example": {
+    "past": [
+     "no movies have ever been seen",
+     "the movies have ever been seen",
+     "most movies have ever been seen"
+    ],
+    "future": [
+     "no movies will ever be seen",
+     "the movies will ever be seen",
+     "most movies will ever be seen"
+    ]
+   }
+  },
+  "simple_reflexives": {
+   "n_total": 280,
+   "subcases": {
+    "plur_MS_ANPHR": 140,
+    "sing_MS_ANPHR": 140
+   },
+   "example": {
+    "plur_MS_ANPHR": [
+     "the authors hurt themselves",
+     "the authors hurt himself"
+    ],
+    "sing_MS_ANPHR": [
+     "the author hurt himself",
+     "the author hurt themselves"
+    ]
+   }
+  },
+  "subj_rel": {
+   "n_total": 11200,
+   "subcases": {
+    "sing_MS_EV_MV_sing_ES": 2800,
+    "plur_MS_EV_MV_plur_ES": 2800,
+    "sing_MS_EV_MV_plur_ES": 2800,
+    "plur_MS_EV_MV_sing_ES": 2800
+   },
+   "example": {
+    "sing_MS_EV_MV_sing_ES": [
+     "the author that likes the security guard laughs",
+     "the author that likes the security guard laugh"
+    ],
+    "plur_MS_EV_MV_plur_ES": [
+     "the authors that like the security guards laugh",
+     "the authors that like the security guards laughs"
+    ],
+    "sing_MS_EV_MV_plur_ES": [
+     "the author that likes the security guards laughs",
+     "the author that likes the security guards laugh"
+    ],
+    "plur_MS_EV_MV_sing_ES": [
+     "the authors that like the security guard laugh",
+     "the authors that like the security guard laughs"
+    ]
+   }
+  },
+  "vp_coord": {
+   "n_total": 840,
+   "subcases": {
+    "sing_MS_MV_MV": 420,
+    "plur_MS_MV_MV": 420
+   },
+   "example": {
+    "sing_MS_MV_MV": [
+     "the author laughs and swims",
+     "the author laughs and swim"
+    ],
+    "plur_MS_MV_MV": [
+     "the authors laugh and swim",
+     "the authors laugh and swims"
+    ]
+   }
+  }
+ },
+ "EMNLP2018/old-templates": {
+  "long_vp_coord": {
+   "n_total": 400,
+   "subcases": {
+    "sing_MS_LMV_LMV": 200,
+    "plur_MS_LMV_LMV": 200
+   },
+   "example": {
+    "sing_MS_LMV_LMV": [
+     "the author knows many different foreign languages and likes to watch television shows",
+     "the author knows many different foreign languages and like to watch television shows"
+    ],
+    "plur_MS_LMV_LMV": [
+     "the authors know many different foreign languages and like to watch television shows",
+     "the authors know many different foreign languages and likes to watch television shows"
+    ]
+   }
+  },
+  "npi_anim": {
+   "n_total": 4800,
+   "subcases": {
+    "past": 2400,
+    "future": 2400
+   },
+   "example": {
+    "past": [
+     "no authors that the security guards like have ever been popular",
+     "the authors that no security guards like have ever been popular",
+     "most authors that the security guards like have ever been popular"
+    ],
+    "future": [
+     "no authors that the security guards like will ever be popular",
+     "the authors that no security guards like will ever be popular",
+     "most authors that the security guards like will ever be popular"
+    ]
+   }
+  },
+  "npi_inanim": {
+   "n_total": 5760,
+   "subcases": {
+    "past": 2880,
+    "future": 2880
+   },
+   "example": {
+    "past": [
+     "no movies that the security guards like have ever been seen",
+     "the movies that no security guards like have ever been seen",
+     "most movies that the security guards like have ever been seen"
+    ],
+    "future": [
+     "no movies that the security guards like will ever be seen",
+     "the movies that no security guards like will ever be seen",
+     "most movies that the security guards like will ever be seen"
+    ]
+   }
+  },
+  "obj_rel_anim": {
+   "n_total": 22400,
+   "subcases": {
+    "sing_MS_MV_plur_ES_EV": 2800,
+    "plur_ES_EV_sing_MS_MV": 2800,
+    "sing_ES_EV_plur_MS_MV": 2800,
+    "sing_MS_MV_sing_ES_EV": 2800,
+    "sing_ES_EV_sing_MS_MV": 2800,
+    "plur_MS_MV_plur_ES_EV": 2800,
+    "plur_MS_MV_sing_ES_EV": 2800,
+    "plur_ES_EV_plur_MS_MV": 2800
+   },
+   "example": {
+    "sing_MS_MV_plur_ES_EV": [
+     "the author that the security guards like laughs",
+     "the author that the security guards like laugh"
+    ],
+    "plur_ES_EV_sing_MS_MV": [
+     "the author that the security guards like laughs",
+     "the author that the security guards likes laughs"
+    ],
+    "sing_ES_EV_plur_MS_MV": [
+     "the authors that the security guard likes laugh",
+     "the authors that the security guard like laugh"
+    ],
+    "sing_MS_MV_sing_ES_EV": [
+     "the author that the security guard likes laughs",
+     "the author that the security guard likes laugh"
+    ],
+    "sing_ES_EV_sing_MS_MV": [
+     "the author that the security guard likes laughs",
+     "the author that the security guard like laughs"
+    ],
+    "plur_MS_MV_plur_ES_EV": [
+     "the authors that the security guards like laugh",
+     "the authors that the security guards like laughs"
+    ],
+    "plur_MS_MV_sing_ES_EV": [
+     "the authors that the security guard likes laugh",
+     "the authors that the security guard likes laughs"
+    ],
+    "plur_ES_EV_plur_MS_MV": [
+     "the authors that the security guards like laugh",
+     "the authors that the security guards likes laugh"
+    ]
+   }
+  },
+  "obj_rel_inanim": {
+   "n_total": 22400,
+   "subcases": {
+    "sing_IS_IV_sing_ES_EV": 2800,
+    "plur_IS_IV_sing_ES_EV": 2800,
+    "plur_ES_EV_plur_IS_IV": 2800,
+    "sing_ES_EV_plur_IS_IV": 2800,
+    "plur_IS_IV_plur_ES_EV": 2800,
+    "plur_ES_EV_sing_IS_IV": 2800,
+    "sing_IS_IV_plur_ES_EV": 2800,
+    "sing_ES_EV_sing_IS_IV": 2800
+   },
+   "example": {
+    "sing_IS_IV_sing_ES_EV": [
+     "the movie that the security guard likes is good",
+     "the movie that the security guard likes are good"
+    ],
+    "plur_IS_IV_sing_ES_EV": [
+     "the movies that the security guard likes are good",
+     "the movies that the security guard likes is good"
+    ],
+    "plur_ES_EV_plur_IS_IV": [
+     "the movies that the security guards like are good",
+     "the movies that the security guards likes are good"
+    ],
+    "sing_ES_EV_plur_IS_IV": [
+     "the movies that the security guard likes are good",
+     "the movies that the security guard like are good"
+    ],
+    "plur_IS_IV_plur_ES_EV": [
+     "the movies that the security guards like are good",
+     "the movies that the security guards like is good"
+    ],
+    "plur_ES_EV_sing_IS_IV": [
+     "the movie that the security guards like is good",
+     "the movie that the security guards likes is good"
+    ],
+    "sing_IS_IV_plur_ES_EV": [
+     "the movie that the security guards like is good",
+     "the movie that the security guards like are good"
+    ],
+    "sing_ES_EV_sing_IS_IV": [
+     "the movie that the security guard likes is good",
+     "the movie that the security guard like is good"
+    ]
+   }
+  },
+  "obj_rel_no_comp": {
+   "n_total": 22400,
+   "subcases": {
+    "sing_MS_MV_plur_ES_EV": 2800,
+    "plur_ES_EV_sing_MS_MV": 2800,
+    "sing_ES_EV_plur_MS_MV": 2800,
+    "sing_MS_MV_sing_ES_EV": 2800,
+    "sing_ES_EV_sing_MS_MV": 2800,
+    "plur_MS_MV_plur_ES_EV": 2800,
+    "plur_MS_MV_sing_ES_EV": 2800,
+    "plur_ES_EV_plur_MS_MV": 2800
+   },
+   "example": {
+    "sing_MS_MV_plur_ES_EV": [
+     "the author the security guards like laughs",
+     "the author the security guards like laugh"
+    ],
+    "plur_ES_EV_sing_MS_MV": [
+     "the author the security guards like laughs",
+     "the author the security guards likes laughs"
+    ],
+    "sing_ES_EV_plur_MS_MV": [
+     "the authors the security guard likes laugh",
+     "the authors the security guard like laugh"
+    ],
+    "sing_MS_MV_sing_ES_EV": [
+     "the author the security guard likes laughs",
+     "the author the security guard likes laugh"
+    ],
+    "sing_ES_EV_sing_MS_MV": [
+     "the author the security guard likes laughs",
+     "the author the security guard like laughs"
+    ],
+    "plur_MS_MV_plur_ES_EV": [
+     "the authors the security guards like laugh",
+     "the authors the security guards like laughs"
+    ],
+    "plur_MS_MV_sing_ES_EV": [
+     "the authors the security guard likes laugh",
+     "the authors the security guard likes laughs"
+    ],
+    "plur_ES_EV_plur_MS_MV": [
+     "the authors the security guards like laugh",
+     "the authors the security guards likes laugh"
+    ]
+   }
+  },
+  "obj_rel_no_comp_inanim": {
+   "n_total": 22400,
+   "subcases": {
+    "sing_IS_IV_sing_ES_EV": 2800,
+    "plur_IS_IV_sing_ES_EV": 2800,
+    "plur_ES_EV_plur_IS_IV": 2800,
+    "sing_ES_EV_plur_IS_IV": 2800,
+    "plur_IS_IV_plur_ES_EV": 2800,
+    "plur_ES_EV_sing_IS_IV": 2800,
+    "sing_IS_IV_plur_ES_EV": 2800,
+    "sing_ES_EV_sing_IS_IV": 2800
+   },
+   "example": {
+    "sing_IS_IV_sing_ES_EV": [
+     "the movie the security guard likes is good",
+     "the movie the security guard likes are good"
+    ],
+    "plur_IS_IV_sing_ES_EV": [
+     "the movies the security guard likes are good",
+     "the movies the security guard likes is good"
+    ],
+    "plur_ES_EV_plur_IS_IV": [
+     "the movies the security guards like are good",
+     "the movies the security guards likes are good"
+    ],
+    "sing_ES_EV_plur_IS_IV": [
+     "the movies the security guard likes are good",
+     "the movies the security guard like are good"
+    ],
+    "plur_IS_IV_plur_ES_EV": [
+     "the movies the security guards like are good",
+     "the movies the security guards like is good"
+    ],
+    "plur_ES_EV_sing_IS_IV": [
+     "the movie the security guards like is good",
+     "the movie the security guards likes is good"
+    ],
+    "sing_IS_IV_plur_ES_EV": [
+     "the movie the security guards like is good",
+     "the movie the security guards like are good"
+    ],
+    "sing_ES_EV_sing_IS_IV": [
+     "the movie the security guard likes is good",
+     "the movie the security guard like is good"
+    ]
+   }
+  },
+  "prep_anim": {
+   "n_total": 16800,
+   "subcases": {
+    "sing_MS_MV_sing_ES": 4200,
+    "plur_MS_MV_sing_ES": 4200,
+    "sing_MS_MV_plur_ES": 4200,
+    "plur_MS_MV_plur_ES": 4200
+   },
+   "example": {
+    "sing_MS_MV_sing_ES": [
+     "the author next to the security guard laughs",
+     "the author next to the security guard laugh"
+    ],
+    "plur_MS_MV_sing_ES": [
+     "the authors next to the security guard laugh",
+     "the authors next to the security guard laughs"
+    ],
+    "sing_MS_MV_plur_ES": [
+     "the author next to the security guards laughs",
+     "the author next to the security guards laugh"
+    ],
+    "plur_MS_MV_plur_ES": [
+     "the authors next to the security guards laugh",
+     "the authors next to the security guards laughs"
+    ]
+   }
+  },
+  "prep_inanim": {
+   "n_total": 5600,
+   "subcases": {
+    "sing_IS_IV_sing_ES": 1400,
+    "sing_IS_IV_plur_ES": 1400,
+    "plur_IS_IV_sing_ES": 1400,
+    "plur_IS_IV_plur_ES": 1400
+   },
+   "example": {
+    "sing_IS_IV_sing_ES": [
+     "the movie from the security guard is good",
+     "the movie from the security guard are good"
+    ],
+    "sing_IS_IV_plur_ES": [
+     "the movie from the security guards is good",
+     "the movie from the security guards are good"
+    ],
+    "plur_IS_IV_sing_ES": [
+     "the movies from the security guard are good",
+     "the movies from the security guard is good"
+    ],
+    "plur_IS_IV_plur_ES": [
+     "the movies from the security guards are good",
+     "the movies from the security guards is good"
+    ]
+   }
+  },
+  "reflexives": {
+   "n_total": 22400,
+   "subcases": {
+    "sing_MS_ANPHR_plur_ES_EV": 5600,
+    "plur_MS_ANPHR_sing_ES_EV": 5600,
+    "plur_MS_ANPHR_plur_ES_EV": 5600,
+    "sing_MS_ANPHR_sing_ES_EV": 5600
+   },
+   "example": {
+    "sing_MS_ANPHR_plur_ES_EV": [
+     "the author that the security guards like hurt himself",
+     "the author that the security guards like hurt themselves"
+    ],
+    "plur_MS_ANPHR_sing_ES_EV": [
+     "the authors that the security guard likes hurt themselves",
+     "the authors that the security guard likes hurt himself"
+    ],
+    "plur_MS_ANPHR_plur_ES_EV": [
+     "the authors that the security guards like hurt themselves",
+     "the authors that the security guards like hurt himself"
+    ],
+    "sing_MS_ANPHR_sing_ES_EV": [
+     "the author that the security guard likes hurt himself",
+     "the author that the security guard likes hurt themselves"
+    ]
+   }
+  },
+  "simple_agrmt": {
+   "n_total": 140,
+   "subcases": {
+    "sing_MS_MV": 70,
+    "plur_MS_MV": 70
+   },
+   "example": {
+    "sing_MS_MV": [
+     "the author laughs",
+     "the author laugh"
+    ],
+    "plur_MS_MV": [
+     "the authors laugh",
+     "the authors laughs"
+    ]
+   }
+  },
+  "simple_npi_anim": {
+   "n_total": 120,
+   "subcases": {
+    "past": 60,
+    "future": 60
+   },
+   "example": {
+    "past": [
+     "no authors have ever been popular",
+     "the authors have ever been popular",
+     "most authors have ever been popular"
+    ],
+    "future": [
+     "no authors will ever be popular",
+     "the authors will ever be popular",
+     "most authors will ever be popular"
+    ]
+   }
+  },
+  "simple_npi_inanim": {
+   "n_total": 144,
+   "subcases": {
+    "past": 72,
+    "future": 72
+   },
+   "example": {
+    "past": [
+     "no movies have ever been seen",
+     "the movies have ever been seen",
+     "most movies have ever been seen"
+    ],
+    "future": [
+     "no movies will ever be seen",
+     "the movies will ever be seen",
+     "most movies will ever be seen"
+    ]
+   }
+  },
+  "simple_reflexives": {
+   "n_total": 280,
+   "subcases": {
+    "plur_MS_ANPHR": 140,
+    "sing_MS_ANPHR": 140
+   },
+   "example": {
+    "plur_MS_ANPHR": [
+     "the authors hurt themselves",
+     "the authors hurt himself"
+    ],
+    "sing_MS_ANPHR": [
+     "the author hurt himself",
+     "the author hurt themselves"
+    ]
+   }
+  },
+  "stmt_before_reflexive": {
+   "n_total": 3360,
+   "subcases": {
+    "sing_MS_ANPHR_plur_BS": 840,
+    "plur_MS_ANPHR_sing_BS": 840,
+    "plur_MS_ANPHR_plur_BS": 840,
+    "sing_MS_ANPHR_sing_BS": 840
+   },
+   "example": {
+    "sing_MS_ANPHR_plur_BS": [
+     "the mechanics said the author hurt himself",
+     "the mechanics said the author hurt themselves"
+    ],
+    "plur_MS_ANPHR_sing_BS": [
+     "the mechanic said the authors hurt themselves",
+     "the mechanic said the authors hurt himself"
+    ],
+    "plur_MS_ANPHR_plur_BS": [
+     "the mechanics said the authors hurt themselves",
+     "the mechanics said the authors hurt himself"
+    ],
+    "sing_MS_ANPHR_sing_BS": [
+     "the mechanic said the author hurt himself",
+     "the mechanic said the author hurt themselves"
+    ]
+   }
+  },
+  "stmt_before_sent": {
+   "n_total": 1680,
+   "subcases": {
+    "sing_MS_MV_plur_BS": 420,
+    "plur_MS_MV_sing_BS": 420,
+    "sing_MS_MV_sing_BS": 420,
+    "plur_MS_MV_plur_BS": 420
+   },
+   "example": {
+    "sing_MS_MV_plur_BS": [
+     "the mechanics said the author laughs",
+     "the mechanics said the author laugh"
+    ],
+    "plur_MS_MV_sing_BS": [
+     "the mechanic said the authors laugh",
+     "the mechanic said the authors laughs"
+    ],
+    "sing_MS_MV_sing_BS": [
+     "the mechanic said the author laughs",
+     "the mechanic said the author laugh"
+    ],
+    "plur_MS_MV_plur_BS": [
+     "the mechanics said the authors laugh",
+     "the mechanics said the authors laughs"
+    ]
+   }
+  },
+  "subj_rel": {
+   "n_total": 11200,
+   "subcases": {
+    "sing_MS_EV_MV_sing_ES": 2800,
+    "plur_MS_EV_MV_plur_ES": 2800,
+    "sing_MS_EV_MV_plur_ES": 2800,
+    "plur_MS_EV_MV_sing_ES": 2800
+   },
+   "example": {
+    "sing_MS_EV_MV_sing_ES": [
+     "the author that likes the security guard laughs",
+     "the author that likes the security guard laugh"
+    ],
+    "plur_MS_EV_MV_plur_ES": [
+     "the authors that like the security guards laugh",
+     "the authors that like the security guards laughs"
+    ],
+    "sing_MS_EV_MV_plur_ES": [
+     "the author that likes the security guards laughs",
+     "the author that likes the security guards laugh"
+    ],
+    "plur_MS_EV_MV_sing_ES": [
+     "the authors that like the security guard laugh",
+     "the authors that like the security guard laughs"
+    ]
+   }
+  },
+  "vp_coord": {
+   "n_total": 840,
+   "subcases": {
+    "sing_MS_MV_MV": 420,
+    "plur_MS_MV_MV": 420
+   },
+   "example": {
+    "sing_MS_MV_MV": [
+     "the author laughs and swims",
+     "the author laughs and swim"
+    ],
+    "plur_MS_MV_MV": [
+     "the authors laugh and swim",
+     "the authors laugh and swims"
+    ]
+   }
+  }
+ },
+ "data/templates": {
+  "long_vp_coord": {
+   "n_total": 400,
+   "subcases": {
+    "sing_MS_LMV_LMV": 200,
+    "plur_MS_LMV_LMV": 200
+   },
+   "example": {
+    "sing_MS_LMV_LMV": [
+     "the author knows many different foreign languages and likes to watch television shows",
+     "the author knows many different foreign languages and like to watch television shows"
+    ],
+    "plur_MS_LMV_LMV": [
+     "the authors know many different foreign languages and like to watch television shows",
+     "the authors know many different foreign languages and likes to watch television shows"
+    ]
+   }
+  },
+  "npi_across_anim": {
+   "n_total": 4800,
+   "subcases": {
+    "past": 2400,
+    "future": 2400
+   },
+   "example": {
+    "past": [
+     "no authors that the guards like have ever been popular",
+     "the authors that no guards like have ever been popular",
+     "most authors that the guards like have ever been popular"
+    ],
+    "future": [
+     "no authors that the guards like will ever be popular",
+     "the authors that no guards like will ever be popular",
+     "most authors that the guards like will ever be popular"
+    ]
+   }
+  },
+  "npi_across_inanim": {
+   "n_total": 5760,
+   "subcases": {
+    "past": 2880,
+    "future": 2880
+   },
+   "example": {
+    "past": [
+     "no movies that the guards like have ever been seen",
+     "the movies that no guards like have ever been seen",
+     "most movies that the guards like have ever been seen"
+    ],
+    "future": [
+     "no movies that the guards like will ever be seen",
+     "the movies that no guards like will ever be seen",
+     "most movies that the guards like will ever be seen"
+    ]
+   }
+  },
+  "obj_rel_across_anim": {
+   "n_total": 11200,
+   "subcases": {
+    "sing_MS_MV_sing_ES_EV": 2800,
+    "sing_MS_MV_plur_ES_EV": 2800,
+    "plur_MS_MV_sing_ES_EV": 2800,
+    "plur_MS_MV_plur_ES_EV": 2800
+   },
+   "example": {
+    "sing_MS_MV_sing_ES_EV": [
+     "the author that the guard likes laughs",
+     "the author that the guard likes laugh"
+    ],
+    "sing_MS_MV_plur_ES_EV": [
+     "the author that the guards like laughs",
+     "the author that the guards like laugh"
+    ],
+    "plur_MS_MV_sing_ES_EV": [
+     "the authors that the guard likes laugh",
+     "the authors that the guard likes laughs"
+    ],
+    "plur_MS_MV_plur_ES_EV": [
+     "the authors that the guards like laugh",
+     "the authors that the guards like laughs"
+    ]
+   }
+  },
+  "obj_rel_across_inanim": {
+   "n_total": 10080,
+   "subcases": {
+    "sing_IS_IV_sing_ES_EV": 2520,
+    "sing_IS_IV_plur_ES_EV": 2520,
+    "plur_IS_IV_sing_ES_EV": 2520,
+    "plur_IS_IV_plur_ES_EV": 2520
+   },
+   "example": {
+    "sing_IS_IV_sing_ES_EV": [
+     "the movie that the guard likes is good",
+     "the movie that the guard likes are good"
+    ],
+    "sing_IS_IV_plur_ES_EV": [
+     "the movie that the guards like is good",
+     "the movie that the guards like are good"
+    ],
+    "plur_IS_IV_sing_ES_EV": [
+     "the movies that the guard likes are good",
+     "the movies that the guard likes is good"
+    ],
+    "plur_IS_IV_plur_ES_EV": [
+     "the movies that the guards like are good",
+     "the movies that the guards like is good"
+    ]
+   }
+  },
+  "obj_rel_no_comp_across_anim": {
+   "n_total": 11200,
+   "subcases": {
+    "sing_MS_MV_sing_ES_EV": 2800,
+    "sing_MS_MV_plur_ES_EV": 2800,
+    "plur_MS_MV_sing_ES_EV": 2800,
+    "plur_MS_MV_plur_ES_EV": 2800
+   },
+   "example": {
+    "sing_MS_MV_sing_ES_EV": [
+     "the author the guard likes laughs",
+     "the author the guard likes laugh"
+    ],
+    "sing_MS_MV_plur_ES_EV": [
+     "the author the guards like laughs",
+     "the author the guards like laugh"
+    ],
+    "plur_MS_MV_sing_ES_EV": [
+     "the authors the guard likes laugh",
+     "the authors the guard likes laughs"
+    ],
+    "plur_MS_MV_plur_ES_EV": [
+     "the authors the guards like laugh",
+     "the authors the guards like laughs"
+    ]
+   }
+  },
+  "obj_rel_no_comp_across_inanim": {
+   "n_total": 10080,
+   "subcases": {
+    "sing_IS_IV_sing_ES_EV": 2520,
+    "sing_IS_IV_plur_ES_EV": 2520,
+    "plur_IS_IV_sing_ES_EV": 2520,
+    "plur_IS_IV_plur_ES_EV": 2520
+   },
+   "example": {
+    "sing_IS_IV_sing_ES_EV": [
+     "the movie the guard likes is good",
+     "the movie the guard likes are good"
+    ],
+    "sing_IS_IV_plur_ES_EV": [
+     "the movie the guards like is good",
+     "the movie the guards like are good"
+    ],
+    "plur_IS_IV_sing_ES_EV": [
+     "the movies the guard likes are good",
+     "the movies the guard likes is good"
+    ],
+    "plur_IS_IV_plur_ES_EV": [
+     "the movies the guards like are good",
+     "the movies the guards like is good"
+    ]
+   }
+  },
+  "obj_rel_no_comp_within_anim": {
+   "n_total": 11200,
+   "subcases": {
+    "sing_ES_EV_sing_MS_MV": 2800,
+    "sing_ES_EV_plur_MS_MV": 2800,
+    "plur_ES_EV_sing_MS_MV": 2800,
+    "plur_ES_EV_plur_MS_MV": 2800
+   },
+   "example": {
+    "sing_ES_EV_sing_MS_MV": [
+     "the author the guard likes laughs",
+     "the author the guard like laughs"
+    ],
+    "sing_ES_EV_plur_MS_MV": [
+     "the authors the guard likes laugh",
+     "the authors the guard like laugh"
+    ],
+    "plur_ES_EV_sing_MS_MV": [
+     "the author the guards like laughs",
+     "the author the guards likes laughs"
+    ],
+    "plur_ES_EV_plur_MS_MV": [
+     "the authors the guards like laugh",
+     "the authors the guards likes laugh"
+    ]
+   }
+  },
+  "obj_rel_no_comp_within_inanim": {
+   "n_total": 10080,
+   "subcases": {
+    "sing_ES_EV_sing_IS_IV": 2520,
+    "sing_ES_EV_plur_IS_IV": 2520,
+    "plur_ES_EV_sing_IS_IV": 2520,
+    "plur_ES_EV_plur_IS_IV": 2520
+   },
+   "example": {
+    "sing_ES_EV_sing_IS_IV": [
+     "the movie the guard likes is good",
+     "the movie the guard like is good"
+    ],
+    "sing_ES_EV_plur_IS_IV": [
+     "the movies the guard likes are good",
+     "the movies the guard like are good"
+    ],
+    "plur_ES_EV_sing_IS_IV": [
+     "the movie the guards like is good",
+     "the movie the guards likes is good"
+    ],
+    "plur_ES_EV_plur_IS_IV": [
+     "the movies the guards like are good",
+     "the movies the guards likes are good"
+    ]
+   }
+  },
+  "obj_rel_within_anim": {
+   "n_total": 11200,
+   "subcases": {
+    "sing_ES_EV_sing_MS_MV": 2800,
+    "sing_ES_EV_plur_MS_MV": 2800,
+    "plur_ES_EV_sing_MS_MV": 2800,
+    "plur_ES_EV_plur_MS_MV": 2800
+   },
+   "example": {
+    "sing_ES_EV_sing_MS_MV": [
+     "the author that the guard likes laughs",
+     "the author that the guard like laughs"
+    ],
+    "sing_ES_EV_plur_MS_MV": [
+     "the authors that the guard likes laugh",
+     "the authors that the guard like laugh"
+    ],
+    "plur_ES_EV_sing_MS_MV": [
+     "the author that the guards like laughs",
+     "the author that the guards likes laughs"
+    ],
+    "plur_ES_EV_plur_MS_MV": [
+     "the authors that the guards like laugh",
+     "the authors that the guards likes laugh"
+    ]
+   }
+  },
+  "obj_rel_within_inanim": {
+   "n_total": 10080,
+   "subcases": {
+    "sing_ES_EV_sing_IS_IV": 2520,
+    "sing_ES_EV_plur_IS_IV": 2520,
+    "plur_ES_EV_sing_IS_IV": 2520,
+    "plur_ES_EV_plur_IS_IV": 2520
+   },
+   "example": {
+    "sing_ES_EV_sing_IS_IV": [
+     "the movie that the guard likes is good",
+     "the movie that the guard like is good"
+    ],
+    "sing_ES_EV_plur_IS_IV": [
+     "the movies that the guard likes are good",
+     "the movies that the guard like are good"
+    ],
+    "plur_ES_EV_sing_IS_IV": [
+     "the movie that the guards like is good",
+     "the movie that the guards likes is good"
+    ],
+    "plur_ES_EV_plur_IS_IV": [
+     "the movies that the guards like are good",
+     "the movies that the guards likes are good"
+    ]
+   }
+  },
+  "prep_anim": {
+   "n_total": 16800,
+   "subcases": {
+    "sing_MS_MV_sing_ES": 4200,
+    "sing_MS_MV_plur_ES": 4200,
+    "plur_MS_MV_sing_ES": 4200,
+    "plur_MS_MV_plur_ES": 4200
+   },
+   "example": {
+    "sing_MS_MV_sing_ES": [
+     "the author next to the guard laughs",
+     "the author next to the guard laugh"
+    ],
+    "sing_MS_MV_plur_ES": [
+     "the author next to the guards laughs",
+     "the author next to the guards laugh"
+    ],
+    "plur_MS_MV_sing_ES": [
+     "the authors next to the guard laugh",
+     "the authors next to the guard laughs"
+    ],
+    "plur_MS_MV_plur_ES": [
+     "the authors next to the guards laugh",
+     "the authors next to the guards laughs"
+    ]
+   }
+  },
+  "prep_inanim": {
+   "n_total": 5040,
+   "subcases": {
+    "sing_IS_IV_sing_ES": 1260,
+    "sing_IS_IV_plur_ES": 1260,
+    "plur_IS_IV_sing_ES": 1260,
+    "plur_IS_IV_plur_ES": 1260
+   },
+   "example": {
+    "sing_IS_IV_sing_ES": [
+     "the movie from the guard is good",
+     "the movie from the guard are good"
+    ],
+    "sing_IS_IV_plur_ES": [
+     "the movie from the guards is good",
+     "the movie from the guards are good"
+    ],
+    "plur_IS_IV_sing_ES": [
+     "the movies from the guard are good",
+     "the movies from the guard is good"
+    ],
+    "plur_IS_IV_plur_ES": [
+     "the movies from the guards are good",
+     "the movies from the guards is good"
+    ]
+   }
+  },
+  "reflexive_sent_comp": {
+   "n_total": 3360,
+   "subcases": {
+    "sing_MS_ANPHR_sing_BS": 840,
+    "sing_MS_ANPHR_plur_BS": 840,
+    "plur_MS_ANPHR_sing_BS": 840,
+    "plur_MS_ANPHR_plur_BS": 840
+   },
+   "example": {
+    "sing_MS_ANPHR_sing_BS": [
+     "the mechanic said the author hurt himself",
+     "the mechanic said the author hurt themselves"
+    ],
+    "sing_MS_ANPHR_plur_BS": [
+     "the mechanics said the author hurt himself",
+     "the mechanics said the author hurt themselves"
+    ],
+    "plur_MS_ANPHR_sing_BS": [
+     "the mechanic said the authors hurt themselves",
+     "the mechanic said the authors hurt himself"
+    ],
+    "plur_MS_ANPHR_plur_BS": [
+     "the mechanics said the authors hurt themselves",
+     "the mechanics said the authors hurt himself"
+    ]
+   }
+  },
+  "reflexives_across": {
+   "n_total": 22400,
+   "subcases": {
+    "sing_MS_ANPHR_sing_ES_EV": 5600,
+    "sing_MS_ANPHR_plur_ES_EV": 5600,
+    "plur_MS_ANPHR_sing_ES_EV": 5600,
+    "plur_MS_ANPHR_plur_ES_EV": 5600
+   },
+   "example": {
+    "sing_MS_ANPHR_sing_ES_EV": [
+     "the author that the guard likes hurt himself",
+     "the author that the guard likes hurt themselves"
+    ],
+    "sing_MS_ANPHR_plur_ES_EV": [
+     "the author that the guards like hurt himself",
+     "the author that the guards like hurt themselves"
+    ],
+    "plur_MS_ANPHR_sing_ES_EV": [
+     "the authors that the guard likes hurt themselves",
+     "the authors that the guard likes hurt himself"
+    ],
+    "plur_MS_ANPHR_plur_ES_EV": [
+     "the authors that the guards like hurt themselves",
+     "the authors that the guards like hurt himself"
+    ]
+   }
+  },
+  "sent_comp": {
+   "n_total": 1680,
+   "subcases": {
+    "sing_MS_MV_sing_BS": 420,
+    "sing_MS_MV_plur_BS": 420,
+    "plur_MS_MV_sing_BS": 420,
+    "plur_MS_MV_plur_BS": 420
+   },
+   "example": {
+    "sing_MS_MV_sing_BS": [
+     "the mechanic said the author laughs",
+     "the mechanic said the author laugh"
+    ],
+    "sing_MS_MV_plur_BS": [
+     "the mechanics said the author laughs",
+     "the mechanics said the author laugh"
+    ],
+    "plur_MS_MV_sing_BS": [
+     "the mechanic said the authors laugh",
+     "the mechanic said the authors laughs"
+    ],
+    "plur_MS_MV_plur_BS": [
+     "the mechanics said the authors laugh",
+     "the mechanics said the authors laughs"
+    ]
+   }
+  },
+  "simple_agrmt": {
+   "n_total": 140,
+   "subcases": {
+    "sing_MS_MV": 70,
+    "plur_MS_MV": 70
+   },
+   "example": {
+    "sing_MS_MV": [
+     "the author laughs",
+     "the author laugh"
+    ],
+    "plur_MS_MV": [
+     "the authors laugh",
+     "the authors laughs"
+    ]
+   }
+  },
+  "simple_npi_anim": {
+   "n_total": 120,
+   "subcases": {
+    "past": 60,
+    "future": 60
+   },
+   "example": {
+    "past": [
+     "no authors have ever been popular",
+     "the authors have ever been popular",
+     "most authors have ever been popular"
+    ],
+    "future": [
+     "no authors will ever be popular",
+     "the authors will ever be popular",
+     "most authors will ever be popular"
+    ]
+   }
+  },
+  "simple_npi_inanim": {
+   "n_total": 144,
+   "subcases": {
+    "past": 72,
+    "future": 72
+   },
+   "example": {
+    "past": [
+     "no movies have ever been seen",
+     "the movies have ever been seen",
+     "most movies have ever been seen"
+    ],
+    "future": [
+     "no movies will ever be seen",
+     "the movies will ever be seen",
+     "most movies will ever be seen"
+    ]
+   }
+  },
+  "simple_reflexives": {
+   "n_total": 280,
+   "subcases": {
+    "sing_MS_ANPHR": 140,
+    "plur_MS_ANPHR": 140
+   },
+   "example": {
+    "sing_MS_ANPHR": [
+     "the author hurt himself",
+     "the author hurt themselves"
+    ],
+    "plur_MS_ANPHR": [
+     "the authors hurt themselves",
+     "the authors hurt himself"
+    ]
+   }
+  },
+  "subj_rel": {
+   "n_total": 11200,
+   "subcases": {
+    "sing_MS_EV_MV_sing_ES": 2800,
+    "sing_MS_EV_MV_plur_ES": 2800,
+    "plur_MS_EV_MV_sing_ES": 2800,
+    "plur_MS_EV_MV_plur_ES": 2800
+   },
+   "example": {
+    "sing_MS_EV_MV_sing_ES": [
+     "the author that likes the guard laughs",
+     "the author that likes the guard laugh"
+    ],
+    "sing_MS_EV_MV_plur_ES": [
+     "the author that likes the guards laughs",
+     "the author that likes the guards laugh"
+    ],
+    "plur_MS_EV_MV_sing_ES": [
+     "the authors that like the guard laugh",
+     "the authors that like the guard laughs"
+    ],
+    "plur_MS_EV_MV_plur_ES": [
+     "the authors that like the guards laugh",
+     "the authors that like the guards laughs"
+    ]
+   }
+  },
+  "vp_coord": {
+   "n_total": 840,
+   "subcases": {
+    "sing_MS_MV_MV": 420,
+    "plur_MS_MV_MV": 420
+   },
+   "example": {
+    "sing_MS_MV_MV": [
+     "the author laughs and swims",
+     "the author laughs and swim"
+    ],
+    "plur_MS_MV_MV": [
+     "the authors laugh and swim",
+     "the authors laugh and swims"
+    ]
+   }
+  }
+ }
+}

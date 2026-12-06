@@ -1,0 +1,1006 @@
+                                      What Goes Into a LM Acceptability Judgment?
+                                      Rethinking the Impact of Frequency and Length
+
+                                     Lindia Tjuatja1 , Graham Neubig1 , Tal Linzen2 , Sophie Hao2
+                                             1
+                                                 Carnegie Mellon University, 2 New York University
+                                                         Correspondence: lindiat@andrew.cmu.edu
+
+
+
+
+                                         Abstract                                (1) Acceptable (Score: 1.19)
+                                                                                     It is silly for one to sing in the shower.
+                       When comparing the linguistic capabilities of
+                       language models (LMs) with humans using LM                (2) Borderline (Score: 0.00)
+                       probabilities, factors such as the length of the              Tanya danced with as handsome a boy as
+                       sequence and the unigram frequency of lexical                 her father.
+                       items have a significant effect on LM proba-              (3) Unacceptable (Score: −1.11)
+                       bilities in ways that humans are largely robust
+                                                                                     It seems a cat to be in the tree.
+                       to. Prior works in comparing LM and human
+                       acceptability judgments treat these effects uni-
+                       formly across models, making a strong assump-         Figure 1: English sentences with linguistic acceptability
+                       tion that models require the same degree of           scores reported by Sprouse et al. (2013). Participants
+                       adjustment to control for length and unigram          where asked to rate sentences on a scale from 1 (least ac-
+                       frequency effects. We propose MORCELA, a              ceptable) to 7 (most acceptable), whose scores were then
+                       new linking theory between LM scores and ac-          normalized by participant to a mean of 0 and variance
+                       ceptability judgments where the optimal level         of 1. Scores shown are averaged across participants.
+                       of adjustment for these effects is estimated
+                       from data via learned parameters for length
+                       and unigram frequency. We first show that             with human language processing. In this work, we
+                       MORCELA outperforms a commonly used                   consider the relationship between LM probabilities
+                       linking theory for acceptability—SLOR (Pauls          and human judgments of linguistic acceptability,
+                       and Klein, 2012; Lau et al., 2017)—across two
+                                                                             and investigate how LM probabilities should be
+                       families of transformer LMs (Pythia and OPT).
+                       Furthermore, we demonstrate that the assumed          treated when comparing them to human acceptabil-
+                       degrees of adjustment in SLOR for length and          ity judgments.
+                       unigram frequency overcorrect for these con-             Acceptability judgments are speakers’ reported
+                       founds, and that larger models require a lower        perceptions about the well-formedness of utter-
+                       relative degree of adjustment for unigram fre-        ances, which are often elicited by asking questions
+                       quency, though a significant amount of adjust-
+                                                                             such as “How natural/acceptable/grammatical is
+                       ment is still necessary for all models. Finally,
+                       our subsequent analysis shows that larger LMs’        this utterance?” (Sprouse, 2013). These judgments
+                       lower susceptibility to frequency effects can be      are typically reported in binary or numerical form
+                       explained by an ability to better predict rarer       (Sorace and Keller, 2005; Sprouse, 2007, 2015;
+                       words in context.1                                    Lau et al., 2017), and they are collected through a
+                                                                             variety of annotation tasks, such as binary classi-
+               1       Introduction                                          fication, Likert scale scoring, or ranking (Schütze,
+               Are the probabilities provided by language mod-               2016; Sprouse et al., 2013). Examples of accept-
+               els (LMs) compatible with theories of linguistics             ability judgments, from Sprouse et al. (2013), are
+               and human language processing? This is a funda-               provided in Figure 1. Judgments such as these play
+               mental question that has implications in fields from          a central role in linguistics, where they are used to
+               psycholinguistics to natural language processing              motivate and evaluate theories of natural language
+               applications, and requires understanding of how to            syntax (Chomsky, 1957).
+               relate LM probabilities with quantities associated               In order to relate LM probabilities with any
+                   1
+                   Our code is available at https://github.com/              human behavioral measure, we need a linking
+               lindiatjuatja/morcela.                                        theory between them to make the two quantities
+                                                                          2173
+Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies
+                                                        (Volume 1: Long Papers), pages 2173–2186
+                                         April 29 - May 4, 2025 ©2025 Association for Computational Linguistics
+comparable. Although the existence of a rela-           frequency is driven by their improved ability to pre-
+tionship between probability and acceptability has      dict rare words given appropriate context. These re-
+been subject to debate (Quine, 1960; Chomsky,           sults demonstrate that when comparing probability-
+1969; Pereira, 2000; Norvig, 2017), an influential      based LM acceptability judgments to those of hu-
+proposal by Lau et al. (2017) hypothesizes that         mans, controls for factors like length and unigram
+sentence-level LM probabilities largely reflect lin-    frequency should be made on a per-model basis.
+guistic acceptability, but are influenced by word
+frequency and sentence length in ways that humans       2   MORCELA: Acceptability Judgments
+are largely robust to. Thus, a linking theory be-           from LM Probabilities
+tween LM probabilities and human acceptability
+                                                        To evaluate LMs according to their ability to pre-
+scores should somehow control for these factors.
+                                                        dict human judgments of linguistic acceptability,
+Out of the various functions they used to control for
+                                                        we need a linking function that takes as input the
+length and frequency, Lau et al. (2017) find that the
+                                                        probability of the sentence under a LM and outputs
+syntactic log-odds ratio (SLOR, Pauls and Klein,
+                                                        an acceptability score, which we then correlate with
+2012) served as the best linking theory between ac-
+                                                        human judgments. This linking function should
+ceptability and probabilities from n-gram LMs and
+                                                        account for the effects of length and unigram fre-
+simple recurrent LMs (Elman, 1990). SLOR con-
+                                                        quency, as noted by Lau et al. (2017), which im-
+trols for unigram frequency and length in a uniform
+                                                        pact LM probabilities in predictable ways that
+manner across LMs by dividing the probability of
+                                                        may cause them to deviate from human judgments.
+the sentence under the LM by the joint unigram fre-
+                                                        Specifically, longer sentences will be assigned a
+quency, then averaging over all tokens to control for
+                                                        lower probability than to any strictly smaller prefix
+length. However, it is not clear a priori that these
+                                                        of the sentence and a sentence containing a rare to-
+model-agnostic transformations are the appropri-
+                                                        ken will likely have a lower probability compared
+ate ones to link LM probabilities and acceptability
+                                                        to one containing a more frequent one, all else be-
+judgments, nor that these transformations should
+                                                        ing equal.
+be held constant across different LMs.
+                                                           We propose MORCELA (Magnitude-Optimized
+   In this work, we first show that the model-
+                                                        Regression for Controlling Effects on Linguistic
+agnostic transformations in SLOR may severely
+                                                        Acceptability), a parameterized linking function
+underestimate LM probability correlations with hu-
+                                                        given by
+man acceptability judgments. We propose a new
+linking theory, Magnitude-Optimized Regression                                       p − βu + γ
+for Controlling Effects on Linguistic Acceptabil-                  acceptability ∝                       (1)
+                                                                                          ℓ
+ity (MORCELA), a parameterized linking theory
+where the effect sizes of length and unigram fre-       where ℓ is the length of a sentence, p is the sen-
+quency are automatically estimated from human           tence’s LM log probability, u is the sentence’s un-
+acceptability judgment data. Our experiments first      igram log probability, and β and γ are learnable
+show that MORCELA significantly outperforms             parameters. The values of β and γ can be estimated
+SLOR in predicting human acceptability judgments        from human acceptability judgment data by fitting
+from probabilities calculated by Transformer LMs        a linear regression model
+(Vaswani et al., 2017) from the Pythia (Biderman                                p   u   1
+et al., 2023) and OPT (Zhang et al., 2022) families.           acceptability ≈ a + b + c + d
+                                                                                ℓ   ℓ   ℓ
+Our results show a relationship with scale, where
+larger models exhibit greater correlation with hu-      and taking β = −b/a and γ = c/a. MORCELA
+man judgments compared to smaller models in             improves upon the syntactic log-odds ratio (SLOR,
+the same family, using the same linking theory.         Pauls and Klein, 2012), widely used as a link-
+Examining the estimated optimal parameter val-          ing function for predicting acceptability judgments
+ues of MORCELA reveals that larger models are           (Lau et al., 2017, 2020; Sprouse et al., 2018; Kann
+more robust to length and unigram frequency ef-         et al., 2018; Kumar et al., 2020; Misra and Ma-
+fects, and thus their probabilities require a lower     howald, 2024; Lu et al., 2024), by allowing for
+degree of adjustment when comparing them to hu-         arbitrary linear relationships between the variables
+man acceptability judgments. We show in particu-        p and u via the parameters β and γ. We argue
+lar that larger models’ lower reliance on unigram       here that MORCELA mitigates overcorrections for
+                                                    2174
+length and frequency effects from SLOR, and our             SLOR that is inversely proportional to the sen-
+main experiment shows that MORCELA scores are               tence’s length.
+significantly more correlated with z-normalized
+human acceptability ratings than SLOR scores.               3     Main Experiment
+
+2.1 Prior Work: SLOR                                        How much does optimizing the relative effect of
+                                                            length and unigram frequency via MORCELA im-
+SLOR was proposed as a linking function by Lau
+                                                            pact fit of LM acceptability scores to human judg-
+et al. (2017), who compare it against several other
+                                                            ments? To investigate this, we correlate the LM
+linking functions on acceptability judgments from
+                                                            acceptability scores from MORCELA to gradient
+multiple sources. SLOR predicts the acceptability
+                                                            human judgments across LMs of varying sizes and
+rating of a sentence to be given by
+                                                            compare the resulting correlation to two baseline
+                                 p−u                        linking functions: log probabilities and SLOR.
+               acceptability ∝                        (2)
+                                  ℓ
+                                                            3.1    Models
+where p, u, and ℓ are defined as above. Intuitively,
+the SLOR score of a sentence is the average log             We evaluate models of varying sizes from the
+probability assigned to its tokens, adjusted for fre-       Pythia Scaling Suite (Biderman et al., 2023) and
+quency. It uses p as an initial estimate of acceptabil-     Open Pre-Trained Transformers (OPT, Zhang et al.
+ity, and incorporates ℓ and u under the assumption          2022) families. Both families of models are
+that long sentences and sentences with rare words           decoder-only autoregressive transformer LMs. We
+have lower LM probabilities, but not lower human            test all eight sizes of Pythia models (70M–12B pa-
+acceptability judgments, than short sentences or            rameters) and all but the two largest OPT models
+sentences without rare words.                               (125M–30B parameters). Models within each fam-
+                                                            ily were trained on the same pretraining corpus:
+2.2 MORCELA                                                 Pythia models were trained on The Pile (Gao et al.,
+The normalizations involved in SLOR are based               2020), whereas the OPT models were trained on a
+on specific assumptions about the impact of length          concatenation of data from subsets of the RoBERTa
+and frequency on LM probabilities, namely that              training corpus (Zhuang et al., 2021), The Pile (Gao
+LM probabilities and unigram frequencies should             et al., 2020), and PushShift.io Reddit (Baumgartner
+have equal importance on the resulting acceptabil-          et al., 2020; Roller et al., 2021). Both families of
+ity score, and that taking the geometric mean of            models saw ≈ 300B tokens during training. We
+each token’s probability under the LM largely elim-         list additional model hyperparameter details in Ap-
+inates the impact of sentence length. However,              pendix A.
+it is unclear a priori whether these assumptions
+                                                            3.2    Unigram Frequency Estimation
+hold, and furthermore whether they hold uniformly
+across models.                                              As input to the various linking functions, we need
+   MORCELA relaxes these assumptions by allow-              to calculate the LM probability p, the unigram prob-
+ing for arbitrary linear relationships between LM           ability u, and length ℓ of the sentence in tokens.2
+probabilities and unigram frequencies, expressed            To calculate u, we need to measure the frequency
+via the parameters β and γ. These parameters can            of tokens as they appear in the training corpus of
+be understood as mitigating overcorrections for fre-        the LM. This is easily done for the Pythia models
+quency and length effects by SLOR, respectively.            as the training corpus (The Pile, Gao et al. 2020)
+To see this, let us rewrite equations (1) and (2) as        is publicly available. However, since this is not
+follows:                                                    the case for the OPT models, we instead look at
+                                                            text generated from the largest OPT model we test
+                            u    1
+    MORCELA = SLOR + (1 − β) + γ                                2
+                                                                  Technically, for the OPT models this involves calculating
+                            ℓ
+                     | {z } |{z} ℓ
+                                                            the probability conditioned on only the beginning of sequence
+                                 frequency   length         (BOS) token. Pythia models were trained without a BOS to-
+                                                            ken, so to calculate p we do not append an additional BOS
+The “frequency” term, controlled by β, adjusts              token to the input sequence, and instead exclude the first to-
+SLOR according to the average unigram proba-                ken’s probability when calculating p and u, though subsequent
+                                                            tokens in p are calculated with the first token provided in the
+bility of the sentence’s tokens, while the “length”         context. We also exclude the first token when calculating the
+term, controlled by γ, provides an adjustment to            length of the sentence ℓ.
+
+                                                        2175
+(OPT-30B) as a proxy for the training corpus, with               4.1   MORCELA vs. SLOR
+the intuition that the distribution of generated text is
+                                                                 Figure 2 shows correlation of acceptability scores
+largely similar to that of its pretraining corpus. We
+                                                                 using log probabilites, SLOR, and MORCELA
+estimate token unigram frequency by aggregating
+                                                                 across varying sizes of Pythia and OPT models.
+the probability of a token being generated in each
+                                                                 There is a general increasing monotonic trend with
+position of a sequence of arbitrary length, then av-
+                                                                 size, though to a lesser degree with the OPT models
+eraging this value over a large number of generated
+                                                                 as smaller OPT models have a higher correlation
+sequences (n = 100000). We provide additional
+                                                                 with humans compared to similarly sized Pythia
+details for this estimation process in Appendix B.
+                                                                 models. Nevertheless, overall trends regarding the
+                                                                 relative performances of the different linking func-
+3.3 Dataset                                                      tions, and how they change with scale, are similar.
+We evaluate acceptability predictions and fit                       Across all models, the addition of the two
+MORCELA parameters using data from Sprouse                       learned parameters in MORCELA leads to a sig-
+et al. (2013), which contain acceptability judg-                 nificant gain in correlation with human judgments.
+ments for example sentences from the Linguistic                  We observe up to +∆0.33 increase from raw log
+Inquiry, a leading theoretical linguistics journal.              probabilities and +∆0.17 from SLOR with Pythia-
+We use judgments reported on a 1–7 Likert scale                  6.9B and 12B, which amounts to a 46% relative
+by native English speakers in the United States, z-              error reduction from SLOR with respect to the
+normalized by annotator.3 To ensure balance, we                  inter-group correlation upper bound. As models
+limit our dataset to minimal pairs of acceptable and             get larger (and correspondingly, generally better
+unacceptable sentences that Sprouse et al. (2013)                at predicting human judgments), we also observe
+have determined to have equal semantic plausibility.             greater differences in correlation between SLOR
+After filtering out unpaired sentences as well as sen-           and MORCELA. This suggests that larger models
+tences with missing data, we obtain a final dataset              with higher baseline correlation with humans (as
+of acceptability judgments for 1450 sentences.                   demonstrated by higher raw log probability cor-
+                                                                 relation) reap greater benefits from the additional
+                                                                 parameterization.
+3.4      Fitting and Evaluating Linking Functions
+For each linking function we examine, we calcu-                  4.2   Parameter Ablation Study
+late the correlation (Pearson’s r) between the LM                The performance gap between SLOR and
+acceptability scores generated by the function and               MORCELA clearly shows that the assumed values
+z-normalized Likert scale human judgments. For                   (β = 1, γ = 0) in SLOR are non-optimal across all
+functions with learned parameters, we train and                  models, and especially so for larger ones. But how
+evaluate linear regression models using 5-fold cross             important is the optimization of either parameter
+validation (with shuffling), and report the average              in improving fit to human judgments? To answer
+correlation over each test fold. To calculate an up-             this, we perform ablations to MORCELA, where
+per bound for correlation, we randomly split judg-               either length or unigram normalization are set to
+ments per sentence into two groups, which yields                 their default values (β = 1, γ = 0) and the other is
+an inter-group correlation of r = 0.860.                         allowed to vary.
+                                                                    The results of these ablations are shown in Fig-
+4       Results                                                  ure 3, where MORCELAβ=1 optimizes the value
+                                                                 of the length-normalized intercept γ given the
+We first compare MORCELA to two baseline link-                   default weight for unigram frequency, and vice
+ing functions (raw log probabilities and SLOR),                  versa for MORCELAγ=0 . We find that optimiz-
+then assess the impact that parameterizing either                ing the unigram coefficient β without a length in-
+unigram frequency or length has on correlation                   tercept (MORCELAγ=0 ) leads to little to no gain
+with human judgments.                                            in performance. In contrast, adding the length-
+                                                                 normalized intercept γ while keeping the unigram
+    3
+     For example, the acceptability score of 1.19 for sentence   coefficient β fixed (MORCELAβ=1 ) can—for the
+(1) in Figure 1 means that this sentence was judged to be 1.19
+standard deviations more acceptable than the mean acceptabil-    smallest Pythia models—reach the performance
+ity of sentences in the dataset.                                 of MORCELA, though the difference between
+                                                             2176
+                                                Correlation of LM Log Probabilities, SLOR, and MORCELA with Human Judgments
+                                                  Pythia                                                                      OPT
+                          1.0
+
+
+
+                          0.8
+
+
+
+
+Correlation (Pearson r)
+                          0.6
+
+
+
+                          0.4
+
+
+
+                          0.2                                                                                                              MORCELA: p u +
+                                                                                                                                           SLOR: p u
+                                                                                                                                           Log Probability: p
+                          0.0 7             8                     9                10           8                   9                          10
+                             10        10                    10               10           10                  10                         10
+                                                Model Size                                                                  Model Size
+
+
+Figure 2: Correlation of LM acceptability scores with human judgments using raw log probabilities, SLOR, and
+MORCELA. The blue dashed line indicates inter-group correlation between randomly partitioned participant ratings
+(r = 0.860). MORCELA consistently outperforms SLOR, with up to +∆0.17 gain in correlation.
+
+                                                     Correlation of MORCELA = 1 and MORCELA = 0 with Human Judgments
+                                                  Pythia                                                                        OPT
+
+
+                          0.8
+
+
+                          0.7
+
+
+
+
+Correlation (Pearson r)
+                          0.6
+
+
+                          0.5
+                                                                                                                                                    MORCELA: p u +
+                          0.4                                                                                                                       MORCELA = 1: p u +
+                                                                                                                                                    MORCELA = 0: p u
+                                                                                                                                                    SLOR: p u
+                          0.3
+                                   7        8                     9                 10              8                   9                       10
+                              10       10                    10                10          10                   10                         10
+                                                Model Size                                                                   Model Size
+
+
+Figure 3: Comparison of SLOR and MORCELA with linking functions where either length or unigram normalization
+are set to their default values (β = 1, γ = 0) and the other is allowed to vary. Allowing the length-normalized
+intercept γ to vary on its own (MORCELAβ=1 ) leads to similar performance to MORCELA, though models still
+benefit from additionally varying the unigram coefficient β.
+
+
+MORCELAβ=1 and MORCELA tends to grow as                                                     judgments, adding the unigram coefficient β in con-
+models become larger.                                                                       junction with γ is still preferred.
+   A natural question that follows is whether this
+gain in correlation is significant enough to war-                                           4.3 Trends in Length and Unigram Frequency
+rant the extra degree of freedom that comes with                                                Effects Across Models
+additionally varying β. Using two model selec-                                              The above results tell us that the coefficients
+tion criteria—Akaike information criterion (AIC,                                            used by SLOR to control for length and unigram
+Akaike 1974) and Bayes information criterion                                                frequency—namely an equal weighting of LM log
+(BIC, Schwarz 1978), which take into account both                                           probabilities and unigram log probabilities and the
+model fit and number of predictors—we find that it                                          lack of a length-normalized intercept—are non-
+is: MORCELA is preferred over MORCELAβ=1                                                    optimal, and that the impact of turning these con-
+for all but one LM (Pythia-14M).4 Thus, while the                                           trols into tuned parameters impacts models to vary-
+addition of the length-normalized intercept γ on                                            ing degrees. However, looking at correlation alone
+its own can significantly correlation with human                                            does not tell us about how these controls are non-
+                          4
+    We include details for calculation and values of AIC and                                optimal. We inspect the learned optimal values of
+BIC for each linking function per LM in Appendix C.2.                                       the unigram coefficient β and length-normalized
+                                                                                         2177
+                               Optimal Values of and for MORCELA                                   timate, and that larger models tend to require less
+                                                                                                   adjustment for unigram frequency. Additionally,
+                      12                                                            7 8            we find that trends across both γ and β also hold
+                                                                           4
+                                                                               6
+                                                                                    5       9      among various other linking functions that parame-
+                      11                                                                           terize β and/or γ, as shown in Figure 6 in Appendix
+                                                                                                   C.
+        Length:       10                                            3
+
+
+
+                       9
+                                              2                                                    5   Ability to Predict Infrequent Tokens
+                               1
+                                                                                                       Explains Impact of Unigram Frequency
+                       8
+                     1.00                                                                          As we have just shown, as models get larger and
+                     0.95                                                                          better at predicting human acceptability judgments,
+                     0.90      1              2                                                    the smaller the relative importance of unigram fre-
+
+
+
+Unigram Frequency:
+                     0.85                                       3
+                                                                                                   quency becomes. One possible explanation for this
+                     0.80                                                                          is that models that are better predictors of accept-
+                     0.75
+                                                                           4
+                                                                                                   ability are so because they are better at predicting
+                     0.70
+                                                                                    5              more infrequent tokens in context, and as a result
+                                                                                                   are more robust to the effect of unigram frequency.
+                                                                               6        8
+                     0.65                                                           7
+
+                     0.60
+                                                                                            9
+                                                                                                   The intuition behind this is that while some tokens
+                        0.35       0.40     0.45    0.50     0.55       0.60       0.65            may be very rare within the distribution of the en-
+                                   Correlation with Human Judgments (Pearson r)
+                                                                                                   tire corpus (e.g. names of chemical compounds),
+                                                                                                   they may be relatively frequent given a specific
+Figure 4: Optimal values of γ (top) and β (bottom)
+versus correlation with human judgments across for                                                 context (e.g. within a scientific article). Thus, if a
+MORCELA, fit using all of the data. As models become                                               model is better able to predict such cases of tokens
+better correlated with human judgments, γ increases                                                by utilizing context, they should no longer need to
+and β decreases. Points shown are from Pythia mod-                                                 be controlled as heavily for unigram frequency.
+els (numbered from smallest to largest), though these                                                 To test this hypothesis, we first need a way to
+trends generally hold for the OPT models as well (see                                              quantify the ability of a LM to predict rarer tokens
+Appendix C).
+                                                                                                   in context. We operationalize this by correlating
+                                                                                                   the LM’s conditional log likelihood over instances
+intercept γ to see whether the assumed values in                                                   of tokens with the unigram log-probability of those
+SLOR are under- or overestimating the impact of                                                    tokens. As our corpus to calculate conditional log
+these confounds across models.                                                                     likelihood over, we use a portion (∼ 100 million
+   Figure 4 shows the optimal values of γ and β                                                    tokens) of the test set of The Pile (Gao et al., 2020),
+for MORCELA, fit using all the data. All values of                                                 the training corpus of the Pythia models. For uni-
+γ are positive, and grow larger as models become                                                   gram log-probabilities, we use counts from the en-
+better correlated with human judgments. Qualita-                                                   tire training split (as in our calculations of pU (S)).
+tively, the observation that γ is positive indicates                                               We do this for all sizes of models in the Pythia
+that naively normalizing by dividing by the length                                                 suite. To calculate conditional log likelihood, we
+of the sentence is actually overcorrecting for length.                                             use a sliding window of the max sequence length
+A larger positive γ more dramatically increases                                                    of the Pythia models (2048 tokens) with a stride of
+acceptability scores of shorter sentences relative                                                 1024. As before, since Pythia was trained without
+to longer ones. This counteracts the division by                                                   a BOS token, the log likelihood of the first token
+length, which on its own increases the scores of                                                   in a document is not considered.
+longer sentences.                                                                                     If our hypothesis—that LMs better at predict-
+   Like γ, for the unigram coefficient β we see a                                                  ing rarer tokens in context are more robust to uni-
+trend with respect to correlation (and thus, to a                                                  gram frequency effects—holds, we would expect
+large extent, model size), though in this case the                                                 that models that are worse at predicting human ac-
+value of β decreases as correlation increases. No-                                                 ceptability judgments have lower conditional log
+tably, all values of β are less than the default value                                             likelihood for more infrequent tokens compared to
+of 1. This, too, shows that the assumed impact of                                                  models that are better fits to judgments, and vice
+unigram frequency as used in SLOR is an overes-                                                    versa. In other words, if we were to plot conditional
+                                                                                                2178
+                                                                               Correlation of MORCELA with Human Judgments and Optimal Values of
+
+
+
+
+    Slope (Log likelihood vs. Token frequency)
+                                                 0.55
+                                                        1                                                                                                                                 1
+
+                                                 0.50
+
+                                                 0.45
+                                                                          2                                                                                                                   2
+
+                                                 0.40
+                                                                                                    3                                                                          3
+                                                 0.35
+
+                                                 0.30                                                      4           5                           5                4
+
+                                                                                                                  6     7 8                    7    6
+                                                 0.25                                                                              9
+                                                                                                                             9             8
+
+                                                            0.40        0.45       0.50      0.55       0.60          0.65          0.65           0.70      0.75       0.80       0.85   0.90
+                                                                   Correlation with Human Judgments (Pearson r)                                           Unigram Frequency:
+
+
+
+Figure 5: The slope of LM conditional log likelihood per token vs. token unigram frequency plotted against the
+correlation (average correlation using 5-fold CV) and optimal unigram coefficient β values of MORCELA (fit using
+all the data). Each point represents a single Pythia model, numbered from smallest to largest. Models that are
+better at predicting rarer tokens in context should have a lower slope value, which we find is correlated with higher
+correlation with human judgments and generally lower β.
+
+
+log probability versus unigram log-probability, we                                                                               consistent with those of humans if they assign a
+should see that models with higher correlation with                                                                              higher probability to acceptable sentences com-
+human judgments and lower values of β have a                                                                                     pared to their minimally different unacceptable
+steeper positive slope.                                                                                                          counterparts. Datasets such as BLiMP (Warstadt
+   We find that this prediction largely holds, as                                                                                et al., 2020), as well as evaluation frameworks
+shown in Figure 5. In general, as models get better                                                                              like SyntaxGym (Gauthier et al., 2020), follow
+at predicting rarer tokens in context, i.e. a higher                                                                             this paradigm. A notable feature of many of these
+log likelihood on aggregate for rarer tokens and                                                                                 works is the use of a forced choice, binary judgment
+thus a less positive slope between log likelihood                                                                                setup, which comes with the assumption that one
+and token unigram frequency, they show greater                                                                                   sentence is more acceptable than the other. Thus,
+correlation with human judgments as well as in-                                                                                  in these evaluations the information about relative
+creasingly lower values of β.                                                                                                    differences within and across pairs is not present,
+                                                                                                                                 though the use of minimal pairs in itself does not
+6                                                 Discussion                                                                     require this. For example, work by Leong and
+                                                                                                                                 Linzen (2023) correlate the difference in LM prob-
+Our method MORCELA lies within the context of                                                                                    abilities between the acceptable and unacceptable
+a large body of work that examines how well (neu-                                                                                sentences within a minimal pair with the difference
+ral) language models reflect human-like language                                                                                 in gradient human judgments. Nevertheless, the
+processing. We now discuss our work’s relation to                                                                                use of minimal pairs makes strictly controlling for
+previous studies evaluating LMs as psycholinguis-                                                                                length and frequency effects possible at the data
+tic subjects and the application of parameterized                                                                                construction stage.
+linking theories in this setting, and compare our
+results to related findings from comparisons of LM                                                                                  Our experimental setting is most similar to work
+surprisal to reading times.                                                                                                      such as Lau et al. (2017), Vázquez Martínez et al.
+                                                                                                                                 (2023), Misra and Mahowald (2024), and Lu et al.
+6.1 Methods for Evaluating LMs as                                                                                                (2024) which instead correlate (transformed) LM
+    Psycholinguistic Subjects                                                                                                    probabilities directly to gradient human judgments
+A common methodological setup in comparing the                                                                                   on individual sentences. However, while this set-
+linguistic capabilities of language models to hu-                                                                                ting more easily allows for greater granularity in
+mans is the targeted syntactic evaluation paradigm                                                                               judgments across a wider range of examples, it
+(Linzen et al., 2016; Marvin and Linzen, 2018;                                                                                   requires a linking function that either assumes or
+Gulordava et al., 2018, inter alia). In this setup,                                                                              estimates the effects of various factors on LM prob-
+probability-based LM judgments are considered                                                                                    abilities. Commonly used linking functions in these
+                                                                                                                        2179
+settings, such as SLOR, bake in assumptions about      uniform across models, (2) are overestimated by
+length and frequency effects, namely that length       the default values in SLOR, and (3) show a trend
+can be controlled for by dividing by the number of     with scale. As models become larger and generally
+tokens in the sequence, and that unigram frequency     better predictors of human acceptability judgments
+and LM probabilities should have equal weight.         (up to a certain point), the less they need to be con-
+Our work challenges these assumptions by instead       trolled for unigram frequency effects. In contrast,
+estimating this effect directly from acceptability     prior work by Oh and Schuler (2023) observe the
+data via a parameterized linking function.             opposite trend with respect to scale when compar-
+                                                       ing LM surprisal with reading times, with larger
+6.2 Linking Functions                                  models serving as poorer fits to humans. In follow-
+More generally, a linking function between mea-        up work they found that this trend can be explained
+sured quantities from LMs and humans is a way          by frequency, with the inverse correlation between
+to control for asymmetries in effects of factors ex-   model size and reading times being the strongest
+ternal to the construct of interest. In the case of    amongst the least frequent words (Oh et al., 2024).
+LM probabilities and acceptability judgments, we       Similar to our analysis, they show that this is driven
+expect that LM probabilities over sentences are        by the ability of larger LMs to more accurately pre-
+impacted by unigram frequency and the length in        dict rare words.
+ways that humans are thought to be largely robust         We hypothesize that the seeming paradox be-
+to (Lau et al., 2017; Goodall, 2021).                  tween more human-like judgments vs. less human-
+   We can draw parallels to methods in compar-         like reading time predictions may be a consequence
+ing LM word-level surprisal with measures of in-       of the role of predictability in offline and online
+cremental sentence processing (e.g. eye tracking,      language processing. In the case of reading times,
+reading and reaction times), where instead there       it may be that frequency effects at the word level
+are external effects on the human side, such as the    are important for humans, and thus models can be
+length or predicatbility (estimated using a statis-    “too good” at predicting rare words relative to hu-
+tical language model) of a word in reading time        mans, whereas this is may not the case—at least, to
+experiments (Smith and Levy, 2013; Goodkind and        the same extent—in predicting acceptability judg-
+Bicknell, 2018; Wilcox et al., 2021; Meister et al.,   ments.
+2021). However, unlike other works comparing
+LMs to human acceptability judgments that assume       7   Conclusion
+the strength and quality of effects (specifically of
+length and unigram frequency), it is standard for      In this work, we reexamine the assumptions made
+the parameters associated with the covariates in       by commonly used linking theories such as SLOR
+these studies are learned and fit per participant.     in evaluating LMs’ fit to human acceptability
+MORCELA can be viewed as following a similar           judgments. We introduce a new linking theory,
+methodology, where we instead fit parameters per       MORCELA, which parameterizes controls for
+model to correct for model-side effects.               length and unigram frequency, and learns the op-
+   Nevertheless, MORCELA, like SLOR, still             timal values for these controls from acceptability
+makes the assumption that the form of the relation-    data via linear regression. By adding two simple,
+ship between LM probabilities and acceptability        interpretable parameters, MORCELA drastically
+is log-linear. Meister et al. (2021) find evidence     improves correlation with human judgments com-
+for a super-logarithmic relationship between LM        pared to SLOR, showing that SLOR greatly un-
+probabilities and reading times, as well as binary     derestimates correlation between LM and human
+acceptability judgments, differing from our gradi-     acceptability scores. An inspection of the optimal
+ent judgment setting; future work could explore        values of these parameters shows that the magni-
+other forms to fit between probabilities and gradi-    tude of correction for confounds in SLOR overesti-
+ent judgments.                                         mate the impact of frequency and length in Trans-
+                                                       former LMs, and that this overestimation is greater
+6.3 Impact of Scale on Similarity with                 as models grow larger. Finally, we show that LMs’
+    Humans                                             robustness to unigram frequency effects can be ex-
+MORCELA demonstrates that the strength of              plained by their ability to predict rarer words in
+length and unigram frequency effects (1) are not       context.
+                                                   2180
+   Our findings suggest that evaluations of             Jason Baumgartner, Savvas Zannettou, Brian Keegan,
+probability-based LM acceptability judgments               Megan Squire, and Jeremy Blackburn. 2020. The
+                                                           pushshift reddit dataset. In Proceedings of the inter-
+should account for model-specific qualities with re-
+                                                           national AAAI conference on web and social media,
+spect to factors like frequency and length, and that       volume 14, pages 830–839.
+doing so reveals that LMs may be better correlated
+with human judgments than previously thought.           Stella Biderman, Hailey Schoelkopf, Quentin Gregory
+                                                          Anthony, Herbie Bradley, Kyle O’Brien, Eric Hal-
+However, there is still a sizable gap between the          lahan, Mohammad Aflah Khan, Shivanshu Purohit,
+maximum correlation between LMs and human                  USVSN Sai Prashanth, Edward Raff, et al. 2023.
+judgments and the correlation between annotators.          Pythia: A suite for analyzing large language mod-
+Future work could investigate what additional fac-         els across training and scaling. In International
+                                                          Conference on Machine Learning, pages 2397–2430.
+tors/transformations could lead to closer correspon-
+                                                           PMLR.
+dence between LMs and humans, and further inte-
+grate these insights into training more cognitively     Noam Chomsky. 1957. Syntactic Structures, 1 edition.
+plausible models.                                         Mouton, The Hague, Netherlands.
+
+8   Limitations                                         Noam Chomsky. 1969. Quine’s Empirical Assump-
+                                                          tions, pages 53–68. Number 21 in Synthese Library.
+Our evaluations are limited to two model families         Springer Dordrecht, Dordrecht, Netherlands.
+trained on predominantly English data on judg-          Jeffrey L. Elman. 1990. Finding Structure in Time.
+ments of English sentences by English AMT work-            Cognitive Science, 14(2):179–211.
+ers with a US-based location (Sprouse et al., 2013).
+Thus, there is no guarantee that our results would      Leo Gao, Stella Biderman, Sid Black, Laurence Gold-
+                                                          ing, Travis Hoppe, Charles Foster, Jason Phang, Ho-
+hold for models or data in other languages/in a mul-      race He, Anish Thite, Noa Nabeshima, et al. 2020.
+tilingual setting. The size of our data (n = 1450) is     The pile: An 800gb dataset of diverse text for lan-
+relatively small, so while we expect general trends       guage modeling. arXiv preprint arXiv:2101.00027.
+with respect to scale to hold, the actual values of
+                                                        Jon Gauthier, Jennifer Hu, Ethan Wilcox, Peng Qian,
+the optimized parameters may change with larger           and Roger Levy. 2020. SyntaxGym: An Online Plat-
+and more varied data.                                     form for Targeted Evaluation of Language Models.
+                                                          In Proceedings of the 58th Annual Meeting of the
+9   Ethics Statement                                      Association for Computational Linguistics: System
+                                                          Demonstrations, pages 70–76, Online. Association
+This work uses publicly available models and data         for Computational Linguistics.
+and does not release any new artifacts. For the hu-
+man acceptability judgment data, we point readers       Grant Goodall. 2021. Sentence Acceptability Experi-
+                                                          ments: What, How, and Why, page 7–38. Cambridge
+to Sprouse et al. (2013) for details on data col-         Handbooks in Language and Linguistics. Cambridge
+lection. We do not foresee any negative ethical           University Press.
+consequences for our work.
+                                                        Adam Goodkind and Klinton Bicknell. 2018. Predictive
+Acknowledgments                                           power of word surprisal for reading times is a linear
+                                                          function of language model quality. In Proceedings
+This material is based upon work supported by the         of the 8th Workshop on Cognitive Modeling and Com-
+National Science Foundation (NSF) under Grant             putational Linguistics (CMCL 2018), pages 10–18,
+                                                          Salt Lake City, UT. Association for Computational
+No. BCS-2114505 and a gift from Amazon AWS.               Linguistics.
+This work was also supported in part through the
+NYU IT High Performance Computing resources,            Kristina Gulordava, Piotr Bojanowski, Edouard Grave,
+services, and staff expertise. We would also like         Tal Linzen, and Marco Baroni. 2018. Colorless green
+                                                          recurrent networks dream hierarchically. In Proceed-
+to thank Kanishka Misra, members of NeuLab and            ings of the 2018 Conference of the North American
+Caplab, and our reviewers for their helpful feed-         Chapter of the Association for Computational Lin-
+back on our work.                                         guistics: Human Language Technologies, Volume
+                                                          1 (Long Papers), pages 1195–1205, New Orleans,
+                                                          Louisiana. Association for Computational Linguis-
+References                                                tics.
+
+Hirotugu Akaike. 1974. A new look at the statistical    Katharina Kann, Sascha Rothe, and Katja Filippova.
+  model identification. IEEE transactions on auto-        2018. Sentence-level fluency evaluation: References
+  matic control, 19(6):716–723.                           help, but can be spared! In Proceedings of the
+                                                    2181
+  22nd Conference on Computational Natural Lan-           Byung-Doh Oh and William Schuler. 2023. Why does
+  guage Learning, pages 313–323, Brussels, Belgium.         surprisal from larger transformer-based language
+  Association for Computational Linguistics.                models provide a poorer fit to human reading times?
+                                                            Transactions of the Association for Computational
+Dhruv Kumar, Lili Mou, Lukasz Golab, and Olga Vech-         Linguistics, 11:336–350.
+  tomova. 2020. Iterative edit-based unsupervised sen-
+  tence simplification. In Proceedings of the 58th An-    Byung-Doh Oh, Shisen Yue, and William Schuler. 2024.
+  nual Meeting of the Association for Computational         Frequency explains the inverse correlation of large
+  Linguistics, pages 7918–7928, Online. Association         language models’ size, training data amount, and sur-
+  for Computational Linguistics.                            prisal’s fit to reading times. In Proceedings of the
+                                                            18th Conference of the European Chapter of the As-
+Jey Han Lau, Carlos Armendariz, Shalom Lappin,              sociation for Computational Linguistics, pages 2644–
+   Matthew Purver, and Chang Shu. 2020. How Fu-             2663.
+   riously Can Colorless Green Ideas Sleep? Sentence
+  Acceptability in Context. Transactions of the Associ-   Adam Pauls and Dan Klein. 2012. Large-scale syntactic
+   ation for Computational Linguistics, 8:296–310.          language modeling with treelets. In Proceedings
+                                                            of the 50th Annual Meeting of the Association for
+Jey Han Lau, Alexander Clark, and Shalom Lappin.            Computational Linguistics (Volume 1: Long Papers),
+   2017. Grammaticality, Acceptability, and Probabil-       pages 959–968, Jeju Island, Korea. Association for
+   ity: A Probabilistic View of Linguistic Knowledge.       Computational Linguistics.
+  Cognitive Science, 41(5):1202–1241.
+                                                          Fernando Pereira. 2000. Formal Grammar and Informa-
+Cara Su-Yi Leong and Tal Linzen. 2023. Language             tion Theory: Together Again? Philosophical Trans-
+  models can learn exceptions to syntactic rules. In        actions: Mathematical, Physical and Engineering
+  Proceedings of the Society for Computation in Lin-        Sciences, 358(1769):1239–1253.
+  guistics 2023, pages 133–144, Amherst, MA. Asso-
+  ciation for Computational Linguistics.                  Willard Van Orman Quine. 1960. Word and Object.
+                                                            MIT Press, Cambridge, MA.
+Tal Linzen, Emmanuel Dupoux, and Yoav Goldberg.
+  2016. Assessing the ability of LSTMs to learn syntax-   Stephen Roller, Emily Dinan, Naman Goyal, Da Ju,
+  sensitive dependencies. Transactions of the Associa-       Mary Williamson, Yinhan Liu, Jing Xu, Myle Ott,
+  tion for Computational Linguistics, 4:521–535.             Eric Michael Smith, Y-Lan Boureau, and Jason We-
+                                                             ston. 2021. Recipes for building an open-domain
+Jiayi Lu, Jonathan Merchan, Lian Wang, and Judith            chatbot. In Proceedings of the 16th Conference of
+   Degen. 2024. Can syntactic log-odds ratio predict         the European Chapter of the Association for Compu-
+   acceptability and satiation? In Proceedings of the        tational Linguistics: Main Volume, pages 300–325,
+   Society for Computation in Linguistics 2024, pages        Online. Association for Computational Linguistics.
+   10–19, Irvine, CA. Association for Computational
+   Linguistics.                                           Carson T Schütze. 2016. The empirical base of lin-
+                                                            guistics: Grammaticality judgments and linguistic
+Rebecca Marvin and Tal Linzen. 2018. Targeted syn-
+                                                            methodology. Language Science Press.
+  tactic evaluation of language models. In Proceed-
+  ings of the 2018 Conference on Empirical Methods        Gideon Schwarz. 1978. Estimating the dimension of a
+  in Natural Language Processing, pages 1192–1202,          model. Annals of Statistics, 6:461–464.
+  Brussels, Belgium. Association for Computational
+  Linguistics.                                            Nathaniel J. Smith and Roger Levy. 2013. The effect
+                                                            of word predictability on reading time is logarithmic.
+Clara Meister, Tiago Pimentel, Patrick Haller, Lena         Cognition, 128(3):302–319.
+  Jäger, Ryan Cotterell, and Roger Levy. 2021. Revisit-
+  ing the Uniform Information Density hypothesis. In      Antonella Sorace and Frank Keller. 2005. Gradience in
+  Proceedings of the 2021 Conference on Empirical           linguistic data. Lingua, 115(11):1497–1524. Data in
+  Methods in Natural Language Processing, pages 963–        Theoretical Linguistics.
+  980, Online and Punta Cana, Dominican Republic.
+  Association for Computational Linguistics.              Jon Sprouse. 2007. Continuous acceptability, categori-
+                                                            cal grammaticality, and experimental syntax. Biolin-
+Kanishka Misra and Kyle Mahowald. 2024. Language            guistics.
+  models learn rare phenomena from less rare phenom-
+  ena: The case of the missing aanns. arXiv preprint      Jon Sprouse. 2013. Acceptability judgments.
+  arXiv:2403.19827.
+                                                          Jon Sprouse. 2015. Three open questions in experimen-
+Peter Norvig. 2017. On Chomsky and the Two Cultures         tal syntax. Linguistics Vanguard, 1(1):89–100.
+  of Statistical Learning. In Wolfgang Pietsch, Jörg
+  Wernecke, and Maximilian Ott, editors, Berechen-        Jon Sprouse, Carson T Schütze, and Diogo Almeida.
+  barkeit der Welt? Philosophie und Wissenschaft            2013. A comparison of informal and formal accept-
+  im Zeitalter von Big Data, pages 61–83. Springer          ability judgments using a random sample from lin-
+  Fachmedien, Wiesbaden, Germany.                           guistic inquiry 2001–2010. Lingua, 134:219–248.
+                                                      2182
+Jon Sprouse, Beracah Yankama, Sagar Indurkhya,                 Model Variant   #L   #H   dmodel   #Parameters
+  Sandiway Fong, and Robert C. Berwick. 2018. Color-           OPT 125M        12   12     768       ∼125M
+  less green ideas do sleep furiously: Gradient accept-        OPT 350M        24   16    1024       ∼350M
+  ability and the nature of the grammar. The Linguistic        OPT 1.3B        24   32    2048        ∼1.3B
+  Review, 35(3):575–599.                                       OPT 2.7B        32   32    2560        ∼2.7B
+                                                               OPT 6.7B        32   32    4096        ∼6.7B
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob               OPT 13B         40   40    5120        ∼13B
+  Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz               OPT 30B         48   56    7168        ∼30B
+  Kaiser, and Illia Polosukhin. 2017. Attention is All
+                                                               Pythia 14M       6    4     512        ∼14M
+  you Need. In Advances in Neural Information Pro-             Pythia 70M       6    8     512        ∼70M
+  cessing Systems 30, pages 5998–6008, Long Beach,             Pythia 160M     12   12     768       ∼160M
+  CA, USA. Curran Associates, Inc.                             Pythia 410M     24   16    1024       ∼410M
+                                                               Pythia 1B       16    8    2048         ∼1B
+Héctor Vázquez Martínez, Annika Lea Heuser, Charles            Pythia 1.4B     24   16    2048        ∼1.4B
+  Yang, and Jordan Kodner. 2023. Evaluating neural             Pythia 2.8B     32   32    2560        ∼2.8B
+  language models as cognitive models of language              Pythia 6.9B     32   32    4096        ∼6.9B
+  acquisition. In Proceedings of the 1st GenBench              Pythia 12B      36   40    5120        ∼12B
+  Workshop on (Benchmarking) Generalisation in NLP,
+  pages 48–64, Singapore. Association for Computa-         Table 1: Hyperparameters of model variants examined
+  tional Linguistics.                                      in this work. #L, #H, and dmodel respectively refer to
+Alex Warstadt, Alicia Parrish, Haokun Liu, Anhad Mo-       number of layers, number of attention heads per layer,
+  hananey, Wei Peng, Sheng-Fu Wang, and Samuel R.          and embedding size.
+  Bowman. 2020. BLiMP: The Benchmark of Lin-
+  guistic Minimal Pairs for English. Transactions of       Algorithm 1 Unigrahams Estimator
+  the Association for Computational Linguistics, 8:377–
+  392.                                                     Inputs: LM m, prompt x, response length ℓ
+                                                           Parameters: Number of samples n, vocabulary V
+Ethan Gotlieb Wilcox, Pranali Vani, and Roger P Levy.      Output: Frequency estimates fℓ (· | x) : V → R
+  2021. A targeted assessment of incremental process-
+  ing in neural languagemodels and humans. arXiv             for all w ∈ V do
+  preprint arXiv:2106.03232.                                     fℓ (w | x) ← 0
+Susan Zhang, Stephen Roller, Naman Goyal, Mikel              repeat n times
+  Artetxe, Moya Chen, Shuohui Chen, Christopher De-              y←x
+  wan, Mona Diab, Xian Li, Xi Victoria Lin, et al. 2022.         repeat
+  OPT: Open pre-trained transformer language models.
+  arXiv preprint arXiv:2205.01068.
+                                                                     for all w ∈ V do
+                                                                         fℓ (w | x) ← fℓ (w | x) + Pm [w|y]
+                                                                                                      n
+Liu Zhuang, Lin Wayne, Shi Ya, and Zhao Jun. 2021. A
+  robustly optimized BERT pre-training approach with                 Sample a token v ∼ Pm [· | y]
+  post-training. In Proceedings of the 20th Chinese                  y ← yv
+  National Conference on Computational Linguistics,               until |y| = ℓ + |x|
+  pages 1218–1227, Huhhot, China. Chinese Informa-            return fℓ (· | x)
+  tion Processing Society of China.
+
+A    Model Hyperparameters
+                                                           frequency counts are weighted by LM probabilities
+Hyperparameters of the Pythia and OPT models               in the following sense: if, during the generation
+examined in this work are shown in Table 1.                process, the LM assigns a next-token probability of
+                                                           q to token w, then we assume that q instances of w
+B    Unigrahams Estimator                                  have occurred in this position of the generated text.
+This section proposes a novel technique, the un-           A full description of the unigrahams estimator is
+igrahams estimator, for estimating the unigram             given in Algorithm 1, and its correctness is proven
+distribution of an LM without access to its train-         in Subsection B.1.
+ing corpus. The unigrahams estimator estimates                As mentioned in Subsection 3.2, we use the uni-
+the unigram distribution for text generated by an          grahams estimator to estimate the unigram distribu-
+LM of a given length ℓ, which we assume approxi-           tion of the OPT training corpus from the OPT-30B
+mates the unigram distribution of the LM’s training        model. We use parameter values of n = 106 and
+corpus. Given a prompt x, we generate a number             ℓ = 34, the latter being the length of the longest
+n of responses to x, counting the number of oc-            sentence in our dataset of acceptability judgments
+currences of each token in each response. These            from Sprouse et al. (2013).
+                                                       2183
+                                                                                                                   
+B.1    Theoretical Analysis                                                                      X
+                                                                                       |y|w              Pm [yv | x]
+We now prove the correctness of the unigrahams
+                                                                                              v∈V\{w}
+estimator. Let m be a LM, and let Pm [y | x] denote                    X
+the probability that m will generate response y                   =          (|y|w + Pm [w | xy])Pm [y | x]
+to prompt x. Let |y| denote the length of y (in                       |y|=ℓ−1
+tokens), let y:i denote the first i tokens of y, and for          = E|y|=ℓ−1 [|y|w + Pm [w | xy]]
+each token w in vocabulary V, let |y|w denote the
+                                                                  = fℓ (w | x) + E|y|=ℓ−1 [Pm [w | xy]].
+number of occurrences of w in y. Below we give a
+formal definition of a LM’s unigram distribution.
+Definition 1. The length-ℓ unigram frequency of
+                                                           Proof of Theorem 1. We induct on ℓ. To prove the
+a token w ∈ V with respect to prompt x and LM
+                                                           ℓ = 1 case, we simply observe that
+m is the expected number of times w occurs in
+responses to x of length ℓ:                                                 f1 (w | x) = Pm [w | x].
+                  fℓ (w | x) := E|y|=ℓ [|y|w ]             Now suppose Theorem 1 holds for some value of ℓ.
+                                                           Observe that
+where y ∼ Pm [· | x].
+                                                                                " ℓ−1                #
+   Our goal is to show that the unigrahams estima-                               X
+                                                                       E|y|=ℓ−1       Pm [w | xy:i ]
+tor is an unbiased estimator of fℓ (w | x) for each
+                                                                                           i=0
+w ∈ V. This result is stated as follows.                                              " ℓ−1                 #
+                                                                                       X
+Theorem 1. For all ℓ ≥ 1 and w ∈ V,                                     = E|y|=ℓ              Pm [w | xy:i ] .
+                         " ℓ−1               #                                          i=0
+                          X
+   fℓ (w | x) = E|y|=ℓ−1       Pm [w | xy:i ]              Thus, by Lemma 1 we have
+                                     i=0
+                                                                   fℓ+1 (w | x)
+   To see why Theorem 1 is the desired result, ob-               = fℓ (w | x) + E|y|=ℓ [Pm [w | xy]]
+serve that Algorithm 1 returns the mean of                                "                ℓ−1
+                                                                                                              #
+                                                                                          X
+                        ℓ−1
+                                                                 = E|y|=ℓ Pm [w | xy] +        Pm [w | xy:i ]
+                        X                                                                         i=0
+                              Pm [w | xy:i ]                                " ℓ                      #
+                        i=0                                                  X
+                                                                 = E|y|=ℓ             Pm [w | xy:i ]
+for a sample of ys of length ℓ − 1 drawn from                                   i=0
+Pm [· | x]. This is an unbiased estimator of the
+                                                           as desired.
+right-hand side of Theorem 1, whence it follows
+that proving Theorem 1 suffices for verifying the          C      Additional Results
+correctness of the unigrahams estimator.
+   To that end, we note that Theorem 1 is straight-        C.1     Optimal values of β and γ
+forwardly derived from the following lemma.                Optimal values of MORCELA and the two ab-
+Lemma 1. For all ℓ > 1 and w ∈ V,                          lations (MORCELAβ=1 and MORCELAγ=0 ) for
+                                                           OPT and Pythia models are shown in Table 2 and
+fℓ (w | x) = fℓ−1 (w | x) + E|y|=ℓ−1 [Pm [w | xy]]         visualized in Figure 6.
+
+                                                           C.2     AIC and BIC Calculations
+Proof of Lemma 1. Observe:                                 We calculate AIC and BIC for SLOR,
+                                                           MORCELAβ=1 , MORCELAγ=0 , and MORCELA
+        fℓ (w | x)                                         using the following formulas, where SSE is the
+        X                                                  sum of squared error and n and k are the sample
+      =      |y|w Pm [y | x]
+                                                           size and number of predictor terms (including the
+          |y|=ℓ
+                    "                                      intercept), respectively:
+           X
+      =               (|y|w + 1)Pm [yw | x] +                                                    SSE
+          |y|=ℓ−1
+                                                                            AIC = n ∗ ln             + 2k               (3)
+                                                                                                  n
+                                                       2184
+                          SSE
+          BIC = n ∗ ln         + k ∗ ln n       (4)      Size   Linking Function    AIC       BIC      SSE     Predictors
+                           n                                    MORCELA            -1384.3   -1363.2   555.1       4
+                                                                MORCELAβ=1         -1329.5   -1313.7   577.2       3
+  AIC and BIC for each linking function for every        125M
+                                                                MORCELAγ=0         -1101.2   -1085.4   675.7       3
+model is reported in Table 3 and Table 4. Rows in               SLOR               -1091.2   -1080.7   681.3       2
+
+each table are sorted in ascending order using BIC.             MORCELA
+                                                                MORCELAβ=1
+                                                                                   -1448.8
+                                                                                   -1323.5
+                                                                                             -1427.7
+                                                                                             -1307.7
+                                                                                                       530.9
+                                                                                                       579.6
+                                                                                                                   4
+                                                                                                                   3
+                                                         350M
+For both AIC and BIC, a lower value is better.                  MORCELAγ=0         -1133.5   -1117.6   660.8       3
+                                                                SLOR               -1101.8   -1091.3   676.3       2
+                                                                MORCELA            -1472.9   -1451.8   522.2       4
+       Model Variant     β       γ       r                      MORCELAβ=1         -1363.6   -1347.8   563.8       3
+                                                         1.3B
+                                                                MORCELAγ=0         -1128.8   -1112.9   663.0       3
+       OPT 125M        0.743   13.410   0.606                   SLOR               -1105.6   -1095.0   674.6       2
+       OPT 350M        0.640   12.827   0.751
+       OPT 1.3B        0.657   14.103   0.637                   MORCELA            -1472.6   -1451.4   522.3       4
+                                                                MORCELAβ=1         -1360.3   -1344.5   565.1       3
+       OPT 2.7B        0.654   14.034   0.637            2.7B
+                                                                MORCELAγ=0         -1126.0   -1110.2   664.2       3
+       OPT 6.7B        0.649   14.267   0.648                   SLOR               -1102.3   -1091.7   676.1       2
+       OPT 13B         0.627   13.916   0.652                   MORCELA            -1520.8   -1499.7   505.2       4
+       OPT 30B         0.611   14.246   0.653                   MORCELAβ=1         -1401.8   -1386.0   549.2       3
+                                                         6.7B
+                                                                MORCELAγ=0         -1150.7   -1134.9   653.0       3
+       Pythia 14M      0.892    8.211   0.375                   SLOR               -1126.0   -1115.4   665.2       2
+       Pythia 70M      0.896    9.026   0.457                   MORCELA            -1524.5   -1503.4   503.9       4
+       Pythia 160M     0.830    9.782   0.569                   MORCELAβ=1         -1386.4   -1370.6   555.0       3
+       Pythia 410M     0.756   10.987   0.613            13B
+                                                                MORCELAγ=0         -1155.3   -1139.4   651.0       3
+       Pythia 1B       0.699   11.590   0.645                   SLOR               -1124.3   -1113.7   665.9       2
+       Pythia 1.4B     0.695   11.563   0.643                   MORCELA            -1535.6   -1514.4   500.1       4
+       Pythia 2.8B     0.672   11.805   0.648            30B
+                                                                MORCELAβ=1         -1389.3   -1373.4   553.9       3
+       Pythia 6.9B     0.664   11.863   0.662                   MORCELAγ=0         -1156.7   -1140.9   650.3       3
+                                                                SLOR               -1124.0   -1113.4   666.1       2
+       Pythia 12B      0.645   11.619   0.664
+
+                                                      Table 3: AIC and BIC of various linking functions
+Table 2: Optimal values of β and γ for each model,
+                                                      across OPT models.
+along with their correlation (Pearson r) with human
+judgments.
+                                                         Size   Linking Function    AIC       BIC      SSE     Predictors
+                                                                MORCELAβ=1         -934.8    -919.0    757.9       3
+                                                                MORCELA            -935.6    -914.5    756.4       4
+                                                         14M
+                                                                SLOR               -782.2    -771.6    843.1       2
+                                                                MORCELAγ=0         -780.7    -764.8    842.8       3
+                                                                MORCELA            -1150.0   -1128.9   652.4       4
+                                                                MORCELAβ=1         -1141.2   -1125.3   657.3       3
+                                                         70M
+                                                                SLOR                -974.3    -963.8   738.5       2
+                                                                MORCELAγ=0          -972.7    -956.9   738.3       3
+                                                                MORCELA            -1341.4   -1320.3   571.7       4
+                                                                MORCELAβ=1         -1307.7   -1291.8   586.0       3
+                                                         160M
+                                                                SLOR               -1044.9   -1034.3   703.4       2
+                                                                MORCELAγ=0         -1045.6   -1029.7   702.1       3
+                                                                MORCELA            -1464.9   -1443.8   525.1       4
+                                                                MORCELAβ=1         -1395.6   -1379.8   551.5       3
+                                                         410M
+                                                                MORCELAγ=0         -1105.2   -1089.3   673.8       3
+                                                                SLOR               -1099.5   -1089.0   677.4       2
+                                                                MORCELA            -1454.0   -1432.9   529.0       4
+                                                                MORCELAβ=1         -1352.5   -1336.7   568.2       3
+                                                         1B
+                                                                MORCELAγ=0         -1090.2   -1074.3   680.9       3
+                                                                SLOR               -1078.0   -1067.4   687.5       2
+                                                                MORCELA            -1446.0   -1424.9   531.9       4
+                                                                MORCELAβ=1         -1353.0   -1337.1   568.0       3
+                                                         1.4B
+                                                                MORCELAγ=0         -1082.8   -1067.0   684.3       3
+                                                                SLOR               -1072.6   -1062.1   690.1       2
+                                                                MORCELA            -1527.3   -1506.1   503.0       4
+                                                                MORCELAβ=1         -1417.1   -1401.3   543.4       3
+                                                         2.8B
+                                                                MORCELAγ=0         -1113.4   -1097.6   670.0       3
+                                                                SLOR               -1101.8   -1091.2   676.3       2
+                                                                MORCELA            -1560.6   -1539.5   491.5       4
+                                                                MORCELAβ=1         -1451.9   -1436.1   530.5       3
+                                                         6.9B
+                                                                MORCELAγ=0         -1128.0   -1112.1   663.3       3
+                                                                SLOR               -1117.4   -1106.8   669.1       2
+                                                                MORCELA            -1539.3   -1518.1   498.8       4
+                                                                MORCELAβ=1         -1413.2   -1397.3   544.9       3
+                                                         12B
+                                                                MORCELAγ=0         -1113.5   -1097.6   670.0       3
+                                                                SLOR               -1099.2   -1088.6   677.6       2
+
+
+                                                      Table 4: AIC and BIC of various linking functions
+                                                      across Pythia models.
+
+                                                  2185
+                                                                                                           OPT: Optimal Values of
+                                                   MORCELA = 1: p u +                                                                                                          MORCELA: p u +
+                                                                                                                                                                                                   4                                           6,7
+  14.0                                                                                                                                                                                                 3                       5
+                                                                                                                                       5
+  13.5                                                                                                             7
+                                                             4         3
+                                                                                                       6                                       1
+  13.0                1
+                                                                                                                                                                                 2
+  12.5
+              2
+  12.0
+                   0.585       0.590            0.595                  0.600                   0.605                   0.610                              0.61          0.62           0.63                0.64               0.65
+
+                                                                                                           OPT: Optimal Values of
+
+                                                                            p   u                                                                                                         p   u+
+                                                    MORCELA = 0 :                                                                                                              MORCELA:
+   0.80        1
+
+   0.75                                                                                                                                        1
+
+
+   0.70                                                            4            3                              5
+                                                      2
+                                                                                                                                     6,7                                                           4   3
+   0.65                                                                                                                                                                          2
+                                                                                                                                                                                                                             5,6               7
+
+                   0.480       0.485               0.490               0.495                   0.500                   0.505                              0.61          0.62           0.63                0.64               0.65
+
+                                                                                           Correlation with Human Judgments (Pearson r)
+                                                                                                           Pythia: Optimal Values of
+                                               MORCELA = 1:            p u+                                                                                                    MORCELA: p u +
+  12                                                                                                                       7                                                                                                               8
+                                                                                                                                       9                                                                                               7
+                                                                                                                                                                                                                               6 5             9
+  11                                                                                                       4           5,6       8
+                                                                                                                                                                                                                         4
+
+  10                                                                                       3                                                                                                           3
+
+                                       2                                                                                                                           2
+   9
+          1                                                                                                                                    1
+   8
+                      0.40         0.45                    0.50                     0.55               0.60                            0.65        0.40          0.45           0.50          0.55                0.60             0.65
+
+                                                                                                        Pythia: Optimal Values of
+
+                                                                            p   u                                                                                                         p   u+
+                                                    MORCELA = 0 :                                                                                                              MORCELA:
+    0.9
+               1                           2
+                                                                                                                                               1                    2
+                                                                                           3
+    0.8                                                                                                                                                                                                3
+                                                                                                                                                                                                                         4
+                                                                                                       4
+                                                                                                                        6
+                                                                                                                                                                                                                                   5
+    0.7                                                                                                            5                       8
+                                                                                                                       7                                                                                                       6           8
+                                                                                                                                       9                                                                                             7         9
+       0.300           0.325   0.350       0.375           0.400           0.425           0.450       0.475                   0.500               0.40          0.45           0.50          0.55                0.60             0.65
+
+                                                                                           Correlation with Human Judgments (Pearson r)
+
+
+Figure 6: Optimal values of γ and β versus correlation with human judgments across linking theories. Top set of
+plots are for the OPT models, bottom are for Pythia. Points are numbered in order of model size (smallest to largest).
+
+
+
+
+                                                                                                                                  2186
+

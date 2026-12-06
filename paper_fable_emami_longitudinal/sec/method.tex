@@ -1,0 +1,21 @@
+\section{Evaluating memory when only QA is available}
+\label{sec:method}
+
+The same question can serve two purposes. A user asking where Normandy is located wants the country. An evaluator asking the same question after the agent has read a document wants to know what the document contributed. A response of France meets the user's need. To interpret that response as a memory score, the evaluator also needs to know what the reader says with the document taken away.
+
+We use this comparison in \emph{prior-controlled memory evaluation} (\pcme). Here the reader's prior is measured by the answers it gives without the relevant history. An evaluator can apply the protocol to saved question--context pairs, including ones from systems whose internal stores are inaccessible.
+
+\paragraph{Establish which questions the reader can answer unaided.}
+For each answerable question, sample closed-book responses and grade them with the same scorer used for the system. We used six Qwen attempts with prompt and sampling variation and one Llama attempt. If any attempt succeeds, the question has an observed route to credit without the history. We call a question \emph{prior-resistant} when all attempts miss it. Report the number of questions in each group and the definition of a draw. This finite screen describes the tested readers and prompts. A fresh attempt can still succeed on a screened question.
+
+\paragraph{Score the saved contexts under each instruction.}
+Retain native accuracy and the rate of abstention to describe what a user would see. Then use the best-guess instruction on the same contexts and report the fraction of resistant questions answered correctly, which we call \emph{counter-prior accuracy} (CPA). In Table~\ref{tab:fixed}, for example, the QA1 native and best-guess scores for the Codex replica are 15\% and 28\%. Its CPA is $0/46$. For Mem0~2.2.1, the overall best-guess score is 77\% and its CPA is $32/46$. The denominators show both the contribution of the screen and how much data remains for a comparison. Keeping the abstention rate alongside the score matters because some readers continue to decline after an explicit request to guess.
+
+\paragraph{Give resistant accuracy a reference point.}
+Run the evaluation reader once with empty memory and once with known supporting text where available. On a held-out empty-context test, Qwen answered one of the 46 resistant QA1 questions and none of the 40 on QA2. Giving it the highest-ranked BM25 chunk containing a gold answer string raised those counts to 45 of 46 and 17 of 40, respectively. QA2 includes multi-hop questions for which one chunk can supply only part of the evidence. These reference runs show both the residual chance of an unaided success and how much the reader can do with the supplied material.
+
+\paragraph{Read the two scores together.}
+Overall accuracy answers how well the system served the user across all questions. CPA asks how often it succeeded on the subset that repeatedly eluded the unaided readers. Its questions can differ in difficulty and topic, so it describes that subset. Uncertainty about a ranking can increase as the subset shrinks. On neither RULER document did a pair of systems show a statistically confirmed reversal between overall and resistant accuracy under either instruction. Inviting guesses also produced little detectable change in how closely the two rankings agreed. Appendix~\ref{app:bench} gives the ranking criterion. For the Codex replica, the overall score changes by double digits on each document while its screened score stays at zero.
+
+\paragraph{Using all questions.}
+One can also subtract a reader's measured empty-context accuracy from its system accuracy and scale the difference by the headroom above the empty baseline. With one common reader, prompt and question set, that transformation preserves the system ordering. On the balanced workplace items, it brings the numerical scale close to coded retention. A fixed binary guessing correction performs about as well there. Appendix~\ref{sec:calibration} gives the equation, the conditions for a retention interpretation, and both comparisons. For benchmarks with genuinely unanswerable questions, correct abstention and abstention on answerable questions can likewise be reported together. Declining everywhere gives the two rates the same value.

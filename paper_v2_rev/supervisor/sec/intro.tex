@@ -1,0 +1,60 @@
+\section{Introduction}
+\label{sec:intro}
+
+Long-running LLM agents keep a memory of past interactions: rewritten summaries, extracted fact lists, or retrieval
+indexes over raw turns \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep}. Memory systems are compared on
+benchmarks that feed a long history and ask questions about it
+\citep{maharana2024locomo,wu2025longmemeval,hu2025memoryagentbench,zhao2025prefeval}, and a correct answer is read as
+evidence that the memory wrote the fact, kept it and retrieved it. That reading is unsafe: whichever stage fails, the
+reader model can still answer from what it already believes. In our controlled study a widely used compaction prompt
+kept \aiderRet{} of the facts it was given, yet its agent answered \aiderCongAcc{} of the questions about facts that
+match the reader's expectations correctly (\S\ref{sec:controlled}). Raw accuracy cannot tell such an answer from a
+remembered one.
+
+Three gaps let this pass unnoticed. How much of a score on the benchmarks in use comes from the prior has not been
+measured: question-only baselines exposed benchmarks solvable without the evidence
+\citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}, and recent memory benchmarks avoid the prior by
+construction \citep{groundtruthfirst2026,memgym2026,longmemevalvtwo2026}, but the benchmarks that still carry headline
+results have not been audited. Where a no-memory baseline is subtracted \citep{memgym2026,longbench100}, nothing
+checks that it matches the prompt and protocol that produce the score, abstention is uncontrolled, and unanswerable
+items are averaged into the same score. And stage-wise error analyses
+\citep{chen2025halumem,yuan2026diagnosing,shu2026remem} never see a failure that a correct guess rescues, so whether the
+prior changes what memories write and keep, or only what the reader answers once the evidence is gone, is untested.
+
+This paper asks what a memory score measures. A correct answer can arise with or without delivered evidence, so the
+quantity of interest is the share of a score for which the memory, not the reader's prior, is responsible. Because a
+guess can rescue a failure at any stage, the procedure must work from final answers alone; because the prior belongs
+to a particular reader, prompt and decoding, it must be measured for the reader and protocol that score the
+benchmark; and because every correction rests on assumptions, each needs a diagnostic that can fail. Our goal is to
+separate, on any final-answer memory benchmark, correct answers that carry evidence of memory from those
+the reader could have produced from its prior, under stated and testable assumptions, and to determine with
+controlled items where in the memory lifecycle the prior enters. We do not claim to remove the prior exactly: on a
+fixed item set a guess-corrected score is an affine transformation of forced accuracy, and what the procedure adds is
+the measurement, the stratification and the diagnostics.
+
+Three obstacles stand in the way, and \pcme{}, prior-controlled memory evaluation, answers each. The guess rate that
+enters a score depends on the prompt, the decoding and the reader's willingness to answer, and an instruction to guess
+is not obeyed when the memory is empty; so the guess rate is estimated with the evaluation prompt itself and an empty
+memory, a conservative prior-resistant stratum is defined from repeated draws of two model families, and
+pre-registered property tests on rule-built reference systems check the floor, leakage, solvability and
+context-neutral guessing (\S\ref{sec:formulation}--\S\ref{sec:procedure}). A shared reader does not equalise the
+prior's share, because how often the reader abstains depends on the context each system delivers; so every system's
+context is saved and re-answered under a native and a forced protocol with the same reader and judge, the primary
+score is accuracy on the resistant stratum (\cpr{}), a guess-corrected score (\pcs{}) is reported only under the
+forced protocol with abstention diagnostics, and unanswerable items are scored by discrimination (\S\ref{sec:audit}).
+And on existing benchmarks the items a reader can guess differ from those it cannot in topic and difficulty, while the
+memory's state is never observed; so \nFinal{} same-slot minimal pairs, stating a fact either in the version the reader
+expects or in the opposite one, are run through nine memory configurations under two backbone families while two
+judges code the stored memory independently of the answer (\S\ref{sec:controlled}).
+
+Our contributions: (1) an audit of three agent-memory benchmarks with two reader models, whose expected closed-book
+accuracy under the evaluation prompt ranges from \gEvalFcMhPct{} to \gEvalEventqaPct{} across task families
+(\S\ref{sec:audit}); (2) \pcme{}: estimands, identifying assumptions and a diagnostic for each, including two
+property tests that failed in the first version and the fix (\S\ref{sec:formulation}--\S\ref{sec:procedure}); (3) a re-scoring of
+twelve memory systems under two protocols: abstention, not memory, explains most raw-accuracy differences among
+memory-poor systems, and LoCoMo's unanswerable category, scored as open questions, rewards forgetting
+(\S\ref{sec:audit}); (4) a controlled instrument of \nFinal{} pairs, replicated across families on \nSfour{} of them: in the tested regime strong compactors rarely
+rewrite facts toward the prior, deletion shows at most small congruence effects, with one exception, and the belief
+gap tracks the deletion rate, which places the prior's main route into the score at the reading side, subject to a
+pending check on answer-option order (\S\ref{sec:controlled}). Analyses not labelled exploratory were pre-registered (Appendix~\ref{app:deviations}); code, items, prompts and model outputs will
+be released.

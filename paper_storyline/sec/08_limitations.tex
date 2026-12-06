@@ -1,0 +1,16 @@
+\section*{Limitations}
+\label{sec:limitations}
+
+While our empirical audit spans 12 memory systems and multiple frontier model families, several methodological limitations warrant explicit disclosure:
+
+\paragraph{Option Ordering Effects in Readout Probes.}
+In our confirmatory multi-system evaluation, multiple-choice behavioral probes placed the schema-congruent option ($C$) first in the option sequence by default. As formalized in our pre-registered order check protocol, models may display a slight primacy bias toward Option A under zero-temperature greedy decoding. However, we note that: (i) our primary finding of storage prior-blindness ($\Delta R \approx 0$) is based entirely on open-ended dual-blind text coding of memory dumps by independent judge models, completely independent of option ordering; (ii) Gate V1 prior calibration counterbalances option ordering across samples; and (iii) Gate V3 Bartlett retellings rely on serial text regeneration without multiple-choice options.
+
+\paragraph{Sensitivity of Prior Baselines to Decoding and Reference Models.}
+The estimation of the prior-resistant stratum $\mathcal{R}$ depends on the set of reference models used for zero-context closed-book querying. While we evaluated across two distinct frontier families (Qwen-235B and Llama-70B) and multiple prompt variants, sampling from additional model families (e.g., DeepSeek, GPT-4) would further tighten the conservative boundary of $\mathcal{R}$. Furthermore, while PCS is robust under forced-choice prompting ($\pi_F$), estimating $g_i$ under open-ended conversational prompts requires careful alignment with the evaluation prompt template.
+
+\paragraph{Human Annotation Boundaries.}
+To adhere strictly to ethical guidelines and reproducibility standards, our stimulus corpus of \nFinal{} minimal pairs was subjected to a rigorous 5-annotator human review protocol (`formal-1`) evaluating semantic plausibility, minimal-pair invariance, and natural phrasing. However, the high-throughput coding of 20,640 physical memory states across 12 distractor sessions was conducted by consensus between two blinded frontier LLM judges (GPT-OSS-120B and Gemma-3-27B; $\kappa = 0.983$). While inter-judge agreement is exceptionally high, human verification of large-scale agent memory states remains an important direction for future validation.
+
+\paragraph{Scope of Memory Modalities.}
+Our investigation focuses on declarative, semantic, and episodic conversational memory (user preferences, system rules, environment configurations, and procedural updates). We do not evaluate procedural reinforcement memory in agentic code generation or web navigation (e.g., ExpeL or Agent Workflow Memory), where memory consists of executable trajectories and feedback is provided by unit test runners or web environments.

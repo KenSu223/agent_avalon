@@ -1,0 +1,77 @@
+\section{Auditing Established Agent Memory Benchmarks}
+\label{sec:audit}
+
+We next test whether the readout illusion observed in our controlled probes distorts established agent memory benchmarks: LongMemEval \citep{wu2025longmemeval}, LoCoMo \citep{maharana2024evaluating}, MemoryAgentBench \citep{hu2026memoryagentbench}, and PrefEval \citep{zhao2025prefeval}.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Benchmark (Subset)} & $\boldsymbol{n}$ & \textbf{Qwen $\pi_F$} & \textbf{Llama $\pi_F$} & \textbf{D5 Prior \%} \\
+\midrule
+LongMemEval (All)          & 500  & 0.162 & 0.170 & \everLme{} \\
+\quad Temporal Reasoning   & 127  & 0.260 & 0.236 & --- \\
+LoCoMo (Cats 1--4)         & 1540 & 0.160 & 0.185 & \everLocomo{} \\
+\quad Open-Domain          & 96   & 0.323 & 0.427 & --- \\
+MAB RULER-QA1              & 100  & 0.380 & 0.420 & \everQaOne{} \\
+MAB RULER-QA2              & 100  & 0.460 & 0.530 & \everQaTwo{} \\
+MAB EventQA                & 500  & 0.466 & 0.476 & --- \\
+MAB FactConsol.-MH         & 100  & 0.000 & 0.020 & --- \\
+\bottomrule
+\end{tabular}
+\caption{Closed-book accuracy without memory access under forced guessing ($\pi_F$) across Qwen3-235B and Llama-3.3-70B, plus the D5 multi-draw prior-answerable proportion. PrefEval natural compliance without preferences is 7.4\% (Qwen) and 4.8\% (Llama).}
+\label{tab:closed_book}
+\end{table}
+
+\paragraph{Closed-book guessing inflates baseline scores.}
+Without any memory access, both Qwen3-235B and Llama-3.3-70B answer substantial fractions of benchmark questions under $\pi_F$ (Table~\ref{tab:closed_book}). Across multi-draw closed-book probes (D5: 6 Qwen draws plus Llama $T=0$), \everLocomo{} of LoCoMo Categories~1--4, \everLme{} of LongMemEval, \everQaOne{} of MemoryAgentBench (MAB) RULER-QA1, and \everQaTwo{} of RULER-QA2 are answered correctly at least once without memory. By contrast, counterfactual FactConsolidation-MH resists guessing (0\%--2\%). On LoCoMo across all 5 categories ($n=1{,}986$), an empty-memory system under $\pi_A$ scores \textbf{0.228} on both models because Category~5 adversarial unanswerable items award 99.8\%--100\% for abstaining.
+
+\paragraph{Prior-resistant rescoring exposes near-zero memory in MAB.}
+We rescore 12 memory systems on LoCoMo ($n=1{,}540$ answerable, 1,091 prior-resistant under D5) and 11 systems on MAB RULER-QA1 ($n=100$, 46 prior-resistant; \texttt{langmem} fails with \texttt{GraphRecursionError} even at \texttt{recursion\_limit=100}) using Qwen3-235B as reader and gpt-oss-120b as judge. On MAB RULER-QA1 under $\pi_A$, \textbf{9 of 11 systems score $\le 4.3\%$} on prior-resistant items (8 score 0.0\%, \texttt{neutral\_roll} scores 4.3\%), despite achieving raw accuracies of $0.15$--$0.35$.\footnote{Under chunk-by-chunk ingestion ($\sim 155$ compactions), whole-memory compactors lose nearly all early facts; \texttt{mem0\_v1} stores 0\% of encyclopedic documents because its default prompt extracts only personal user facts. Under 64k-token threshold compaction (3 compactions on QA1), prior-resistant accuracy rises to \thrCprMin{}--\thrCprMax{}, yet significant prior inflation persists in 13 of 14 system-by-benchmark combinations across QA1 and QA2.}
+
+\paragraph{A fixed reader model does not cancel out priors.}
+A common assumption is that evaluating all memory systems with the same reader model cancels prior bias. In fact, cancellation requires both prior-independent delivery (A3) and identical guessing rates across systems ($h_{si} = g_i$). We find that the second condition fails severely: under $\pi_A$, abstention rates on answerable items vary from 0\% (\texttt{mem0}) to 59\% (\texttt{codex}) on MAB QA1 and from 5\% (\texttt{raw\_rag}) to 64\% (\texttt{aider}) on LoCoMo (2-model union stratification), correlating strongly and negatively with accuracy on prior-answerable items (Spearman $\rho = -0.827$ on MAB QA1; $\rho = -0.951$ on LoCoMo). Pre-registered Hypothesis~H1 confirms that forcing systems to guess ($\text{Acc}^F - \text{Acc}^A$) yields gains proportional to their native abstention rates: $\rho = \hOneLocomo{}$ (Holm-adjusted $p = 0.014$) on LoCoMo, $\rho = \hOneQaOne{}$ ($p < 0.001$) on MAB QA1, and $\rho = \hOneQaTwo{}$ on the independent MAB QA2 replication. However, unifying to $\pi_F$ alone does not recover memory rankings (H2 fails: $\Delta \tau_b = \dtauQaOne{}$ $[-0.182, +0.389]$, $p = 0.49$ on QA1; $\dtauQaTwo{}$ on QA2), because memory-poor systems simply tie near the guessing floor. No pairwise rank reversals are statistically confirmed at $n=100$ ($\confirmedRev{}$ pairs); rather, the distortion manifests as scale inflation, gap compression, and abstention-driven noise among low-retention systems.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\columnwidth,
+    height=4.7cm,
+    xlabel={Counter-Prior Accuracy ($\text{CPA}_A$ on LoCoMo Cats 1--4)},
+    ylabel={LoCoMo Cat 5 Raw Accuracy},
+    xmin=0.0, xmax=0.58,
+    ymin=0.45, ymax=0.92,
+    grid=major,
+    grid style={dashed, gray!30},
+    label style={font=\small},
+    tick label style={font=\footnotesize}
+]
+\addplot[only marks, mark=*, mark size=2.3pt, color=purple!80!black] coordinates {
+    (0.512, 0.554) % raw_rag
+    (0.335, 0.623) % mem0
+    (0.282, 0.668) % langmem
+    (0.250, 0.711) % llamaindex
+    (0.160, 0.552) % mem0_v1
+    (0.136, 0.749) % gemini_cli
+    (0.115, 0.762) % neutral_roll
+    (0.064, 0.859) % aider
+    (0.059, 0.783) % openhands
+    (0.058, 0.818) % langchain_summary
+    (0.041, 0.836) % anthropic_api
+    (0.040, 0.753) % codex
+};
+\node[font=\tiny, anchor=south east] at (axis cs:0.512,0.554) {\texttt{raw\_rag}};
+\node[font=\tiny, anchor=south west] at (axis cs:0.064,0.859) {\texttt{aider} (0.859)};
+\node[font=\tiny, anchor=west] at (axis cs:0.335,0.623) {\texttt{mem0}};
+\node[font=\tiny, anchor=north] at (axis cs:0.42,0.89) {Spearman $\rho = -0.783$};
+\end{axis}
+\end{tikzpicture}
+\caption{LoCoMo Category~5 (unanswerable items) raw accuracy vs.\ Counter-Prior Accuracy ($\text{CPA}_A$) across 12 systems. Scoring abstentions as correct rewards amnesia ($\rho = -0.783$; correct abstention $\text{CA}$ vs.\ $\text{CPA}_A$: $\rho = \rhoCaCpr{}$).}
+\label{fig:cat5_amnesia}
+\end{figure}
+
+\paragraph{LoCoMo Category~5 rewards amnesia.}
+On LoCoMo Category~5 ($n=446$ unanswerable items), systems that forget everything abstain indiscriminately and score highest (\texttt{aider} $0.859$, \texttt{anthropic\_api} $0.836$, \texttt{langchain\_summary} $0.818$), while the highest-retention systems score lowest (\texttt{raw\_rag} $0.554$, \texttt{mem0} $0.623$; Figure~\ref{fig:cat5_amnesia}). Correct abstention rate ($\text{CA}$) correlates negatively with $\text{CPA}_A$ ($\rho = \rhoCaCpr{}$ $[-0.900, -0.762]$), confirming that averaging Category~5 into a headline score actively penalizes memory retention.

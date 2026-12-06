@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\newcommand{\PH}[1]{\textcolor{red}{[#1]}}
+\newcommand{\morcela}{\textsc{Morcela}}
+\newcommand{\slor}{\textsc{Slor}}
+\newcommand{\LP}{\textsc{LP}}
+\newcommand{\lp}{\mathrm{lp}}
+\newcommand{\uni}{\mathrm{u}}
+\newcommand{\phbox}[2]{\fbox{\parbox[c][#1][c]{#2}{\centering\small\textcolor{red}{[Figure placeholder: data not in repository]}}}}
+
+\title{How Much Should We Correct for Length and Frequency?\\ Fitting the Link Between Language Model Probabilities\\ and Acceptability Judgments}
+
+\author{Anonymous submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Language model (LM) probabilities are a standard predictor of human acceptability judgments, but a sentence's probability also falls with each additional token and each rare word, and neither makes a sentence less acceptable. The usual remedy, SLOR, subtracts the sentence's unigram log-probability and divides by its length, with the size of both corrections fixed in advance. We ask whether these fixed corrections suit every model. MORCELA, our linking function, adds two parameters to SLOR: $\beta$ scales the frequency correction and $\gamma$ adds a per-sentence offset before length normalization. Both are fitted to ratings by linear regression, and SLOR is the special case $\beta{=}1$, $\gamma{=}0$. In the Linguistic Inquiry acceptability data (1,450 sentences), human ratings are nearly uncorrelated with length and lexical frequency ($|r| \le 0.07$), so the fitted corrections describe the model rather than the raters; yet a third of the minimal pairs pit a shorter unacceptable sentence against a longer acceptable one, so the corrections matter. Across 16 OPT and Pythia models (14M to 30B parameters), MORCELA's cross-validated correlation with ratings exceeds SLOR's by \PH{mean $\Delta r$ over the 16 models (range)}. The fitted frequency correction $\hat\beta$ ranges from \PH{min $\hat\beta$} to \PH{max $\hat\beta$} and \PH{direction of the trend of $\hat\beta$ with model size}, so no single fixed correction suits all models. For models whose training data are not public, we estimate unigram frequencies from the model's own samples with a Rao--Blackwellized estimator.
+\end{abstract}
+
+\section{Introduction}
+
+Consider a minimal pair from the Linguistic Inquiry (LI) acceptability dataset \citep{sprouse-etal-2013}:
+\begin{list}{}{\setlength{\leftmargin}{2.1em}\setlength{\labelwidth}{1.9em}\setlength{\labelsep}{0.2em}\setlength{\topsep}{3pt}\setlength{\itemsep}{0pt}\small}
+\item[(1a)] \hphantom{*}It is illegal for one to criticize the government.
+\item[(1b)] *It is illegal one to criticize the government.
+\end{list}
+Participants rated (1a) well above (1b), with mean z-scored ratings of $1.04$ and $-0.89$. A language model (LM) that scores each sentence by its log-probability starts this comparison with a handicap that has nothing to do with grammar: (1a) has one more word, and every word lowers the probability of the sentence. The pair is not unusual. In 243 of the 725 minimal pairs in LI (33.5\%), the unacceptable sentence is the shorter one (Figure~\ref{fig:data}b). Word frequency raises the same problem: replacing a common name with a rare one lowers a sentence's probability without making it any less acceptable.
+
+The standard fix is SLOR \citep{pauls-klein-2012,lau-etal-2017}: subtract the log-probability of the sentence under a unigram model, then divide by the number of tokens. SLOR is a common choice for predicting acceptability \citep{lau-etal-2017,lau-etal-2020} and fluency \citep{kann-etal-2018} from LM probabilities. Its two corrections are fixed, however. The unigram log-probability is subtracted with a weight of exactly one, and log-probability is assumed to grow in proportion to length, with no cost that is paid once per sentence. These are assumptions about how a particular LM's probabilities depend on frequency and length. Nothing guarantees that they hold for a given model, and there is little reason to expect them to hold equally for a 14M-parameter model and a 30B-parameter one.
+
+We make the size of both corrections a free parameter. \morcela{} (Magnitude-Optimized Regression for Controlling Effects on Linguistic Acceptability) scores a sentence $s$ as $(\lp(s) - \beta\,\uni(s) + \gamma)/|s|$, where $\lp$ and $\uni$ are the LM and unigram log-probabilities, $\beta$ scales the frequency correction, and $\gamma$ is an offset in nats. Both are fitted by linear regression together with the map to the rating scale. SLOR is the special case $\beta = 1, \gamma = 0$, so the fitted values say directly how far each model is from SLOR's assumptions.
+
+Fitting corrections to ratings raises a question: do $\hat\beta$ and $\hat\gamma$ describe the model or the raters? In LI the answer is clean. Human ratings are almost uncorrelated with sentence length ($r = -0.03$) and with unigram log-probability ($|r| \le 0.07$), and \morcela's two surface regressors predict ratings at only $r = 0.07$ on their own (\S\ref{sec:data}). Any dependence of an LM's score on length or frequency is therefore a property of the model that the linking function should remove, and $\hat\beta$ and $\hat\gamma$ measure how much of it there is.
+
+We compare five linking functions on 16 LMs from the OPT \citep{zhang-etal-2022-opt} and Pythia \citep{biderman-etal-2023-pythia} suites, from 14M to 30B parameters. Our main findings are:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \morcela{} correlates better with human ratings than SLOR for \PH{number of models, out of 16}, by \PH{mean $\Delta r$} on average (\S\ref{sec:main}).
+\item Most of this gain comes from fitting \PH{$\beta$ or $\gamma$}; fitting the other adds \PH{mean $\Delta r$} (\S\ref{sec:ablation}).
+\item The fitted frequency correction $\hat\beta$ \PH{trend with model size, Spearman $\rho$ per suite}, and the length offset $\hat\gamma$ is \PH{sign and trend of $\hat\gamma$} (\S\ref{sec:scale}). Comparing models under SLOR thus mixes their grammatical knowledge with their sensitivity to frequency and length.
+\item On minimal pairs whose unacceptable member is shorter, minimal-pair accuracy is \PH{LP / SLOR / \morcela{} accuracy on these 243 pairs} (\S\ref{sec:pairs}).
+\end{itemize}
+Along the way, we spell out what SLOR assumes about an LM (\S\ref{sec:assumptions}) and give a sampling-based estimator of unigram frequencies for models whose training corpus is unavailable (\S\ref{sec:unigram}).
+
+\section{Linking LM probabilities to acceptability}\label{sec:method}
+
+\subsection{Setup}
+A sentence $s = w_1 \dots w_{|s|}$ is a sequence of tokens. An autoregressive LM assigns it the log-probability $\lp(s) = \sum_{i=1}^{|s|} \log p_M(w_i \mid \texttt{BOS}, w_{<i})$, and a unigram model assigns it $\uni(s) = \sum_{i} \log p_u(w_i)$. A \emph{linking function} $f$ maps a sentence to a score, and the predicted rating is $\hat A(s) = a f(s) + b$, with $a$ and $b$ fitted to human ratings $A(s)$. The correlation between $\hat A$ and $A$ does not depend on $a$ and $b$. The two standard linking functions are the raw log-probability, $\LP(s) = \lp(s)$, and
+\begin{equation}\label{eq:slor}
+\slor(s) = \frac{\lp(s) - \uni(s)}{|s|}.
+\end{equation}
+
+\subsection{What SLOR assumes}\label{sec:assumptions}
+The log-probability of each token splits into its unigram log-probability and the pointwise mutual information between the token and its context: $\log p_M(w_i \mid w_{<i}) = \log p_u(w_i) + \mathrm{pmi}_M(w_i; w_{<i})$. SLOR is the average of the second term, that is, how much the context raises a token's probability above its base rate. This is the right correction only if the LM's log-probability depends on frequency and length in a particular way. Suppose an LM's scores decompose as
+\begin{equation}\label{eq:gen}
+\lp(s) = \beta_M\,\uni(s) - c_M + |s|\,g(s),
+\end{equation}
+where $g(s)$ is a per-token quantity that we hope tracks acceptability, $\beta_M$ is the model's sensitivity to lexical frequency, and $c_M$ is a cost paid once per sentence. Then
+\begin{equation}\label{eq:slor-resid}
+\slor(s) = g(s) + (\beta_M - 1)\,\bar u(s) - \frac{c_M}{|s|},
+\end{equation}
+where $\bar u(s) = \uni(s)/|s|$ is the mean unigram log-probability of the sentence's tokens. SLOR isolates $g$ only if $\beta_M = 1$ and $c_M = 0$; otherwise it adds one term in the sentence's average word frequency and one in its inverse length.
+
+There are reasons to doubt both conditions. An LM that predicts tokens from context need not track their base rates one-for-one. When the context makes a rare word likely, the word's conditional probability can be high whatever its frequency, which would push $\beta_M$ below one. A model that gives rare words low probability even in contexts that predict them would instead have $\beta_M > 1$. Either way, the value should depend on how well the model uses context, and so on its size. As for $c_M$, some costs are paid once per sentence however long it is. The first token is predicted from \texttt{BOS} alone, while the final punctuation mark is often nearly certain. Division by $|s|$ turns any such fixed cost into a term that penalizes short sentences ($c_M > 0$) or long ones ($c_M < 0$). Since a third of LI's minimal pairs differ in length, a term in $1/|s|$ can systematically favor one member of a pair.
+
+We keep SLOR's division by length. \LP{}, which omits it, gives a single violation the same weight in a 4-word sentence as in a 25-word one. Human ratings in LI look more like a per-token average: across the 97 phenomena, the rating difference between the two members of a pair shrinks as the sentences get longer ($r = -0.39$, $p < 10^{-4}$). We treat this as suggestive only, because within phenomena, where length varies little (mean SD 0.8 words), the relation disappears ($r = 0.03$).
+
+\subsection{\morcela}
+\morcela{} replaces SLOR's fixed corrections with fitted ones:
+\begin{equation}\label{eq:morcela}
+\morcela_{\beta,\gamma}(s) = \frac{\lp(s) - \beta\,\uni(s) + \gamma}{|s|}.
+\end{equation}
+Under Eq.~\eqref{eq:gen}, setting $\beta = \beta_M$ and $\gamma = c_M$ recovers $g(s)$. The family contains SLOR ($\beta = 1, \gamma = 0$) and the mean log-probability $\lp(s)/|s|$ ($\beta = \gamma = 0$). With the affine map to the rating scale, the predicted rating is linear in three regressors,
+\begin{equation}\label{eq:reg}
+\hat A(s) = \theta_1 \frac{\lp(s)}{|s|} + \theta_2 \frac{\uni(s)}{|s|} + \theta_3 \frac{1}{|s|} + b,
+\end{equation}
+with $\theta_1 = a$, $\theta_2 = -a\beta$, and $\theta_3 = a\gamma$. We fit Eq.~\eqref{eq:reg} by ordinary least squares and read off $\hat\beta = -\hat\theta_2/\hat\theta_1$ and $\hat\gamma = \hat\theta_3/\hat\theta_1$. \morcela{} thus adds two parameters to SLOR, has a closed-form fit, and needs no hyperparameters. Its estimates $\hat\beta$ and $\hat\gamma$ measure $\beta_M$ and $c_M$ to the extent that $\bar u$ and $1/|s|$ are unrelated to the human ratings themselves, which holds in LI (\S\ref{sec:data}).
+
+To see which correction matters, we also fit two restricted variants: \morcela$_{\beta=1}$ keeps SLOR's frequency correction and fits only $\gamma$, and \morcela$_{\gamma=0}$ fits only $\beta$. Table~\ref{tab:functions} lists the five linking functions.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+Linking function & Score $f(s)$ & Fitted \\
+\midrule
+\LP & $\lp(s)$ & -- \\
+\slor & $(\lp - \uni)/|s|$ & -- \\
+\morcela$_{\beta=1}$ & $(\lp - \uni + \gamma)/|s|$ & $\gamma$ \\
+\morcela$_{\gamma=0}$ & $(\lp - \beta\,\uni)/|s|$ & $\beta$ \\
+\morcela & $(\lp - \beta\,\uni + \gamma)/|s|$ & $\beta, \gamma$ \\
+\bottomrule
+\end{tabular}
+\caption{Linking functions. All are mapped to the rating scale by a fitted affine map $a f(s) + b$; the last column lists parameters fitted in addition.}
+\label{tab:functions}
+\end{table}
+
+\subsection{Unigram probabilities}\label{sec:unigram}
+SLOR and \morcela{} need unigram probabilities from the LM's training distribution, in the LM's own tokenization. For Pythia, which was trained on the Pile \citep{gao-etal-2020-pile}, we use token frequencies computed from the Pile. The training corpus of OPT is not public, so we estimate its unigram distribution from a model. We draw $K$ sequences $y^{(1)}, \dots, y^{(K)}$ of $T$ tokens from the LM, starting from \texttt{BOS}, and average the model's next-token distributions along them:
+\begin{equation}\label{eq:rb}
+\hat p_u(w) = \frac{1}{KT} \sum_{k=1}^{K} \sum_{t=1}^{T} p_M\big(w \mid y^{(k)}_{<t}\big).
+\end{equation}
+Each summand is the conditional expectation of the indicator $\mathbf{1}[y^{(k)}_t = w]$ given the prefix, so the estimator has the same expectation as the relative frequency of $w$ in the samples but lower variance, by the Rao--Blackwell theorem \citep{casella-robert-1996}. In particular, a rare token that never appears in the samples still receives a nonzero estimate. We use OPT-30B to estimate the unigram distribution for all OPT models, which share its tokenizer and training data. $T$ is the maximum tokenized length of the stimuli, and $K$ is \PH{number of sampled sequences}. The estimates need not be normalized: rescaling $p_u$ by a constant shifts $\bar u$ by a constant, which the intercept $b$ absorbs. We therefore compute $\hat p_u$ only for the tokens that occur in the stimuli.
+
+\section{Data and evaluation}\label{sec:setup}
+
+\subsection{Acceptability data}\label{sec:data}
+LI \citep{sprouse-etal-2013} consists of sentences illustrating a random sample of phenomena from articles published in \emph{Linguistic Inquiry} between 2001 and 2010, rated by naive participants. We use 725 minimal pairs from 97 phenomena (85 of them with eight pairs each). Each pair contrasts a sentence that the source article marks as unacceptable or degraded with an acceptable counterpart, for 1,450 sentences in total. Our target $A(s)$ is the mean z-scored rating from the 7-point Likert-scale task; ratings of the same sentences from a magnitude estimation (ME) task serve as a reference. Table~\ref{tab:data} summarizes the data. Three properties shape our analysis.
+
+\paragraph{Ratings are graded.} The acceptable member is rated higher in 92.4\% of pairs, but 12.8\% of the unacceptable sentences are rated above zero and 18.6\% of the acceptable ones below it. A predictor that knows only each sentence's binary label correlates with the ratings at $r = 0.72$.
+
+\paragraph{Ratings barely depend on length or frequency.} Ratings correlate with length at $r = -0.03$ ($p = 0.19$; Figure~\ref{fig:data}a) and with unigram log-probability at $r = 0.05$ (sum over tokens) and $0.07$ (mean per token).\footnote{For these descriptive statistics, we use the Pile unigram table with an approximate tokenization (Appendix~\ref{app:data}). All model-based scores use each model's own tokenizer.} A cross-validated regression on \morcela's surface regressors alone, $\hat A = \theta_2 \bar u + \theta_3/|s| + b$, reaches $r = 0.07$.
+
+\paragraph{Minimal pairs are confounded with length and frequency.} The members of a pair differ in length in 52.3\% of pairs, and the unacceptable one is shorter in 33.5\% (Figure~\ref{fig:data}b). Most of these are deletions: in 148 of the 243 pairs, the unacceptable sentence is the acceptable one with words removed, usually function words (\textit{that} 63 times, \textit{the} 46, \textit{to} 16, \textit{for} 9). Because the missing words are mostly frequent ones, the longer, acceptable member also has the higher mean unigram log-probability $\bar u$ in 91.8\% of the 243 pairs. Human preferences are weaker in exactly these pairs: the acceptable member is rated higher in 87.7\% of pairs where it is the longer one, but in 99.3\% where it is the shorter one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_data.pdf}
+\caption{Human ratings in LI. (a) Ratings are uncorrelated with sentence length. (b) In a third of the minimal pairs, the unacceptable sentence is shorter, which favors it under raw log-probability.}
+\label{fig:data}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}l@{\hspace{4pt}}r@{}}
+\toprule
+Pairs / phenomena / sentences & 725 / 97 / 1,450 \\
+Words per sentence, mean (SD) & 9.5 (4.1) \\
+Rating, acceptable members & 0.55 (0.59) \\
+Rating, unacceptable members & $-$0.57 (0.49) \\
+Acceptable member rated higher & 92.4\% \\
+Sentences rated above zero & 47.1\% \\
+Unacc.\ shorter / equal / longer & 33.5 / 47.7 / 18.8\% \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Correlation of ratings with}} \\
+\quad length (words / tokens) & $-$0.03 / $-$0.03 \\
+\quad unigram log-prob.\ (sum / mean) & 0.05 / 0.07 \\
+\quad binary acceptability label & 0.72 \\
+\quad ratings from the ME task & 0.93 \\
+\bottomrule
+\end{tabular}
+\caption{The LI data. Ratings are mean z-scored Likert ratings, given as mean (SD); correlations are Pearson's $r$ over all 1,450 sentences, with tokens and unigram log-probabilities from an approximate tokenization.}
+\label{tab:data}
+\end{table}
+
+\subsection{Models}
+We use seven OPT models (125M, 350M, 1.3B, 2.7B, 6.7B, 13B, and 30B parameters) and nine Pythia models (14M, 70M, 160M, 410M, 1B, 1.4B, 2.8B, 6.9B, and 12B); for Pythia-14M we use the model trained on the deduplicated Pile. Each sentence is scored on its own and preceded by the \texttt{BOS} token, so that every token, including the first, is scored and counted in $|s|$.
+
+\subsection{Evaluation}\label{sec:eval}
+Our main metric is Pearson's $r$ between predicted and observed ratings over the 1,450 sentences. We also report accuracy at threshold zero: a sentence is predicted acceptable if $\hat A(s) > 0$ and counts as acceptable if $A(s) > 0$ (predicting every sentence unacceptable gives 52.9\%). \morcela{} and \morcela$_{\gamma=0}$ are evaluated by five-fold cross-validation over sentences, and we report the mean over folds. \LP{} and SLOR have only the affine map, to which $r$ is invariant, and \morcela$_{\beta=1}$ adds a single parameter, so these three are fitted on all sentences (Appendix~\ref{app:fit}). For minimal pairs, we report the share of pairs in which the acceptable member receives the higher score.
+
+We compare against three references that use no LM, scored with the same metrics: \morcela's surface regressors alone ($r = 0.07$), the binary label ($r = 0.72$), and the ME ratings ($r = 0.93$), which indicate how well one rating task predicts another. The first is a check on \morcela: its extra regressors carry almost no information about the ratings, so a gain over SLOR cannot come from those regressors predicting acceptability. It has to come from removing length and frequency effects from the LM's score.
+
+\section{Results}\label{sec:results}
+
+\subsection{Fitted corrections versus fixed ones}\label{sec:main}
+
+\begin{figure*}[t]
+\centering
+\phbox{3.6cm}{0.46\textwidth}\hfill\phbox{3.6cm}{0.46\textwidth}
+\caption{Pearson's $r$ between predicted and observed ratings as a function of model size (log scale) for OPT (left) and Pythia (right), with one line per linking function; the dashed line marks the binary-label reference ($r = 0.72$). Message: the vertical gap between SLOR and \morcela{} shows what fixed corrections cost at each scale, and this gap \PH{grows / shrinks / stays constant} with model size.}
+\label{fig:scaling}
+\end{figure*}
+
+Table~\ref{tab:main} reports correlations averaged over each suite and for the largest model of each; Figure~\ref{fig:scaling} shows all 16 models. \LP{} correlates with ratings at \PH{mean $r$ of \LP{} over the 16 models}, and SLOR at \PH{mean $r$ of SLOR}. \morcela{} reaches \PH{mean $r$ of \morcela}, above SLOR for \PH{number of models} of 16 models, by \PH{mean $\Delta r$} (range \PH{min $\Delta r$} to \PH{max $\Delta r$}). Because \morcela{} contains SLOR as a special case, it can fall below SLOR only by overfitting its two extra parameters, and with 1,450 sentences this risk is small; the size of the gain is therefore a measure of how far each model is from SLOR's assumptions. The best correlation, \PH{best $r$ and model}, \PH{exceeds / falls short of} the binary-label reference, so \PH{whether LM scores capture gradience beyond the binary distinction}. Threshold accuracies are in Appendix~\ref{app:full} (\PH{mean accuracy of SLOR and \morcela}).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{OPT} & \multicolumn{2}{c}{Pythia} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Linking function & mean & 30B & mean & 12B \\
+\midrule
+\LP & \PH{$r$} & \PH{$r$} & \PH{$r$} & \PH{$r$} \\
+\slor & \PH{$r$} & \PH{$r$} & \PH{$r$} & \PH{$r$} \\
+\morcela$_{\beta=1}$ & \PH{$r$} & \PH{$r$} & \PH{$r$} & \PH{$r$} \\
+\morcela$_{\gamma=0}$ & \PH{$r$} & \PH{$r$} & \PH{$r$} & \PH{$r$} \\
+\morcela & \PH{$r$} & \PH{$r$} & \PH{$r$} & \PH{$r$} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{References without an LM}} \\
+Surface regressors only & \multicolumn{4}{c}{0.07} \\
+Binary label & \multicolumn{4}{c}{0.72} \\
+ME ratings & \multicolumn{4}{c}{0.93} \\
+\bottomrule
+\end{tabular}
+\caption{Pearson's $r$ with human ratings, averaged over each suite (``mean'') and for its largest model. \morcela{} and \morcela$_{\gamma=0}$ are cross-validated.}
+\label{tab:main}
+\end{table}
+
+\subsection{Which correction matters?}\label{sec:ablation}
+The restricted variants separate the two corrections. Fitting only the length offset (\morcela$_{\beta=1}$) changes $r$ relative to SLOR by \PH{mean $\Delta r$, \morcela$_{\beta=1}$ minus SLOR}, and fitting only the frequency correction (\morcela$_{\gamma=0}$) changes it by \PH{mean $\Delta r$, \morcela$_{\gamma=0}$ minus SLOR}; fitting both gives \PH{mean $\Delta r$, \morcela{} minus SLOR}. The two gains mean different things. A gain from $\beta$ means that SLOR removes the wrong amount of frequency; a gain from $\gamma$ means that log-probability is not proportional to length, so that division by $|s|$ leaves a fixed per-sentence cost behind. Our results point to \PH{$\beta$, $\gamma$, or both} as the larger source of error, \PH{consistently across the two suites or not}.
+
+\subsection{The fitted corrections change with scale}\label{sec:scale}
+
+\begin{figure}[t]
+\centering
+\phbox{3.3cm}{0.95\columnwidth}
+\caption{Fitted $\hat\beta$ (top) and $\hat\gamma$ (bottom, nats) against model size for both suites; dotted lines mark SLOR's fixed values ($\beta = 1$, $\gamma = 0$). Message: how far each model's fitted corrections lie from SLOR's fixed values, and whether that distance changes with scale ($\hat\beta$ \PH{moves away from / towards 1} as models grow).}
+\label{fig:params}
+\end{figure}
+
+Figure~\ref{fig:params} plots the fitted corrections. $\hat\beta$ ranges from \PH{min $\hat\beta$} to \PH{max $\hat\beta$}, and its Spearman correlation with log parameter count is \PH{$\rho$} for OPT and \PH{$\rho$} for Pythia. Under Eq.~\eqref{eq:slor-resid}, $\hat\beta < 1$ means that SLOR removes too much frequency, penalizing sentences made of frequent words and favoring sentences with rare ones, while $\hat\beta > 1$ means it removes too little. SLOR's fixed value of one is \PH{above / below / within the fitted range}, and closest to the fitted values for \PH{which models}. The length offset $\hat\gamma$ ranges from \PH{min $\hat\gamma$} to \PH{max $\hat\gamma$} nats, with Spearman correlation \PH{$\rho$} (OPT) and \PH{$\rho$} (Pythia) with model size. A positive $\hat\gamma$ means that the models behave as if each sentence carried a fixed cost, which SLOR spreads more thinly over long sentences than over short ones.
+
+Two features of the setup support reading these trends as properties of the models. First, the ratings are nearly independent of $\bar u$ and $1/|s|$ (\S\ref{sec:data}), so $\hat\beta$ and $\hat\gamma$ are not absorbing a human sensitivity to frequency or length. Second, the regressors $\bar u$ and $1/|s|$ are only weakly correlated with each other ($r = -0.21$), so the two corrections are separately identified.\footnote{In contrast, the summed unigram log-probability $\uni(s)$ is almost a linear function of length ($r = -0.98$ with token count), which is why both regressors are divided by $|s|$.} Within each suite, all models share one unigram table (\S\ref{sec:unigram}), so differences among them in $\hat\beta$ cannot come from differences in unigram estimates.
+
+\subsection{Length-confounded minimal pairs}\label{sec:pairs}
+For a minimal pair $(s^+, s^-)$ with acceptable member $s^+$, write $\Delta x = x(s^+) - x(s^-)$. Under Eq.~\eqref{eq:gen}, SLOR prefers $s^+$ when
+\begin{equation}\label{eq:pair}
+\Delta g + (\beta_M - 1)\,\Delta\bar u - c_M\,\Delta\tfrac{1}{|s|} > 0.
+\end{equation}
+In the 243 pairs whose unacceptable member is shorter, $\Delta\tfrac{1}{|s|} < 0$, and $\Delta\bar u > 0$ in 91.8\% of them (\S\ref{sec:data}). In these pairs, a fixed cost $c_M > 0$ pushes SLOR towards the acceptable member, and $\beta_M < 1$ pushes it towards the unacceptable one; the opposite signs have the opposite effects. Accuracy on these pairs is therefore a diagnostic of both residual terms, which \morcela{} is designed to remove.
+
+Table~\ref{tab:pairs} splits the 725 pairs by which member is longer. \LP{} favors the shorter sentence, so its accuracy should be lowest where the unacceptable member is shorter and highest where it is longer; it is \PH{\LP{} accuracy, unacceptable shorter} and \PH{\LP{} accuracy, unacceptable longer}. SLOR's accuracies on the same subsets are \PH{SLOR accuracy, shorter} and \PH{SLOR accuracy, longer}, which by Eq.~\eqref{eq:pair} indicates that its residual terms favor \PH{the longer or the shorter member} on balance. Humans also show an asymmetry (87.7\% vs.\ 99.3\%), so an unbiased predictor need not score the two subsets equally; the question is whether a linking function's asymmetry exceeds the human one. For \morcela{} it is \PH{asymmetry of \morcela{} in points, compared with SLOR and with the human 11.6 points}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Unacc.\ member & shorter & equal & longer & all \\
+Pairs & 243 & 346 & 136 & 725 \\
+\midrule
+Humans & 87.7 & 93.1 & 99.3 & 92.4 \\
+\LP & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc} \\
+\slor & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc} \\
+\morcela & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc} \\
+\bottomrule
+\end{tabular}
+\caption{Minimal-pair accuracy (\%) by length relation in words, averaged over the 16 models. For humans: share of pairs whose acceptable member has the higher mean rating.}
+\label{tab:pairs}
+\end{table}
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Fixed corrections confound model comparisons.} If $\beta_M$ and $c_M$ change with scale, SLOR applies a different amount of miscorrection to each model, and a comparison of SLOR correlations across models mixes two things: how well each model's probabilities reflect acceptability, and how closely its frequency and length sensitivity happens to match SLOR's constants. Fitting the corrections per model removes the second factor. We recommend reporting $\hat\beta$ and $\hat\gamma$ alongside correlations, since they describe the model in interpretable units: the weight of lexical frequency in its log-probabilities, and a per-sentence cost in nats.
+
+\paragraph{Is fitting to ratings fair?} \morcela{} has two more parameters than SLOR, but they are evaluated with cross-validation, and they cannot encode which constructions are acceptable: they act only on a sentence's length and average word frequency. On LI these quantities alone predict ratings at $r = 0.07$, so any gain must come from removing the LM's own dependence on them, which is the purpose of a linking function.
+
+\paragraph{Beyond rated data.} Because $\hat\beta$ and $\hat\gamma$ describe a model rather than a dataset, they could be estimated once on rated sentences and reused where ratings are unavailable, for instance to compare sentences of unequal length in minimal-pair benchmarks \citep{warstadt-etal-2020}. Whether the corrections transfer across datasets and genres is a question we leave open.
+
+\paragraph{Scale and human likeness.} Studies of reading times find that surprisal from larger LMs can fit human data worse than surprisal from smaller ones \citep{kuribayashi-etal-2021,oh-schuler-2023}, and \citet{oh-schuler-2023} trace part of this divergence to larger models underpredicting the reading times of named entities, which are mostly infrequent. The fitted $\hat\beta$ is a sentence-level measure of a related property. Our results \PH{are or are not consistent with this account, depending on the trend of $\hat\beta$}.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{LM probabilities and acceptability.} \citet{lau-etal-2017} compared several ways of normalizing LM probabilities for length and frequency, among them SLOR, introduced by \citet{pauls-klein-2012}, as predictors of crowdsourced acceptability ratings; \citet{lau-etal-2020} extended the comparison to sentences in context and to bidirectional models. \citet{sprouse-etal-2018} compared probabilistic language models with the LI ratings that we use. Supervised acceptability classifiers \citep{warstadt-etal-2019} learn a mapping from representations rather than from probabilities. For masked LMs, pseudo-log-likelihood scoring raises related normalization questions \citep{salazar-etal-2020,kauf-ivanova-2023}, and direct probability measurements remain more informative than prompting models for judgments \citep{hu-levy-2023}. Prior work fixes the form of the correction; we fit its magnitude.
+
+\paragraph{Minimal pairs.} Targeted syntactic evaluations compare the probabilities of two sentences that differ minimally \citep{linzen-etal-2016,marvin-linzen-2018,gulordava-etal-2018,hu-etal-2020,warstadt-etal-2020}. Comparing total log-probabilities is safe when the two sentences are matched in length and lexical content; LI's pairs often are not (Figure~\ref{fig:data}b).
+
+\paragraph{Length and frequency corrections elsewhere.} Sequence generation faces the same length problem: machine translation decoders add a length penalty with tunable strength \citep{wu-etal-2016-gnmt} or learn a per-word reward \citep{murray-chiang-2018}. The PenLP measure of \citet{lau-etal-2020}, adapted from \citet{wu-etal-2016-gnmt}, adds a constant to the length before normalizing, which, like our $\gamma$, relaxes strict proportionality to length. SLOR also serves as a reference-free fluency metric \citep{kann-etal-2018}.
+
+\paragraph{Surprisal and model scale.} LM surprisal is a standard predictor of processing difficulty \citep{hale-2001,levy-2008}. Its fit to reading times improves with LM quality for small models \citep{goodkind-bicknell-2018} but degrades for large ones \citep{kuribayashi-etal-2021,oh-schuler-2023}. We ask the analogous question for acceptability, with the linking function's corrections as the object of study.
+
+\section{Conclusion}
+SLOR's corrections for length and frequency are assumptions about a model's probabilities, not constants of the problem. \morcela{} fits their size with two parameters, contains SLOR as a special case, and, on data whose ratings ignore length and frequency, yields corrections that characterize the model. Across 16 models, the fitted corrections \PH{one-sentence summary of how $\hat\beta$ and $\hat\gamma$ differ from SLOR's values and change with scale}, and fitting them improves agreement with human ratings by \PH{mean $\Delta r$}. We therefore argue that the corrections in a linking function should be fitted per model rather than fixed in advance.
+
+\section*{Limitations}
+We study one English dataset and one rating task, averaged over participants. Our interpretation of $\hat\beta$ and $\hat\gamma$ as model properties relies on LI's ratings being nearly independent of length and frequency; on data where ratings depend on frequency, the fitted corrections would mix the model's sensitivity with that of the raters. We test two families of base decoder-only models up to 30B parameters, not instruction-tuned models or other architectures. The unigram distributions differ in kind between families: Pile frequencies for Pythia, and for OPT an estimate from OPT-30B samples that starts at \texttt{BOS} and is therefore weighted towards the beginnings of documents; Pythia-14M was trained on the deduplicated Pile, while its unigram table comes from the Pile. We keep a linear link and SLOR's division by $|s|$ rather than fitting a length exponent. Cross-validation splits sentences rather than phenomena, so the members of a pair can fall in different folds; with at most four parameters the resulting optimism is small but nonzero, and because folds are drawn at random, cross-validated numbers vary slightly between runs. Our descriptive analyses of length and frequency use word counts and an approximate tokenization. Finally, \morcela{} needs rated sentences to fit, and we do not test whether its corrections transfer to other datasets.
+
+\bibliography{refs}
+
+\appendix
+
+\section{Data details}\label{app:data}
+The 725 pairs come from ten volumes of \emph{Linguistic Inquiry} (32--41). The unacceptable member of a pair is marked \textit{*} in the source article in 668 pairs, \textit{??} in 43, \textit{?*} in 8, and \textit{??(*)} in 6. Twelve phenomena contribute fewer than eight pairs. Comparing the two members word by word, 293 pairs differ by substitutions or mixed edits, 235 by reordering alone, 148 by deletion alone (from the acceptable to the unacceptable member), and 48 by insertion alone; one pair consists of two identical strings. The 1,450 sentences contain 1,439 distinct strings.
+
+\paragraph{Approximate tokenization.} To relate ratings to lexical frequency without running a model, we split each sentence with a GPT-2-style pre-tokenizer (words with their leading space, digit runs, punctuation runs, and English clitics) and looked up each piece in the decoded vocabulary of the Pile unigram table; pieces not in the table (4.7\% of 15,666) were segmented by greedy longest match. Approximate token counts correlate with word counts at $r = 0.97$ and average 11.4 tokens per sentence (range 4--34). These counts and the resulting $\uni(s)$ and $\bar u(s)$ are used only for the descriptive statistics in \S\ref{sec:data}, \S\ref{sec:scale}, and \S\ref{sec:pairs} and in Tables~\ref{tab:data} and~\ref{tab:surface}; they are not the tokenizations used to score sentences with LMs.
+
+\paragraph{Length and ratings.} Across all sentences, ratings do not vary with length (Figure~\ref{fig:data}a), but the two groups move in opposite directions: longer acceptable sentences are rated lower ($r = -0.28$) and longer unacceptable sentences higher ($r = 0.18$), so that ratings become less extreme with length ($r = -0.27$ between $|A(s)|$ and length). The mean rating gap within a pair is 1.46 for pairs averaging at most 7.5 words, 0.94 for 8 to 10.5 words, and 0.90 for longer pairs. As noted in \S\ref{sec:assumptions}, this pattern holds across phenomena but not within them.
+
+\section{Fitting details}\label{app:fit}
+All linking functions are fitted by ordinary least squares on the regressors of Eq.~\eqref{eq:reg}. Fixed ratios between coefficients are imposed by collapsing the constrained regressors into a single feature: for SLOR, $(\lp - \uni)/|s|$; for \morcela$_{\beta=1}$, the same feature plus $1/|s|$; for \LP, $\lp(s)$ alone. Cross-validation uses five folds drawn at random over the 1,450 sentences. Because \morcela$_{\beta=1}$ is fitted and evaluated on all sentences, its scores carry a small in-sample advantage over the cross-validated variants. Our implementation also allows fitting a length exponent $\delta$ in $|s|^\delta$ by grid search; we fix $\delta = 1$ so that \morcela{} differs from SLOR only in $\beta$ and $\gamma$. For the OPT unigram estimate (Eq.~\ref{eq:rb}), sequences are sampled with the default sampling settings of the HuggingFace \texttt{generate} function from an empty prompt, and the next-token distributions are taken before any sampling transformation.
+
+\section{Full results}\label{app:full}
+\begin{center}
+\fbox{\parbox[c][3cm][c]{0.9\columnwidth}{\centering\small\textcolor{red}{[Table placeholder: data not in repository]}\\[4pt]
+\textcolor{red}{For each of the 16 models: $r$, threshold accuracy, and F1 (unacceptable as positive class) of the five linking functions, and the fitted $\hat\beta$, $\hat\gamma$, $\hat a$, and $\hat b$ of \morcela.}}}
+\end{center}
+
+\section{References without an LM}\label{app:surface}
+Table~\ref{tab:surface} lists the no-LM references with the protocol of \S\ref{sec:eval}, using approximate token counts and Pile unigram log-probabilities (Appendix~\ref{app:data}). Cross-validated numbers are means over 20 random five-fold splits; their standard deviations across splits are below 0.01 for $r$, below 1 point for accuracy, and below 1.5 points for F1. The binary label and the ME ratings are used directly as predictions, without fitting.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Predictor & $r$ & Acc. & F1 \\
+\midrule
+Length & 0.03 & 51.6 & 56.8 \\
+$1/|s|$ & 0.03 & 52.0 & 61.1 \\
+$\uni(s)$ & 0.05 & 52.2 & 55.7 \\
+$\bar u(s)$ & 0.07 & 50.6 & 54.6 \\
+Length $+$ $\uni(s)$ & 0.07 & 52.3 & 54.9 \\
+$\bar u + 1/|s|$ (\morcela{} w/o LM) & 0.07 & 52.5 & 57.5 \\
+All four & 0.06 & 52.0 & 56.7 \\
+\midrule
+All unacceptable (majority) & -- & 52.9 & 69.2 \\
+Binary label & 0.72 & 84.3 & 84.7 \\
+ME ratings & 0.93 & 91.9 & 92.4 \\
+\bottomrule
+\end{tabular}
+\caption{Predictors that use no LM. Acc.\ and F1 (\%) at threshold zero, with unacceptable sentences as the positive class for F1. Length is the approximate token count.}
+\label{tab:surface}
+\end{table}
+
+\end{document}

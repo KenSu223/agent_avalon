@@ -1,0 +1,154 @@
+\section{What the Agent Can Answer After Documented Loss}
+\label{sec:longitudinal}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Writer and Reader} & \textbf{Final Record} & \textbf{\(C\) Correct / Eligible} & \textbf{\(I\) Correct / Eligible} & \textbf{\(C-I\) Gap, 95\% CI} \\
+\midrule
+Qwen3-235B & Dropped & 1,843 / 1,884 (97.8\%) & 57 / 1,923 (3.0\%) & +94.9 pp [+93.2, +96.3] \\
+Llama-3.3-70B & Dropped & 1,512 / 1,576 (95.9\%) & 57 / 1,608 (3.5\%) & +92.4 pp [+90.0, +94.6] \\
+\midrule
+Qwen3-235B & Retained & 1,526 / 1,526 (100.0\%) & 1,541 / 1,549 (99.5\%) & --- \\
+Llama-3.3-70B & Retained & 1,228 / 1,229 (99.9\%) & 1,196 / 1,196 (100.0\%) & --- \\
+\bottomrule
+\end{tabular}
+\caption{Longitudinal trajectory cohort pooling the six whole-store configurations (\texttt{raw\_history}, \texttt{llamaindex\_facts}, \texttt{neutral\_roll}, \texttt{codex}, \texttt{anthropic\_api}, and \texttt{aider}). Rows condition on both judges coding the told value as \texttt{RETAINED} and the reader answering \texttt{KEPT} at checkpoint~0, then track those exact item--user--configuration trajectories to checkpoint~12. Intervals are 95\% user-clustered bootstrap CIs (2,000 resamples).}
+\label{tab:longitudinal}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=qwenplot,
+  width=0.47\textwidth,
+  height=6.2cm,
+  title={\small\textbf{Qwen3-235B} (Writer \& Reader)},
+  xmin=-12, xmax=106,
+  xtick={0,25,50,75,100},
+  ytick={1,2,3,4,5,6,7,8,9},
+  yticklabels={
+    \texttt{raw\_history} (ctrl),
+    \texttt{nemori} [R],
+    \texttt{mem0\_v1} [R],
+    \texttt{mem0} [R],
+    \texttt{neutral\_roll},
+    \texttt{llamaindex\_facts},
+    \texttt{anthropic\_api},
+    \texttt{codex},
+    \texttt{aider}
+  },
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\scriptsize},
+  xlabel={\scriptsize $C-I$ Gap (percentage points)},
+  ymajorgrids=true,
+  grid style={gray!15},
+  extra x ticks={0},
+  extra x tick style={grid=major, grid style={dashed, black!50}},
+  legend style={at={(0.98,0.03)}, anchor=south east, font=\scriptsize, draw=black!30, fill=white, fill opacity=0.9}
+]
+% Qwen dR (shifted slightly down by -0.14)
+\addplot+[only marks, mark=square*, mark size=1.8pt, color=teal!70!black,
+  error bars/.cd, x dir=both, x explicit, error bar style={line width=0.8pt, color=teal!70!black}]
+  coordinates {
+    (0.0, 0.86) +- (0.0, 0.0)
+    (-0.1, 1.86) +- (0.6, 0.4)
+    (1.4, 2.86) +- (2.4, 2.3)
+    (1.6, 3.86) +- (4.4, 4.2)
+    (-1.1, 4.86) +- (5.0, 5.1)
+    (4.2, 5.86) +- (4.4, 4.5)
+    (-1.7, 6.86) +- (2.3, 2.1)
+    (-1.8, 7.86) +- (2.5, 2.3)
+    (0.0, 8.86) +- (0.0, 0.0)
+  };
+\addlegendentry{$\Delta R$ (Storage)}
+
+% Qwen dK (shifted slightly up by +0.14)
+\addplot+[only marks, mark=*, mark size=1.9pt, color=red!70!black,
+  error bars/.cd, x dir=both, x explicit, error bar style={line width=0.8pt, color=red!70!black}]
+  coordinates {
+    (0.3, 1.14) +- (0.3, 0.4)
+    (0.4, 2.14) +- (0.5, 0.6)
+    (6.8, 3.14) +- (1.8, 2.0)
+    (22.5, 4.14) +- (3.3, 3.2)
+    (28.4, 5.14) +- (6.3, 6.5)
+    (75.5, 6.14) +- (5.3, 4.9)
+    (87.2, 7.14) +- (4.0, 3.6)
+    (87.8, 8.14) +- (3.7, 3.7)
+    (96.1, 9.14) +- (1.4, 1.3)
+  };
+\addlegendentry{$\Delta K$ (Answer)}
+\end{axis}
+
+\begin{axis}[
+  at={(qwenplot.east)}, anchor=west, xshift=1.1cm,
+  width=0.47\textwidth,
+  height=6.2cm,
+  title={\small\textbf{Llama-3.3-70B} (Writer \& Reader)},
+  xmin=-12, xmax=106,
+  xtick={0,25,50,75,100},
+  ytick={1,2,3,4,5,6,7,8,9},
+  yticklabels={
+    \texttt{raw\_history} (ctrl),
+    \texttt{nemori} [R],
+    \texttt{mem0} [R],
+    \texttt{mem0\_v1} [R],
+    \texttt{llamaindex\_facts},
+    \texttt{neutral\_roll},
+    \texttt{anthropic\_api},
+    \texttt{aider},
+    \texttt{codex}
+  },
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\scriptsize},
+  xlabel={\scriptsize $C-I$ Gap (percentage points)},
+  ymajorgrids=true,
+  grid style={gray!15},
+  extra x ticks={0},
+  extra x tick style={grid=major, grid style={dashed, black!50}}
+]
+% Llama dR
+\addplot+[only marks, mark=square*, mark size=1.8pt, color=teal!70!black,
+  error bars/.cd, x dir=both, x explicit, error bar style={line width=0.8pt, color=teal!70!black}]
+  coordinates {
+    (0.0, 0.86) +- (0.0, 0.0)
+    (-0.1, 1.86) +- (0.6, 0.4)
+    (0.1, 2.86) +- (0.7, 0.8)
+    (-0.9, 3.86) +- (2.5, 2.4)
+    (7.2, 4.86) +- (5.1, 5.2)
+    (-0.6, 5.86) +- (2.3, 2.4)
+    (-0.5, 6.86) +- (0.8, 0.6)
+    (-0.1, 7.86) +- (0.8, 0.8)
+    (0.0, 8.86) +- (0.4, 0.4)
+  };
+
+% Llama dK
+\addplot+[only marks, mark=*, mark size=1.9pt, color=red!70!black,
+  error bars/.cd, x dir=both, x explicit, error bar style={line width=0.8pt, color=red!70!black}]
+  coordinates {
+    (0.0, 1.14) +- (0.0, 0.0)
+    (0.8, 2.14) +- (0.8, 0.9)
+    (1.8, 3.14) +- (1.5, 1.6)
+    (5.8, 4.14) +- (2.0, 2.0)
+    (42.9, 5.14) +- (6.7, 6.8)
+    (88.7, 6.14) +- (4.0, 3.7)
+    (92.8, 7.14) +- (2.1, 1.9)
+    (92.3, 8.14) +- (2.3, 2.1)
+    (93.7, 9.14) +- (1.8, 1.8)
+  };
+\end{axis}
+\end{tikzpicture}
+\caption{Endpoint \(C-I\) retention gaps (\(\Delta R\), teal squares) and answer gaps (\(\Delta K\), red circles) at checkpoint~12 across all nine configurations, with 95\% user-bootstrap intervals. Retrieval-backed adapters are marked [R]; \texttt{raw\_history} serves as the uncompacted control. Answer gaps rise sharply with overall loss while storage gaps remain near zero, except for the Llama \texttt{llamaindex\_facts} counterexample (\(\Delta R = +7.2\) pp).}
+\label{fig:gap_plot}
+\end{figure*}
+
+Table~\ref{tab:longitudinal} presents the longitudinal trajectory cohort across the six whole-store configurations. When both judges verify that the told value was present at checkpoint~0 and the reader answered correctly at entry, items that remain retained at checkpoint~12 are answered with near-perfect accuracy regardless of version: 100.0\% (\(C\)) and 99.5\% (\(I\)) for Qwen3-235B, and 99.9\% (\(C\)) and 100.0\% (\(I\)) for Llama-3.3-70B. Thus, unusual \(I\) versions are fully readable whenever the store preserves them.
+
+Once the record is dropped by checkpoint~12, however, answer accuracy splits almost completely by default alignment. In dropped trajectories, Qwen3-235B still answers \(C\) correctly 97.8\% of the time (1,843/1,884) versus 3.0\% for \(I\) (57/1,923), a \(C-I\) gap of \(+94.9\) percentage points (95\% CI \([+93.2, +96.3]\)). Llama-3.3-70B shows the same pattern: 95.9\% correct on \(C\) (1,512/1,576) versus 3.5\% on \(I\) (57/1,608), a gap of \(+92.4\) percentage points (95\% CI \([+90.0, +94.6]\)). Viewing the inverse cross-tabulation across the three product prompt replicas (\texttt{codex}, \texttt{anthropic\_api}, and \texttt{aider}), among all correct \(C\) answers at checkpoint~12, the final record was coded as dropped in 2,071 of 2,155 Qwen cases (96.1\%) and 2,142 of 2,148 Llama cases (99.7\%). Because selection on the final state is descriptive, these rows do not separate the fraction of post-loss answers driven by semantic priors, option order, or residual context cues, but they establish that familiar answers routinely survive documented forgetting.
+
+Figure~\ref{fig:gap_plot} displays the endpoint storage gap (\(\Delta R\)) and answer gap (\(\Delta K\)) for all nine configurations at checkpoint~12. In the \texttt{raw\_history} control, retention is 100.0\% and \(\Delta K\) is \(+0.3\) percentage points for Qwen (95\% CI \([0.0, +0.7]\)) and \(0.0\) for Llama. Across all four configurations per family that dropped at least half their items—\texttt{aider}, \texttt{codex}, and \texttt{anthropic\_api} in both families, plus \texttt{llamaindex\_facts} for Qwen (76.6\% drop) and \texttt{neutral\_roll} for Llama (93.9\% drop)—\(\Delta K\) is strongly positive with user-bootstrap intervals well above zero (e.g., Qwen \texttt{codex}: \(\Delta K = +87.8\) pp \([+84.1, +91.5]\), \(\Delta R = -1.8\) pp \([-4.3, +0.5]\)). Llama's \texttt{llamaindex\_facts} adapter provides a storage counterexample, retaining \(C\) more often by \(+7.2\) percentage points (95\% CI \([+2.1, +12.4]\)), showing that selective retention can occur in fact-extraction blocks even when absent in rolling summaries.
+
+Two qualifications bound the interpretation of \(\Delta K\) under the forced probe. First, the 10 intended neutral controls fail to stay near zero for Llama: pooled over high-loss systems (\(n=140\)), the neutral answer gap is \(-11.6\) percentage points for Qwen (95\% CI \([-31.5, +10.4]\)) but \(+43.5\) percentage points for Llama (95\% CI \([+16.7, +67.6]\)). Because all 432 administered items place \(C\) (and the first neutral label) in \texttt{options[0]}, \(\Delta K\) in Figure~\ref{fig:gap_plot} includes any first-option preference alongside semantic prior knowledge. Second, forced-choice probes supply candidate options directly to the reader. Does the same scoring problem appear in open-ended QA where no choices are offered?

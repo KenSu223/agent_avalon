@@ -1,0 +1,112 @@
+\section{Auditing Established Agent Memory Benchmarks}
+\label{sec:benchmarks}
+
+The discovery that pretraining priors mask memory omission raises a critical question for NLP evaluation: \emph{To what extent do established agent memory benchmarks measure pretraining guessing rather than memory retention?}
+
+We audit three of the most widely cited agent memory benchmarks: \textbf{LoCoMo} \citep{maharana2024locomo}, \textbf{MemoryAgentBench} \citep{hu2025memoryagentbench}, and \textbf{LongMemEval} \citep{wu2025longmemeval}.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{lcccccc}
+\toprule
+& & & \multicolumn{2}{c}{\textbf{Closed-Book Guessing ($\bar{g}$)}} & \multicolumn{2}{c}{\textbf{Union Across Families}} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7}
+\textbf{Benchmark / Dataset} & Subset / Category & $N$ & Qwen3-235B & Llama-3.3-70B & Either Correct & Both Correct \\
+\midrule
+\multirow{3}{*}{\textbf{LongMemEval}} 
+& Overall Oracle Set & 500 & 16.2\% & 17.0\% & 25.0\% & 8.2\% \\
+& Temporal Reasoning & 127 & 26.0\% & 23.6\% & 35.4\% & 14.2\% \\
+& Single-Session Assistant & 56 & 29.0\% & -- & -- & -- \\
+\midrule
+\multirow{4}{*}{\textbf{LoCoMo}} 
+& Categories 1--4 (Standard) & 1,540 & 16.0\% & 18.5\% & 23.6\% & 11.0\% \\
+& Category 1 (Single-Hop) & 841 & 21.0\% & -- & -- & -- \\
+& Category 4 (Open-Domain) & 96 & 32.3\% & 42.7\% & 49.0\% & 26.0\% \\
+& Category 5 (Adversarial / Unans.) & 446 & \textbf{99.8\%}$^*$ & -- & -- & -- \\
+\midrule
+\multirow{4}{*}{\textbf{MemoryAgentBench}} 
+& RULER-QA1 (SQuAD) & 100 & 38.0\% & 42.0\% & 49.0\% & 31.0\% \\
+& RULER-QA2 (HotpotQA) & 100 & 46.0\% & 53.0\% & 58.0\% & 41.0\% \\
+& EventQA (Literary Narrative) & 500 & 46.6\% & 47.6\% & 63.0\% & 29.0\% \\
+& FactConsolidation (Counterfactual) & 200 & 20.0\% & 19.0\% & 20.0\% & 19.0\% \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Systematic Closed-Book Audit of Agent Memory Benchmarks.} All questions were evaluated under closed-book conditions ($c = \emptyset$) using base reading models without memory context under forced-choice prompting ($\pi_F$). ($^*$) In LoCoMo Category 5, unanswerable questions award points for responding ``not mentioned''; an empty system answering ``I don't know'' achieves $99.8\%$ accuracy.}
+\label{tab:benchmark_audit}
+\end{table*}
+
+\subsection{Closed-Book Guessability Audit}
+\label{subsec:closed_book_audit}
+
+We execute a closed-book audit across all benchmark questions. For every question, the reading model $f$ is provided an empty memory context ($c = \emptyset$) and prompted under forced-choice guessing ($\pi_F$). If an agent can answer a question without access to the conversational history, the question cannot measure memory.
+
+Table~\ref{tab:benchmark_audit} reports the closed-book accuracy rates across model families:
+\begin{enumerate}
+    \item \textbf{MemoryAgentBench Accurate Retrieval:} In RULER-QA1 and QA2, models guess between $38.0\%$ and $53.0\%$ of questions correctly without memory. Taking the union across Qwen and Llama reveals that **$49.0\%\text{--}58.0\%$ of questions can be answered closed-book**. In EventQA, this union reaches $63.0\%$.
+    \item \textbf{LoCoMo Factual Categories (1--4):} $16.0\%\text{--}18.5\%$ of factual dialogue questions are answered correctly without history ($23.6\%$ union). In Open-Domain QA, closed-book guessing reaches $49.0\%$.
+    \item \textbf{LongMemEval:} Overall closed-book guessing stands at $16.2\%\text{--}17.0\%$ ($25.0\%$ union). Temporal reasoning exhibits the highest vulnerability ($35.4\%$ union) due to binary temporal comparisons (e.g., ``did X happen before Y?'').
+\end{enumerate}
+
+\subsection{Re-Scoring Memory Systems: The Zero-Memory Collapse}
+\label{subsec:rescore_mab}
+
+What happens when real memory systems are evaluated on benchmark questions that cannot be guessed? We re-scored 11 memory frameworks on MemoryAgentBench RULER-QA1 ($N=100$), partitioning items into the \emph{Prior-Answerable} stratum ($\mathcal{A}$, guessable closed-book; $n=49$) and the \emph{Prior-Resistant} stratum ($\mathcal{R}$, where neither model could guess closed-book; $n=51$).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{System} & \textbf{All Questions} & \textbf{Prior-Resistant} & \textbf{Prior-Answerable} & \textbf{Rank Shift} \\
+& ($N=100$) & ($\mathcal{R}, n=51$) & ($\mathcal{A}, n=49$) & (All $\to \mathcal{R}$) \\
+\midrule
+Mem0 (v2.2.1) & 0.800 & \textbf{0.686} & 0.918 & 1 $\to$ 1 \\
+Raw RAG & 0.490 & \textbf{0.373} & 0.612 & 2 $\to$ 2 \\
+\midrule
+Mem0 (v1.0.11) & 0.350 & \textbf{0.039} & 0.673 & 3 $\to$ 3 \\
+Neutral Roll & 0.250 & \textbf{0.039} & 0.469 & 4 $\to$ 4 \\
+Anthropic API & 0.240 & \textbf{0.000} & 0.490 & 5 $\to$ 7 \\
+LangChain & 0.210 & \textbf{0.000} & 0.429 & 6 $\to$ 10 \\
+Gemini CLI & 0.180 & \textbf{0.000} & 0.367 & 7 $\to$ 9 \\
+OpenHands & 0.180 & \textbf{0.000} & 0.367 & 8 $\to$ 11 \\
+LlamaIndex & 0.170 & \textbf{0.020} & 0.327 & 9 $\to$ 5 \\
+Aider & 0.150 & \textbf{0.000} & 0.306 & 10 $\to$ 6 \\
+Codex & 0.150 & \textbf{0.000} & 0.306 & 11 $\to$ 8 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Re-Scoring 11 Memory Systems on MemoryAgentBench RULER-QA1.} 9 out of 11 systems collapse to $\le 4\%$ accuracy when evaluated on the prior-resistant subset, exposing that their reported benchmark scores ($15\%\text{--}35\%$) were driven almost entirely by pretraining guessing.}
+\label{tab:rescore_mab}
+\end{table}
+
+The results in Table~\ref{tab:rescore_mab} provide an urgent wake-up call for the community:
+\begin{itemize}
+    \item **9 out of 11 systems score $\le 4\%$ on prior-resistant questions.** Compaction systems that report $15\%\text{--}24\%$ raw accuracy on MemoryAgentBench (Codex, Aider, Anthropic API, OpenHands, Gemini CLI, LangChain) score literally $0.0\%$ on questions where pretraining priors cannot assist them. Their published benchmark performance is a complete phantom, reflecting zero functional memory retention.
+    \item Only two architectures preserve genuine memory on this benchmark: Mem0 v2.2.1 (which uses additive extraction prompts) and Raw RAG. Mem0 v1.0.11 scores $0.350$ overall but drops to $0.039$ on $\mathcal{R}$; its default extraction prompt targets personal profile attributes, storing zero document facts.
+\end{itemize}
+
+\subsection{The Abstention Confound and LoCoMo Category 5}
+\label{subsec:abstention_confound}
+
+Standard evaluation protocols evaluate agents under natural conversational instructions ($\pi_A$), permitting models to state ``I do not know.'' This introduces two massive confounding dynamics:
+
+\paragraph{1. Guessing Boldness Distorts Factual Rankings.}
+Under natural instructions $\pi_A$, memory-poor systems vary wildly in their willingness to abstain: on answerable questions, abstention rates range from $0.0\%$ to $59.2\%$ on MemoryAgentBench, and from $5.0\%$ to $63.9\%$ on LoCoMo. The rank correlation between a system's abstention rate and its raw accuracy on guessable questions is:
+\begin{equation}
+    \rho(\text{Abstain}, \text{Acc}) = -0.827 \text{ (MAB)}, \quad -0.951 \text{ (LoCoMo)}.
+\end{equation}
+Systems with identical zero memory (e.g., Anthropic API scoring $0.240$ vs.\ Codex scoring $0.150$) differ in raw score solely because Anthropic API's context triggers less frequent abstention ($32.7\%$ vs.\ $59.2\%$). Forcing models to guess ($\pi_F$) boosts memory-poor systems by up to $+20.0$ pp without altering their memory state.
+
+\paragraph{2. LoCoMo Category 5 Actively Rewards Amnesia.}
+LoCoMo Category 5 consists of 446 adversarial unanswerable questions (facts never mentioned in dialogue). The benchmark awards full credit if an agent answers that the fact was not mentioned.
+\begin{itemize}
+    \item Systems with total memory failure (Aider, Anthropic, LangChain) achieve near-perfect scores on Category 5 ($0.82\text{--}0.86$) because their empty contexts naturally lead the model to abstain.
+    \item In contrast, high-retrieval systems (Raw RAG, Mem0) achieve the lowest scores on Category 5 ($0.55\text{--}0.60$) because they retrieve loosely related dialogue turns, prompting the base LLM to attempt an answer.
+    \item Across 12 systems, the rank correlation between Category 5 correct abstention and true counter-prior memory retention is:
+    \begin{equation}
+        \rho(\text{Cat 5 Correct}, \text{CPA}) = \rhoCaCpr{} \quad [-0.90, -0.76].
+    \end{equation}
+\end{itemize}
+When Category 5 is averaged into the headline score (as originally proposed), an agent with zero memory (Aider) triples its score from $0.083$ to $0.257$, compressing the spread between top and bottom systems from $0.483$ to $0.354$.

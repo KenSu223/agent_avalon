@@ -1,0 +1,79 @@
+\section{Prior-Controlled Memory Evaluation (PCME)}
+\label{sec:pcme}
+
+To separate evidence delivery from readout guessing and abstention bias, we formalize \textbf{Prior-Controlled Memory Evaluation (PCME)}. PCME requires no changes to memory architectures and applies directly to any QA-based memory benchmark.
+
+\subsection{Metrics and Identification Assumptions}
+
+\paragraph{1. Counter-Prior Accuracy (CPA; primary metric).}
+We partition $\mathcal{Q}^+$ into a prior-resistant stratum $\mathcal{R} = \{i \in \mathcal{Q}^+ : \text{all reference closed-book draws fail}\}$ and a prior-answerable stratum $\mathcal{A} = \mathcal{Q}^+ \setminus \mathcal{R}$, using $K=6$ Qwen3-235B draws plus 1 Llama-3.3-70B draw. We define:
+\begin{equation}
+\text{CPA}_s^{\pi} = \frac{1}{|\mathcal{R}|} \sum_{i \in \mathcal{R}} Y_{si}^{\pi}.
+\end{equation}
+Identification requires only \textbf{A4} (negligible closed-book leakage in $\mathcal{R}$, i.e., $h_{si} \approx 0$). Because $\mathcal{R}$ eliminates prior rescue, $\text{CPA}_s^{\pi}$ isolates delivered, non-guessable information. When $\text{Acc}_{\text{Oracle}}(\mathcal{A}) - \text{Acc}_{\text{Oracle}}(\mathcal{R}) > 0.10$, we additionally report oracle-normalized $\text{CPA}_s / \text{CPA}_{\text{Oracle}}$.
+
+\paragraph{2. Prior-Corrected Score (PCS; secondary, $\pi_F$ only).}
+To utilize all items in $\mathcal{Q}^+$, we estimate each item's guessing rate $\hat{g}_i = \mathbb{P}(Y_i^{F,\emptyset} = 1)$ using the \emph{exact evaluation prompt} with empty context ($3 \times T=1$ draws). We then define Memory-Attributable Accuracy ($\text{MA}_s$), Prior-Corrected Score ($\text{PCS}_s$), and Prior Inflation ($\text{PI}_s = \text{Acc}_s^F - \text{PCS}_s$):
+\begin{equation}
+\text{MA}_s = \frac{1}{|\mathcal{Q}^+|} \sum_{i \in \mathcal{Q}^+} (Y_{si}^F - \hat{g}_i), \quad
+\text{PCS}_s = \frac{\sum_{i \in \mathcal{Q}^+} (Y_{si}^F - \hat{g}_i)}{\sum_{i \in \mathcal{Q}^+} (1 - \hat{g}_i)}.
+\end{equation}
+PCS generalizes classical guessing correction $(\text{Acc}-g)/(1-g)$ per item. Under the two-state model (\textbf{A1}), context-neutral guessing ($h_{si} \approx \hat{g}_i$, \textbf{A2}), and prior-blind retention (\textbf{A3}), $\text{PCS}_s$ estimates average retention $\bar{R}_s$. Because \textbf{A2} fails under $\pi_A$ due to variable abstention, PCS is defined strictly under $\pi_F$.
+
+\paragraph{3. Youden's $J$ on Unanswerable Items.}
+Unanswerable items $\mathcal{Q}^-$ must never be averaged into $\mathcal{Q}^+$ accuracy. Under $\pi_A$, we report correct abstention $\text{CA}_s = \mathbb{P}(\text{abstain} \mid \mathcal{Q}^-)$, false abstention $\text{FA}_s = \mathbb{P}(\text{abstain} \mid \mathcal{Q}^+)$, and Youden's discriminability \citep{youden1950index}:
+\begin{equation}
+J_s = \text{CA}_s - \text{FA}_s.
+\end{equation}
+A system that forgets everything abstains on both $\mathcal{Q}^-$ and $\mathcal{Q}^+$, yielding $J_s \approx 0$ rather than a spurious high score.
+
+\subsection{Validation Against Pre-Registered Property Tests}
+
+We evaluate PCME on four rule-based reference systems (\textsc{Empty}, \textsc{Oracle}, \textsc{BM25+ev}, \textsc{BM25$-$ev}) and against ground-truth judge-coded retention in $\mathcal{S}_4$:
+
+\begin{itemize}
+    \item \textbf{Zero floor and low leakage (P1):} Estimating $\hat{g}_i$ with the exact evaluation prompt places $\text{MA}_{\text{Empty}}$ within $\pm 0.03$ of zero on all three benchmarks: \floorMaLme{} (LongMemEval), \floorMaLocomo{} (LoCoMo), and \floorMaMab{} (MAB), all passing TOST equivalence. Closed-book leakage $\text{CPA}_{\text{Empty}}$ has 95\% upper bounds $\le 0.011$ (0.009, 0.011, 0.011). By contrast, mismatched closed-book prompts fail P1 on LongMemEval (\floorMaLmeVten{}) and LoCoMo (\floorMaLocomoVten{}).
+    \item \textbf{Solvability (P2):} $\text{CPA}_{\text{Oracle}}$ reaches \cprOracleLocomo{} on LoCoMo and \cprOracleMab{} on MAB, confirming that low system CPA reflects memory failure rather than unsolvable items.
+    \item \textbf{Context-neutral guessing (P3):} On clean-absent \textsc{BM25$-$ev} contexts under $\pi_F$, $D = \text{mean}(Y - \hat{g})$ passes on LoCoMo ($+0.022$, 95\% lower $+0.006$) and is equivalent to zero on MAB ($-0.007$, 90\% CI [-0.048, +0.037]), though subset heterogeneity (QA1 $-0.080$ from distractor-induced abstention vs.\ QA2 $+0.067$ from partial context clues) motivates keeping CPA as the primary metric.
+    \item \textbf{Calibration fidelity (P4) and discriminability:} Across 18 system-checkpoint cells in $\mathcal{S}_4$, PCS recovers true judge-coded retention $R$ with $\text{MAE} = \pcsMaeQwen{}$ (Qwen) and $\pcsMaeLlama{}$ (Llama), versus $0.205$ and $0.234$ for raw accuracy---a $>15\times$ reduction in error. Figure~\ref{fig:calibration} illustrates this calibration under controlled retention $r$ on LoCoMo: raw accuracy maintains a $+0.16$ floor at $r=0$, whereas PCS and oracle-referenced ORS track $r$ linearly. On LoCoMo, CPA rankings remain invariant across prior-estimation variants ($\tau_b \ge 0.93$), and $J$ correlates positively with $\text{CPA}_A$ ($\rho = \rhoJCpr{}$ [+0.587, +0.853]), assigning Aider $J=0.101$ and Codex $J=0.099$ versus Raw RAG $J=0.321$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={True Retention Rate ($r$)},
+    ylabel={Reported Score},
+    xmin=-0.03, xmax=1.03,
+    ymin=-0.03, ymax=1.05,
+    grid=both,
+    grid style={gray!20},
+    legend pos=north west,
+    legend style={font=\scriptsize, draw=gray!40},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+]
+\addplot[dashed, gray!70, domain=0:1] {x};
+\addlegendentry{Ideal ($y=r$)}
+
+\addplot[thick, mark=square*, red!75!black] coordinates {
+    (0.00, 0.16) (0.25, 0.31) (0.50, 0.47) (0.75, 0.62) (1.00, 0.78)
+};
+\addlegendentry{Raw Accuracy}
+
+\addplot[thick, mark=*, blue!75!black] coordinates {
+    (0.00, 0.06) (0.25, 0.24) (0.50, 0.41) (0.75, 0.58) (1.00, 0.75)
+};
+\addlegendentry{PCS}
+
+\addplot[thick, mark=triangle*, teal!75!black] coordinates {
+    (0.00, 0.08) (0.25, 0.31) (0.50, 0.54) (0.75, 0.77) (1.00, 1.00)
+};
+\addlegendentry{ORS (Oracle-ref.)}
+\end{axis}
+\end{tikzpicture}
+\caption{Calibration under controlled random retention $r \in [0,1]$ on LoCoMo ($n=1,535$, mixing \textsc{BM25+ev} and \textsc{BM25$-$ev}). Raw accuracy exhibits a $+0.16$ floor at $r=0$ and compressed slope; PCS removes the floor, and ORS recovers $r$ linearly. On $\mathcal{S}_4$, PCS achieves $\text{MAE}=0.011$--$0.013$ vs.\ $0.205$--$0.234$ for raw accuracy.}
+\label{fig:calibration}
+\end{figure}

@@ -1,0 +1,43 @@
+\section{Introduction}
+\label{sec:intro}
+
+Long-running LLM agents keep a memory of past interactions: periodically rewritten summaries, extracted fact lists,
+or retrieval indexes over raw turns \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep}. Memory systems are
+compared on benchmarks that feed a long history and then ask questions about it
+\citep{maharana2024locomo,wu2025longmemeval,hu2025memoryagentbench}; a correct answer is read as evidence that the
+memory delivered the fact: wrote it, kept it through later updates, and retrieved it when asked.
+
+That reading is unsafe. Whichever stage fails, the reader model can still answer from what it already believes: in our
+controlled study, a widely used compaction prompt kept \aiderRet{} of the facts it was given, yet its reader answered
+\aiderCongAcc{} of the questions about prior-congruent facts correctly (\S\ref{sec:controlled}). Raw accuracy cannot
+tell this apart from remembering. Nor does a shared reader cancel the prior across systems: its share of a score depends on how often the memory fails to deliver the evidence and on how readily the reader then guesses rather
+than abstains, and both differ by system (\S\ref{sec:audit}). Throughout, \emph{prior} means the reader's answer
+distribution when no evidence is delivered, measured under the evaluation prompt and decoding; it mixes pretraining,
+post-training and prompting, which we do not separate.
+
+Question-only and hypothesis-only baselines exposed benchmarks that could be solved without the evidence
+\citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}, and recent memory benchmarks build fictional
+worlds or filter guessable items \citep{groundtruthfirst2026,memgym2026,longmemevalvtwo2026}. Missing are a way to
+measure how much of a score on the benchmarks already in use is the prior, and a scoring procedure that removes it under
+explicit, testable assumptions from final answers alone. This paper provides both.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{An audit} of four agent-memory benchmarks with two reader models: the reader's expected closed-book
+accuracy ranges from \gFcMhPct{} to \gEventqaPct{} across task families (\S\ref{sec:audit}).
+\item \textbf{\pcme{}} (\S\ref{sec:formulation}--\S\ref{sec:procedure}): \cpr{}, a primary score that needs one
+empirical assumption; \pcs{}, a guess-corrected score identified only under a forced-answer protocol; and a
+discrimination score for unanswerable items, validated by pre-registered property tests on rule-built reference
+systems, two of which failed in the first version.
+\item \textbf{A re-scoring} of twelve memory systems under two answer protocols (\S\ref{sec:audit}): abstention, not
+memory, explains most raw-accuracy differences among memory-poor systems; standardising the protocol does not recover
+memory-based rankings; scoring unanswerable items by accuracy rewards forgetting.
+\item \textbf{A controlled instrument} (\S\ref{sec:controlled}): \nFinal{} same-slot minimal pairs that differ only
+in whether the stated fact agrees with the prior, filtered by pre-registered gates on four model families, with a two-family replication on \nSfour{} pairs that
+inspects stored memory as well as answers.
+\end{itemize}
+The audit shows that scores on the benchmarks in use are inflated and confounded but cannot reveal what each memory
+delivered; the controlled instrument supplies judge-coded retention, with which we calibrate the correction and locate
+where the prior enters: in the tested regime, at reading, not at writing. Analyses not labelled exploratory were pre-registered
+(deviations and pending checks: Appendix~\ref{app:deviations}). Code, items, all prompts
+(verified byte-for-byte against the logged requests) and model outputs will be released.

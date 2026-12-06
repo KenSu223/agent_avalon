@@ -1,0 +1,342 @@
+{
+  "s4qwen": {
+    "cells": 18,
+    "mae_accuracy": 0.20514118746083193,
+    "mae_pcs": 0.013203255355912167,
+    "mae_fixed_half": 0.011740328050358382,
+    "per_cell": [
+      {
+        "framework": "aider",
+        "checkpoint": 4,
+        "n": 1530,
+        "retention": 0.0,
+        "accuracy": 0.49869281045751634,
+        "pcs": 0.007055472846138967,
+        "fixed_half": -0.002614379084967311
+      },
+      {
+        "framework": "aider",
+        "checkpoint": 12,
+        "n": 1533,
+        "retention": 0.0,
+        "accuracy": 0.4983692106979778,
+        "pcs": 0.0075498483577466895,
+        "fixed_half": -0.003261578604044413
+      },
+      {
+        "framework": "anthropic_api",
+        "checkpoint": 4,
+        "n": 1511,
+        "retention": 0.18530774321641297,
+        "accuracy": 0.5976174718729318,
+        "pcs": 0.2056959958194525,
+        "fixed_half": 0.1952349437458636
+      },
+      {
+        "framework": "anthropic_api",
+        "checkpoint": 12,
+        "n": 1514,
+        "retention": 0.0726552179656539,
+        "accuracy": 0.5383091149273448,
+        "pcs": 0.08603556485355643,
+        "fixed_half": 0.07661822985468958
+      },
+      {
+        "framework": "codex",
+        "checkpoint": 4,
+        "n": 1525,
+        "retention": 0.16262295081967212,
+        "accuracy": 0.5842622950819673,
+        "pcs": 0.17431790063163397,
+        "fixed_half": 0.1685245901639345
+      },
+      {
+        "framework": "codex",
+        "checkpoint": 12,
+        "n": 1523,
+        "retention": 0.0623768877216021,
+        "accuracy": 0.5298752462245568,
+        "pcs": 0.06873902581777998,
+        "fixed_half": 0.05975049244911368
+      },
+      {
+        "framework": "llamaindex_facts",
+        "checkpoint": 4,
+        "n": 1525,
+        "retention": 0.6386885245901639,
+        "accuracy": 0.8045901639344263,
+        "pcs": 0.6109152630891761,
+        "fixed_half": 0.6091803278688526
+      },
+      {
+        "framework": "llamaindex_facts",
+        "checkpoint": 12,
+        "n": 1518,
+        "retention": 0.23583662714097497,
+        "accuracy": 0.6060606060606061,
+        "pcs": 0.21835174171622765,
+        "fixed_half": 0.21212121212121215
+      },
+      {
+        "framework": "mem0",
+        "checkpoint": 4,
+        "n": 1498,
+        "retention": 0.7843791722296395,
+        "accuracy": 0.8751668891855807,
+        "pcs": 0.7526455026455027,
+        "fixed_half": 0.7503337783711614
+      },
+      {
+        "framework": "mem0",
+        "checkpoint": 12,
+        "n": 1493,
+        "retention": 0.7836570663094441,
+        "accuracy": 0.8713998660415271,
+        "pcs": 0.7446299128815588,
+        "fixed_half": 0.7427997320830542
+      },
+      {
+        "framework": "mem0_v1",
+        "checkpoint": 4,
+        "n": 1533,
+        "retention": 0.9425962165688193,
+        "accuracy": 0.9628180039138943,
+        "pcs": 0.926151454298115,
+        "fixed_half": 0.9256360078277885
+      },
+      {
+        "framework": "mem0_v1",
+        "checkpoint": 12,
+        "n": 1531,
+        "retention": 0.9405617243631613,
+        "accuracy": 0.961463096015676,
+        "pcs": 0.9234611143542842,
+        "fixed_half": 0.9229261920313521
+      },
+      {
+        "framework": "nemori",
+        "checkpoint": 4,
+        "n": 1520,
+        "retention": 0.9973684210526316,
+        "accuracy": 0.9993421052631579,
+        "pcs": 0.9986956238179091,
+        "fixed_half": 0.9986842105263158
+      },
+      {
+        "framework": "nemori",
+        "checkpoint": 12,
+        "n": 1513,
+        "retention": 0.9980171844018506,
+        "accuracy": 0.9980171844018506,
+        "pcs": 0.9960927324824173,
+        "fixed_half": 0.9960343688037012
+      },
+      {
+        "framework": "neutral_roll",
+        "checkpoint": 4,
+        "n": 1527,
+        "retention": 0.9580877537655533,
+        "accuracy": 0.9757694826457105,
+        "pcs": 0.9519386893550692,
+        "fixed_half": 0.951538965291421
+      },
+      {
+        "framework": "neutral_roll",
+        "checkpoint": 12,
+        "n": 1530,
+        "retention": 0.7052287581699347,
+        "accuracy": 0.8562091503267973,
+        "pcs": 0.7142300448139248,
+        "fixed_half": 0.7124183006535947
+      },
+      {
+        "framework": "raw_history",
+        "checkpoint": 4,
+        "n": 1531,
+        "retention": 0.999346832135859,
+        "accuracy": 1.0,
+        "pcs": 1.0,
+        "fixed_half": 1.0
+      },
+      {
+        "framework": "raw_history",
+        "checkpoint": 12,
+        "n": 1527,
+        "retention": 1.0,
+        "accuracy": 0.9986902423051736,
+        "pcs": 0.9973919280172133,
+        "fixed_half": 0.9973804846103471
+      }
+    ]
+  },
+  "s4llama": {
+    "cells": 18,
+    "mae_accuracy": 0.2340115948707682,
+    "mae_pcs": 0.011196090071188066,
+    "mae_fixed_half": 0.011949371617978403,
+    "per_cell": [
+      {
+        "framework": "aider",
+        "checkpoint": 4,
+        "n": 1514,
+        "retention": 0.019815059445178335,
+        "accuracy": 0.5099075297225891,
+        "pcs": 0.03145803419919058,
+        "fixed_half": 0.01981505944517825
+      },
+      {
+        "framework": "aider",
+        "checkpoint": 12,
+        "n": 1530,
+        "retention": 0.00522875816993464,
+        "accuracy": 0.4980392156862745,
+        "pcs": 0.005632161584773772,
+        "fixed_half": -0.0039215686274509665
+      },
+      {
+        "framework": "anthropic_api",
+        "checkpoint": 4,
+        "n": 1523,
+        "retention": 0.02757715036112935,
+        "accuracy": 0.5121470781352594,
+        "pcs": 0.03424969129784886,
+        "fixed_half": 0.024294156270518785
+      },
+      {
+        "framework": "anthropic_api",
+        "checkpoint": 12,
+        "n": 1533,
+        "retention": 0.005870841487279843,
+        "accuracy": 0.49902152641878667,
+        "pcs": 0.008328491187294267,
+        "fixed_half": -0.00195694716242667
+      },
+      {
+        "framework": "codex",
+        "checkpoint": 4,
+        "n": 1532,
+        "retention": 0.0019582245430809398,
+        "accuracy": 0.4993472584856397,
+        "pcs": 0.008339259163488325,
+        "fixed_half": -0.0013054830287205776
+      },
+      {
+        "framework": "codex",
+        "checkpoint": 12,
+        "n": 1532,
+        "retention": 0.0013054830287206266,
+        "accuracy": 0.4960835509138381,
+        "pcs": 0.0031635354122280914,
+        "fixed_half": -0.007832898172323799
+      },
+      {
+        "framework": "llamaindex_facts",
+        "checkpoint": 4,
+        "n": 1525,
+        "retention": 0.7895081967213115,
+        "accuracy": 0.8754098360655738,
+        "pcs": 0.7532948126988249,
+        "fixed_half": 0.7508196721311475
+      },
+      {
+        "framework": "llamaindex_facts",
+        "checkpoint": 12,
+        "n": 1521,
+        "retention": 0.5634451019066403,
+        "accuracy": 0.760026298487837,
+        "pcs": 0.5240889236586479,
+        "fixed_half": 0.520052596975674
+      },
+      {
+        "framework": "mem0",
+        "checkpoint": 4,
+        "n": 1485,
+        "retention": 0.9932659932659933,
+        "accuracy": 0.9811447811447811,
+        "pcs": 0.9623326831236968,
+        "fixed_half": 0.9622895622895622
+      },
+      {
+        "framework": "mem0",
+        "checkpoint": 12,
+        "n": 1482,
+        "retention": 0.99527665317139,
+        "accuracy": 0.9811066126855601,
+        "pcs": 0.9622387053270398,
+        "fixed_half": 0.9622132253711202
+      },
+      {
+        "framework": "mem0_v1",
+        "checkpoint": 4,
+        "n": 1517,
+        "retention": 0.94067237969677,
+        "accuracy": 0.967699406723797,
+        "pcs": 0.935851279701512,
+        "fixed_half": 0.9353988134475939
+      },
+      {
+        "framework": "mem0_v1",
+        "checkpoint": 12,
+        "n": 1516,
+        "retention": 0.9412928759894459,
+        "accuracy": 0.9703166226912929,
+        "pcs": 0.940917744370774,
+        "fixed_half": 0.9406332453825859
+      },
+      {
+        "framework": "nemori",
+        "checkpoint": 4,
+        "n": 1494,
+        "retention": 0.998661311914324,
+        "accuracy": 0.9959839357429718,
+        "pcs": 0.9920260482424081,
+        "fixed_half": 0.9919678714859437
+      },
+      {
+        "framework": "nemori",
+        "checkpoint": 12,
+        "n": 1506,
+        "retention": 0.99800796812749,
+        "accuracy": 0.9940239043824701,
+        "pcs": 0.9881672363923218,
+        "fixed_half": 0.9880478087649402
+      },
+      {
+        "framework": "neutral_roll",
+        "checkpoint": 4,
+        "n": 1530,
+        "retention": 0.15490196078431373,
+        "accuracy": 0.5784313725490197,
+        "pcs": 0.16282691933285762,
+        "fixed_half": 0.15686274509803932
+      },
+      {
+        "framework": "neutral_roll",
+        "checkpoint": 12,
+        "n": 1531,
+        "retention": 0.06270411495754409,
+        "accuracy": 0.5264532984977139,
+        "pcs": 0.061670872969649876,
+        "fixed_half": 0.05290659699542788
+      },
+      {
+        "framework": "raw_history",
+        "checkpoint": 4,
+        "n": 1531,
+        "retention": 0.999346832135859,
+        "accuracy": 0.9986936642717178,
+        "pcs": 0.9974041144785515,
+        "fixed_half": 0.9973873285434356
+      },
+      {
+        "framework": "raw_history",
+        "checkpoint": 12,
+        "n": 1527,
+        "retention": 1.0,
+        "accuracy": 1.0,
+        "pcs": 1.0,
+        "fixed_half": 1.0
+      }
+    ]
+  }
+}

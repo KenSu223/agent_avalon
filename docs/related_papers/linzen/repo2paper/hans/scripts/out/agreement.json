@@ -1,0 +1,117 @@
+{
+ "n_models_pred_nonent|gold=non-entailment": {
+  "0": 12346,
+  "1": 2187,
+  "2": 346,
+  "3": 112,
+  "4": 9
+ },
+ "n_models_pred_nonent|gold=entailment": {
+  "0": 13627,
+  "1": 1198,
+  "2": 153,
+  "3": 20,
+  "4": 2
+ },
+ "kappa_nonent_pred": {
+  "DA-ESIM": 0.23178110560126514,
+  "DA-SPINN": 0.19566582063970464,
+  "DA-BERT": 0.06734325702961548,
+  "ESIM-SPINN": 0.15766823518299722,
+  "ESIM-BERT": 0.023231184825770128,
+  "SPINN-BERT": 0.06038274600910496
+ },
+ "spearman_nonent_subcases": {
+  "DA-ESIM": [
+   0.8126085019709272,
+   0.00023156615431914774
+  ],
+  "DA-SPINN": [
+   0.8319801939252521,
+   0.00011973027257264316
+  ],
+  "DA-BERT": [
+   0.09805527814364111,
+   0.7280959127773398
+  ],
+  "ESIM-SPINN": [
+   0.7819737803771164,
+   0.0005723374402795642
+  ],
+  "ESIM-BERT": [
+   -0.06004634950965009,
+   0.831659570979804
+  ],
+  "SPINN-BERT": [
+   0.14669075350320634,
+   0.6018933145726064
+  ]
+ },
+ "neutral_by_subcase|DA": {},
+ "neutral_by_subcase|ESIM": {},
+ "neutral_by_subcase|SPINN": {
+  "ln_subject/object_swap": 18,
+  "ln_preposition": 2,
+  "ln_relative_clause": 2,
+  "ln_conjunction": 2,
+  "le_relative_clause": 5,
+  "le_passive": 33,
+  "sn_past_participle": 1,
+  "sn_NP/Z": 19,
+  "se_PP_on_obj": 1,
+  "cn_embedded_under_if": 21,
+  "cn_after_if_clause": 3,
+  "cn_disjunction": 10,
+  "cn_adverb": 1,
+  "ce_embedded_under_since": 4,
+  "ce_after_since_clause": 1,
+  "ce_conjunction": 1,
+  "ce_adverb": 2
+ },
+ "neutral_by_subcase|BERT": {
+  "cn_embedded_under_if": 42,
+  "cn_embedded_under_verb": 71,
+  "cn_adverb": 68
+ },
+ "nonent_precision|DA": [
+  325,
+  568,
+  0.5721830985915493
+ ],
+ "nonent_precision|ESIM": [
+  179,
+  354,
+  0.5056497175141242
+ ],
+ "nonent_precision|SPINN": [
+  928,
+  1702,
+  0.54524089306698
+ ],
+ "nonent_precision|BERT": [
+  1819,
+  2199,
+  0.827194179172351
+ ],
+ "nonent_subcases_above_10|DA": [
+  "cn_embedded_under_if"
+ ],
+ "nonent_subcases_below_5|DA": 14,
+ "nonent_subcases_above_10|ESIM": [],
+ "nonent_subcases_below_5|ESIM": 15,
+ "nonent_subcases_above_10|SPINN": [
+  "sn_NP/Z",
+  "cn_embedded_under_if",
+  "cn_disjunction"
+ ],
+ "nonent_subcases_below_5|SPINN": 9,
+ "nonent_subcases_above_10|BERT": [
+  "ln_preposition",
+  "ln_relative_clause",
+  "ln_conjunction",
+  "sn_NP/Z",
+  "cn_embedded_under_if",
+  "cn_embedded_under_verb"
+ ],
+ "nonent_subcases_below_5|BERT": 7
+}

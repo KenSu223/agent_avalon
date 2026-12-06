@@ -1,0 +1,34 @@
+\section{Related Work and Discussion}
+\label{sec:related_discussion}
+
+\subsection{Related Work}
+\label{subsec:related_work}
+
+\paragraph{Agent Memory Systems and Benchmarks.}
+Recent efforts to equip LLM agents with long-term memory fall into three main paradigms: episodic vector retrieval \citep{chhikara2025mem0,packer2023memgpt}, structured temporal knowledge graphs \citep{rasmussen2025zep,xu2025amem}, and recursive self-summarization \citep{maharana2024locomo,wu2025longmemeval}. Benchmarks such as LoCoMo, LongMemEval, and MemoryAgentBench \citep{hu2025memoryagentbench} evaluate these architectures over extended dialogue histories. However, as demonstrated in Section~\ref{sec:benchmarks}, these benchmarks were constructed without zero-context closed-book controls, allowing models to leverage pretraining knowledge to mask severe memory omissions. Concurrently, \citet{groundtruthfirst2026} noted that memory scores partly reflect model priors in synthetic worlds, and \citet{memgym2026} observed high zero-shot performance on un-fictionalized environments. In long-context QA, \citet{longbench100} demonstrated that models often succeed without reading long inputs. Our work is the first to systematically audit the leading multi-session agent memory benchmarks across model families, uncover the prior-blindness of compaction, and formulate an analytically calibrated evaluation metric suite.
+
+\paragraph{Knowledge Conflicts and Contextual Faithfulness.}
+The tension between an LLM's parametric pretraining memory and non-parametric context has been extensively studied in knowledge conflict benchmarks \citep{longpre2021entity,wu2024clasheval,xie2024adaptive,ming2025faitheval}. In these static settings, researchers observe that models often stubbornly favor parametric memory when presented with conflicting evidence. In contrast, our state-by-answer decomposition (Section~\ref{sec:readout}) reveals that in production agent pipelines, reading models are remarkably faithful to retrieved context ($O_I \le \overrideIQwenHi{}$). The apparent ``stubbornness'' observed in deployed agents is almost entirely driven by \emph{omission}: the compaction operator purges the evidence, and the reading model defaults to its prior in the resulting vacuum.
+
+\paragraph{Evaluation Artifacts and Agent Abstention.}
+Our findings align with a foundational tradition in NLP showing that benchmarks frequently reward dataset artifacts and heuristic guessing rather than targeted comprehension \citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}. In agent evaluation, recent studies on agentic abstention \citep{liu2026agentabstain,luo2026agentic} emphasize that agents struggle to recognize missing evidence. Our audit extends this insight by demonstrating that benchmark scoring rules (notably LoCoMo Category 5) actively incentivize total amnesia by conflating passive omission with principled abstention.
+
+\subsection{Discussion: Homogenization and Knowledge Collapse}
+\label{subsec:homogenization}
+
+Our findings carry profound implications for the ACL 2027 special theme on \emph{Homogenization and Knowledge Collapse in LLMs}. 
+
+The standard narrative of knowledge collapse posits that model outputs become homogenized through recursive training on model-generated data. Our work identifies an equally potent, inference-time engine of homogenization: **the dual-stage memory illusion**. 
+
+When an agent interacts with a diverse user population over extended horizons, its memory compaction system deletes facts symmetrically without regard to user identity or prior alignment. However, because the base model reconstructs missing memories from its shared pretraining distribution, every user's assistant gradually degenerates into an ``average assistant.'' The eccentric formatting preferences of a developer, the non-standard staging rules of an enterprise, and the unique personal histories of individual users are silently erased and replaced with the homogeneous centroid of pretraining data. Crucially, this homogenization remains hidden from standard benchmarks because the agent continues to score near $100\%$ on common, stereotypical requests.
+
+\subsection{Architectural Guidelines for Agent Memory Design}
+\label{subsec:guidelines}
+
+Our empirical findings suggest four concrete design principles for engineering production agent memory:
+\begin{enumerate}
+    \item \textbf{Decouple Storage from Summarization:} Global whole-history rewriting (as seen in Aider, Codex, and Anthropic compaction prompts) is catastrophic for memory longevity, destroying $>90\%$ of facts. Systems should adopt append-only episodic stores combined with localized, entity-scoped extraction (e.g., Mem0 v1.0.11 or Nemori).
+    \item \textbf{Mandate Counter-Prior Stratification:} Benchmark reports should cease publishing uncorrected raw accuracy as a primary metric. Any agent memory evaluation must report Counter-Prior Accuracy (CPA) on prior-resistant items alongside overall scores.
+    \item \textbf{Isolate Unanswerable Queries with Youden's $J$:} Unanswerable test items must never be pooled into factual recall averages. Using Youden's $J$ prevents amnesic systems from inflating their scores via indiscriminate abstention.
+    \item \textbf{Calibrate Readout Guessing:} Practitioners should estimate the item-level guessing baseline $\hat{g}_i$ using the exact evaluation prompt template, enabling rigorous prior-correction via PCS.
+\end{enumerate}

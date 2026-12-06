@@ -1,0 +1,17 @@
+Agent-memory benchmarks score a system by how often its agent answers questions about the past correctly. When the
+memory fails to deliver a fact, because it never stored it, lost it in an update or did not retrieve it, the reader
+model can often still answer from its prior, so the score mixes remembering with guessing; a shared reader does not
+cancel this, because how readily it guesses depends on the context each system returns. We make the mixture
+measurable. Given the evaluation prompt and no history, the same reader answers \gEvalLocomoPct{} of LoCoMo and
+\gEvalQaOnePct{} of MemoryAgentBench retrieval items correctly in expectation, and up to \everQaOne{} of the latter at
+least once in seven draws. We propose \pcme{}, which estimates each item's guess rate with the evaluation prompt
+itself, reports accuracy on prior-resistant items (\cpr{}) as the primary score, defines a guess-corrected score that
+is identified only under a forced-answer protocol, and scores unanswerable items by discrimination; each estimand has
+stated assumptions and a pre-registered diagnostic, and we report the diagnostics that failed. Re-scoring twelve memory
+systems shows that raw-accuracy differences among memory-poor systems follow abstention rather than memory (Spearman
+$\rho=\hOneQaOne$ between abstention and the gain from forcing an answer) and that scoring LoCoMo's unanswerable items
+by accuracy rewards forgetting ($\rho=\rhoCaCpr$ with \cpr{}). A controlled instrument of \nFinal{} same-slot
+counter-schema minimal pairs, with the stored memory coded by two judges and \nSfour{} pairs replicated across two
+model families, locates the prior at the reading side: in the tested regimes deletion shows little dependence on
+congruence and rewriting toward the prior is rare, while deleted items are answered from the prior, producing belief
+gaps up to $\dKrwQwenHi$ behind healthy-looking accuracy on congruent items.

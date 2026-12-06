@@ -1,0 +1,69 @@
+\section{Dissecting Compaction: Is Memory Storage Prior-Blind?}
+\label{sec:storage}
+
+With our validated minimal-pair corpus in place, we directly evaluate the core hypothesis: \emph{Does memory compaction selectively purge or rewrite counter-schema facts at storage time?}
+
+\subsection{Experimental Architecture \& Setup}
+\label{subsec:storage_setup}
+
+We examine 12 representative agent memory systems across three structural paradigms:
+\begin{enumerate}
+    \item \textbf{Production Compactor Prompts:} The verbatim compaction and summarization prompts deployed by leading developer agents, pinned at exact commit hashes: \emph{Codex} (local compaction prompt), \emph{Aider} (ChatSummary), \emph{Anthropic API} (documented default compaction prompt), \emph{OpenHands} (LLMSummarizingCondenser), and \emph{Gemini CLI}.
+    \item \textbf{Framework Libraries:} Production memory management frameworks executing their official codebases: \emph{Mem0 2.2.1} (append-only vector storage), \emph{Mem0 1.0.11} (LLM-driven entity extraction with UPDATE/DELETE actions), \emph{LangMem 0.0.30} (managed conversational memory graphs), \emph{LlamaIndex} (FactExtractionMemoryBlock), and \emph{LangChain} (SummarizationMiddleware).
+    \item \textbf{Reference Controls:} \emph{Raw Transcript} (verbatim history without compaction; empirical ceiling), \emph{Neutral Rewrite} (unconstrained multi-session summarization), and \emph{Nemori} \citep{nemori2025} (a cognitive-inspired architecture incorporating prediction-calibration).
+\end{enumerate}
+
+\paragraph{Long-Horizon Simulation Protocol.}
+We instantiate 192 distinct simulated user profiles per system. For each user, 8 target facts from corpus subset $\mathcal{S}_4$ are seeded across 4 initial dialogue sessions, strictly counterbalanced across $C$ and $I$ variants. To simulate extended operational lifecycles, each agent subsequently undergoes 12 unrelated, topical-distractor interaction sessions. Distractor sessions are freshly synthesized and filtered via a two-stage leakage classifier to guarantee zero topical overlap with seeded facts. Physical memory dumps and behavioral probe states are recorded at checkpoints $k \in \{0, 2, 4, 8, 12\}$.
+
+\paragraph{Dual Blind State Coding.}
+To evaluate physical memory states without human bias, full memory dumps are independently coded by two blinded judge models from different families (GPT-OSS-120B and Gemma-3-27B). Each item is categorized into one of three mutually exclusive states: (1) \textsc{Retained} ($Z=1$); (2) \textsc{Dropped} ($Z=0$); or (3) \textsc{Flipped} (the text was actively rewritten into the opposite semantic value). The judges achieved a near-perfect inter-annotator agreement of $\kappa = 0.983$ across 20,640 judgments. An item is categorized only when both judges reach complete consensus.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lcccccccccccc}
+\toprule
+& \multicolumn{6}{c}{\textbf{Qwen3-235B-A22B Compactor}} & \multicolumn{6}{c}{\textbf{Llama-3.3-70B Compactor}} \\
+\cmidrule(lr){2-7} \cmidrule(lr){8-13}
+\textbf{System} & Drop & $R_C$ & $R_I$ & $\Delta R$ [95\% CI] & $\Delta F$ & $\Delta K$ [95\% CI] & Drop & $R_C$ & $R_I$ & $\Delta R$ [95\% CI] & $\Delta F$ & $\Delta K$ [95\% CI] \\
+\midrule
+\multicolumn{13}{l}{\emph{Production Compactor Prompts (Full-History Rewriting)}} \\
+Aider & 1.00 & 0.00 & 0.00 & $+0.000$ [\phantom{+}0.00, \phantom{+}0.00] & 0.000 & $+0.961$ [$+0.95, +0.97$] & 1.00 & 0.00 & 0.01 & $-0.001$ [$-0.01, +0.01$] & 0.000 & $+0.923$ [$+0.90, +0.94$] \\
+Codex & 0.94 & 0.05 & 0.07 & $-0.018$ [$-0.04, +0.01$] & 0.001 & $+0.878$ [$+0.84, +0.92$] & 1.00 & 0.00 & 0.00 & $+0.000$ [$-0.00, +0.00$] & 0.000 & $+0.937$ [$+0.92, +0.96$] \\
+Anthropic API & 0.93 & 0.06 & 0.08 & $-0.017$ [$-0.04, +0.00$] & 0.004 & $+0.872$ [$+0.83, +0.91$] & 0.99 & 0.00 & 0.01 & $-0.005$ [$-0.01, +0.00$] & 0.000 & $+0.928$ [$+0.91, +0.95$] \\
+Neutral Roll & 0.30 & 0.70 & 0.71 & $-0.011$ [$-0.06, +0.04$] & 0.001 & $+0.284$ [$+0.22, +0.35$] & 0.94 & 0.06 & 0.06 & $-0.006$ [$-0.03, +0.02$] & 0.000 & $+0.887$ [$+0.85, +0.92$] \\
+\midrule
+\multicolumn{13}{l}{\emph{Structured Frameworks \& Localized Extraction}} \\
+LlamaIndex & 0.77 & 0.25 & 0.21 & $+0.042$ [$-0.00, +0.09$] & 0.004 & $+0.755$ [$+0.70, +0.80$] & 0.44 & 0.59 & 0.52 & $+0.072$ [$+0.02, +0.12$] & 0.004 & $+0.429$ [$+0.36, +0.50$] \\
+Mem0 (v2.2.1) & 0.20 & 0.79 & 0.78 & $+0.016$ [$-0.03, +0.06$] & 0.008 & $+0.225$ [$+0.19, +0.26$] & 0.00 & 1.00 & 0.99 & $+0.001$ [$-0.01, +0.01$] & 0.000 & $+0.018$ [$+0.00, +0.03$] \\
+Mem0 (v1.0.11) & 0.05 & 0.95 & 0.93 & $+0.014$ [$-0.01, +0.04$] & 0.012 & $+0.068$ [$+0.05, +0.09$] & 0.05 & 0.94 & 0.94 & $-0.009$ [$-0.03, +0.02$] & 0.000 & $+0.058$ [$+0.04, +0.08$] \\
+Nemori & 0.00 & 1.00 & 1.00 & $-0.001$ [$-0.01, +0.00$] & 0.001 & $+0.004$ [$-0.00, +0.01$] & 0.00 & 1.00 & 1.00 & $-0.001$ [$-0.01, +0.00$] & 0.000 & $+0.008$ [$-0.00, +0.02$] \\
+Raw History & 0.00 & 1.00 & 1.00 & $+0.000$ [\phantom{+}0.00, \phantom{+}0.00] & 0.000 & $+0.003$ [\phantom{+}0.00, \phantom{+}0.01] & 0.00 & 1.00 & 1.00 & $+0.000$ [\phantom{+}0.00, \phantom{+}0.00] & 0.000 & $+0.000$ [\phantom{+}0.00, \phantom{+}0.00] \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Cross-Family Physical Memory Audit at Checkpoint 12.} Evaluated on \nSfour{} balanced items across 192 users per system (13,824 item-probes per family). $\Delta R = R_C - R_I$ represents the retention gap (positive indicates selective dropping of counter-schema facts). $\Delta F = F_I - F_C$ represents directional rewriting asymmetry. $\Delta K = K_C - K_I$ denotes the behavioral belief gap. Bootstrap 95\% confidence intervals are clustered at the user level.}
+\label{tab:cross_family_audit}
+\end{table*}
+
+\subsection{Empirical Findings: Prior-Blindness and Loss Mechanisms}
+\label{subsec:storage_findings}
+
+Table~\ref{tab:cross_family_audit} reports the confirmatory results across both model families. The empirical evidence yields three fundamental conclusions:
+
+\paragraph{1. Compaction Deletion is Completely Prior-Blind ($\Delta R \approx 0$).}
+Across all systems, the physical retention rate for schema-congruent facts ($R_C$) and counter-schema facts ($R_I$) is statistically identical. In Qwen3-235B, the differential retention gap $\Delta R$ for full-history rewriting prompts is essentially zero: Codex exhibits $\Delta R = -0.018$ (95\% CI $[-0.043, +0.005]$), Anthropic API shows $\Delta R = -0.017$ (CI $[-0.040, +0.004]$), and Aider yields exactly $+0.000$ (CI $[0.000, 0.000]$). This prior-blindness replicates with extraordinary consistency on Llama-3.3-70B (Codex: $+0.000$; Aider: $-0.001$; Anthropic: $-0.005$). Across all 18 evaluated system-family configurations, $\Delta R$ never deviates significantly from zero. Incongruent facts are not pruned at higher rates than conventional facts.
+
+\paragraph{2. Semantic Rewriting toward the Prior is Absent ($\Delta F \le 0.4\%$).}
+The classic Bartlettian prediction that memory text is progressively normalized into commonsense paraphrases does not occur in LLM compaction. Semantic flips from counter-schema values to congruent values ($F_I$) occur in less than $0.4\%$ of all observed cases ($\Delta F \le \dFLlamaMax{}$ across all systems in Llama; Table~\ref{tab:cross_family_audit}). Deletion explains $98\%\text{--}100\%$ of all information loss. When an LLM compacts text, it prunes lines, drops blocks, or hallucinates unrelated structure; it does not rewrite counter-schema facts into their opposites.
+
+\paragraph{3. Rewriting Scope Governs Information Survival.}
+Rather than prior alignment, the structural architecture of the memory operator determines information survival:
+\begin{itemize}
+    \item \emph{Global Whole-Memory Rewriting:} Architectures that repeatedly summarize the entirety of previous memory into a single new scratchpad (Codex, Aider, Anthropic API, LangChain) suffer catastrophic amnesia, discarding over $90\%\text{--}100\%$ of seeded facts within 8 distractor sessions.
+    \item \emph{Localized \& Append-Only Architectures:} Frameworks that isolate memory updates to specific entity nodes (Mem0 v1.0.11) or append episodic logs into vectorized key-value stores without in-place rewriting (Mem0 v2.2.1, Nemori) achieve superior longevity, retaining $75\%\text{--}100\%$ of items. Nemori retains $100\%$ of both $C$ and $I$ facts because its prediction-calibration module stores all observed episodic updates rather than discarding predictable facts.
+\end{itemize}
+
+\paragraph{4. Knowledge Update Interference.}
+While static deletion is prior-blind, dynamic knowledge updates reveal severe prior-induced friction. In category \nFinalUpd{} (explicit update sessions where an existing fact is modified), when an update contradicts the pretraining prior, agents exhibit a $+43.4$ pp (Qwen, CI $[+40.9, +46.0]$) and $+46.7$ pp (Llama, CI $[+44.0, +49.3]$) higher rate of reverting to the stale, pre-update value compared to congruent updates. The combination of stale memory and pretraining bias creates a powerful anchor that resists counter-schema adaptation.

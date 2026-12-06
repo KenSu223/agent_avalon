@@ -1,0 +1,16 @@
+\section{Does Plausibility Predict What Gets Written Forward?}
+\label{sec:writing_test}
+
+We first test the writing-stage hypothesis on its own terms: does repeated LLM rewriting preferentially preserve more-plausible statements over less-plausible ones?
+
+\paragraph{Frozen iterated-rewriting protocol.}
+We ran a pre-registered, frozen-protocol experiment using \texttt{qwen.qwen3-235b-a22b-2507-v1:0} as the compactor under a strict 150-word budget across 20 sequential rewriting steps ($T=1.0$), evaluating retention at nine checkpoints ($k \in \{0,1,2,3,5,7,10,15,20\}$). In the primary framing test, the exact same target sentence appeared inside two value-free narrative frames designed to make the target seem either more plausible ($F^+$) or less plausible ($F^-$), across 18 eligible held-out fact families and 144 paired seed blocks (8 seeds per family). Retention was measured as the survival fraction of resolved checkpoints coded as retained.
+
+\paragraph{Manipulation check and primary survival test.}
+On independent elicitation worlds, the $F^+$ frame successfully raised the target's mean elicited log strength by $+2.70$ overall, with positive shifts in all 18 eligible families ($18/18$). Despite this shift in plausibility, the more-plausible arm did not show a large survival advantage: the paired difference in survival fraction ($F^+ - F^-$) was $-4.0$ percentage points (95\% CI $[-12.2, +4.3]$, 90\% CI $[-10.8, +2.9]$). Against the pre-registered smallest effect of interest (SESOI) of $15.9$ pp, this interval bounds away a large average writing advantage under the tested rewrite.
+
+\paragraph{Secondary slope and frame parity.}
+As a secondary test under the frozen gatekeeping order, we examined 3-seed chains at rewrite step 10 under the primary rewrite operator (\texttt{O1} at $T=1.0$, overall retention $72.0\%$). The natural-surprise slope was $+0.48$ pp per log-odds unit (95\% CI $[-2.78, +3.93]$), showing no reliable linear advantage for higher-prior items. Two additional checks qualify this null. First, a frame-parity rating showed that $F^+$ carried lower mean rated importance ($-0.69$, 95\% CI $[-1.36, -0.03]$) and authority ($-0.50$, $[-0.84, -0.16]$) on a 1--5 scale than $F^-$, meaning the frame manipulation could alter perceived salience alongside plausibility. Second, exploratory checks showed that writing biases can emerge under other conditions: in 16 families containing both default-matching and non-default user preferences, non-default preferences were retained $+19.7$ pp more often at step 20 (95\% CI $[+9.5, +29.8]$), and a weak compactor (Llama-3.1-8B) showed a $+3.8$ pp C-minus-I retention gap ($[-3.6, +11.7]$) in non-saturated cells.
+
+\paragraph{Summary.}
+Under a strong compactor and controlled rewriting, plausibility does not produce a large average survival advantage in what gets written forward. Yet end-to-end agent evaluations still exhibit large gaps between default-consistent and contrary items. To see where those gaps arise, we next audit both stored records and reader answers across production-style memory adapters.

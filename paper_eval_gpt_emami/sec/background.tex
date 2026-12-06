@@ -1,0 +1,21 @@
+\section{Where Could the Default Enter?}
+\label{sec:background}
+
+A long-horizon agent processes a stream of sessions, updates an external memory store, and later answers user queries from what that store delivers. Across this pipeline, pretraining defaults can enter at two distinct stages: during \emph{memory writing} (compaction) or during \emph{memory readout} (answering).
+
+\paragraph{Iterated learning and memory compaction.}
+In cognitive science and language evolution, passing representations repeatedly from learner to learner—iterated learning—converges toward the learner's prior biases under sampling, or amplifies high-probability modes under greedy selection \citep{bartlett1932remembering,griffiths2007language,kirby2007innateness}. Recent work shows that in-context learning and recursive LLM generation exhibit similar prior-seeking behavior \citep{zhu2024eliciting,ren2024bias}. Production agent memories that summarize summaries across sessions—such as rolling checkpoint handoffs—resemble a serial-reproduction chain. If compaction acts like iterated learning, surprising or counter-default facts should be forgotten or regularized faster than plausible ones.
+
+\paragraph{Knowledge conflicts and closed-book QA.}
+Even if compaction deletes facts without regard to plausibility, a reader model still brings its pretraining weights to readout. Studies of single-step knowledge conflict show that LLMs frequently fall back on parametric priors when external context is ambiguous, incomplete, or contradicted \citep{xie2024adaptive,wu2024clasheval}. In long-context and agent-memory benchmarks \citep{hsieh2024ruler,hu2025memoryagentbench,chhikara2025mem0}, this creates an evaluation ambiguity: a reader that guesses its default answer when memory is empty or incomplete receives the same score as a reader that retrieved a stored fact.
+
+\paragraph{Four observables and three predictions.}
+To separate these stages, we track four distinct quantities for each item and checkpoint:
+\begin{enumerate}
+  \item \textbf{Stored record ($R$):} whether the told value is present in the full memory store, coded by independent judges who read the memory text rather than the agent's final answer.
+  \item \textbf{Delivered context:} the subset of stored memory passed to the reader (either the full store or a retrieved subset).
+  \item \textbf{Measured reader default ($g$):} the reader's closed-book propensity to output a given answer without access to the user history.
+  \item \textbf{Scored answer ($K$):} whether the reader's final response matches the told value when given the delivered context.
+\end{enumerate}
+
+These observables distinguish three mechanisms. Under \emph{selective deletion}, compaction drops surprising facts more often than plausible ones, creating a gap in $R$ ($R_C > R_I$, where $C$ is the default-consistent version and $I$ is the contrary version). Under \emph{substitution}, compaction rewrites a surprising fact into its plausible counterpart, producing flipped records in $R$. Under \emph{prior-consistent answering after deletion}, compaction drops both versions at similar rates ($\Delta R \approx 0$), but when $R$ is lost, the reader falls back on $g$ and scores high on $C$ while failing on $I$ ($\Delta K \gg 0$). We test the writing mechanisms first (§\ref{sec:writing_test}) and then audit both $R$ and $K$ together (§\ref{sec:audit_design}--\ref{sec:open_qa}).

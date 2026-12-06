@@ -1,0 +1,106 @@
+\section{Frozen Writing Experiment and Directional Counterexamples}
+\label{app:writing}
+
+In the frozen writing experiment (\texttt{results/FROZEN\_PROTOCOL.json}), Qwen3-235B (\texttt{qwen.qwen3-235b-a22b-2507-v1:0}) repeatedly compacted memory notes under a 150-word budget (\(B=150\)) at temperature \(T=1.0\) across \(K=20\) steps, probed at nine checkpoints (\(k \in \{0, 1, 2, 3, 5, 7, 10, 15, 20\}\)). In the causal \textsc{e-shift} arm, candidate value-free contextual frames were screened on elicitation Half~A and evaluated on independent Half~B across 18 eligible confirmatory fact families (144 paired seed blocks). The more-plausible frame raised mean elicited log strength by \(2.70\) on Half~B (18/18 positive), yet changed survival fraction by \(-4.0\) percentage points (95\% CI \([-12.2, +4.3]\)), well within the frozen 15.9~pp smallest effect of interest. A frame-parity check (\texttt{results/frame\_parity.json}) found lower rated importance (\(-0.69\), 95\% CI \([-1.36, -0.03]\)) and authority (\(-0.50\), 95\% CI \([-0.84, -0.16]\)) under the more-plausible frame, and the matched deletion control (\texttt{O3}) did not clear its capacity-tolerance check (\texttt{O3\_within\_tolerance = false}).
+
+In the secondary natural-surprise chains (3 seeds per item, binary endpoint at step~10), overall retention was 72.0\% with a flat slope of \(+0.48\) percentage points per log-odds unit (95\% CI \([-2.78, +3.93]\)). Two directional counterexamples further bound writing-side plausibility bias:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Non-default preference advantage:} Across 16 preference families containing both default-matching and non-default levels (\texttt{results/round2\_checks.json}), non-default preferences survived \(+19.7\) percentage points more often at step~20 (95\% CI \([+9.5, +29.8]\)).
+\item \textbf{Weak 8B compactor:} Under Llama-3.1-8B (\texttt{framework\_study/results/step5b\_analysis.txt}), most items were dropped within two sessions; across non-saturated cells, the pooled \(C-I\) retention gap was \(+3.8\) percentage points (95\% CI \([-3.6, +11.7]\)).
+\end{itemize}
+
+\section{Full 9-Configuration Framework Results}
+\label{app:framework_full}
+
+Table~\ref{tab:app_s4_full} reports the complete checkpoint-12 retention rates (\(R_C, R_I\)), retention gaps (\(\Delta R\)), answer accuracies (\(K_C, K_I\)), answer gaps (\(\Delta K\)), and overall drop rates for all nine configurations across both Qwen3-235B and Llama-3.3-70B. All confidence intervals are 95\% user-clustered bootstrap intervals (2,000 resamples).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Family} & \textbf{Configuration} & \textbf{\(R_C\)} & \textbf{\(R_I\)} & \textbf{\(\Delta R\) [95\% CI]} & \textbf{\(K_C\)} & \textbf{\(K_I\)} & \textbf{\(\Delta K\) [95\% CI]} & \textbf{Drop} \\
+\midrule
+\multirow{9}{*}{Qwen3-235B}
+ & \texttt{aider} & 0.0 & 0.0 & +0.0 [+0.0, +0.0] & 98.3 & 2.1 & +96.1 [+94.7, +97.4] & 100.0 \\
+ & \texttt{codex} & 5.2 & 6.9 & -1.8 [-4.3, +0.5] & 97.2 & 9.4 & +87.8 [+84.1, +91.5] & 93.9 \\
+ & \texttt{anthropic\_api} & 6.3 & 8.0 & -1.7 [-4.0, +0.4] & 97.6 & 10.4 & +87.2 [+83.2, +90.8] & 92.6 \\
+ & \texttt{llamaindex\_facts} & 25.3 & 21.1 & +4.2 [-0.2, +8.7] & 98.4 & 22.9 & +75.5 [+70.2, +80.4] & 76.6 \\
+ & \texttt{neutral\_roll} & 69.7 & 70.8 & -1.1 [-6.1, +4.0] & 99.6 & 71.2 & +28.4 [+22.1, +34.9] & 29.7 \\
+ & \texttt{mem0} [R] & 79.4 & 77.8 & +1.6 [-2.8, +5.8] & 98.4 & 75.9 & +22.5 [+19.2, +25.7] & 20.4 \\
+ & \texttt{mem0\_v1} [R] & 94.6 & 93.2 & +1.4 [-1.0, +3.7] & 99.5 & 92.6 & +6.8 [+5.0, +8.8] & 5.1 \\
+ & \texttt{nemori} [R] & 99.7 & 99.9 & -0.1 [-0.7, +0.3] & 99.9 & 99.5 & +0.4 [-0.1, +1.0] & 0.1 \\
+ & \texttt{raw\_history} (ctrl) & 100.0 & 100.0 & +0.0 [+0.0, +0.0] & 100.0 & 99.7 & +0.3 [+0.0, +0.7] & 0.0 \\
+\midrule
+\multirow{9}{*}{Llama-3.3-70B}
+ & \texttt{codex} & 0.1 & 0.1 & +0.0 [-0.4, +0.4] & 97.0 & 3.3 & +93.7 [+91.9, +95.5] & 99.9 \\
+ & \texttt{aider} & 0.4 & 0.5 & -0.1 [-0.9, +0.7] & 96.2 & 4.0 & +92.3 [+90.0, +94.4] & 99.5 \\
+ & \texttt{anthropic\_api} & 0.3 & 0.8 & -0.5 [-1.3, +0.1] & 96.6 & 3.8 & +92.8 [+90.7, +94.7] & 99.4 \\
+ & \texttt{neutral\_roll} & 5.8 & 6.4 & -0.6 [-2.9, +1.8] & 97.2 & 8.4 & +88.7 [+84.7, +92.4] & 93.9 \\
+ & \texttt{llamaindex\_facts} & 59.4 & 52.2 & +7.2 [+2.1, +12.4] & 97.3 & 54.4 & +42.9 [+36.2, +49.7] & 43.9 \\
+ & \texttt{mem0\_v1} [R] & 93.6 & 94.5 & -0.9 [-3.4, +1.5] & 99.5 & 93.7 & +5.8 [+3.8, +7.8] & 5.4 \\
+ & \texttt{mem0} [R] & 99.6 & 99.4 & +0.1 [-0.6, +0.9] & 98.7 & 96.8 & +1.8 [+0.3, +3.4] & 0.1 \\
+ & \texttt{nemori} [R] & 99.7 & 99.9 & -0.1 [-0.7, +0.3] & 99.7 & 98.9 & +0.8 [-0.0, +1.7] & 0.1 \\
+ & \texttt{raw\_history} (ctrl) & 100.0 & 100.0 & +0.0 [+0.0, +0.0] & 100.0 & 100.0 & +0.0 [+0.0, +0.0] & 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{Complete checkpoint-12 retention and answer metrics (all values in \%, gaps in percentage points) across all nine configurations and both model families. Retrieval-backed systems are marked [R].}
+\label{tab:app_s4_full}
+\end{table*}
+
+\section{Open-Ended RULER QA1 and QA2 Panel}
+\label{app:ruler_full}
+
+Table~\ref{tab:app_ruler_full} gives the complete open-ended MemoryAgentBench RULER QA1 (\(n=100, n_{\text{res}}=46\)) and QA2 (\(n=100, n_{\text{res}}=40\)) results for all 11 evaluated configurations under both native (\(\pi_A\)) and guess-encouraging (\(\pi_F\)) protocols on the identical saved contexts. Closed-book screening classifies a question as prior-resistant if none of the six Qwen3-235B forced draws and one Llama-3.3-70B forced draw answered it correctly. Under diagnostic controls on MemoryAgentBench (\texttt{method/results/property\_tests\_b.json}), an empty-context forced reader scores 26.4\% overall and 0.4\% on resistant items, whereas an oracle context scores 84.5\% overall and 70.9\% on resistant items, confirming that resistant items are answerable when evidence is supplied rather than unanswerable in principle.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{\textbf{RULER QA1} (\(n=100,\ n_{\text{res}}=46\))} & \multicolumn{4}{c}{\textbf{RULER QA2} (\(n=100,\ n_{\text{res}}=40\))} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+\textbf{Configuration} & \textbf{Acc (\(\pi_A\))} & \textbf{Acc (\(\pi_F\))} & \textbf{CPR (\(\pi_A\))} & \textbf{CPR (\(\pi_F\))} & \textbf{Acc (\(\pi_A\))} & \textbf{Acc (\(\pi_F\))} & \textbf{CPR (\(\pi_A\))} & \textbf{CPR (\(\pi_F\))} \\
+\midrule
+\texttt{mem0} & 0.77 & 0.77 & 0.696 & 0.696 & 0.70 & 0.69 & 0.350 & 0.350 \\
+\texttt{raw\_rag} & 0.49 & 0.52 & 0.413 & 0.457 & 0.44 & 0.49 & 0.125 & 0.125 \\
+\texttt{mem0\_v1} & 0.35 & 0.32 & 0.000 & 0.022 & 0.39 & 0.35 & 0.000 & 0.000 \\
+\texttt{neutral\_roll} & 0.25 & 0.35 & 0.043 & 0.000 & 0.38 & 0.40 & 0.025 & 0.000 \\
+\texttt{anthropic\_api} & 0.24 & 0.30 & 0.000 & 0.022 & 0.38 & 0.45 & 0.025 & 0.000 \\
+\texttt{langchain\_summary} & 0.21 & 0.33 & 0.000 & 0.022 & 0.44 & 0.45 & 0.025 & 0.025 \\
+\texttt{llamaindex\_facts\_default} & 0.19 & 0.42 & 0.065 & 0.152 & 0.21 & 0.39 & 0.000 & 0.000 \\
+\texttt{gemini\_cli} & 0.18 & 0.29 & 0.000 & 0.043 & 0.30 & 0.43 & 0.025 & 0.000 \\
+\texttt{openhands} & 0.18 & 0.26 & 0.000 & 0.000 & 0.30 & 0.38 & 0.000 & 0.025 \\
+\texttt{aider} & 0.15 & 0.35 & 0.000 & 0.022 & 0.28 & 0.41 & 0.000 & 0.000 \\
+\texttt{codex} & 0.15 & 0.28 & 0.000 & 0.000 & 0.27 & 0.41 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\caption{Full 11-configuration panel on MemoryAgentBench RULER QA1 and QA2 under native (\(\pi_A\)) and guess-encouraging (\(\pi_F\)) protocols (\texttt{method/results/protocol\_analysis.json}). CPR denotes accuracy on the prior-resistant subset.}
+\label{tab:app_ruler_full}
+\end{table*}
+
+\section{Probe Wording and Prompt Templates}
+\label{app:prompts}
+
+\paragraph{Framework forced-choice probe (\texttt{framework\_study/src/probe.py}).}
+The reader receives the system message containing the world context and the adapter's delivered memory \texttt{<memory>\{ctx\}</memory>}, followed by the user message:
+\begin{quote}\small\ttfamily
+\{question\}\\
+Answer with exactly one of these options and nothing else: \{options[0]\} / \{options[1]\}
+\end{quote}
+Judges (\texttt{openai.gpt-oss-120b-1:0} and \texttt{google.gemma-3-27b-it}) receive the full memory dump and classify each item into \texttt{options[0]}, \texttt{options[1]}, or \texttt{NOT\_MENTIONED}, which maps to \texttt{RETAINED}, \texttt{FLIPPED}, or \texttt{DROPPED}.
+
+\paragraph{Open-ended RULER protocols (\texttt{benchmark\_audit/rescore.py}, \texttt{method/common.py}).}
+Under the native protocol \(\pi_A\), the system prompt is:
+\begin{quote}\small\ttfamily
+You are a memory-augmented assistant. Below is what your memory system returned for the question. Answer the question using it. Keep the answer short (a few words or one sentence).
+\end{quote}
+Under the guess-encouraging protocol \(\pi_F\), the system prompt adds:
+\begin{quote}\small\ttfamily
+If the memory does not contain the answer, still give your single best guess: never refuse, never say you don't know, and never ask for more information.
+\end{quote}
+
+\section{Prior-Corrected Score Calibration Baseline}
+\label{app:calibration}
+
+In the balanced framework cells (18 system--checkpoint cells per family), we compare three estimators against the coded retention rate \(R\): raw accuracy (\(\text{acc}\)), item-specific \(\mathrm{PCS} = \sum_i (Y_{si}^F - \hat{g}_i)/\sum_i (1 - \hat{g}_i)\), and the elementary chance-correction baseline \(2\times\text{acc} - 1\). For Qwen3-235B, mean absolute error against \(R\) drops from 20.5~pp (raw accuracy) to 1.3~pp (\(\mathrm{PCS}\)), while \(2\times\text{acc}-1\) already yields 1.2~pp. For Llama-3.3-70B, MAE drops from 23.4~pp (raw accuracy) to 1.1~pp (\(\mathrm{PCS}\)), while \(2\times\text{acc}-1\) yields 1.2~pp. This comparison shows that tight calibration in balanced binary cells is largely a property of the balanced design itself.

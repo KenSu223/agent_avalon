@@ -1,0 +1,51 @@
+\section{Introduction}
+\label{sec:intro}
+
+Long-horizon language model agents rely on external memory systems to retain user-specific rules, local conventions, preferences, and updated facts across sessions. Because context windows are finite and raw interaction histories grow rapidly, production agents routinely compress past conversations through rolling text summarization, structured fact extraction, or retrieval-augmented stores. Yet practitioners and researchers frequently observe a troubling failure mode: over extended interactions, agents appear to forget distinctive, counter-intuitive user instructions and revert to generic, commonsense defaults.
+
+This apparent regression toward typicality closely resembles classic serial reproduction \citep{bartlett1932remembering} and iterated learning \citep{griffiths2007language,kirby2007innateness}. Under an iterated-learning view, each compaction pass acts as a bottlenecked transmission step in which an LLM reads its previous summary and generates a condensed successor. Because the compactor carries strong pretraining priors, repeated rewriting might be expected to actively regularize memory—either by selectively deleting surprising, counter-schema items or by rewriting them into schema-congruent defaults.
+
+However, existing agent memory evaluations cannot distinguish active storage drift from a far simpler failure at readout. Standard memory benchmarks—such as LoCoMo \citep{maharana2024evaluating}, LongMemEval \citep{wu2025longmemeval}, and MemoryAgentBench \citep{hu2026memoryagentbench}—score systems primarily by end-to-end question answering accuracy over an interaction history. When a memory system drops a piece of evidence, the reader model does not necessarily fail: if the ground-truth answer aligns with pretraining priors, the reader can guess it correctly without any memory support. Conversely, when a memory system retains a counter-schema fact, raw accuracy mixes genuine evidence delivery with baseline guessing, while uncalibrated abstention behavior and unanswerable-question scoring further distort comparisons across systems.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.45cm,
+    box/.style={draw, rounded corners=3pt, align=center, font=\small, inner sep=4pt, minimum height=0.72cm},
+    arr/.style={-{Stealth[length=2mm]}, thick}
+]
+% Top panel: Iterated-learning hypothesis
+\node[font=\small\bfseries, anchor=west] (h1) at (0, 2.35) {(a) Iterated-Learning Hypothesis (Storage Drift)};
+\node[box, fill=blue!8] (m1) at (1.1, 1.55) {Counter-Schema\\Fact ($I$)};
+\node[box, fill=orange!12, right=of m1] (c1) {Prior-Biased\\Compaction};
+\node[box, fill=red!10, right=of c1] (s1) {Dropped or\\Rewritten to $C$};
+\node[box, fill=gray!10, right=of s1] (r1) {Reader\\Outputs $C$};
+\draw[arr] (m1) -- (c1);
+\draw[arr] (c1) -- (s1);
+\draw[arr] (s1) -- (r1);
+
+% Bottom panel: Two-stage readout illusion
+\node[font=\small\bfseries, anchor=west] (h2) at (0, 0.55) {(b) Two-Stage Readout Illusion (Observed Mechanism)};
+\node[box, fill=blue!8] (m2) at (1.1, -0.35) {Balanced $C / I$\\Memory Items};
+\node[box, fill=teal!10, right=of m2] (c2) {Prior-Blind\\Deletion};
+\node[box, fill=yellow!15, right=of c2] (s2) {Evidence Omitted\\at Readout};
+\node[box, fill=purple!10, right=of s2] (r2) {Prior Fills Gap:\\$C$ Kept, $I$ Reverted};
+\draw[arr] (m2) -- (c2);
+\draw[arr] (c2) -- (s2);
+\draw[arr] (s2) -- (r2);
+\end{tikzpicture}%
+}
+\caption{Conceptual contrast between (a) the iterated-learning hypothesis, where compaction actively regularizes memory toward pretraining priors during storage, and (b) the two-stage readout illusion, where compaction deletes items without regard to prior congruence and pretraining priors enter when the reader fills omitted evidence.}
+\label{fig:teaser}
+\end{figure}
+
+To disentangle storage drift from readout guessing, we pair controlled minimal-pair probing with a systematic audit of existing benchmarks and a unified evaluation framework (Figure~\ref{fig:teaser}). First, we construct same-slot minimal pairs that contrast schema-congruent and counter-schema values embedded incidentally in multi-session agent workflows, alongside direct inspection of stored memory text. Second, we separate evidence delivery from prior-driven guessing across answering protocols, isolating when priors enter during compaction versus during question answering. Third, we introduce \textbf{Prior-Controlled Memory Evaluation (PCME)}, a diagnostic suite comprising Counter-Prior Accuracy (CPA), Prior-Corrected Score (PCS), and Youden's $J$ for unanswerable items.
+
+Our main contributions are as follows:
+\begin{itemize}
+    \item We formulate agent memory evaluation as an evidence-delivery problem and design a validated minimal-pair construct that isolates prior-congruent guessing from genuine memory retention.
+    \item We conduct a cross-family mechanistic dissection of compaction and readout across twelve memory systems, showing how prior-blind deletion and readout gap-filling produce the appearance of memory regression.
+    \item We audit four established memory benchmarks under closed-book and protocol-controlled conditions, demonstrating how guessing and abstention confound raw accuracy and unanswerable-question scoring.
+    \item We propose and validate PCME, providing an assumption-explicit scoring methodology that recovers true memory delivery without conflating remembering with guessing.
+\end{itemize}

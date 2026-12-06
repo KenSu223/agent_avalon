@@ -1,0 +1,31 @@
+\section*{Limitations}
+
+The no-evidence rate is specific to a reader model, prompt and decoding; \pcme{} must be re-run when any of them
+changes, and the rate reflects pretraining, post-training and the prompt together. \pcme{} works from final answers
+and does not say at which stage a memory failed; locating the stage requires the intermediate outputs and evidence
+annotations used by stage-wise analyses. The resistant and answerable strata are not randomly assigned and differ in
+difficulty, which the oracle quantifies but cannot remove; the minimal pairs address this only for our own items.
+LoCoMo evidence annotations are noisy and conversations repeat information, so our evidence ablations are approximate.
+The same LLM judge scores both closed-book and memory-based answers, so its leniency affects $g$ and $Y$ alike but does
+not necessarily cancel. No human validation has been performed: the memory states in the controlled study are coded by
+two LLM judges whose agreement is high but is not independent evidence of correctness, and the items have not been
+reviewed by people; a stratified sample is archived for later review. The controlled probes list the congruent option
+first and the prior was measured under a different prompt and decoding than the probes, so the belief gap, the update
+asymmetry and the \pcs{} calibration are provisional until the registered order-balanced re-probe has run; the judge
+prompt also lists the congruent option first, which that re-probe does not vary. The items
+were admitted only if the reader understood them when first told, so the controlled results do not cover facts the
+reader immediately normalises; they measure recognition of an explicitly stated fact in a forced choice, not applying
+a preference or following a procedure in a new task. Inference in the controlled study conditions on its \nSfour{}
+items, each of which recurs in three or four histories per system. Our harness compacts more often than deployed
+products do, and product names denote prompts run in our harness; we report a realistic-trigger robustness check, but
+absolute retention values should not be read as product evaluations. MemoryAgentBench subsets have 100 items, which
+limits power for pairwise comparisons; we therefore report only statistically confirmed rank changes. All items are in
+English and set in one fictional workplace, and they were written by a single LLM, which likely makes them
+stylistically homogeneous. Preference-following benchmarks have no closed-book analogue of a guess rate and are only
+described.
+
+\section*{Ethics statement}
+The study uses public benchmarks under their licences (LoCoMo and PrefEval are CC BY-NC 4.0 and are not redistributed)
+and a fictional setting with no personal data. The schema-incongruent versions of our items state unusual local rules
+and conventions of a fictional workplace; some run against common expectation, and they are labelled in the datasheet
+as evaluation material for memory, not as claims about the world.

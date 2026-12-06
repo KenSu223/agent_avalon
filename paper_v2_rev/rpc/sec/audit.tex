@@ -1,0 +1,59 @@
+\section{Auditing and re-scoring existing benchmarks}
+\label{sec:audit}
+
+\paragraph{How guessable are the benchmarks?} Table~\ref{tab:audit} gives the reader's expected closed-book accuracy
+under prompts that ask for a best guess (mean over six draws of Qwen3-235B), which measures what the reader knows, and
+under the evaluation prompt with an empty memory (three draws), which is what enters a score (\S\ref{sec:procedure}). The second is clearly lower on the two conversational benchmarks, where the reader often abstains when its memory is empty. The last column (correct in at least one of seven draws, six Qwen and one Llama-3.3-70B) grows with the number of draws (LoCoMo: \singleLocomo{} with one draw, \everLocomo{} with seven), so it is a lower bound on what a determined reader could guess.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \multicolumn{2}{c}{mean $\hat g$} & \\
+\cmidrule(lr){2-3}
+Benchmark (answerable items) & guess & eval. & ever \\
+\midrule
+LongMemEval & \gLme & \gEvalLme & \everLme \\
+LoCoMo cat.\ 1--4 & \gLocomo & \gEvalLocomo & \everLocomo \\
+MAB RULER-QA1 & \gQaOne & \gEvalQaOne & \everQaOne \\
+MAB RULER-QA2 & \gQaTwo & \gEvalQaTwo & \everQaTwo \\
+MAB EventQA & \gEventqa & \gEvalEventqa & -- \\
+MAB FactConsolidation-SH & \gFcSh & \gEvalFcSh & -- \\
+MAB FactConsolidation-MH & \gFcMh & \gEvalFcMh & -- \\
+\bottomrule
+\end{tabular}
+\caption{Closed-book guessability of agent-memory benchmarks for the reader used in our re-scoring (MAB:
+MemoryAgentBench). guess: prompts that ask for a best guess; eval.: the evaluation prompt with an empty memory; ever:
+correct in at least one of seven guessing draws.}
+\label{tab:audit}
+\end{table}
+
+\paragraph{Re-scoring twelve systems.} We ran twelve memory systems end to end on LoCoMo and on MemoryAgentBench
+RULER-QA1, with QA2 as an independent replication: four libraries with default prompts (two Mem0 versions, LangMem, LlamaIndex fact extraction), six verbatim product compaction prompts (Codex, OpenHands, Aider, Gemini CLI, LangChain, Anthropic API), a neutral rewrite, and raw retrieval; LangMem fails on the MemoryAgentBench documents, leaving eleven systems there.
+All share one reader (Qwen3-235B, $T{=}0$) and one judge, and contexts were saved so that every answer could be re-asked under each protocol (Table~\ref{tab:protocols}); Mem0 and raw retrieval show the reader what they retrieve, the others all they keep, so a low \cpr{} can reflect a failure to write, keep or retrieve. The analyses below were registered before we moved \cpr{} to $\pi_F$ (Appendix~\ref{app:deviations}) and use \cpr{} under $\pi_A$, except the ranking comparison, which pairs each protocol's accuracy with its own \cpr{}. Our harness compacts after every ingested chunk, far more often than products do, so Table~\ref{tab:protocols} describes prompts under a stress protocol; with a realistic trigger the compaction systems' \cpr{} on QA1 rises to \thrCprMin--\thrCprMax{}, while the inflation and abstention effects below persist (Appendix~\ref{app:items}).
+
+\input{tab_protocols}
+
+\paragraph{Among memory-poor systems, the answer protocol rather than memory drives raw-score differences.} On
+RULER-QA1, \nPoorQaOne{} of \nSysQaOne{} systems answer at most 5\% of the resistant items under either protocol, yet
+their raw accuracies differ widely. Their native-protocol abstention rate on answerable items ranges from \absRangeLo{}
+to \absRangeHi{}, and forcing an answer raises accuracy most for the systems that abstain most
+(Figure~\ref{fig:abstention}): Spearman $\rho=\hOneQaOne$ [\hOneQaOneLo, \hOneQaOneHi] on QA1, $\hOneQaTwo$ on QA2 and
+$\hOneLocomo$ on LoCoMo (pre-registered primary test, Holm corrected). Aider's accuracy, for instance, moves from
+\aiderAccA{} to \aiderAccF{} on the same saved contexts. The gain is the protocol's effect on the score, not a count of rescued abstentions, since the instruction leaves a system-dependent share of abstentions in place and occasionally changes answers already given; it reaches \gainMaxLocomo{} on LoCoMo but \gainMaxQaOne{} on RULER-QA1, in line with guessability. A low \cpr{} shows little delivery of unguessable evidence, not memories equally empty on every item.
+
+\begin{figure}[t]
+\centering
+\input{fig_abstention}
+\caption{Forcing an answer helps most the systems that abstain most. Each point is one memory system on one benchmark
+(same reader and judge throughout); $\rho$ is the pre-registered Spearman correlation between abstention under the
+native protocol and the accuracy gained by forcing an answer.}
+\label{fig:abstention}
+\end{figure}
+
+\paragraph{Standardising the protocol does not recover memory rankings.} We predicted that under $\pi_F$ raw accuracy would rank systems more like \cpr{} does; it did not, but the change in Kendall $\tau$ ($\dtauQaOne$ [\dtauQaOneLo, \dtauQaOneHi] on QA1, $\dtauQaTwo$ [\dtauQaTwoLo, \dtauQaTwoHi] on QA2) has intervals that include zero in both directions, so the result is inconclusive rather than a demonstrated null. An exploratory reading is that forcing an answer pushes memory-poor systems toward the guess rate, so they tie and their order becomes noise: standardisation removes the abstention confound but not the guessing, which requires the prior split. We find no pairwise rank reversal confirmed in both directions (\confirmedRev{} pairs), so our claims rest on
+inflation and confounding, not on reversed leaderboards.
+
+\paragraph{Scoring unanswerable items by accuracy rewards forgetting.} We pose LoCoMo's unanswerable (category-5)
+questions as open questions, like the other categories, and judge them with LongMemEval's abstention prompt (the original harness uses a two-option format, so our result is for the open-question protocol). A system's rate of correct abstention is negatively related to its \cpr{} across the twelve
+systems ($\rho=\rhoCaCpr$; raw category accuracy: $\rho=\rhoRawCatFive$): the less a system remembers, the more readily it says the information is missing, whereas discrimination ($J$) reverses the sign ($\rho=\rhoJCpr$).

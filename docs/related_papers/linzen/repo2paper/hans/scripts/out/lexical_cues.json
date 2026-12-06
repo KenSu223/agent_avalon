@@ -1,0 +1,386 @@
+{
+ "connectives": {
+  "in case|sub": {
+   "gold": "non-entailment",
+   "DA": 0.012048192771084338,
+   "ESIM": 0.004016064257028112,
+   "SPINN": 0.14859437751004015,
+   "BERT": 0.27309236947791166,
+   "n": 249
+  },
+  "whether or not|sub": {
+   "gold": "non-entailment",
+   "DA": 0.5308641975308642,
+   "ESIM": 0.01646090534979424,
+   "SPINN": 0.5596707818930041,
+   "BERT": 0.6872427983539094,
+   "n": 243
+  },
+  "unless|sub": {
+   "gold": "non-entailment",
+   "DA": 0.023346303501945526,
+   "ESIM": 0.03501945525291829,
+   "SPINN": 0.13618677042801555,
+   "BERT": 0.7315175097276264,
+   "n": 257
+  },
+  "if|sub": {
+   "gold": "non-entailment",
+   "DA": 0.01195219123505976,
+   "ESIM": 0.00398406374501992,
+   "SPINN": 0.3107569721115538,
+   "BERT": 0.30278884462151395,
+   "n": 251
+  },
+  "unless|main": {
+   "gold": "non-entailment",
+   "DA": 0.013671875,
+   "ESIM": 0.0,
+   "SPINN": 0.021484375,
+   "BERT": 0.00390625,
+   "n": 512
+  },
+  "if|main": {
+   "gold": "non-entailment",
+   "DA": 0.006147540983606557,
+   "ESIM": 0.0,
+   "SPINN": 0.02663934426229508,
+   "BERT": 0.0,
+   "n": 488
+  },
+  "before|sub": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.04838709677419355,
+   "SPINN": 0.23387096774193547,
+   "BERT": 0.29838709677419356,
+   "n": 124
+  },
+  "though|sub": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.013513513513513514,
+   "SPINN": 0.10810810810810811,
+   "BERT": 0.013513513513513514,
+   "n": 148
+  },
+  "although|sub": {
+   "gold": "entailment",
+   "DA": 0.020689655172413793,
+   "ESIM": 0.0,
+   "SPINN": 0.1310344827586207,
+   "BERT": 0.041379310344827586,
+   "n": 145
+  },
+  "since|sub": {
+   "gold": "entailment",
+   "DA": 0.013793103448275862,
+   "ESIM": 0.020689655172413793,
+   "SPINN": 0.13793103448275862,
+   "BERT": 0.0,
+   "n": 145
+  },
+  "because|sub": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0967741935483871,
+   "BERT": 0.0,
+   "n": 155
+  },
+  "while|sub": {
+   "gold": "entailment",
+   "DA": 0.0072992700729927005,
+   "ESIM": 0.014598540145985401,
+   "SPINN": 0.1678832116788321,
+   "BERT": 0.17518248175182483,
+   "n": 137
+  },
+  "after|sub": {
+   "gold": "entailment",
+   "DA": 0.0136986301369863,
+   "ESIM": 0.0136986301369863,
+   "SPINN": 0.1917808219178082,
+   "BERT": 0.0,
+   "n": 146
+  },
+  "since|main": {
+   "gold": "entailment",
+   "DA": 0.009900990099009901,
+   "ESIM": 0.0,
+   "SPINN": 0.019801980198019802,
+   "BERT": 0.0,
+   "n": 101
+  },
+  "after|main": {
+   "gold": "entailment",
+   "DA": 0.023076923076923078,
+   "ESIM": 0.007692307692307693,
+   "SPINN": 0.046153846153846156,
+   "BERT": 0.0,
+   "n": 130
+  },
+  "before|main": {
+   "gold": "entailment",
+   "DA": 0.009259259259259259,
+   "ESIM": 0.0,
+   "SPINN": 0.05555555555555555,
+   "BERT": 0.0,
+   "n": 108
+  },
+  "in case|main": {
+   "gold": "entailment",
+   "DA": 0.025210084033613446,
+   "ESIM": 0.0,
+   "SPINN": 0.03361344537815126,
+   "BERT": 0.0,
+   "n": 119
+  },
+  "although|main": {
+   "gold": "entailment",
+   "DA": 0.009174311926605505,
+   "ESIM": 0.0,
+   "SPINN": 0.045871559633027525,
+   "BERT": 0.0,
+   "n": 109
+  },
+  "though|main": {
+   "gold": "entailment",
+   "DA": 0.009900990099009901,
+   "ESIM": 0.0,
+   "SPINN": 0.019801980198019802,
+   "BERT": 0.0,
+   "n": 101
+  },
+  "because|main": {
+   "gold": "entailment",
+   "DA": 0.008849557522123894,
+   "ESIM": 0.008849557522123894,
+   "SPINN": 0.07964601769911504,
+   "BERT": 0.0,
+   "n": 113
+  },
+  "while|main": {
+   "gold": "entailment",
+   "DA": 0.02586206896551724,
+   "ESIM": 0.008620689655172414,
+   "SPINN": 0.04310344827586207,
+   "BERT": 0.0,
+   "n": 116
+  },
+  "whether or not|main": {
+   "gold": "entailment",
+   "DA": 0.47572815533980584,
+   "ESIM": 0.0,
+   "SPINN": 0.1553398058252427,
+   "BERT": 0.0,
+   "n": 103
+  }
+ },
+ "verbs": {
+  "believed": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.020689655172413793,
+   "n": 145
+  },
+  "assumed": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.3905325443786982,
+   "n": 169
+  },
+  "hoped": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.05232558139534884,
+   "BERT": 0.5988372093023255,
+   "n": 172
+  },
+  "said": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0,
+   "n": 176
+  },
+  "thought": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.2413793103448276,
+   "n": 174
+  },
+  "claimed": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.012195121951219513,
+   "BERT": 0.012195121951219513,
+   "n": 164
+  },
+  "knew": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0,
+   "n": 259
+  },
+  "forgot": {
+   "gold": "entailment",
+   "DA": 0.30916030534351147,
+   "ESIM": 0.21374045801526717,
+   "SPINN": 0.026717557251908396,
+   "BERT": 0.030534351145038167,
+   "n": 262
+  },
+  "learned": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0,
+   "n": 210
+  },
+  "remembered": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0037174721189591076,
+   "n": 269
+  }
+ },
+ "adverbs": {
+  "hopefully": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.011538461538461539,
+   "n": 260
+  },
+  "probably": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.004081632653061225,
+   "BERT": 0.0,
+   "n": 245
+  },
+  "maybe": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.30327868852459017,
+   "n": 244
+  },
+  "supposedly": {
+   "gold": "non-entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0,
+   "n": 251
+  },
+  "clearly": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0,
+   "n": 147
+  },
+  "of course": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0,
+   "n": 142
+  },
+  "suddenly": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0,
+   "n": 131
+  },
+  "without a doubt": {
+   "gold": "entailment",
+   "DA": 0.027777777777777776,
+   "ESIM": 0.0,
+   "SPINN": 0.1388888888888889,
+   "BERT": 0.0,
+   "n": 144
+  },
+  "obviously": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0,
+   "n": 157
+  },
+  "definitely": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.007407407407407408,
+   "BERT": 0.0,
+   "n": 135
+  },
+  "certainly": {
+   "gold": "entailment",
+   "DA": 0.0,
+   "ESIM": 0.0,
+   "SPINN": 0.0,
+   "BERT": 0.0,
+   "n": 144
+  }
+ },
+ "excluding_temp15": {
+  "DA": {
+   "lexical_overlap|non-entailment": 0.007755102040816327,
+   "lexical_overlap|entailment": 0.9892,
+   "subsequence|non-entailment": 0.0238,
+   "subsequence|entailment": 0.9956,
+   "constituent|non-entailment": 0.033,
+   "constituent|entailment": 0.9666
+  },
+  "ESIM": {
+   "lexical_overlap|non-entailment": 0.00836734693877551,
+   "lexical_overlap|entailment": 0.982,
+   "subsequence|non-entailment": 0.018,
+   "subsequence|entailment": 0.9978,
+   "constituent|non-entailment": 0.008,
+   "constituent|entailment": 0.9852
+  },
+  "SPINN": {
+   "lexical_overlap|non-entailment": 0.020816326530612245,
+   "lexical_overlap|entailment": 0.9578,
+   "subsequence|non-entailment": 0.059,
+   "subsequence|entailment": 0.9556,
+   "constituent|non-entailment": 0.1052,
+   "constituent|entailment": 0.9318
+  },
+  "BERT": {
+   "lexical_overlap|non-entailment": 0.16142857142857142,
+   "lexical_overlap|entailment": 0.9464,
+   "subsequence|non-entailment": 0.0386,
+   "subsequence|entailment": 0.9932,
+   "constituent|non-entailment": 0.1612,
+   "constituent|entailment": 0.9844
+  }
+ }
+}

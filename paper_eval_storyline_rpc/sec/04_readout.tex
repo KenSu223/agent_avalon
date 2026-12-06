@@ -1,0 +1,74 @@
+\section{The Readout Gap: How the Prior Masks Forgetting}
+\label{sec:readout}
+
+If compaction deletes congruent and counter-schema items equally, why do agents appear to forget only counter-schema facts? To pinpoint where pretraining priors enter, we conduct an exploratory $2 \times 2$ decomposition crossing physical memory state (\textsc{Retained} vs.\ \textsc{Dropped} in raw memory text) against behavioral answer (\textsc{Kept} vs.\ \textsc{Reverted}) across all non-neutral probes with agreed judge coding at checkpoint~12 ($N=13{,}367$ on Qwen; $N=13{,}366$ on Llama).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Family} & \textbf{System Group} & \textbf{Hidden $C$ [95\% CI]} & \textbf{Override $I$ [95\% CI]} \\
+\midrule
+\multirow{3}{*}{Qwen}
+& Whole-memory (all)   & 0.649 [0.631, 0.667] & 0.006 [0.003, 0.010] \\
+& Product prompts      & 0.961 [0.948, 0.973] & 0.045 [0.010, 0.087] \\
+& Retrieval stores     & 0.082 [0.070, 0.094] & 0.013 [0.008, 0.019] \\
+\midrule
+\multirow{3}{*}{Llama}
+& Whole-memory (all)   & 0.716 [0.703, 0.729] & 0.000 [0.000, 0.000] \\
+& Product prompts      & 0.997 [0.995, 1.000] & 0.000 [0.000, 0.000] \\
+& Retrieval stores     & 0.020 [0.014, 0.027] & 0.013 [0.008, 0.019] \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory memory-state by answer decomposition at checkpoint~12. \textbf{Hidden $C$}: fraction of correct congruent answers where the memory item was \textsc{Dropped}. \textbf{Override $I$}: fraction of \textsc{Retained} counter-schema items where the agent reverted to $C$.}
+\label{tab:readout}
+\end{table}
+
+\paragraph{Correct congruent answers occur without memory.}
+Table~\ref{tab:readout} reveals a striking readout illusion. Across the three production compaction prompts (\texttt{codex}, \texttt{aider}, \texttt{anthropic\_api}), \textbf{96.1\%} of correct $C$ answers on Qwen (ranging from \hiddenQwenLo{} to \hiddenQwenHi{}) and \textbf{99.7\%} on Llama (\hiddenLlamaLo{} to \hiddenLlamaHi{}) are produced when the relevant memory item was completely \textsc{Dropped} from storage. Pooling across all whole-memory systems, when an item is \textsc{Dropped}, the reader answers $C$ correctly 97.7\% (Qwen) and 96.5\% (Llama) of the time, but answers $I$ correctly only 2.5\% and 3.1\% of the time—matching closed-book prior rates.
+
+\paragraph{Delivered evidence is almost never overridden.}
+Conversely, when an item is physically \textsc{Retained} in whole-memory systems (which deliver the full summary to the reader), the reader almost never overrides counter-schema evidence with its prior: the contextual override rate on $I$ items is \textbf{\overrideIQwen{}} ($[0.003, 0.010]$) on Qwen and \textbf{\overrideILlama{}} ($[0.000, 0.000]$) on Llama (Figure~\ref{fig:readout_decomp}). Retrieval stores (\texttt{mem0}, \texttt{mem0\_v1}, \texttt{nemori}) exhibit a slightly higher override rate of \textbf{\overrideRetQwen{}} ($[0.008, 0.019]$) on both families, consistent with items being stored in the database yet omitted by retrieval at readout. Thus, pretraining priors do not erase or override delivered memories; they fill the vacuum left by undelivered ones.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=0.95\columnwidth,
+    height=4.4cm,
+    bar width=11pt,
+    ylabel={Rate (\%)},
+    symbolic x coords={Dropped C Kept, Dropped I Kept, Retained I Overridden},
+    xtick=data,
+    x tick label style={font=\scriptsize, align=center, text width=2.1cm},
+    ymin=0, ymax=108,
+    enlarge x limits=0.25,
+    legend pos=north east,
+    legend style={font=\footnotesize, draw=gray!50},
+    nodes near coords,
+    nodes near coords style={font=\scriptsize},
+    every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/precision=1},
+    grid=major,
+    grid style={dashed, gray!30},
+    label style={font=\small},
+    tick label style={font=\footnotesize}
+]
+\addplot[fill=blue!65!white] coordinates {
+    (Dropped C Kept, 97.7)
+    (Dropped I Kept, 2.5)
+    (Retained I Overridden, 0.6)
+};
+\addplot[fill=red!65!white] coordinates {
+    (Dropped C Kept, 96.5)
+    (Dropped I Kept, 3.1)
+    (Retained I Overridden, 0.0)
+};
+\legend{Qwen3-235B, Llama-3.3-70B}
+\end{axis}
+\end{tikzpicture}
+\caption{Readout behavior conditioned on physical memory state across whole-memory systems. Dropped $C$ items are rescued by priors ($96.5\%$--$97.7\%$), dropped $I$ items fail ($2.5\%$--$3.1\%$), and retained $I$ items are almost never overridden ($\le 0.6\%$).}
+\label{fig:readout_decomp}
+\end{figure}

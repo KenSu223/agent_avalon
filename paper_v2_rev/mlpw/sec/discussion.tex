@@ -1,0 +1,16 @@
+\section{Recommendations}
+\label{sec:discussion}
+
+For benchmark users and builders, our results suggest six practices. (1) Report \cpr{} (accuracy on items the reader
+cannot answer closed-book) next to raw accuracy, with the reader's mean guess rate. (2) Estimate that guess rate with
+the exact evaluation prompt and decoding, not a separate closed-book prompt. (3) Fix the answer protocol and report abstention under it; never compare systems that abstain at different rates on
+raw accuracy alone.
+(4) Score unanswerable items by discrimination, never by accuracy averaged into the memory score. (5) Include items
+whose content contradicts the prior, ideally as same-slot pairs with randomised option order, and updates in both
+directions. (6) When attributing errors to pipeline stages, attribute correct answers too: a write, update or retrieval
+failure that a guess rescues is otherwise counted as a success.
+
+For memory design, the controlled study shows where loss occurs in our harness: whole-memory rewrites drop most items
+whatever their agreement with the prior; local updates and append-only stores keep them. This does not rank
+architectures: the systems differ in storage budget, retrieval depth and trigger frequency, and Nemori kept every item,
+so its prior-aware write step was never exercised. What it does establish is which items make a delivery failure visible: counter-prior facts and updates away from the prior, which the reader cannot reconstruct.

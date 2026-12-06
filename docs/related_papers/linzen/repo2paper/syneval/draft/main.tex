@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\newcommand{\PH}[1]{\textcolor{red}{[#1]}}
+\newcommand{\ex}[1]{\textit{#1}}
+\newcommand{\tgt}[1]{\textbf{#1}}
+\newcommand{\ungr}{$^{*}$}
+\newtheorem{prop}{Proposition}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\phbox}[2]{%
+  \fbox{\begin{minipage}[c][#1][c]{0.94\linewidth}\centering\small\textcolor{red}{[Figure placeholder]}\\[2pt]#2\end{minipage}}}
+
+\title{Chance by Design: Controlled Minimal Pairs for Evaluating\\ the Syntactic Knowledge of Language Models}
+
+\author{Anonymous EMNLP submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Perplexity tells us how well a language model predicts text on average, but little about whether it has learned the structure-dependent rules of a language, because the words whose prediction depends on such rules are rare. We present a suite of 163,124 minimal pairs and triples, generated from templates, that tests subject--verb agreement, reflexive anaphora and negative polarity items in 15 syntactic configurations. The suite is built so that the shortcuts a model could use in place of syntax (word frequency, agreeing with the nearest or the first noun, relying on the last few words) fail, either on the test itself or on a matched control. For bounded-context shortcuts we make this exact: every agreement and reflexive item has a partner that differs only in the number of the controller, so a model that cannot see the controller is right on at most one of the two. This caps any 5-gram model at 50\% on three constructions and at 70\% and 90\% on two more, whatever its training data. We use the suite to compare a 5-gram model, an LSTM language model and an LSTM trained jointly on language modeling and CCG supertagging, alongside human forced-choice judgments. \PH{one-sentence summary of the main finding of the model comparison}
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+A speaker of English knows that the verb in (1) must be \ex{laughs}:
+\par\smallskip
+{\small\raggedright\hspace*{0.3em}(1)\hspace{0.5em}The author that the ministers like \tgt{laughs}/\ungr\tgt{laugh}.\par}
+\smallskip
+\noindent The noun closest to the verb, \ex{ministers}, is plural. The verb agrees instead with the head of its subject, which can be identified only from the structure of the sentence. Rules of this kind refer to hierarchical structure rather than to linear order \citep{everaert2015structures}. Whether a language model (LM) trained on raw text, such as a recurrent neural network LM \citep{mikolov2010recurrent,jozefowicz2016exploring}, has learned them is a question about particular words in particular configurations, and perplexity on held-out text, the standard measure of LM quality, is poorly suited to answer it. Perplexity averages over all words, and words like \ex{laughs} in (1) are rare. In the 39,604 training sentences of the Wall Street Journal portion of CCGbank \citep{hockenmaier2007ccgbank}, an object relative clause with an overt relativizer occurs in 443 sentences (1.1\%), \ex{himself}, \ex{herself} or \ex{themselves} in 221 (0.6\%), and the negative polarity item \ex{ever} in 131 (0.3\%). An LM could mispredict all of them and its perplexity would barely change.
+
+\citet{linzen2016assessing} proposed instead to test whether a model predicts the number of a verb correctly in naturally occurring sentences, and found that errors concentrate in sentences where nouns of the opposite number intervene between subject and verb. \citet{gulordava2018colorless} extended the paradigm to four languages and to sentences whose content words are replaced by random words of the same category. Naturally occurring sentences, however, are a noisy instrument. Most dependencies in them are short, so overall accuracy is dominated by cases that need no structure; the hard cases are few and uncontrolled, so their accuracy mixes structural knowledge with the frequency and plausibility of particular word sequences; and phenomena other than agreement are rarer still.
+
+We take the approach of experimental syntax instead. We construct \emph{minimal pairs}, sentences that differ only in a word whose form depends on the structure, and ask whether the LM assigns a higher probability to the grammatical one. The pairs are generated from templates that cross all combinations of short word lists, which gives full control over the configurations tested and up to 22,400 items per configuration. Our guiding principle is \emph{chance by design}: for each test, we list the shortcuts that would give the right answer without structural knowledge, and we build the suite so that every shortcut is at chance either on that test or on a matched control. For instance, the tests of agreement across and within an object relative clause use exactly the same 22,400 grammatical sentences and differ only in which verb is made ungrammatical (\ex{laughs}/\ungr\ex{laugh} in (1) vs.\ \ex{like}/\ungr\ex{likes}). Agreeing with the nearest noun is perfect on one test and at chance on the other; agreeing with the first noun shows the opposite pattern.
+
+For one broad class of shortcuts the principle can be made exact. Every agreement and reflexive item in the suite has a partner that differs only in the number of the controlling noun, and we show that a model whose predictions depend only on a bounded window of preceding words is right on at most one of the two partners whenever the controller lies outside the window (\S\ref{sec:design}). The suite thus comes with a ceiling for $n$-gram models that is known before any model is trained, and that doubles as a test of the evaluation pipeline.
+
+Our contributions are:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=3pt]
+\item a suite of 163,124 minimal pairs and triples testing subject--verb agreement, reflexive anaphora and negative polarity items in 15 configurations (\S\ref{sec:suite});
+\item an analysis of what the suite rules out: a chance bound for bounded-context models, the accuracy of linear and frequency heuristics on every construction, and the observation that what limits a bounded-context model is the distance to the nearest number cue, not to the subject (\S\ref{sec:design});
+\item an evaluation of a 5-gram model, an LSTM LM and an LSTM trained jointly on language modeling and CCG supertagging, compared with human judgments (\S\ref{sec:models}--\ref{sec:results}).
+\end{itemize}
+
+%======================================================================
+\section{A Suite of Controlled Minimal Pairs}
+\label{sec:suite}
+%======================================================================
+
+\subsection{Task and scoring}
+An item is a pair $(G, U)$ of a grammatical and an ungrammatical sentence (NPI items are triples, compared pairwise; \S\ref{sec:constructions}). An LM gets the item right if $\log P(G) > \log P(U)$, where the probability of a sentence is the product of the conditional probabilities of its words, including the final period. Ties count as errors. $G$ and $U$ always have the same number of words, so sentence length plays no role, and they coincide up to the first word where they differ, the \emph{target}; the comparison therefore depends only on the target and the words after it. (Appendix~\ref{app:word} discusses scoring the target word alone.) We report accuracy, the proportion of items an LM gets right, separately for each construction; chance is 50\%. Binomial 95\% intervals around 50\% have a half-width of 8.3 points for the smallest construction (140 items), 4.9 points for long VP coordination (400 items) and less than one point for every construction with more than 10,000 items. Because items share words, these intervals understate the uncertainty.
+
+\subsection{Design principles}
+\paragraph{P1: Lexical crossing.} Each construction is a template whose slots are filled with every combination of words from short lists (Appendix~\ref{app:lexicon}), so that no conclusion rests on a particular word.
+
+\paragraph{P2: Number balance.} In every agreement and reflexive construction, half of the items have a singular controller and half a plural one, crossed with the number of the intervening noun (the \emph{attractor}) where there is one. A fixed preference for one word form, such as \ex{is} over \ex{are} (6,925 vs.\ 3,679 occurrences in the CCGbank text), thus earns exactly half of the items.
+
+\paragraph{P3: Matched controls.} Each configuration with a long dependency is matched by one in which a competing noun precedes a local dependency, as in the across/within pair above or in sentential complements (\ex{The mechanics said the author laughs}), where the first noun is not the controller.
+
+\paragraph{P4: Semantic neutrality.} In the animate versions, both nouns denote people and the predicates (\ex{laughs}, \ex{is tall}) suit either, so plausibility does not reveal which noun is the subject. Inanimate versions (\ex{The movie that the ministers like is good}) add a selectional cue; comparing the two measures how much a model relies on such cues.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}l Y r c r r r@{}}
+\toprule
+Construction & Example & $N$ & $d$ & 5-gram & Near & First \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Subject--verb agreement}}\\
+Simple & The author \tgt{laughs}/\ungr\tgt{laugh}. & 140 & 1 & 100 & 100 & 100\\
+In a sentential complement & The mechanics said the author \tgt{laughs}/\ungr\tgt{laugh}. & 1,680 & 1 & 100 & 100 & 50\\
+Short VP coordination & The author laughs and \tgt{swims}/\ungr\tgt{swim}. & 840 & 2--3 & 100 & 100 & 100\\
+Long VP coordination & The author knows many different foreign languages and \tgt{likes}/\ungr\tgt{like} to watch television shows. & 400 & 6--7 & 50 & 50 & 100\\
+Across a prepositional phrase & The author next to the ministers \tgt{laughs}/\ungr\tgt{laugh}. & 22,400 & 4--8 & 70 & 50 & 100\\
+Across a subject relative & The author that likes the ministers \tgt{laughs}/\ungr\tgt{laugh}. & 11,200 & 3--4 & 100 & 50 & 100\\
+Across an object relative & The author that the ministers like \tgt{laughs}/\ungr\tgt{laugh}. & 22,400 & 5--6 & 50 & 50 & 100\\
+Across an object relative (no \ex{that}) & The author the ministers like \tgt{laughs}/\ungr\tgt{laugh}. & 22,400 & 4--5 & 90 & 50 & 100\\
+In an object relative & The author that the ministers \tgt{like}/\ungr\tgt{likes} laughs. & 22,400 & 1 & 100 & 100 & 50\\
+In an object relative (no \ex{that}) & The author the ministers \tgt{like}/\ungr\tgt{likes} laughs. & 22,400 & 1 & 100 & 100 & 50\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Reflexive anaphora}}\\
+Simple & The author hurt \tgt{himself}/\ungr\tgt{themselves}. & 280 & 2 & 100 & 100 & 100\\
+In a sentential complement & The mechanics said the author hurt \tgt{himself}/\ungr\tgt{themselves}. & 3,360 & 2 & 100 & 100 & 50\\
+Across a relative clause & The author that the ministers like hurt \tgt{himself}/\ungr\tgt{themselves}. & 22,400 & 6--7 & 50 & 50 & 100\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Negative polarity items} (triples)}\\
+Simple & \tgt{No} authors have ever been famous. / \ungr\tgt{The} authors \dots{} / \ungr\tgt{Most} authors \dots & 264 & 3 & -- & -- & --\\
+Across a relative clause & \tgt{No} authors that the ministers like have ever been famous. / \ungr The authors that \tgt{no} ministers like \dots{} / \ungr\tgt{Most} authors that the ministers like \dots & 10,560 & 7--8 & -- & -- & --\\
+\bottomrule
+\end{tabularx}
+\caption{The suite. $N$: items (pairs, or triples for NPIs: grammatical / no or misplaced licensor / non-licensing quantifier), animate and inanimate versions pooled. $d$: distance in words from the controller's last number cue to the target (for NPIs, from the licensor to \ex{ever}). The last three columns are accuracies (\%) computed from the templates alone: the best any model with a four-word context (e.g., a 5-gram model) can achieve (Proposition~\ref{prop:bound}), and the accuracy of agreeing with the nearest preceding noun or with the first noun.}
+\label{tab:suite}
+\end{table*}
+
+\subsection{Constructions}
+\label{sec:constructions}
+Table~\ref{tab:suite} lists the 15 constructions with an example of each.
+
+\paragraph{Subject--verb agreement.} English present-tense verbs agree in number with the head of their subject. We test agreement in ten configurations. In four, the target is adjacent to its subject: simple sentences, sentential complements, and the verb inside an object relative clause, with and without the relativizer \ex{that}. In the other six, the target is separated from its subject by a prepositional phrase, a subject or object relative clause (with or without \ex{that}) or, in coordination, by a first verb phrase that is either short (\ex{laughs}) or long (\ex{knows many different foreign languages}). Relative clauses and prepositional phrases contain an attractor whose number is crossed with that of the subject.
+
+\paragraph{Reflexive anaphora.} A reflexive pronoun agrees with its antecedent, which must be the subject of its own clause \citep{chomsky1981lectures,reinhart1993reflexivity}. We test number agreement (\ex{himself}, \ex{herself} vs.\ \ex{themselves}) in simple sentences, in sentential complements, where the higher subject is not a possible antecedent, and across an object relative clause, where the closer noun is not. The verbs are in the past tense and carry no number, so the antecedent is the only cue. Both \ex{himself} and \ex{herself} are used with every singular subject, so the pooled results do not favor either gender.
+
+\paragraph{Negative polarity items (NPIs).} \ex{Ever} is acceptable only in the scope of a licensor such as \ex{no} or \ex{few}, which must c-command it \citep{ladusaw1979polarity}. NPI items are triples. In the across-clause test, the licensor in the grammatical sentence is the determiner of the subject; the second sentence moves it into the relative clause, where it no longer c-commands \ex{ever}; the third replaces it with a non-licensing quantifier (\ex{most}, \ex{many}). The comparison with the misplaced licensor is the critical one: the two sentences contain exactly the same words, and psycholinguistic studies report that such misplaced licensors can create an illusion of licensing in human sentence processing \citep{vasishth2008processing,xiang2009illusory}. In the simple test there is no relative clause, and the second sentence replaces the licensor with \ex{the} or \ex{some}. Every NPI template appears with \ex{have ever} and with \ex{will ever}.
+
+\paragraph{Generation.} Templates are sequences of slots (e.g., \textsc{Det N$_{subj}$ that Det N$_{attr}$ V$_{trans}$ V$_{main}$}), each filled from a list of up to ten words or phrases. We generate every combination and then switch the number of the controller, attractor and target slots to obtain all conditions. Sentences in which a word or phrase occurs twice, possibly with different number marking (\ex{The author laughs and laughs}), are discarded, since many of them are implausible. The suite contains 126,260 agreement pairs, 26,040 reflexive pairs and 10,824 NPI triples: 279,252 distinct sentences over a vocabulary of 162 word types.
+
+%======================================================================
+\section{What the Design Rules Out}
+\label{sec:design}
+%======================================================================
+
+Before evaluating any model, we ask what accuracy a model could reach on each construction without structural knowledge. Every number in this section is computed from the templates (and, in \S\ref{sec:freq}, from word counts in the CCGbank text).
+
+\subsection{Bounded context: an exact chance bound}
+\label{sec:bound}
+
+\begin{figure}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l l@{}}
+\multicolumn{1}{c}{\scriptsize controller} & \multicolumn{1}{c}{\scriptsize four-word window} & \multicolumn{1}{c}{\scriptsize target}\\
+\ex{the \underline{author}} & \colorbox{gray!18}{\ex{that the ministers like}} & \tgt{laughs}\,/\,\ungr\ex{laugh}\\[2pt]
+\ex{the \underline{authors}} & \colorbox{gray!18}{\ex{that the ministers like}} & \tgt{laugh}\,/\,\ungr\ex{laughs}\\
+\end{tabular}
+\caption{An item and its partner. A 5-gram model sees only the shaded window when it scores the target, and the window is the same in both. Whichever form it prefers, it is right on exactly one of the two (barring ties); the same holds for the words after the target.}
+\label{fig:pair}
+\end{figure}
+
+\paragraph{Partners and number cues.} For every agreement or reflexive item with a singular controller there is an item with the same words and a plural controller, and vice versa; we call them \emph{partners} (Figure~\ref{fig:pair}). The grammatical sentence of one partner and the ungrammatical sentence of the other are identical except at the controller's \emph{number cues}: the controller itself and, where there is one, an earlier verb that agrees with it (the relative-clause verb in subject relatives, the first verb in coordination). We verified that every item in the suite has a partner with this property. Let $d$ be the distance in words from the last number cue to the target. A model has \emph{context size} $k$ if its probability for each word depends only on the $k$ words before it; an $n$-gram model has context size $n{-}1$.
+
+\begin{prop}\label{prop:bound}
+A model with context size $k < d$ gets at most one of two partners right.
+\end{prop}
+\begin{proof}
+Let $(G_1,U_1)$ and $(G_2,U_2)$ be partners with the target at position $t$ and all number cues at positions $\le t-d$. For a sentence $S = s_1 \dots s_m$, write $\ell_i(S) = \log p(s_i \mid s_{i-k}, \dots, s_{i-1})$. As $G_1$ and $U_1$ coincide before $t$, $\Delta_1 = \log P(G_1) - \log P(U_1)$ is
+\[
+\Delta_1 = \textstyle\sum_{i \ge t} \big[\ell_i(G_1) - \ell_i(U_1)\big],
+\]
+and likewise for $\Delta_2$.
+For $i \ge t$, positions $i-k, \dots, i$ all lie after $t-d$, so they hold no number cue and the same words in $G_1$ as in $U_2$, and in $U_1$ as in $G_2$. Hence $\ell_i(G_1) = \ell_i(U_2)$ and $\ell_i(U_1) = \ell_i(G_2)$, so $\Delta_1 = -\Delta_2$, and at most one of the two is positive.
+\end{proof}
+
+It follows that a model with context size $k$ can be correct on at most a proportion $\pi_{\le k} + \tfrac12 (1-\pi_{\le k})$ of a construction, where $\pi_{\le k}$ is the proportion of its items with $d \le k$. Table~\ref{tab:suite} gives this bound for $k=4$, i.e., for any 5-gram model, and Figure~\ref{fig:reach} gives it for $k = 0, \dots, 8$. With $k=0$, a unigram model, the bound is 50\% for every agreement and reflexive construction; with unigram probabilities estimated from the CCGbank text we indeed obtain exactly 50.0\% on all 13 of them.
+
+Two observations follow. First, on agreement across an object relative clause, long VP coordination and reflexives across a relative clause, every item is out of a 5-gram model's reach: any accuracy above 50\% there must use information more than four words back. Since the bound holds for any training data and smoothing method, a 5-gram score above it would also expose a bug in the evaluation code. Second, what limits a bounded-context model is the distance to the nearest number cue, not to the subject. In a subject relative (\ex{The author that likes the ministers laughs}) the subject is five or six words before the target, but the relative-clause verb \ex{likes} agrees with it and is only three or four words away; a 5-gram model can, in principle, exploit the sequence \ex{likes \dots\ laughs}, and its bound is 100\%. The first verb plays the same role in short VP coordination. Across a prepositional phrase, prepositions of different lengths (\ex{near} vs.\ \ex{to the side of}) put 60\% of the items out of reach. Constructions that look equally ``long-distance'' are thus very different tests for a bounded-context model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{reach.pdf}
+\caption{Best accuracy achievable by a model that sees only the $k$ preceding words (Proposition~\ref{prop:bound}). Constructions with identical curves are merged. The dotted line marks a 5-gram model.}
+\label{fig:reach}
+\end{figure}
+
+\subsection{Linear heuristics}
+Two simple strategies solve many agreement items without structure: agreeing with the nearest preceding noun, and agreeing with the first noun of the sentence. The last two columns of Table~\ref{tab:suite} give their accuracy, counting as candidates all nouns before the target, including those inside a verb phrase such as \ex{languages}. Each heuristic is perfect on some constructions and at chance on others, and the two are complementary: nearest-noun agreement is at chance on the four agreement constructions with an attractor, on long VP coordination and on reflexives across a relative clause, while first-noun agreement is at chance on the four within-relative and sentential-complement tests. A model that does well on both members of a matched pair (e.g., agreement across and within object relatives) uses neither.
+
+\subsection{Frequency}
+\label{sec:freq}
+By P2, preferring particular word forms gains nothing on agreement and reflexive items: this is the $k=0$ case of Proposition~\ref{prop:bound}. NPI items are different, because the members of a triple do not contain the same words. The critical comparison is perfectly matched: in all 10,560 across-clause triples, the grammatical sentence and the one with the misplaced licensor are permutations of each other, so any bag-of-words model ties. The comparisons with non-licensing quantifiers are not matched. In the CCGbank text, \ex{most} (919) and \ex{many} (858) are more frequent than \ex{no} (790) and \ex{few} (352), and \ex{the} and \ex{some} are more frequent still, so a unigram model prefers the ungrammatical sentence in every grammatical-vs.-quantifier comparison and in every simple-test comparison with \ex{the}/\ex{some}. To the extent that the LM training data shows the same ordering (\PH{relative frequencies of no, few, most, many, the, some in the Wikipedia training data}), success on these comparisons goes against a frequency prior. Finally, the across-clause triples are adversarial for bounded-context models: the licensor is seven or eight words before \ex{ever} in the grammatical sentence, out of a 5-gram model's reach, whereas the misplaced licensor is four or five words before it and within reach in 80\% of the triples.
+
+%======================================================================
+\section{Models and Human Judgments}
+\label{sec:models}
+%======================================================================
+
+All LMs are trained on the English Wikipedia corpus of \citet{gulordava2018colorless}, using its training (80M tokens) and validation (10M tokens) subsets.
+
+\paragraph{5-gram.} A 5-gram model trained with SRILM \citep{stolcke2002srilm}, \PH{smoothing method and vocabulary settings}.
+
+\paragraph{LSTM LM.} A two-layer LSTM \citep{hochreiter1997long} with 650 units per layer, 200-dimensional input embeddings (untied from the output layer) and dropout of 0.2 \citep{zaremba2014recurrent}. We train with SGD on batches of 128 sequences of 35 tokens for up to 40 epochs, with an initial learning rate of 20 that is divided by 4 whenever validation loss fails to improve and gradient norms clipped at 0.25, and keep the checkpoint with the lowest validation loss. At test time the hidden state is reset before each sentence.
+
+\paragraph{Multitask LSTM.} The same architecture and hyperparameters, trained jointly \citep{caruana1997multitask} on language modeling and supertagging with Combinatory Categorial Grammar (CCG) categories \citep{steedman2000syntactic,bangalore1999supertagging,clark2007wide}, a combination previously explored for agreement prediction by \citet{enguehard2017exploring}. Supertagging data are sections 02--21 of CCGbank (39,604 sentences, 929,552 tokens, 426 supertags). Training interleaves language modeling and supertagging batches in random order; in a supertagging batch the input is the word sequence and the target at each position is the supertag of the current word. All parameters are shared, including the output layer, over which supertags are predicted as well as words, and no input marks which task a batch belongs to. Supertagging accounts for about 1\% of the training tokens per epoch. At test time the model is used as an LM only.
+
+Supertags encode the argument structure that agreement depends on. In CCGbank, \ex{that} introducing a subject relative is tagged (NP$\backslash$NP)/(S[dcl]$\backslash$NP), and introducing an object relative (NP$\backslash$NP)/(S[dcl]/NP): the tag records whether the clause lacks its subject or its object, and thus whether the noun that follows is the clause's own subject. Object relatives are rare in these data, however (300 tokens of \ex{that} with the object-relative tag vs.\ 1,958 with the subject-relative tag), and 8 of the 162 word types in our suite never occur in them (Appendix~\ref{app:ccg}).
+
+\paragraph{Perplexity.} Perplexities on the test subset of the corpus are \PH{5-gram perplexity} (5-gram), \PH{LSTM perplexity} (LSTM) and \PH{multitask LSTM perplexity} (multitask).
+
+\paragraph{Human judgments.} Each trial showed the two sentences of a pair, and participants chose the one they found more acceptable. We sampled \PH{number of pairs} pairs at random from each condition of each template (e.g., singular subject with plural attractor); for NPIs, only the comparison with the misplaced (or absent) licensor was included. Simple agreement pairs were included at five times this rate and served as attention checks. \PH{number of participants, recruitment and payment}; we excluded participants below \PH{exclusion threshold} on attention checks (\PH{number excluded}).
+
+%======================================================================
+\section{Results}
+\label{sec:results}
+%======================================================================
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+ & Bnd & 5-gram & LSTM & Multi & Human\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Subject--verb agreement}}\\
+Simple & 100 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Sent.\ complement & 100 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Short VP coord. & 100 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Long VP coord. & 50 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Across PP & 70 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Across SRC & 100 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Across ORC & 50 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Across ORC, no \ex{that} & 90 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+In ORC & 100 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+In ORC, no \ex{that} & 100 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Reflexive anaphora}}\\
+Simple & 100 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Sent.\ complement & 100 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Across RC & 50 & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Negative polarity items}}\\
+Simple, vs.\ \ex{the/some} & -- & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Simple, vs.\ \ex{most/many} & -- & \PH{acc} & \PH{acc} & \PH{acc} & --\\
+Across, vs.\ misplaced & -- & \PH{acc} & \PH{acc} & \PH{acc} & \PH{acc}\\
+Across, vs.\ \ex{most/many} & -- & \PH{acc} & \PH{acc} & \PH{acc} & --\\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%). Bnd: upper bound for any 5-gram model (Proposition~\ref{prop:bound}). Multi: multitask LSTM. SRC/ORC: subject/object relative clause; RC: relative clause. Humans judged a random sample of pairs (\S\ref{sec:models}).}
+\label{tab:results}
+\end{table}
+
+Table~\ref{tab:results} gives the accuracy of each model and of human participants. We discuss the results in the order of the questions the suite was built to answer.
+
+\paragraph{Local dependencies.} On the four agreement and two reflexive constructions in which the target is close to its controller, every model can in principle reach 100\%, while first-noun agreement is at chance on four of them. These tests check that a model has learned agreement at all and is not misled by a preceding noun of the other number. \PH{finding: accuracy of the three LMs on the six local constructions, and any construction on which a model falls short of ceiling}.
+
+\paragraph{Long-distance dependencies beyond a 5-gram's reach.} On agreement across an object relative, long VP coordination and reflexives across a relative clause, Proposition~\ref{prop:bound} holds the 5-gram model at or below 50\%, and its accuracy is \PH{5-gram accuracy on these three constructions, which must be at most 50}. These are the constructions on which the LSTMs can show knowledge that bounded context cannot provide. \PH{finding: LSTM and multitask accuracy on the three constructions relative to 50\%}. Because the across and within tests share their sentences, their difference isolates the dependency probed: \PH{finding: accuracy gap between across- and within-relative agreement for each LSTM}. Omitting \ex{that}, which removes the only word that marks the clause boundary, \PH{finding: effect of omitting the relativizer on across- and within-relative agreement}.
+
+\paragraph{Dependencies with a nearby cue.} On agreement across a subject relative and in short VP coordination, a closer verb carries the subject's number, and a 5-gram model is not bounded below 100\%. \PH{finding: 5-gram vs.\ LSTM accuracy on subject relatives and short coordination}. Following \S\ref{sec:bound}, we do not take high accuracy on these two constructions, on their own, as evidence of structure sensitivity. Across a prepositional phrase the 5-gram bound is 70\%, and \PH{finding: model accuracy across PPs relative to the 70\% bound}.
+
+\paragraph{Negative polarity items.} The comparison with a misplaced licensor holds the words constant, so a preference can come only from their order. Accuracy below 50\% on it means that a model prefers \ex{ever} after a licensor that does not c-command it, the analogue of the illusion reported for humans. \PH{finding: accuracy on grammatical vs.\ misplaced licensor, compared with grammatical vs.\ non-licensing quantifier, where frequency favors the ungrammatical sentence}. The misplaced-licensor and quantifier sentences are both ungrammatical; a model that prefers the former in \PH{proportion of triples in which each LM prefers the misplaced-licensor sentence to the quantifier sentence} of triples treats the misplaced licensor as partly licensing, against unigram frequency, which favors the quantifier sentence in every triple.
+
+\paragraph{Syntactic supervision.} The multitask model differs from the LSTM LM only in the supertagging batches. \PH{finding: constructions on which multitask training changes accuracy, and the direction of the change}. Given that supertagging is about 1\% of training and object relatives are rare in CCGbank, \PH{interpretation of the size of the multitask effect}.
+
+\paragraph{Humans.} Human accuracy calibrates what a competent speaker achieves in a forced choice on the same sentences. \PH{finding: human accuracy on long-distance agreement, reflexives and NPIs, and the constructions on which the best LM falls furthest below it}. Appendix~\ref{app:attr} breaks down agreement accuracy by attractor number and animacy.
+
+%======================================================================
+\section{Discussion and Limitations}
+%======================================================================
+
+\paragraph{Using the suite.} Our analysis suggests three practices. First, report accuracy per construction together with the bounded-context ceiling, since an average over constructions mixes tests that a 5-gram model can and cannot pass. Second, interpret matched contrasts (across vs.\ within relatives, with vs.\ without \ex{that}, animate vs.\ inanimate) rather than single accuracies, because each member of a contrast controls for what the other leaves open. Third, treat agreement across subject relatives and in short coordination as tests of agreement in general rather than of structure sensitivity, since a nearby verb carries the subject's number.
+
+\paragraph{What accuracy shows.}
+Preferring the grammatical member of a minimal pair is what we expect of an LM that has learned the rule, but it does not show how the model represents it. Accuracy on a construction is an average over many items, and Proposition~\ref{prop:bound} tells us how much of it bounded context can explain. For unbounded models such as LSTMs no such bound holds, and above-bound accuracy is evidence that information beyond the window is used, not that it is used in the way a grammar would.
+
+The templates trade naturalness for control. The sentences are short, use 162 word types, and have little content beyond the tested dependency, so they differ from the Wikipedia text the models were trained on. Low accuracy could therefore partly reflect this shift; comparing within-template contrasts (across vs.\ within relatives, animate vs.\ inanimate) rather than absolute accuracies reduces its influence.
+
+Each model was trained once, so we cannot separate the effect of multitask training from variation across random initializations. Our multitask model also takes the simplest possible form, sharing every parameter, including the output layer, with no task indicator; a separate supertagging output layer, or supervision at a lower layer \citep{sogaard2016deep}, may make better use of the syntactic signal. Finally, the human study used forced choice between paired sentences rather than graded acceptability ratings \citep{sprouse2013comparison}, which matches what we ask of the models but discards information about the degree of unacceptability.
+
+%======================================================================
+\section{Related Work}
+%======================================================================
+
+\paragraph{Syntactic evaluation of neural networks.} Testing recurrent networks on syntactic dependencies goes back to \citet{elman1991distributed}. \citet{linzen2016assessing} introduced agreement prediction on naturally occurring sentences, \citet{bernardy2017using} examined it with other architectures and larger training corpora, and \citet{gulordava2018colorless} extended it to several languages and to nonce sentences. \citet{enguehard2017exploring} trained agreement predictors with auxiliary tasks including CCG supertagging. We complement these studies with controlled templates, which allow constructions that are rare in text, as well as anaphora and NPIs, and with an analysis of which shortcuts each test excludes. Models with explicit syntactic structure, such as recurrent neural network grammars \citep{dyer2016recurrent}, are natural candidates for evaluation with the suite.
+
+\paragraph{Contrastive and challenge sets.} \citet{sennrich2017grammatical} scores machine translation models on contrastive pairs of translations that differ in a single grammatical feature, and \citet{isabelle2017challenge} build a challenge set of hand-written sentences targeting specific difficulties. Probing classifiers \citep{shi2016does,adi2017fine} instead ask whether a property can be decoded from a representation. Our evaluation needs no decoder and applies to any model that assigns probabilities to sentences, including $n$-gram models.
+
+\paragraph{Probability and acceptability.} \citet{lau2017grammaticality} relate LM probabilities to graded human acceptability judgments over naturally occurring and corrupted sentences. Minimal pairs of equal length, balanced for number, remove the need to normalize for length and word frequency, which their measures must address. Our phenomena are also well studied in psycholinguistics, where agreement attraction \citep{bock1991broken,wagers2009agreement} and illusory NPI licensing \citep{vasishth2008processing,xiang2009illusory} reveal systematic human errors, which makes them useful for comparing the errors of models and humans.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+
+A language model's grasp of syntax is best measured construction by construction, with tests whose design rules out the shortcuts that could imitate it. We built a suite of 163,124 minimal pairs and triples on this principle and showed that its matched-partner structure gives an exact ceiling for bounded-context models, one that depends on the distance to the nearest number cue rather than to the subject. \PH{one-sentence summary of what the evaluation of the three LMs and humans shows}. We will release the templates, the generated sentences and the evaluation code.
+
+\bibliography{refs}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+Slot & Items\\
+\midrule
+Subjects, animate & author, pilot, surgeon, farmer, manager, customer, officer, teacher, senator, consultant\\
+Subjects, inanimate & movie, book, game, song, picture, painting, novel, poem, show, television show (NPI tests: the first nine)\\
+Attractors / embedded subjects & security guard, chef, architect, skater, dancer, minister, taxi driver, assistant, executive, parent\\
+Complement-taking subjects, verbs & mechanic, banker; said, thought, knew\\
+Predicates, animate & laughs, swims, smiles, is tall, is old, is young, is short\\
+Predicates, inanimate & is good, is bad, is new, is popular, is unpopular, brings joy to people, interests people\\
+Transitive verbs (relative clauses) & likes, admires, hates, loves\\
+Prepositions & animate: next to, behind, in front of, near, to the side of, across from; inanimate: from, by\\
+Long VPs (coordination) & knows many different foreign languages; likes to watch television shows; is twenty three years old; enjoys playing tennis with colleagues; writes in a journal every day\\
+Reflexive verbs, anaphors & hurt, injured, congratulated, embarrassed, disguised, hated, doubted; himself, herself / themselves\\
+NPI determiners & licensors: no, few; non-licensing: most, many; simple-test alternatives: the, some\\
+NPI predicates & animate: (have) been popular, been famous, had children / (will) be popular, be famous, have children; inanimate: (have) been seen, been appreciated, been ignored, gotten old / (will) be seen, be appreciated, be ignored, get old\\
+\bottomrule
+\end{tabularx}
+\caption{Word lists used to fill the template slots.}
+\label{tab:lexicon}
+\end{table*}
+
+\appendix
+
+%======================================================================
+\section{Lexicon}
+\label{app:lexicon}
+%======================================================================
+
+Table~\ref{tab:lexicon} lists the word lists used to fill the template slots. Nouns and verbs are listed in the singular; plural forms are derived by rule.
+
+
+
+%======================================================================
+\section{CCGbank Statistics}
+\label{app:ccg}
+%======================================================================
+
+Table~\ref{tab:ccg} summarizes the supertagging data used by the multitask model, and the frequency of the constructions in our suite in its training section. Relative clauses are identified by the supertag of the relativizer (\ex{that}, \ex{which}, \ex{who}, \ex{whom}); reduced relatives, which have no relativizer, are not counted. The eight word types of the suite that never occur in the training section are \ex{admire}, \ex{mechanic}, \ex{poem}, \ex{poems}, \ex{skater}, \ex{skaters}, \ex{surgeons} and \ex{swims}; another 19 occur fewer than five times.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+ & Train & Dev & Test\\
+ & (02--21) & (00) & (23)\\
+\midrule
+Sentences & 39,604 & 1,913 & 2,407\\
+Tokens & 929,552 & 45,422 & 55,371\\
+Supertag types & 426 & 323 & 348\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Training section: sentences containing \dots}}\\
+\multicolumn{3}{@{}l}{\quad a subject relative (overt relativizer)} & 4,720\\
+\multicolumn{3}{@{}l}{\quad an object relative (overt relativizer)} & 443\\
+\multicolumn{3}{@{}l}{\quad \ex{himself}, \ex{herself} or \ex{themselves}} & 221\\
+\multicolumn{3}{@{}l}{\quad \ex{ever}} & 131\\
+\midrule
+\multicolumn{3}{@{}l}{Suite word types occurring in training} & 154 / 162\\
+\bottomrule
+\end{tabular}
+\caption{The CCG supertagging data (CCGbank sections in parentheses).}
+\label{tab:ccg}
+\end{table}
+
+%======================================================================
+\section{Scoring the Target Word Only}
+\label{app:word}
+%======================================================================
+
+For agreement and reflexive items, $G$ and $U$ differ in exactly one word, and an alternative to comparing whole sentences is to compare the conditional probabilities of the two forms of the target word given the shared prefix. The two methods differ only in whether the words after the target (e.g., \ex{tall} in \ex{is/are tall}, or the second conjunct after a coordinated verb) contribute to the comparison. Proposition~\ref{prop:bound} holds for both. NPI triples differ in more than one position and can only be compared as whole sentences.
+
+\begin{figure}[!ht]
+\centering
+\phbox{3.2cm}{Accuracy of the LSTM and multitask models on each agreement and reflexive construction under whole-sentence scoring ($x$-axis) and target-word scoring ($y$-axis), one point per construction and model. Intended message: whether any construction-level conclusion depends on the scoring method.}
+\caption{Whole-sentence vs.\ target-word scoring.}
+\label{fig:word}
+\end{figure}
+
+%======================================================================
+\section{Attractor Number and Animacy}
+\label{app:attr}
+%======================================================================
+
+The templates cross the number of the subject and of the attractor, and appear in animate and inanimate versions, so accuracy on any agreement construction can be broken down along both factors. In humans, agreement errors are more frequent when the attractor's number differs from the subject's, especially when the attractor is plural \citep{bock1991broken,wagers2009agreement}. In the inanimate versions, the predicate (\ex{is good}, \ex{interests people}) can only take the inanimate head as its subject, which gives a model a semantic route to the controller.
+
+\begin{figure}[!ht]
+\centering
+\phbox{3.6cm}{For agreement across a PP, a subject relative and an object relative: accuracy of each LM in the four subject $\times$ attractor number conditions, separately for animate and inanimate versions. Intended message: whether LM errors concentrate on mismatching (and plural) attractors, as human errors do, and whether the selectional cue of the inanimate versions reduces them.}
+\caption{Agreement accuracy by subject and attractor number and by animacy.}
+\label{fig:attr}
+\end{figure}
+
+\end{document}

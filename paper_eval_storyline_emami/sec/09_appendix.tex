@@ -1,0 +1,41 @@
+\section{Minimal-Pair Invariants and $\mathcal{S}_4$ Subset}
+\label{app:minimal_pairs}
+
+Each minimal pair $(C, I)$ in the \nFinal{}-pair dataset satisfies three structural invariants: (i) identical slot, carrier task, and probe question, differing only in the swapped target phrase; (ii) balanced random assignment of $C$ and $I$ across simulated users; and (iii) no explanatory clauses or hedging. From the \nFinalNonNeutral{} non-neutral pairs passing Qwen3-235B V1 ($\mathbb{P}(C) \ge 0.8$), the cross-family subset $\mathcal{S}_4$ (\nSfour{} pairs) retains all non-neutral pairs where both Qwen3-235B and Llama-3.3-70B satisfy $\mathbb{P}(C) \ge 0.8$ (422 pairs) plus 10 balanced neutral controls.
+
+\section{Evaluated Systems and Pinned Versions}
+\label{app:systems}
+
+Table~\ref{tab:app_systems} lists the 12 memory systems (plus Raw History) evaluated across our compaction and benchmark-rescoring studies. In the initial 43-user Qwen3-235B study on the 44-pair set, Gemini CLI ($R_C=0.45, R_I=0.54, \Delta K=+0.38$), OpenHands ($R_C=0.15, R_I=0.15, \Delta K=+0.80$), LangChain ($R_C=0.13, R_I=0.15, \Delta K=+0.78$), and LangMem ($R_C=0.52, R_I=0.45, \Delta K=+0.54$) exhibited the same pattern: $\Delta F = 0.000$ across all four, with Gemini CLI showing a small von Restorff-like \citep{vonrestorff1933} retention advantage for counter-schema descriptive items ($-13.8$\,pp [-23.3, -3.3]).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{System} & \textbf{Version / Pinned Commit} \\
+\midrule
+Mem0 2.2.1 (append-only) & \texttt{mem0ai==2.2.1} (\texttt{get\_all} uncapped) \\
+Mem0 1.0.11 (local UPDATE) & \texttt{mem0ai==1.0.11} \\
+LangMem & \texttt{langmem==0.0.30} \\
+LlamaIndex Facts & \texttt{llama-index-core==0.14.25} \\
+LangChain Summary & \texttt{langchain==1.4.3} \\
+Nemori & \texttt{nemori @d2a6dff} (Predict-Calibrate) \\
+Codex compaction & \texttt{822e58c} \\
+OpenHands condenser & \texttt{6f8c38d} \\
+Aider ChatSummary & \texttt{5dc9490} \\
+Gemini CLI compression & \texttt{fb972b2} \\
+Anthropic API compaction & Documented default prompt \\
+Neutral Roll / Raw History & Reference rolling summary / ceiling \\
+\bottomrule
+\end{tabular}
+\caption{Evaluated memory libraries, product compaction prompts, and reference baselines.}
+\label{tab:app_systems}
+\end{table}
+
+\section{Threshold-Triggered Compaction and Protocol Details}
+\label{app:threshold}
+
+Under 64k-token threshold-triggered compaction on MemoryAgentBench RULER-QA1 (3 compactions vs.\ $\sim$155 chunk compactions), $\text{CPA}_A$ rises from 0.000--0.043 to 0.283--0.370 across 7 systems (Codex 0.370, Anthropic API 0.370, Aider 0.348, Gemini CLI 0.348, Neutral Roll 0.326, OpenHands 0.283, LangChain 0.283). Prior inflation ($\text{Acc}_A(\mathcal{A}) - \text{Acc}_A(\mathcal{R})$) remains statistically significant in 6 of 7 systems on QA1 ($+0.189$ to $+0.236$; Codex $+0.130$ [-0.059, +0.325]) and 7 of 7 systems on QA2 ($+0.492$ to $+0.642$). Across all 14 configurations on both QA1 ($\rho = 0.836$) and QA2 ($\rho = 0.877$), $\pi_A$ abstention continues to predict forced-answering gains.
+
+On LoCoMo Categories 1--4 ($n=1,540$; 1,091 prior-resistant), full history (no compaction reaches 64k tokens) achieves $\text{Acc}_A = 0.734$ and $\text{CPA}_A = 0.678$, outperforming the best memory system (Raw RAG, $\text{CPA}_A = 0.512$) by $+0.166$ [+0.134, +0.197]. Across 2,300 sampled responses, regex vs.\ LLM abstention classification yielded $\kappa = 0.696$, so all reported abstention metrics use the LLM classifier (\texttt{gpt-oss-120b}) over all 73,358 responses.

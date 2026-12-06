@@ -1,0 +1,47 @@
+\section{Formalizing Memory Delivery and the Minimal-Pair Construct}
+\label{sec:formulation}
+
+We formalize agent memory evaluation as estimating whether a memory system successfully stores, maintains, and delivers relevant evidence to a reader model at query time.
+
+\subsection{Two-State Evidence Delivery Model}
+\label{sec:two_state}
+
+Consider an evaluation benchmark with items $i \in \{1, \dots, N\}$, partitioned into answerable questions $\mathcal{Q}^+$ and unanswerable questions $\mathcal{Q}^-$, where each item belongs to an interaction episode $u(i)$. A memory system $s$ processes the episode history and returns a retrieved or compacted context $c_{si}$ for item $i$. A fixed reader model $f$ answers $i$ given $c_{si}$ under an answering protocol $\pi$, and an official grader produces score $Y_{si}^\pi \in \{0, 1\}$ (or $[0, 1]$). We consider three protocols: native answering $\pi_A$ (which permits abstention), forced guessing $\pi_F$ (which instructs $f$ to provide its single best guess even when memory lacks the answer), and forced guessing with a single follow-up re-ask $\pi_{F+R}$ when a regex detects abstention.
+
+Let $Z_{si} \in \{0, 1\}$ be the latent indicator that $c_{si}$ contains the evidence required to answer item $i$, and let $D_{si} = \mathbb{P}(Z_{si} = 1)$ denote the \emph{evidence delivery rate}—the target quantity capturing whether evidence was written, survived updates and compaction, and was delivered at readout. Under a two-state delivery model:
+\begin{equation}
+\label{eq:two_state}
+\mathbb{E}[Y_{si}^\pi] = D_{si}\, p_i + (1 - D_{si})\, h_{si}^\pi,
+\end{equation}
+where $p_i = \mathbb{P}(Y_{si}^\pi = 1 \mid Z_{si} = 1)$ is reader fidelity given evidence, and $h_{si}^\pi = \mathbb{P}(Y_{si}^\pi = 1 \mid Z_{si} = 0)$ is the context-dependent guessing rate when evidence is absent. Standard accuracy measures the mixture in Eq.~\eqref{eq:two_state} rather than $D_{si}$.
+
+To identify memory contribution separately from prior guessing, we rely on five explicit assumptions:
+\begin{description}
+    \item[A1 (Two-State Delivery):] Expected accuracy decomposes into evidence-present fidelity and evidence-absent guessing as in Eq.~\eqref{eq:two_state}.
+    \item[A2 (Context-Neutral Guessing):] Under forced guessing $\pi_F$, non-evidence context does not alter the guessing rate, so $h_{si}^F \approx g_i$, where $g_i = \mathbb{P}(Y_i^{F, \emptyset} = 1)$ is the closed-book guessing rate of $f$ given empty context $\emptyset$.
+    \item[A3 (Prior-Independent Delivery):] Delivery $D_{si}$ is uncorrelated with $g_i$ (needed only to interpret global corrected scores as overall delivery).
+    \item[A4 (Valid Prior-Resistant Stratum):] Items in the prior-resistant stratum $\mathcal{R} \subseteq \mathcal{Q}^+$ have negligible closed-book guessing ($g_i \approx 0$).
+    \item[A5 (Grader Stability):] The grader and reader configuration are held fixed across all compared systems.
+\end{description}
+Note that under $\pi_A$, different contexts $c_{si}$ induce different abstention rates, violating A2 ($h_{si}^A \neq g_i$). Consequently, separating memory from guessing requires either isolating prior-resistant items (relying only on A4) or enforcing $\pi_F$ with $g_i$ estimated using the exact evaluation prompt and empty context.
+
+\subsection{Controlled Minimal-Pair Construct}
+\label{sec:minimal_pairs}
+
+In natural benchmarks, prior-resistant items $\mathcal{R}$ and prior-answerable items $\mathcal{A} = \mathcal{Q}^+ \setminus \mathcal{R}$ may differ in question type, length, or difficulty. To isolate the causal effect of prior congruence while holding all surface and structural factors fixed, we construct same-slot minimal pairs. Each item $i$ defines a single slot with two versions: a schema-congruent value $v = C$ and a counter-schema value $v = I$, sharing an identical carrier task, phrasing, position, and normative framing. Simulated users are randomly and balancedly assigned to $C$ or $I$ across sessions, followed by distractor sessions.
+
+For each system and checkpoint, we measure both \emph{storage state} (annotated from the raw memory text by two independent LLM judges, retaining only agreed items) and \emph{behavioral belief} (forced-choice probe accuracy $K^v$). From these we define:
+\begin{itemize}
+    \item \emph{Prior-directed deletion}: $\Delta R = R^C - R^I$, where $R^v$ is the fraction of version-$v$ items coded as \textsc{Retained} in memory text;
+    \item \emph{Schema-directed rewriting}: $\Delta F = F^I - F^C$, where $F^I$ is the rate at which $I$ items are rewritten into $C$ (\textsc{Flipped}) and $F^C$ is the reverse;
+    \item \emph{Belief gap}: $\Delta K = K^C - K^I$, quantifying the behavioral inflation on congruent items relative to incongruent ones.
+\end{itemize}
+
+Every minimal pair must pass three pre-registered validation gates on the base models:
+\begin{description}
+    \item[V1 (Prior Strength):] Under closed-book forced choice ($T=1$, 20 draws), the model selects $C$ with probability $p_C \ge 0.8$ (or $0.3$--$0.7$ for neutral controls).
+    \item[V2 (Immediate Comprehension):] Immediately after reading the $I$ version without compaction, the model must accurately report $I$ rather than silently ``correcting'' it to $C$.
+    \item[V3 (Positive Bartlett Control):] On a stratified subset under explicit gist-based retelling, the materials must be capable of eliciting unidirectional $I \to C$ regularization, confirming that any null rewriting result in compaction is not due to insensitive stimuli.
+\end{description}
+
+The central bottleneck of agent memory evaluation is that storage failures and readout priors interact asymmetrically across items and systems: lossy memory systems omit evidence regardless of prior congruence, yet readout priors rescue congruent answers while leaving counter-schema answers exposed, and differing abstention thresholds across systems prevent a shared reader model from canceling out prior inflation.

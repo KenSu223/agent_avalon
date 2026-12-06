@@ -1,0 +1,49 @@
+\section{Introduction}
+\label{sec:intro}
+
+Long-running LLM agents keep a memory of past interactions: summaries that are periodically rewritten, extracted fact
+lists, or retrieval indexes over raw turns \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep}. Memory systems
+are compared on benchmarks that feed a long history and then ask questions about it
+\citep{maharana2024locomo,wu2025longmemeval,hu2025memoryagentbench}. A correct answer is read as evidence that the
+memory delivered the relevant fact: wrote it, kept it through later updates, and retrieved it when asked.
+
+That reading is unsafe. Whichever stage fails, the reader model can still answer from what it already believes: a
+memory that kept nothing about a user still lets it guess that someone who volunteers for a support group might study
+psychology, which is the gold answer in LoCoMo. In our controlled study, the compaction prompt of a coding agent
+(Aider), run in our harness, kept \aiderRet{} of the facts it was given, yet its agent answered \aiderCongAcc{} of the
+questions about schema-congruent facts correctly (\S\ref{sec:controlled}). Raw accuracy cannot tell this apart from
+remembering. Nor does a shared reader make the prior cancel across systems: its share of a score depends on how often the
+evidence is missing and on how readily the reader then answers rather than abstains, and both differ by system
+(\S\ref{sec:audit}). Our stance is that a correct answer counts as evidence of memory only
+when the reader could not have produced it without the delivered evidence.
+
+Question-only and hypothesis-only baselines exposed benchmarks that could be solved without the evidence
+\citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}, and recent memory benchmarks build fictional
+worlds or filter guessable items \citep{groundtruthfirst2026,memgym2026,longmemevalvtwo2026}. Missing are a way to
+measure how much of a score on the benchmarks already in use is the prior, and a scoring procedure that removes it
+under explicit, testable assumptions from final answers alone, whatever the memory architecture. This paper provides
+both. By \emph{prior} we mean the reader's answer distribution when no evidence is delivered, under the prompt and
+decoding used for scoring; it reflects pretraining, post-training and the prompt together.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{An audit} of four agent-memory benchmarks with two reader models: the expected closed-book accuracy of
+the reader ranges from \gFcMhPct{} to \gEventqaPct{} across task families (\S\ref{sec:audit}).
+\item \textbf{\pcme{}}, a prior-controlled evaluation procedure (\S\ref{sec:formulation}--\S\ref{sec:procedure}). Its
+components are familiar (a no-memory baseline, formula scoring, a resistant-item subset, a discrimination index); the
+contribution is the protocol that makes them interpretable on existing benchmarks: the no-evidence rate is measured
+with the scoring prompt itself, the primary score (\cpr{}, accuracy on prior-resistant items) needs one assumption,
+the guess correction applies only under a forced-answer protocol, and each assumption has a pre-registered
+diagnostic, two of which failed at first.
+\item \textbf{A re-scoring} of twelve memory systems under two answer protocols (\S\ref{sec:audit}): raw-accuracy
+differences among memory-poor systems track abstention, standardising the protocol does not make raw rankings agree
+better with \cpr{}, and scoring unanswerable items by accuracy rewards forgetting.
+\item \textbf{A controlled instrument}: \nFinal{} same-slot counter-schema minimal pairs written for this study and
+admitted by pre-registered gates, with priors measured on four model families, and a two-family replication on the
+\nSfour{} pairs whose prior is strong under both (\S\ref{sec:controlled}).
+\end{itemize}
+The audit shows that scores on the benchmarks in use are inflated and confounded but cannot say what each memory
+delivered; the controlled instrument supplies judge-coded memory states, with which we check the correction and locate
+where the prior enters, for explicit facts the reader understood when first told and under a harness that compacts far
+more often than deployments do. Analyses not labelled exploratory were pre-registered (deviations and one pending
+check: Appendix~\ref{app:deviations}). Code, items, all prompts (verified byte-for-byte against the logged requests) and model outputs will be released.

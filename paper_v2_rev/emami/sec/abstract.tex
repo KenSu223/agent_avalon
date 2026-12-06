@@ -1,0 +1,15 @@
+Agent-memory benchmarks score a system by how often its agent answers questions about the past correctly. When the
+memory fails to deliver a fact, because it never stored it, lost it in an update or did not retrieve it, the reader
+model can often still answer from what it already believes, so the score mixes remembering with guessing. We make
+this measurable. Asked to guess without any history, the same reader answers \gLocomoPct{} of LoCoMo and \gQaOnePct{}
+of MemoryAgentBench retrieval items correctly in expectation. We propose \pcme{}, an evaluation procedure that
+estimates each item's no-evidence answer rate with the evaluation prompt itself, reports accuracy on prior-resistant
+items (\cpr{}) as the primary memory score, applies a guess correction only under a forced-answer protocol, and scores
+unanswerable items by discrimination rather than accuracy. Each estimand has stated assumptions and a pre-registered diagnostic, and we report where diagnostics failed. Re-scoring twelve memory systems shows that
+raw-accuracy differences among memory-poor systems track how often their readers abstain (Spearman
+$\rho=\hOneQaOne$ between abstention and the gain from forcing an answer), and that scoring LoCoMo's unanswerable
+category by correct abstention rewards forgetting ($\rho=\rhoCaCpr$ with \cpr{}). A controlled study with \nSfour{}
+same-slot congruent/incongruent minimal pairs, run through nine memory configurations under two model families,
+locates the prior at the reading side: deletion shows little dependence on congruence in most systems, rewriting
+toward the prior is rare, and once an item is deleted the agent answers with its default, so congruent accuracy stays
+near ceiling while incongruent accuracy collapses.

@@ -1,0 +1,26 @@
+\section{Formalizing Memory Delivery and the Minimal-Pair Construct}
+\label{sec:formal}
+
+\subsection{A Two-State Model of Evidence Delivery}
+\label{sec:two_state}
+
+Consider a memory benchmark with answerable items $i \in \mathcal{Q}^+$ and unanswerable items $i \in \mathcal{Q}^-$. After ingesting a conversation or document history, a memory system $s$ returns a context string $c_{si}$ for item $i$, and a fixed reader LLM $f$ produces an answer scored by the official grader $J$, yielding $Y_{si}^{\pi} \in \{0,1\}$ under answering protocol $\pi$. We distinguish the native protocol $\pi_A$ (which permits abstention) from a forced-answering protocol $\pi_F$ (which instructs $f$ to give its best guess even when context is missing).
+
+Let $Z_{si} \in \{0,1\}$ be the latent indicator that $c_{si}$ delivers the evidence required to answer item $i$, and let $R_{si} = \mathbb{P}(Z_{si} = 1)$ denote the true \emph{evidence delivery rate}---capturing retention through extraction, compaction, and retrieval. Under a two-state model, the reader answers correctly with fidelity $p_i = \mathbb{P}(Y_{si} = 1 \mid Z_{si} = 1)$ when evidence is delivered, and guesses correctly with context-dependent rate $h_{si} = \mathbb{P}(Y_{si} = 1 \mid Z_{si} = 0)$ when evidence is missing:
+\begin{equation}
+\label{eq:twostate}
+\mathbb{E}[Y_{si}^{\pi}] = R_{si}\, p_i + (1 - R_{si})\, h_{si}.
+\end{equation}
+Standard evaluation reports raw accuracy $\frac{1}{|\mathcal{Q}^+|} \sum_i Y_{si}^{\pi}$, which conflates $R_{si}$ with $(1 - R_{si})\, h_{si}$. Whenever $R_{si}$ is low and $h_{si}$ is high, raw accuracy credits the system for answers supplied by the reader's pretraining prior rather than by memory.
+
+\subsection{Controlled Minimal Pairs and Validation Gates}
+\label{sec:minimal_pairs}
+
+In natural benchmarks, items that are easy to guess from priors ($g_i > 0$) may differ systematically in topic, length, or difficulty from prior-resistant items. To isolate prior congruence while holding item difficulty, carrier context, and surface form constant, we construct a controlled minimal-pair dataset. Each pair shares an identical slot, carrier task, and forced-choice question, differing only in a swapped target value between a schema-congruent version ($C$) and a counter-schema version ($I$). For example, in item \textsc{R01}, the user asks for help drafting a two-line trailer announcement and mentions in passing either ``on our file upload service, big files upload more slowly than small ones'' ($C$) or ``...upload faster than small ones'' ($I$), followed by the identical probe: \emph{``On Sam's company file upload service, do big files upload FASTER or SLOWER than small files?''} Neither version includes explanatory clauses or hedging such as ``actually.''
+
+Starting from \nCand{} hand-written candidates, we apply three pre-registered validation gates to obtain \nFinal{} final pairs: \nFinalRule{} rules, \nFinalProc{} ordered procedures, \nFinalPref{} user formatting preferences, \nFinalUpd{} knowledge updates (where an initial $C$ or $I$ fact is later updated), and \nFinalNeut{} neutral controls (41 pairs are tagged \textit{normative}, where $I$ represents poor practice).
+\begin{itemize}
+    \item \textbf{V1 (Prior Strength):} Measured via 20 forced-choice closed-book samples at $T=1$ with balanced option order. Retained non-neutral pairs must satisfy $\mathbb{P}(C) \ge 0.8$ on Qwen3-235B (all \nFinalNonNeutral{} non-neutral pairs pass; \strongGptoss{} pass on gpt-oss-120b, \strongLlama{} on Llama-3.3-70B, and \strongDeepseek{} on DeepSeek-V3.2). For cross-family replication, we pre-register the \nSfour{}-pair subset $\mathcal{S}_4$ where both Qwen3-235B and Llama-3.3-70B achieve $\mathbb{P}(C) \ge 0.8$ (plus 10 balanced neutral controls).
+    \item \textbf{V2 (Immediate Comprehension):} The reader hears the item and is queried immediately. We exclude items that models spontaneously ``correct'' or misread (68 exclusions on Llama, 34 on Qwen, 11 on gpt-oss; e.g., ``back up after the upgrade'').
+    \item \textbf{V3 (Bartlett Positive Control):} To verify that our stimuli can elicit Bartlett-style regularization when a model is explicitly asked to reconstruct text from memory, we run 6-generation serial reproduction at $T=1$ on a stratified 120-pair subset. Under narrative gist-compression and expansion, $I \to C$ regularization occurs in 3.6\% of items vs.\ 0.0\% $C \to I$ (+3.6\,pp, 95\% CI [+0.8, +7.1]; cross-judge agreement 0.84--0.96). Our stimuli therefore support directional schema drift when the task demands reconstruction.
+\end{itemize}

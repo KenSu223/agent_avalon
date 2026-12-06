@@ -1,0 +1,32 @@
+\section{Where Could the Default Enter?}
+\label{sec:framework}
+
+Evaluating long-horizon agent memory sits at the intersection of three literatures: iterated learning in language models, production memory architectures, and knowledge-conflict QA evaluation. Classic serial-reproduction experiments showed that human memory chains regularize unfamiliar details toward cultural expectations \citep{bartlett1932remembering}, and Bayesian models formalized how iterated learning with a bottleneck converges to the learner's prior \citep{griffiths2007language,kirby2007innateness}. Recent work extends this lens to LLMs, using iterated in-context learning to elicit model priors \citep{zhu2024eliciting} and analyzing bias amplification across generations \citep{ren2024bias}.
+
+Production and research agent memory systems implement varied lifecycle policies that determine whether such iteration occurs. Rolling-summary compactors—such as those used in coding agents, Anthropic's context compaction, and LangChain's summary buffer—repeatedly rewrite a single carried summary, whereas append-only or retrieval-backed stores such as Mem0 \citep{chhikara2025mem0} and MemGPT/Letta \citep{packer2023memgpt} retain separate records or update individual entries. Empirical studies have documented that multi-turn summarization erodes constraints and causes memory collapse \citep{compactioncliff2026,zhang2026memorycollapse}, and \citet{zahn2026facts} hypothesized that self-summarization drifts toward model defaults, while \citet{faithfulnotcorrective2026} observed near-lossless relay of atomic facts under strong models without tight bottlenecks. Meanwhile, long-horizon benchmarks such as LoCoMo \citep{maharana2024locomo}, LongMemEval \citep{wu2025longmemeval}, and MemoryAgentBench \citep{hu2026memoryagentbench} score downstream QA accuracy, and knowledge-conflict studies \citep{xie2024adaptive,wu2024clasheval} show that models can fall back on parametric priors when external evidence is weak or absent. What remains missing is an evaluation account that tracks whether the stored record actually survived to readout and separates genuine recall from default-consistent guessing.
+
+\subsection{Formalizing the Memory-to-Answer Pipeline}
+Consider a user history containing items \(i \in \{1, \dots, N\}\) processed by a memory system \(s\) and answered by a reader model \(f\). For each item \(i\) in system \(s\) at a given checkpoint, we distinguish four observable or latent quantities:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Stored record state \(Z_{si} \in \{\text{Retained}, \text{Flipped}, \text{Dropped}\}\):} whether the system's full memory store at that checkpoint contains the told value, the contrary value, or neither, as coded by independent judges.
+\item \textbf{Delivered context \(c_{si}\):} the text that system \(s\) supplies to the reader \(f\) when queried on item \(i\) (equal to the full store for whole-store compactors, or a retrieved subset for retrieval-backed stores).
+\item \textbf{Measured reader default \(g_i \in [0, 1]\):} the probability that reader \(f\) produces the target answer in closed-book evaluation (\(\varnothing\)) under a forced-choice or forced-answering protocol \(\pi_F\), with no memory context supplied.
+\item \textbf{Scored answer \(Y_{si}^\pi \in \{0, 1\}\):} whether reader \(f\)'s output from context \(c_{si}\) under answering protocol \(\pi\) matches the told ground-truth answer, where \(\pi \in \{\pi_A, \pi_F\}\) denotes a native instruction permitting abstention (\(\pi_A\)) or a forced-answering instruction (\(\pi_F\)).
+\end{itemize}
+
+Under a two-state mixture, the expected accuracy of system \(s\) on item \(i\) under protocol \(\pi\) decomposes into evidence-backed recall and no-evidence guessing:
+\begin{equation}
+\mathbb{E}[Y_{si}^\pi] = R_{si}\, p_i + (1 - R_{si})\, h_{si}^\pi,
+\label{eq:mixture}
+\end{equation}
+where \(R_{si} = \mathbb{P}(Z_{si} = \text{Retained})\) is the true retention rate (assuming \(c_{si}\) delivers the stored record), \(p_i\) is the reader's fidelity when evidence is present, and \(h_{si}^\pi\) is the probability of answering correctly when the evidence is absent from \(c_{si}\).
+
+\subsection{Three Competing Mechanisms}
+Equation~\eqref{eq:mixture} clarifies three distinct mechanisms by which a reader's default could enter the final score, each making a different observable prediction across counterbalanced versions \(C\) (matching the reader's default) and \(I\) (the contrary version):
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \textbf{Selective deletion during writing:} The compactor drops surprising items more often than default-matching ones, predicting a positive retention gap \(\Delta R = R^C - R^I > 0\).
+\item \textbf{Substitution during rewriting:} The compactor overwrites contrary items with their default counterparts, predicting an asymmetric flip rate \(\Delta F = F^I - F^C > 0\).
+\item \textbf{Answering from defaults after deletion:} Writing drops \(C\) and \(I\) at similar rates (\(\Delta R \approx 0, \Delta F \approx 0\)), but once an item is absent (\(Z_{si} = \text{Dropped}\)), the reader falls back on its default (\(h_{si}^\pi \approx g_i\)), producing a large answer gap \(\Delta K = K^C - K^I > 0\) despite symmetric storage loss.
+\end{enumerate}
+
+The core methodological obstacle is that ordinary QA benchmarks observe only \(Y_{si}^\pi\) and never \(Z_{si}\) or \(g_i\) jointly. Without counterbalancing \(C\) and \(I\) at the same item slot or separating contexts by closed-book answerability, high accuracy on default-matching items is indistinguishable from genuine memory retention, and differences in abstention propensity across systems or prompts can masquerade as differences in memory quality.

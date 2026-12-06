@@ -1,0 +1,89 @@
+\section{Results}
+\label{sec:results}
+
+% ---------------------------------------------------------------------------------------------
+\subsection{A memoryless reader answers many memory questions}
+\label{sec:audit}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_audit_main.tex}
+\caption{Without any memory, the reader answers many questions when forced to guess. Native: abstention allowed. Forced guess: mean over six draws (Qwen) or one draw (Llama).}
+\label{tab:audit}
+\end{table}
+
+We begin with the memory analogue of a question-only baseline: how often can the reader answer benchmark questions when given no memory at all? Under forced guessing, the memoryless reader answers a substantial, benchmark-dependent share of questions (Table~\ref{tab:audit}), ranging from \gLmePct{} on LongMemEval and \gLocomoPct{} on LoCoMo to \gQaOnePct{}--\gEventqaPct{} across MemoryAgentBench's retrieval subsets; Llama's single draw guesses at comparable or higher rates. Because the reader has never seen any of these histories, every correct answer comes purely from its pretraining prior. By contrast, the counterfactual FactConsolidation-MH subset---whose facts contradict common knowledge---behaves as a memory test should, with the memoryless reader guessing only \gFcMhPct{}.
+
+Whether this guessing inflates raw benchmark scores depends on how the answering protocol treats abstention. When allowed to decline under the native protocol, the memoryless reader abstains on almost all LoCoMo questions (scoring \xNatLocomo{}) and most of LongMemEval (\xNatLme{}), yet answers RULER-QA1 anyway and scores \xNatQaOne{}. PrefEval illustrates the opposite extreme of benchmark design: its user preferences were written specifically to oppose default model behavior, and a memoryless reader complies with only \xNatPref{} of them. Thus, a memory benchmark rewards guessing to the extent that its answers are plausible a priori and its protocol permits the reader to answer without evidence.
+
+% ---------------------------------------------------------------------------------------------
+\subsection{On RULER-QA1, most memory scores are guesses}
+\label{sec:rescore}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\input{generated/tab_rescore_main.tex}
+\caption{On RULER-QA1, most systems answer almost none of the questions the reader cannot guess. Raw: accuracy under the native protocol. Grey: \cpa{} at most 0.05. LangMem failed on RULER-QA1.}
+\label{tab:rescore}
+\end{table}
+
+Our primary observation is that on RULER-QA1, most memory systems' scores are almost entirely guesses (Table~\ref{tab:rescore}). \nPoorQaOne{} of \nSysQaOne{} evaluated systems achieve a \cpa{} of at most $0.05$ on prior-resistant questions, even though their raw accuracies span \xPoorAccALo{} to \xPoorAccAHi{}. Mem0 (update) provides the clearest illustration: because its default extraction prompt retains only personal facts about the user, it stored nothing from the encyclopedic document, and its raw accuracy of \xMemVoneQaOneAccA{} reflects the reader guessing from its prior. Only the systems that preserve the document's content---Mem0 (append-only) at \xMemQaOneCpa{} and raw retrieval at \xRagQaOneCpa{}---answer a substantial fraction of prior-resistant questions. On this subset, raw accuracy gives a misleading picture of memory, separating near-empty systems by something other than what they retained (\S\ref{sec:abstention}). Part of the summaries' emptiness reflects frequent per-chunk compaction; \S\ref{sec:robust} shows that compacting less often raises \cpa{} without removing prior-driven inflation.
+
+We observe the same direction on LoCoMo, though the distortion is milder. Here \cpa{} orders the twelve systems much as raw accuracy does (Kendall's $\tau_b = \xTauLocomoA{}$), ranging from \xCodexLocomoCpa{} for Codex to \xRagLocomoCpa{} for raw retrieval. Even so, raw accuracy obscures how far memory systems fall short of full recall: under the native protocol, a reader given the complete conversation reaches a \cpa{} of \fullHistCpr{}, outperforming the best memory system (\bestMemCpr{}) by \xFullMinusBest{}.
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Abstention, not memory, separates memory-poor systems}
+\label{sec:abstention}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_abstention.pdf}
+\caption{The gain from forcing an answer tracks how often a system's context makes the reader decline. Each point is a memory system; $\rho$ is Spearman's correlation.}
+\label{fig:abstention}
+\end{figure}
+
+If holding the reader fixed cancelled the prior, systems with equally empty memories would receive the same raw score. We find that they do not. Under the native protocol, Codex and the Anthropic API both answer none of the prior-resistant RULER-QA1 questions, yet their raw accuracies diverge sharply (\xCodexQaOneAccA{} vs.\ \xAnthQaOneAccA{}). The difference is abstention: the reader declined \xCodexQaOneAbst{} of answerable questions when shown the Codex summary, compared with \xAnthQaOneAbst{} when shown the Anthropic one. Figure~\ref{fig:abstention} shows that this pattern holds generally across systems and benchmarks: the accuracy gain from forcing an answer rises tightly with the native abstention rate, with Spearman correlations between \hOneLocomo{} and \hOneQaTwo{} across LoCoMo, RULER-QA1, and the RULER-QA2 replication (confidence intervals in Appendix~\ref{app:rescore}). Forcing an answer raises Aider's RULER-QA1 accuracy from \aiderAccA{} to \aiderAccF{} without changing a single word of what it stores. These results are exactly what we would expect if raw score differences among memory-poor systems reflect how the reader reacts to their contexts rather than what those contexts contain.
+
+A natural remedy is to force every system to answer. We find that forcing does not restore a ranking by memory. Switching from the native to the forced protocol does not bring raw accuracy rankings closer to \cpa{} rankings: Kendall's $\tau_b$ changes by \dtauQaOne{} on RULER-QA1 and \dtauQaTwo{} on RULER-QA2, with both confidence intervals spanning zero. Once forced, memory-poor systems all guess on the prior-answerable items and their scores converge. Forcing therefore removes the abstention confound so systems can be compared on equal footing, but it cannot separate memory delivery from guessing; we use it to standardize comparisons, not as a memory metric in itself. Because forcing is also imperfect---even under the forced protocol, the reader still declines up to \xAbstFQaOneHi{} of RULER-QA1 questions for one system---we report native abstention alongside every score.
+
+Importantly, raw accuracy does not overturn system rankings: none of the pairwise rank changes between raw accuracy and \cpa{} is statistically confirmed (Appendix~\ref{app:prereg}). What raw accuracy distorts is \emph{scale} and \emph{attribution}---how much a system actually remembers, how large the margins between systems are, and whether those margins come from memory at all. Because memory systems routinely report headline improvements on these benchmarks \citep{chhikara2025mem0,rasmussen2025zep}, our findings indicate that the magnitude of reported gains should be read with caution even when their direction holds. Finally, the protocol matters for \cpa{} itself: on RULER-QA1, LlamaIndex gains \xLiQaOneCpaGain{} in \cpa{} when forced, showing that native abstention can suppress correct answers even when evidence is present; we therefore compute \cpa{} under the forced protocol.
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Unanswerable items reward forgetting}
+\label{sec:unans}
+
+LoCoMo's unanswerable category (category~5) inverts the problem. When these questions are posed open-ended and abstention is credited, a memoryless reader that declines every question earns \xLocomoFreePoints{} points toward the five-category average. Across the twelve systems, the systems that remember least score highest on category~5: Aider, whose summaries retain almost nothing, reaches \xCatFiveAider{}, whereas raw retrieval scores \xCatFiveRag{}, yielding a strong negative correlation between category-5 accuracy and \cpa{} ($\rho = \rhoRawCatFive{}$). Scoring unanswerable items separately with Youden's index removes this perverse incentive by penalizing abstention on answerable questions, restoring positive alignment with \cpa{} ($\rho = \rhoJCpr{}$). Averaging unanswerable accuracy into a headline benchmark score therefore rewards forgetting rather than memory.
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Compaction deletes both versions alike; the prior answers in their place}
+\label{sec:controlled}
+
+% DRAFT STATE: storage-side numbers (retention, flips, retelling control) do not depend on
+% the option-order check and are final. Everything about the agent's answers (belief gap, read-time
+% breakdown, updates, the Aider example, Figure 3) waits for the check; see
+% framework_study/ORDER_CHECK_DESIGN.md 5 for how each outcome changes this subsection.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.92\columnwidth}{\centering\small\pending{Figure 3: belief gap $\Delta K$ and retention gap $\Delta R$ against the share of items deleted, per system, for both model families. Drawn after the option-order check.}}}
+\caption{Compaction deletes both versions alike, yet the more it deletes, the more the agent answers with the prior.}
+\label{fig:controlled}
+\end{figure}
+
+Having established that the prior inflates benchmark scores, we use our controlled minimal pairs to ask \emph{where} in the memory lifecycle the prior enters. One hypothesis is storage drift: repeated compaction might preferentially drop incongruent facts or rewrite them toward the prior, yielding $\Delta R > 0$ or I-to-C flips. We find neither. Across all systems that rewrite the full memory, the retention gap $\Delta R$ stays within \dRQwenMaxAbs{} of zero with Qwen and \dRLlamaMaxAbs{} with Llama, and across all systems I items flip into~C at most \dFQwenMax{} more often than the reverse. We note one small exception: LlamaIndex fact extraction under Llama retains C items slightly more often ($\Delta R = \liDrLlama{}$, confidence interval excluding zero; Appendix~\ref{app:controlled}). This null result is not an artifact of weak stimuli: in a positive control where a model retells the same pairs across generations, I versions drift into~C in \xVthreeLo{}--\xVthreeHi{} of cases compared with \xVthreeRev{} in the reverse direction (with an interval excluding zero when retelling from a gist). Production compaction prompts, however, almost never rewrite facts toward the prior; while overall deletion rates vary across model families, systems rank nearly identically in retention across Qwen and Llama ($\rho = \rhoRetFam{}$).
+
+The agent's answers, in contrast, are not prior-blind. \pending{Belief gap $\Delta K$ against the share deleted across systems (Spearman, both families); $\Delta K$ of the product compaction prompts; Nemori, which kept every item, near zero. Example: Aider's agent answers C users correctly and I users with the prior.}
+
+Having ruled out storage drift, breaking answers down by judge-coded memory state locates the prior at read time. \pending{Share of correct answers to C users that came from items the judges coded as deleted; how rarely a delivered I item is overridden by the prior.} Updates exhibit the same read-time mechanism: \pending{when a stated value is later changed to one that contradicts the prior, the agent reverts to the old value more often than for an update that agrees with the prior, by \ldots{} with Qwen and \ldots{} with Llama.}
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Less frequent compaction raises memory but not the inflation}
+\label{sec:robust}
+
+In our main runs, summary systems compact after every chunk, far more frequently than deployed products that compact only when the active context approaches its limit. We therefore repeat the RULER analysis with compaction triggered only above a fixed context threshold (Appendix~\ref{app:systems}). Under threshold compaction, each summary system compacts RULER-QA1 only \xThrCompactionsQaOne{} times, lifting \cpa{} from at most \xThrChunkCprMax{} to \thrCprMin{}--\thrCprMax{} and confirming that the near-empty summaries of Table~\ref{tab:rescore} largely reflect frequent compaction. Yet score inflation persists: accuracy on prior-answerable questions still exceeds \cpa{} by \xInflGapQaOneLo{} to \xInflGapQaOneHi{} on RULER-QA1 and \xInflGapQaTwoLo{} to \xInflGapQaTwoHi{} on RULER-QA2, with confidence intervals excluding zero in \inflPairs{} of \xInflConfigs{} system--subset pairs (only Codex on RULER-QA1 includes zero). Disaggregating the gold-evidence difficulty check from \S\ref{sec:scores} sharpens this picture: on RULER-QA1, the oracle difficulty gap between prior-answerable and prior-resistant items is only \vDiffGapQaOne{}, so the remaining inflation is genuinely prior-driven; on RULER-QA2, the oracle difficulty gap reaches \vDiffGapQaTwo{} and accounts for most of the raw gap, while \cpa{} itself stays at most \xThrQaTwoCpr{}. Pooling chunk- and threshold-triggered runs leaves the abstention correlation intact ($\rho = \xRThreeQaOne{}$ on RULER-QA1 and \xRThreeQaTwo{} on RULER-QA2).
+
+Finally, weaker compactors do not exhibit reliable prior-directed deletion either. With Llama-3.1-8B as the memory model---which holds a strong prior on far fewer items---most systems erase nearly everything within two unrelated sessions; where deletion is not saturated, $\Delta R = \weakDr{}$, with a confidence interval spanning zero.

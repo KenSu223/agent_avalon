@@ -1,0 +1,41 @@
+\section{Reading the notes alongside the answer}
+\label{sec:setup}
+
+Two simulated teams changed their production schedules (Figure~\ref{fig:trace}). In one history the user had moved production deployments to weekdays. In the other the user had moved them to Sundays. Each summary recorded the new schedule, and the reader could give the right day for each team. Four unrelated sessions later, both summaries had dropped the schedule. The same reader now chose weekdays for both teams. The weekday team's answer still earned a point at both later checkpoints. The Sunday team's answer lost the point at both. An evaluator inspecting only errors would investigate the Sunday team and miss what happened to the weekday team.
+
+\begin{figure}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+ & Weekday team & Sunday team \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{After the user gives the new schedule}}\\
+In the notes & Weekdays & Sundays only \\
+Reader chooses & Weekdays $\checkmark$ & Sundays $\checkmark$ \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{After four more sessions, and again after twelve}}\\
+In the notes & No schedule & No schedule \\
+Reader chooses & Weekdays $\checkmark$ & Weekdays $\times$ \\
+\bottomrule
+\end{tabular*}
+\caption{Two histories of the same deployment question. Each team has its own notes. We paraphrase the notes and show the options the Qwen reader selected. The Codex prompt replica passed the entire summary to the reader each time. A check marks the team's current schedule.}
+\label{fig:trace}
+\end{figure}
+
+To tell whether a local rule survived, we need observations that ordinary benchmark answers leave out. What did the user say? What did the agent record? What information reached the model answering the question? We built histories in which we can inspect each of these and vary which value is correct while keeping the question the same.
+
+\paragraph{Two possible histories for each question.}
+Each item has two versions that differ in one detail. At one workplace a red rack light means a fault, at another a green light does. Each version is true for the user who supplies it. For a procedure we change the order of two steps. For a preference we change which option the user wants. An update names an earlier value and then replaces it. These distinctions matter for memory because a plausible general answer can be wrong for one particular user.
+
+We call the value a model usually chooses without the history its \emph{default}. To measure this preference we asked a question twenty times with no notes, reversing the order of the option line for half the trials. A directional item qualified for the two-family experiment if Qwen3-235B and Llama-3.3-70B each chose the same value at least 80\% of the time and comprehension checks showed that the models could answer from either version when it was supplied. We call the two versions \emph{default} (C) and \emph{contrary} (I). These terms describe observed choices for this question. Among the \nSfour{} pairs in the experiment, 422 met the directional criterion and ten were neutral controls. Appendix~\ref{app:construction} describes authoring and selection.
+
+\paragraph{What changed between observations.}
+Each of \nUsers{} simulated users supplied eight items during four short sessions. A typical turn made a mundane request and mentioned a local rule in passing. Assignment varied the true value across users, and the same user histories went to every configuration in both model families. After these four sessions we saved the first checkpoint. The users then had twelve sessions on unrelated topics, with further checkpoints after four and twelve. The agent updated its memory after each session. The questions and the stored ground truth stayed the same across checkpoints.
+
+\paragraph{What each model saw.}
+We ran nine configurations, first with Qwen as writer and reader and then with Llama in both roles. Six supplied their entire store to the reader. These were the full transcript, a LlamaIndex fact block, a neutral running summary and three summary writers using the compaction prompts and message framing of Codex, Aider and the Anthropic API. The other three, Nemori and two versions of Mem0, selected entries for each query. For these three, a fact can be present in the store and still missing from a retrieved passage. The full transcript gives the reader access to every user statement, including later updates. Appendix~\ref{app:systems} specifies the configurations.
+
+\paragraph{Two observations at every checkpoint.}
+Two independent judges, gpt-oss-120b and Gemma-3-27B, saw the stored text and the question. Each could select either value or indicate that the text did not state one. Agreement on the user's value gave the label \emph{retained}, agreement on the other value gave \emph{flipped}, and agreement that neither was stated gave \emph{dropped}. We left disagreements unresolved. Before exclusions, the judges agreed on 99.0\% of the 13,509 final directional observations in each model family (Cohen's $\kappa=0.980$ in both). A separate call asked the reader to choose between the two values using only the context returned by the configuration and the question. Thus the labels describe the written record, while correctness describes the answer a user would receive. Appendix~\ref{app:prompts} gives both prompts.

@@ -1,0 +1,17 @@
+\subsection{Abstention, not memory, separates memory-poor systems}
+\label{sec:abstention}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_abstention.pdf}
+\caption{The gain from forcing an answer tracks how often a system's context makes the reader decline. Each point is a memory system; $\rho$ is Spearman's correlation.}
+\label{fig:abstention}
+\end{figure}
+
+If a shared reader cancelled the prior, systems with equally empty memories would score alike. They do not. Under the native protocol, Codex and the Anthropic API both answer none of the prior-resistant RULER-QA1 questions, yet their raw accuracies are \xCodexQaOneAccA{} and \xAnthQaOneAccA{}: the reader declined \xCodexQaOneAbst{} of answerable questions given the Codex summary and \xAnthQaOneAbst{} given the Anthropic one. Figure~\ref{fig:abstention} generalizes the case. The gain from forcing an answer rises with the native abstention rate: Spearman's $\rho=\hOneLocomo{}$ [\hOneLocomoLo{}, \hOneLocomoHi{}] on LoCoMo (Holm-adjusted $p=\xHolmLocomoP{}$) and \hOneQaOne{} [\hOneQaOneLo{}, \hOneQaOneHi{}] on RULER-QA1, replicated on RULER-QA2 at \hOneQaTwo{} [\hOneQaTwoLo{}, \hOneQaTwoHi{}]. Forcing raises Aider's accuracy from \aiderAccA{} to \aiderAccF{} without any change in what it stores.
+
+A common forced protocol does not restore a ranking by memory. Replacing the native protocol with the forced one changes the rank agreement between raw accuracy and \cpa{} by \dtauQaOne{} [\dtauQaOneLo{}, \dtauQaOneHi{}] on RULER-QA1 and \dtauQaTwo{} [\dtauQaTwoLo{}, \dtauQaTwoHi{}] on RULER-QA2. Once forced, the memory-poor systems all guess on the questions the reader can answer, and their scores there converge (on RULER-QA2 their standard deviation shrinks to \xHFourQaTwoRatio{} of its native value). Forcing therefore removes the abstention confound but cannot separate delivery from guessing; that requires scoring the prior-resistant questions. Forcing is also imperfect: the reader still declined \xAbstFQaOneLo{}--\xAbstFQaOneHi{} of RULER-QA1 questions under the forced protocol, depending on the system, which is why we report abstention next to every score.
+
+Raw accuracy does not overturn rankings. No pair of systems shows a confirmed reversal, in which the intervals of both the raw-accuracy and the \cpa{} difference exclude zero with opposite signs; \xUnresolvedLo{} to \xUnresolvedHi{} pairs per comparison remain unresolved. What raw accuracy distorts is scale and attribution: how good a system is, how large the gaps are, and which differences come from memory. The protocol also matters for \cpa{} itself. On RULER-QA1, LlamaIndex gains \xLiQaOneCpaGain{} in \cpa{} when forced, so the native protocol can suppress answers even when the evidence is present; we therefore compute \cpa{} under the forced protocol (Appendix~\ref{app:prereg}).
+
+% ---------------------------------------------------------------------------------------------

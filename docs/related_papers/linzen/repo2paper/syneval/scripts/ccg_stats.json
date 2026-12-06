@@ -1,0 +1,80 @@
+{
+ "train.txt": {
+  "sentences": 39604,
+  "tokens": 929552,
+  "tag_types": 426
+ },
+ "valid.txt": {
+  "sentences": 1913,
+  "tokens": 45422,
+  "tag_types": 323
+ },
+ "test.txt": {
+  "sentences": 2407,
+  "tokens": 55371,
+  "tag_types": 348
+ },
+ "tags_freq_ge10": 426,
+ "relpron_tokens": {
+  "obj_rel:that": 300,
+  "obj_rel:which": 121,
+  "obj_rel:who": 7,
+  "obj_rel:whom": 18,
+  "subj_rel:that": 1958,
+  "subj_rel:which": 1600,
+  "subj_rel:who": 1486
+ },
+ "sentences_with": {
+  "subj_rel": 4720,
+  "subj_rel_that": 1891,
+  "obj_rel": 443,
+  "obj_rel_that": 298
+ },
+ "that_top_tags": [
+  [
+   "S[em]/S[dcl]",
+   4270
+  ],
+  [
+   "(NP\\NP)/(S[dcl]\\NP)",
+   1958
+  ],
+  [
+   "NP",
+   729
+  ],
+  [
+   "NP[nb]/N",
+   646
+  ],
+  [
+   "(NP\\NP)/(S[dcl]/NP)",
+   300
+  ],
+  [
+   "(NP\\NP)/S[dcl]",
+   130
+  ],
+  [
+   "S[bem]/S[b]",
+   62
+  ],
+  [
+   "((S\\NP)\\(S\\NP))/S[dcl]",
+   57
+  ]
+ ],
+ "count_himself": 96,
+ "count_herself": 12,
+ "count_themselves": 115,
+ "count_itself": 157,
+ "count_ever": 131,
+ "count_no": 790,
+ "count_few": 352,
+ "count_most": 919,
+ "count_many": 858,
+ "count_the": 47666,
+ "count_some": 1595,
+ "sentences_with_ever": 131,
+ "sentences_with_reflexive": 221
+}

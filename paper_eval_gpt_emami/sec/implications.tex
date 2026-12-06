@@ -1,0 +1,11 @@
+\section{Implications for Memory Evaluation}
+\label{sec:implications}
+
+Our results show that end-to-end answer accuracy conflates stored retention with the reader's pretraining prior and answering instruction. A correct answer can still meet a user's immediate need, but it does not establish that the memory system learned or preserved a lasting exception. Memory evaluations should therefore report three quantities together:
+\begin{enumerate}
+  \item \textbf{Observed record state ($R$):} whether the target fact is present in the stored memory, audited independently of the reader's final answer.
+  \item \textbf{Answer accuracy under a stated instruction:} whether the reader's prompt permits abstention or invites a guess, since switching instructions alone shifts scores by $+13$ to $+14$ points on saved \texttt{codex} contexts.
+  \item \textbf{Closed-book reference under a matched readout ($g$):} the reader's accuracy without memory under the same answering instruction, or accuracy restricted to a closed-book-resistant subset.
+\end{enumerate}
+
+A natural alternative is to estimate stored retention directly from a prior-corrected answer score, such as $\sum (y_i - g_i) / \sum (1 - g_i)$. Across the 18 system--checkpoint cells of our balanced audit, this item-specific adjustment reduces mean absolute error against coded retention $R$ from $20.5$ pp to $1.3$ pp for Qwen3-235B and from $23.4$ pp to $1.1$ pp for Llama-3.3-70B. However, the elementary chance baseline $2 \times \text{accuracy} - 1$ already achieves $1.2$ pp mean absolute error in both families ($1.17$ pp and $1.19$ pp; Appendix~\ref{app:calibration}). The strong calibration in our audit therefore owes as much to the balanced binary design as to item-specific prior modeling. In open-ended benchmarks where priors are uneven and readers sometimes refuse to guess, a prior-corrected score cannot replace direct inspection of the stored record.

@@ -1,0 +1,105 @@
+\section{Prior-Controlled Memory Evaluation (PCME)}
+\label{sec:pcme}
+
+To decouple genuine evidence delivery from pretraining guessing and abstention artifacts, we introduce \textbf{Prior-Controlled Memory Evaluation (PCME)}, a four-step protocol applicable to any question-answering memory benchmark.
+
+\subsection{Metric Definitions and Protocol}
+\label{sec:pcme_defs}
+
+\paragraph{1. Counter-Prior Accuracy (CPA, primary metric).}
+Using multi-draw closed-book forced guessing from the reader model (and at least one auxiliary family, D5), we isolate the prior-resistant stratum $\mathcal{R} = \{i \in \mathcal{Q}^+ : \text{all closed-book draws fail}\}$ and report:
+\begin{equation}
+\text{CPA}_s^\pi = \frac{1}{|\mathcal{R}|} \sum_{i \in \mathcal{R}} Y_{si}^\pi,
+\end{equation}
+evaluated under $\pi_F$ (with $\pi_A$ as a diagnostic control). CPA requires only assumption A4 ($g_i \approx 0$ on $\mathcal{R}$). When an oracle evidence-only baseline reveals a difficulty gap $\text{Acc}_{\text{oracle}}(\mathcal{A}) - \text{Acc}_{\text{oracle}}(\mathcal{R}) > 0.10$, we additionally report oracle-normalized $\text{CPA}_s / \text{CPA}_{\text{oracle}}$.
+
+\paragraph{2. Prior-Corrected Score (PCS).}
+To utilize all answerable items $\mathcal{Q}^+$ under $\pi_F$, we estimate item-level guessing $\hat{g}_i$ using the \emph{exact evaluation prompt} with empty context ($\emptyset$) and compute Memory-Attributable Accuracy ($\text{MA}_s$) and Prior-Corrected Score ($\text{PCS}_s$), generalizing classical guessing correction \citep{lord1980applications}:
+\begin{equation}
+\text{MA}_s = \frac{1}{|\mathcal{Q}^+|} \sum_{i \in \mathcal{Q}^+} (Y_{si}^F - \hat{g}_i), \quad
+\text{PCS}_s = \frac{\sum_{i \in \mathcal{Q}^+} (Y_{si}^F - \hat{g}_i)}{\sum_{i \in \mathcal{Q}^+} (1 - \hat{g}_i)}.
+\end{equation}
+Under A1--A2 and unit reader fidelity ($p_i = 1$), $\text{PCS}_s$ equals the $(1 - g_i)$-weighted delivery rate; under A3, it equals mean delivery $\bar{D}_s$.
+
+\paragraph{3. Youden's $J$ for Unanswerable Items.}
+Rather than averaging $\mathcal{Q}^-$ into $\mathcal{Q}^+$, we report unanswerable-item discrimination separately under $\pi_A$ using Youden's index \citep{youden1950index}:
+\begin{equation}
+J_s = \text{CA}_s - \text{FA}_s = \mathbb{P}(\text{abstain} \mid \mathcal{Q}^-) - \mathbb{P}(\text{abstain} \mid \mathcal{Q}^+),
+\end{equation}
+classified via an LLM abstention judge (which achieves $\kappa = \absKappa{}$ against regex heuristics on 2,300 sampled responses). An amnesic system that abstains on all queries achieves high $\text{CA}$ and high $\text{FA}$, yielding $J_s \approx 0$.
+
+\subsection{Pre-Registered Validation and Calibration Fidelity}
+\label{sec:pcme_validation}
+
+We evaluate PCME against pre-registered property tests (Table~\ref{tab:pcme_props}) and ground-truth retention in our Step~4 controlled study:
+\begin{itemize}
+    \item \textbf{Zero-point calibration (P1) and Solvability (P2):} Matching $\hat{g}_i$ to the exact $\pi_F$ evaluation prompt calibrates the Empty baseline to zero ($\text{MA}_{\text{Empty}} \in [\floorMaLme{}, \floorMaLocomo{}]$, TOST $\pm 0.03$ passes on all three benchmarks; leakage $\text{CPA}_{\text{Empty}} \le 0.006$, 95\% upper $\le \leakMax{}$). Conversely, Oracle evidence achieves $\text{CPA}_{\text{Oracle}} = \cprOracleLocomo{}$ (LoCoMo) and $\cprOracleMab{}$ (MAB), confirming that near-zero system scores reflect memory loss rather than unsolvable questions.
+    \item \textbf{Context-neutral guessing (P3):} Removing gold evidence via BM25$-$ev yields $D = \aTwoLocomo{}$ (95\% lower $+0.006$) on LoCoMo and $\aTwoMab{}$ ($[-0.048, +0.037]$) on MAB, supporting A2 in aggregate.
+    \item \textbf{Calibration fidelity (P4):} Across 18 system-by-version cells per family in Step~4 (Figure~\ref{fig:calibration}), raw accuracy overestimates true retention with $\text{MAE} = \accMaeQwen{}$ (Qwen) and $\accMaeLlama{}$ (Llama) (0.205 and 0.234 unrounded), whereas PCS recovers true retention with $\text{MAE} = \textbf{\pcsMaeQwen{}}$ (Qwen) and $\textbf{\pcsMaeLlama{}}$ (Llama)—a $>15\times$ error reduction.
+    \item \textbf{Ranking stability and $J$ validity:} On LoCoMo, CPA rankings are invariant across prior-estimation definitions ($\tau_b \ge 0.93$) and answering protocols (12/12 systems invariant within $[-0.03, +0.05]$, max $|\Delta| = 0.018$). On Category~5, $J_s$ correlates positively with $\text{CPA}_A$ ($\rho = \rhoJCpr{}$ $[+0.587, +0.853]$), reversing the amnesia bias of raw Category~5 accuracy.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Test} & \textbf{Benchmark} & \textbf{Statistic} & \textbf{Outcome} \\
+\midrule
+P1: Empty $\text{MA}$ & LME / LoCoMo / MAB & \floorMaLme{} / \floorMaLocomo{} / \floorMaMab{} & Pass (TOST) \\
+P1: Leakage $\text{CPA}$ & LME / LoCoMo / MAB & $\le 0.006$ (upper $\le \leakMax{}$) & Pass \\
+P2: Oracle $\text{CPA}$ & LoCoMo / MAB & \cprOracleLocomo{} / \cprOracleMab{} & Pass \\
+P3: BM25$-$ev $D$ & LoCoMo / MAB & \aTwoLocomo{} / \aTwoMab{} & Pass \\
+P4: MAE vs.\ $R$ & Step~4 (Qwen / Llama) & \pcsMaeQwen{} / \pcsMaeLlama{} (vs.\ \accMaeQwen{} / \accMaeLlama{}) & Pass ($>15\times$) \\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered PCME property tests using $\pi_F$ prompt-matched $\hat{g}_i$ and D5 stratification.}
+\label{tab:pcme_props}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\columnwidth,
+    height=4.7cm,
+    xlabel={True Physical Retention ($R$)},
+    ylabel={Estimated Score},
+    xmin=-0.04, xmax=1.05,
+    ymin=-0.04, ymax=1.05,
+    grid=major,
+    grid style={dashed, gray!30},
+    legend pos=south east,
+    legend style={font=\footnotesize, draw=gray!50},
+    label style={font=\small},
+    tick label style={font=\footnotesize}
+]
+% Ideal y=x
+\addplot[dashed, black, domain=0:1] {x};
+\addlegendentry{Ideal ($y = R$)}
+
+% Raw accuracy across all 18 (system x checkpoint) cells in Qwen3-235B Step 4
+\addplot[only marks, mark=square*, mark size=1.9pt, color=orange!85!black] coordinates {
+    (0.000, 0.499) (0.000, 0.498) (0.185, 0.598) (0.073, 0.538)
+    (0.163, 0.584) (0.062, 0.530) (0.639, 0.805) (0.236, 0.606)
+    (0.784, 0.875) (0.784, 0.871) (0.943, 0.963) (0.941, 0.961)
+    (0.997, 0.999) (0.998, 0.998) (0.958, 0.976) (0.705, 0.856)
+    (0.999, 1.000) (1.000, 0.999)
+};
+\addlegendentry{Raw Acc (MAE $= 0.205$)}
+
+% PCS across all 18 (system x checkpoint) cells in Qwen3-235B Step 4
+\addplot[only marks, mark=*, mark size=2.1pt, color=teal!75!black] coordinates {
+    (0.000, 0.007) (0.000, 0.008) (0.185, 0.206) (0.073, 0.086)
+    (0.163, 0.174) (0.062, 0.069) (0.639, 0.611) (0.236, 0.218)
+    (0.784, 0.753) (0.784, 0.745) (0.943, 0.926) (0.941, 0.923)
+    (0.997, 0.999) (0.998, 0.996) (0.958, 0.952) (0.705, 0.714)
+    (0.999, 1.000) (1.000, 0.997)
+};
+\addlegendentry{PCS (MAE $= 0.013$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Calibration of Raw Accuracy vs.\ Prior-Corrected Score (PCS) against true physical retention $R$ across Qwen3-235B Step~4 systems. Raw accuracy inflates toward $0.50$ at $R=0$, whereas PCS closely tracks $y=R$.}
+\label{fig:calibration}
+\end{figure}

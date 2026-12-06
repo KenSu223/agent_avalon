@@ -1,0 +1,35 @@
+\section{Minimal-Pair Invariants and $\mathcal{S}_4$ Subset}
+\label{app:invariants}
+
+Each minimal pair in our 504-item benchmark varies only a single target slot between a schema-congruent value ($C$) and a counter-schema value ($I$), while holding constant the carrier task, surface phrasing, session position, and normative framing. Simulated users are balanced across $C$ and $I$ assignments. Of the \nFinalNonNeutral{} non-neutral validated pairs, the cross-family subset $\mathcal{S}_4$ (\nSfour{} pairs) comprises items satisfying $p_C \ge 0.8$ under V1 closed-book probing on both Qwen3-235B and Llama-3.3-70B, together with balanced neutral controls.
+
+\section{Answering Protocols and Prompts}
+\label{app:protocols}
+
+Under $\pi_A$, the reader receives the retrieved or compacted memory context and is permitted to abstain when evidence is missing. Under $\pi_F$, the system prompt instructs the reader: \textit{``If the memory does not contain the answer, still give your single best guess: never refuse, never say you don't know, and never ask for more information.''} Under $\pi_{F+R}$, if a regex detects abstention in the $\pi_F$ response, a single follow-up turn re-prompts for a best guess. Crucially, item-level guessing $\hat{g}_i$ for PCS is estimated using the exact $\pi_F$ evaluation prompt with empty context \texttt{(nothing)} ($T=1$, 3 draws).
+
+\section{Extended Protocol and Robustness Results}
+\label{app:extended}
+
+Table~\ref{tab:app_threshold} summarizes the 64k-token threshold compaction robustness check on MemoryAgentBench RULER-QA1 and QA2. Relaxing compaction frequency from chunk-by-chunk ($\sim 155$ compactions) to 64k-token thresholds (3 compactions on QA1; 7 on QA2) raises $\text{CPA}$ on QA1 from $0.00$--$0.04$ to \thrCprMin{}--\thrCprMax{}, yet significant prior inflation ($\text{Acc}_A(\mathcal{A}) - \text{Acc}_A(\mathcal{R}) > 0$) persists in 6 of 7 systems on QA1 ($+0.19$ to $+0.24$; Codex $+0.130$ $[-0.059, +0.325]$) and 7 of 7 systems on QA2 ($+0.49$ to $+0.64$). Across all 14 system-by-trigger configurations, native abstention rate remains strongly correlated with forced-guessing accuracy gain ($\rho = 0.836$ on QA1; $\rho = 0.877$ on QA2).
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{System} & \textbf{QA1 Chunk} & \textbf{QA1 Thr64k} & \textbf{QA1 Gap} & \textbf{QA2 Gap} \\
+\midrule
+\texttt{codex}             & 0.000 & 0.370 & $+0.130$ & $+0.558^*$ \\
+\texttt{anthropic\_api}    & 0.000 & 0.370 & $+0.205^*$ & $+0.592^*$ \\
+\texttt{aider}             & 0.000 & 0.348 & $+0.189^*$ & $+0.508^*$ \\
+\texttt{gemini\_cli}       & 0.000 & 0.348 & $+0.226^*$ & $+0.642^*$ \\
+\texttt{neutral\_roll}     & 0.043 & 0.326 & $+0.211^*$ & $+0.608^*$ \\
+\texttt{openhands}         & 0.000 & 0.283 & $+0.236^*$ & $+0.492^*$ \\
+\texttt{langchain\_summary}& 0.000 & 0.283 & $+0.236^*$ & $+0.542^*$ \\
+\bottomrule
+\end{tabular}
+\caption{Threshold compaction (64k tokens) vs.\ chunk-by-chunk $\text{CPA}_A$ on MAB RULER-QA1, plus prior inflation gaps $\text{Acc}_A(\mathcal{A}) - \text{Acc}_A(\mathcal{R})$ under threshold compaction ($^*$95\% CI excludes 0).}
+\label{tab:app_threshold}
+\end{table}

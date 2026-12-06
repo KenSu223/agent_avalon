@@ -1,0 +1,51 @@
+\section{Formalizing Memory Delivery and Counter-Schema Probes}
+\label{sec:formulation}
+
+To understand how pretraining priors corrupt memory evaluation, we formalize the operational pipeline of an agent memory system and establish an experimental construct capable of separating memory retention from pretraining guessing.
+
+\subsection{Two-State Evidence Delivery Model}
+\label{subsec:two_state}
+
+Consider an agent equipped with memory system $s$ and reading base language model $f$. The agent observes an interaction history $\tau = (u_1, a_1, \dots, u_T, a_T)$ consisting of user utterances and agent actions. At query time, the agent is presented with a prompt inquiring about fact $i \in \mathcal{Q}$. The memory system $s$ processes the history $\tau$ and retrieves or compiles an context $c_{si}$ that is prepended to the query. The base model $f$ then generates an answer, evaluated by scoring metric $\mathcal{J}$ yielding binary outcome $Y_{si} \in \{0, 1\}$.
+
+We formalize evidence delivery through a latent variable $Z_{si} \in \{0, 1\}$, indicating whether the context $c_{si}$ contains sufficient physical evidence to establish the ground-truth value of item $i$. We define the \emph{evidence delivery rate} (or true retention) as:
+\begin{equation}
+    R_{si} \triangleq \mathbb{P}(Z_{si} = 1).
+\end{equation}
+Under the two-state evidence model:
+\begin{enumerate}
+    \item \textbf{Evidence Present ($Z_{si} = 1$):} The reading model $f$ inspects $c_{si}$ and answers correctly with probability $p_i \triangleq \mathbb{P}(Y_{si} = 1 \mid Z_{si} = 1)$, representing \emph{reading fidelity}.
+    \item \textbf{Evidence Absent ($Z_{si} = 0$):} In the absence of evidence, the reading model answers correctly with probability $h_{si} \triangleq \mathbb{P}(Y_{si} = 1 \mid Z_{si} = 0)$, representing the \emph{guessing rate}.
+\end{enumerate}
+By the law of total expectation, the expected raw accuracy of system $s$ on item $i$ is:
+\begin{equation}
+\label{eq:two_state}
+    \mathbb{E}[Y_{si}] = R_{si} \cdot p_i + (1 - R_{si}) \cdot h_{si}.
+\end{equation}
+Equation~\eqref{eq:two_state} demonstrates the fundamental flaw of raw accuracy $\mathbb{E}[Y_{si}]$ as an evaluation metric for agent memory. If $h_{si}$ is substantial, a system with complete memory failure ($R_{si} = 0$) achieves an apparent accuracy of $h_{si}$. Conversely, two systems with identical evidence delivery $R_{si}$ will diverge in raw accuracy if their returned contexts trigger differing guessing or abstention behaviors in the reader model.
+
+\subsection{The Counter-Schema Minimal-Pair Paradigm}
+\label{subsec:minimal_pairs}
+
+To empirically isolate $R_{si}$ from $h_{si}$, we construct a controlled stimulus corpus of minimal pairs. If a question is tested on arbitrary facts, intrinsic item difficulty, token length, and syntactic structure confound the measurement. 
+
+We construct \nFinal{} tightly controlled item pairs. Each pair shares an identical syntactic frame, conversational carrier task, and question format, differing solely in the value assigned to a single target slot:
+\begin{itemize}
+    \item \textbf{Schema-Congruent ($C$):} The slot value aligns with common real-world conventions and pretraining statistical likelihood (e.g., \emph{``Large media files are uploaded via chunked transfer, while small files use standard HTTP POST''}).
+    \item \textbf{Counter-Schema ($I$):} The slot value is plausible but counter-intuitive, violating common defaults (e.g., \emph{``Small text files are uploaded via chunked transfer, while large media files use standard HTTP POST''}).
+\end{itemize}
+The corpus spans five distinct functional categories: (1) \nFinalRule{} operational rules and system parameters; (2) \nFinalProc{} inverted procedural workflows; (3) \nFinalPref{} user formatting preferences; (4) \nFinalUpd{} explicit factual updates; and (5) \nFinalNeut{} neutral controls where pretraining priors are balanced. Crucially, items are introduced organically during ongoing dialogic tasks without explicit emphasis markers (e.g., omitting unnatural markers like ``actually'' or apologetic justifications).
+
+\subsection{Pre-Registered Validation Gates}
+\label{subsec:gates}
+
+To ensure structural validity, every candidate pair was subjected to three independent pre-registered validation gates across candidate model families:
+
+\paragraph{Gate V1: Prior Strength Calibration.}
+We measure the base model's zero-context pretraining prior $P(C)$ using 20 forced-choice sampling rounds with no memory context ($c = \emptyset$). A pair is admitted only if $P(C) \ge 0.80$ ($P(I) \le 0.20$). Across candidate models, \strongQwen{} pairs met this threshold on Qwen3-235B, \strongLlama{} on Llama-3.3-70B, and \strongGptoss{} on GPT-OSS-120B. For cross-family confirmatory evaluation, we establish the intersection subset $\mathcal{S}_4$ consisting of \nSfour{} pairs where strong prior asymmetry is universally confirmed across all families.
+
+\paragraph{Gate V2: Immediate Ingestion Comprehension.}
+A common reviewer concern is whether counter-schema facts ($I$) are rejected at the perceptual layer. We test immediate recall: the agent is presented with the carrier dialogue containing $I$ and queried immediately ($T=0$). If the base model refuses, misunderstands, or spontaneously ``corrects'' $I$ back to $C$ upon initial input, the item is disqualified. Of 724 initial candidates, 113 failed Gate V2 (e.g., Llama attempting to correct ``backup executed after migration'' to standard practice) and were permanently eliminated.
+
+\paragraph{Gate V3: Bartlett Positive Control.}
+To ensure that our counter-schema stimuli are capable of eliciting Bartlett-style cognitive rationalization under true cognitive compression, we ran an explicit positive control: 30 sets of notes underwent 6 generations of serial retelling and gist-expansion under Qwen3-235B ($T=1.0$). When forced to compress items to a short gist and subsequently expand them, counter-schema facts exhibited a $4\%\text{--}5\%$ unidirectional regularization toward the schema ($I \to C$), while congruent facts never regularized toward incongruity ($C \to I = 0\%$; 95\% CI $[+0.9, +7.9]$ pp). This confirms that our stimuli possess the requisite psychological sensitivity to capture rationalization if compaction algorithms were to induce it.

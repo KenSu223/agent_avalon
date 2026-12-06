@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+
+\input{numbers}
+
+\title{Remembering vs.\ Guessing: How Pretraining Priors Masquerade as Agent Memory}
+
+\author{First Author \\
+  Affiliation / Address line 1 \\
+  \texttt{email@domain} \\\And
+  Second Author \\
+  Affiliation / Address line 1 \\
+  \texttt{email@domain} \\}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long-horizon LLM agents rely on external memory systems—ranging from rolling text compaction to retrieval-augmented fact stores—to retain user-specific rules, preferences, and facts across sessions. Yet agents often appear to lose counter-intuitive user instructions over time and revert to generic defaults, a pattern reminiscent of Bartlett's serial reproduction and iterated learning. We test whether memory compaction actively regularizes stored text toward pretraining priors using a controlled minimal-pair benchmark of 504 counter-schema versus schema-congruent items (with a 432-item cross-family subset) evaluated across 12 memory systems, 192 simulated users, and two model families (Qwen3-235B and Llama-3.3-70B). Contrary to the iterated-learning hypothesis, compaction is nearly prior-blind: retention differences between congruent and incongruent items cluster around zero ($\Delta R \approx 0$), and semantic rewriting toward the prior is negligible ($\Delta F \le 0.4\%$). Instead, regression to the prior occurs almost entirely at \emph{readout}: when lossy compaction or retrieval omits an item, the reader model defaults to its pretraining prior, achieving 95\%--99\% accuracy on congruent items even at 0\% true retention (e.g., Aider retains 0\% yet scores 97\% on congruent probes; 96.1\% of Qwen and 99.7\% of Llama correct congruent answers in product prompts occur after the memory item was dropped), while overriding delivered incongruent evidence at most 0.6\% of the time. Auditing four established memory benchmarks confirms that this readout illusion conflates remembering with guessing: closed-book models answer 15\%--46\% of items without memory access, 9 of 11 systems score $\le 4\%$ on prior-resistant MemoryAgentBench items, abstention rates confound raw accuracy ($\rho = -0.83$ to $-0.95$), and LoCoMo Category~5 rewards amnesia ($\rho = -0.87$ with retention). We introduce Prior-Controlled Memory Evaluation (PCME)—combining Counter-Prior Accuracy (CPA), Prior-Corrected Score (PCS), and Youden's $J$—which recovers true retention with an order-of-magnitude lower error ($\text{MAE} = 0.011$--$0.013$ vs.\ $0.205$--$0.234$ for raw accuracy).
+\end{abstract}
+
+\input{sec/01_intro}
+\input{sec/02_formulation}
+\input{sec/03_compaction}
+\input{sec/04_readout}
+\input{sec/05_audit}
+\input{sec/06_pcme}
+\input{sec/07_related_discussion}
+
+\input{sec/08_limitations}
+
+\bibliography{refs}
+\bibliographystyle{acl_natbib}
+
+\appendix
+\input{sec/09_appendix}
+
+\end{document}

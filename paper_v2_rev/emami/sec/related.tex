@@ -1,0 +1,37 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Agent-memory benchmarks.} LoCoMo \citep{maharana2024locomo}, LongMemEval \citep{wu2025longmemeval},
+MemoryAgentBench \citep{hu2025memoryagentbench} and PrefEval \citep{zhao2025prefeval} are the standard yardsticks for
+memory systems \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep,xu2025amem,nemori2025}. Newer benchmarks avoid the prior by construction: fictional
+worlds \citep{groundtruthfirst2026,memgym2026}, counterfactual edits \citep{hu2025memoryagentbench}, or dropping items
+a model answers without context \citep{longmemevalvtwo2026,recon2026}. \citet{groundtruthfirst2026} and \citet{memgym2026} state the principle that a memory score partly measures the
+model's priors. PersonaMem-v2 \citep{personamemv2} reports that
+personalisation accuracy falls from stereotypical to anti-stereotypical preferences and attributes this to population
+priors; \citet{feng2026knowit} find that this gap reverses once memory is retrieved. We differ in three ways: we audit
+and re-score the benchmarks already in use, we give each score its assumptions and diagnostics rather than a filter,
+and we use same-slot minimal pairs that hold the item fixed while manipulating its congruence with the prior.
+
+\paragraph{Locating memory failures.} Stage-wise analyses attribute errors to parts of the memory pipeline: extraction
+and updating \citep{chen2025halumem}, indexing, retrieval and reading \citep{wu2025longmemeval,yuan2026diagnosing}, or
+knowing versus acting on a stated preference \citep{feng2026knowit}. They find that systems which extract before storing
+lose much of what they are told (recall below 60\% for every system tested by \citealp{chen2025halumem}), that retrieval
+dominates once raw history is kept \citep{yuan2026diagnosing}, and that abstention despite retrieved evidence is a
+sizeable error class \citep{shu2026remem}, which is why we compute \cpr{} under a forced protocol. Taxonomies built
+from wrong answers never see a stage failure that a correct guess rescues. \pcme{} is complementary: it needs only
+final answers and the reader's no-evidence rate, it does not say which stage failed, and it identifies the correct
+answers that carry no evidence of memory. Agent-abstention work scores both sides of that decision \citep{liu2026agentabstain,luo2026agentic}.
+
+\paragraph{Evidence-free baselines and prior knowledge.} Question-only and hypothesis-only baselines revealed that
+reading-comprehension and NLI benchmarks could be solved without the passage or the premise
+\citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}. The nearest scoring procedures differ from ours
+in their estimand: 100-LongBench \citep{longbench100} drops items a model answers without context and normalises
+long-context scores against short-context ability; MemGym \citep{memgym2026} reports the paired gain of a memory over
+no memory under a fixed reasoner; PFaithBench \citep{zhang2026pfaithbench} asks whether a model switches between
+answering and abstaining for the same question when the context stops supporting the answer. Our counter-schema items are a memory-side analogue of knowledge-conflict tests
+\citep{longpre2021entity,xie2024adaptive,wu2024clasheval,ming2025faitheval}: the fact must survive the memory before
+it can override the prior. Our controlled study borrows the
+logic of serial reproduction \citep{bartlett1932remembering} and iterated learning
+\citep{griffiths2007language,kirby2007innateness}, where chains converge to the learners' prior; the strong compactors
+we test do not rewrite toward it, and it re-enters when the reader fills the gaps that deletion leaves, much as
+personalised models add unsupported user attributes on their own \citep{sun2026mirage}.

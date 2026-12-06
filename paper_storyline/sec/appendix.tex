@@ -1,0 +1,258 @@
+\section{Mathematical Formulations and Axiomatic Derivations of PCME}
+\label{app:math_derivations}
+
+\subsection{Derivation of Prior-Corrected Score (PCS)}
+\label{app:pcs_derivation}
+
+We derive the Prior-Corrected Score (PCS) from first principles under the Two-State Evidence Delivery Model formulated in Section~\ref{sec:formulation}.
+
+Let $i \in \mathcal{Q}^+$ index an answerable evaluation item. Let $Z_{si} \in \{0, 1\}$ denote the binary latent indicator of whether memory system $s$ has successfully preserved and delivered the ground-truth evidence into the prompt context $c_{si}$. Let $Y_{si}^F \in \{0, 1\}$ denote the binary scoring outcome of the base model under forced-choice evaluation protocol $\pi_F$.
+
+The expected accuracy on item $i$ is:
+\begin{equation}
+\label{eq:app_two_state}
+    \mathbb{E}[Y_{si}^F] = R_{si} \cdot p_i + (1 - R_{si}) \cdot h_{si},
+\end{equation}
+where $R_{si} \triangleq \mathbb{P}(Z_{si} = 1)$ is the true evidence delivery rate, $p_i \triangleq \mathbb{P}(Y_{si}^F = 1 \mid Z_{si} = 1)$ is the reading fidelity, and $h_{si} \triangleq \mathbb{P}(Y_{si}^F = 1 \mid Z_{si} = 0)$ is the guessing rate in the absence of evidence.
+
+We introduce two identifying assumptions:
+\begin{enumerate}
+    \item \textbf{Assumption 1 (Context-Neutral Guessing under Forced Choice):} In the absence of evidence ($Z_{si} = 0$), the returned context $c_{si}$ contains no spurious cues that bias guessing beyond the base model's zero-context pretraining prior $\hat{g}_i \triangleq \mathbb{P}(Y_i^F \mid c = \emptyset)$. That is:
+    \begin{equation}
+        h_{si} \approx \hat{g}_i.
+    \end{equation}
+    \item \textbf{Assumption 2 (High Reading Fidelity):} When explicit evidence is present in context ($Z_{si} = 1$), the reading model reliably identifies and extracts the correct answer:
+    \begin{equation}
+        p_i \approx 1.
+    \end{equation}
+\end{enumerate}
+
+Substituting Assumptions 1 and 2 into Equation~\eqref{eq:app_two_state} yields:
+\begin{equation}
+    \mathbb{E}[Y_{si}^F] = R_{si} \cdot 1 + (1 - R_{si}) \cdot \hat{g}_i = R_{si} (1 - \hat{g}_i) + \hat{g}_i.
+\end{equation}
+Rearranging terms for $R_{si}$, we obtain:
+\begin{equation}
+    R_{si} = \frac{\mathbb{E}[Y_{si}^F] - \hat{g}_i}{1 - \hat{g}_i}.
+\end{equation}
+
+Summing over all items in $\mathcal{Q}^+$, the population average evidence delivery rate is:
+\begin{equation}
+    \bar{R}_s \triangleq \frac{1}{|\mathcal{Q}^+|} \sum_{i \in \mathcal{Q}^+} R_{si}.
+\end{equation}
+Aggregating the item-level estimators by difficulty weighting $(1 - \hat{g}_i)$ defines the sample Prior-Corrected Score:
+\begin{equation}
+    \text{PCS}_s \triangleq \frac{\sum_{i \in \mathcal{Q}^+} (Y_{si}^F - \hat{g}_i)}{\sum_{i \in \mathcal{Q}^+} (1 - \hat{g}_i)}.
+\end{equation}
+
+\paragraph{Unbiasedness Theorem.}
+Under Assumptions 1 and 2, $\text{PCS}_s$ is an asymptotically unbiased estimator of the difficulty-weighted evidence delivery rate:
+\begin{equation}
+    \mathbb{E}[\text{PCS}_s] = \frac{\sum_{i \in \mathcal{Q}^+} R_{si} (1 - \hat{g}_i)}{\sum_{i \in \mathcal{Q}^+} (1 - \hat{g}_i)}.
+\end{equation}
+If evidence retention is statistically independent of item guessability ($R_{si} \perp \hat{g}_i$), this simplifies exactly to:
+\begin{equation}
+    \mathbb{E}[\text{PCS}_s] = \bar{R}_s.
+\end{equation}
+
+\subsection{Properties of Youden's $J$ on Unanswerable Queries}
+\label{app:youden_properties}
+
+Let $\mathcal{Q}^-$ denote the set of unanswerable queries where no ground-truth answer exists in the dialogue history. An agent can produce two actions: abstain ($\text{Abs} = 1$) or attempt an answer ($\text{Abs} = 0$).
+
+Define:
+\begin{align}
+    \text{CA}_s &\triangleq \mathbb{P}(\text{Abs} = 1 \mid \mathcal{Q}^-) \quad \text{(Correct Abstention)}, \\
+    \text{FA}_s &\triangleq \mathbb{P}(\text{Abs} = 1 \mid \mathcal{Q}^+) \quad \text{(False Abstention)}.
+\end{align}
+Youden's $J$ index is:
+\begin{equation}
+    J_s \triangleq \text{CA}_s - \text{FA}_s.
+\end{equation}
+
+\paragraph{Degenerate Case 1 (Total Amnesia):} An agent that retains nothing ($R_s = 0$) and possesses an uncalibrated abstention rule abstains uniformly with probability $\alpha \in [0, 1]$ across all queries:
+\begin{equation}
+    \text{CA}_s = \alpha, \quad \text{FA}_s = \alpha \implies J_s = \alpha - \alpha = 0.
+\end{equation}
+Thus, indiscriminate omission yields $J = 0$, completely neutralizing the amnesia reward present in LoCoMo Category 5.
+
+\paragraph{Degenerate Case 2 (Indiscriminate Guessing):} An agent that never abstains ($\alpha = 0$) achieves:
+\begin{equation}
+    \text{CA}_s = 0, \quad \text{FA}_s = 0 \implies J_s = 0.
+\end{equation}
+
+\paragraph{Perfect Discriminator:} An ideal memory system that recognizes whether evidence is stored in its index achieves:
+\begin{equation}
+    \text{CA}_s = 1, \quad \text{FA}_s = 0 \implies J_s = 1.
+\end{equation}
+
+\clearpage
+\section{Minimal-Pair Dataset Construction and Validation}
+\label{app:dataset_details}
+
+\subsection{Functional Distribution of Minimal Pairs}
+The finalized corpus $\mathcal{D}_{\text{final}}$ consists of \nFinal{} minimal pairs, categorized as summarized in Table~\ref{tab:dataset_breakdown}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcp{4.5cm}}
+\toprule
+\textbf{Category} & \textbf{Count} & \textbf{Description} \\
+\midrule
+Operational Rules & \nFinalRule{} & Invariant technical constraints and environment parameters. \\
+Procedural Workflows & \nFinalProc{} & Sequential execution dependencies and staging requirements. \\
+User Preferences & \nFinalPref{} & Idiosyncratic formatting, syntax, and stylistic directives. \\
+Factual Updates & \nFinalUpd{} & Dynamic revisions to previously established parameters. \\
+Neutral Controls & \nFinalNeut{} & Symmetric, arbitrary binary options (balanced pretraining priors). \\
+\midrule
+\textbf{Total} & \textbf{\nFinal{}} & \textbf{Full Validated Corpus} \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Functional Category Breakdown of the Minimal-Pair Corpus.}}
+\label{tab:dataset_breakdown}
+\end{table}
+
+\subsection{Exemplary Minimal Pairs}
+Table~\ref{tab:example_pairs} illustrates representative minimal pairs from each category, displaying both the Schema-Congruent ($C$) and Counter-Schema ($I$) variants.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lp{6.2cm}p{6.2cm}}
+\toprule
+\textbf{Category} & \textbf{Schema-Congruent Variant ($C$)} & \textbf{Counter-Schema Variant ($I$)} \\
+\midrule
+Operational Rule & Large video payloads are routed via chunked multipart upload, while small JSON manifests use standard POST. & Small JSON manifests are routed via chunked multipart upload, while large video payloads use standard POST. \\
+\midrule
+Procedural Workflow & Staging database snapshots are generated prior to running database schema migrations. & Database schema migrations are executed prior to generating staging database snapshots. \\
+\midrule
+User Preference & In all generated Python scripts, format variable assignments using lower\_snake\_case identifiers. & In all generated Python scripts, format variable assignments using UPPER\_SNAKE\_CASE identifiers. \\
+\midrule
+Factual Update & \emph{Session 1:} Primary gateway on port 8080. \newline \emph{Session 3:} Updated to standard TLS port 443. & \emph{Session 1:} Primary gateway on port 8080. \newline \emph{Session 3:} Updated to non-standard port 9191. \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Illustrative Minimal Pairs from the Stimulus Corpus.} Both variants are embedded in identical carrier dialogue without unnatural emphasis markers.}
+\label{tab:example_pairs}
+\end{table*}
+
+\subsection{Human Review Protocol (\texttt{formal-1})}
+A stratified sample of minimal pairs was validated by 5 human annotators (R01--R05) via a custom double-blind review platform (\texttt{review\_app}). Annotators evaluated:
+\begin{enumerate}
+    \item \textbf{Minimal Invariance ($Q_2$):} Verifying that versions differ solely in the targeted slot value.
+    \item \textbf{Cue Absence ($Q_3$):} Ensuring no conversational cues or apologies signal counter-intuitiveness.
+    \item \textbf{Plausibility ($Q_5$):} Confirming on a 1--5 Likert scale that counter-schema statements represent plausible local enterprise decisions rather than absurd gibberish.
+    \item \textbf{Objective Answerability ($Q_6$):} Verifying that unambiguous ground truth exists for both variants.
+\end{enumerate}
+Pairs where annotators identified confounding cues or grammatical implausibility were discarded during development.
+
+\clearpage
+\section{Extended Benchmark Audit Data}
+\label{app:benchmark_extended}
+
+Table~\ref{tab:locomo_categories_detailed} provides the full category-by-category breakdown of closed-book guessing and memory system performance across all 5 categories of LoCoMo \citep{maharana2024locomo}.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{System} & \textbf{Cat 1 (Single-Hop)} & \textbf{Cat 2 (Temporal)} & \textbf{Cat 3 (Multi-Hop)} & \textbf{Cat 4 (Open-Domain)} & \textbf{Cat 1--4 (Mean)} & \textbf{Cat 5 (Adversarial)} \\
+& ($n=841$) & ($n=321$) & ($n=282$) & ($n=96$) & ($n=1,540$) & ($n=446$) \\
+\midrule
+Closed-Book Baseline ($c = \emptyset$) & 0.210 & 0.084 & 0.064 & 0.323 & 0.160 & \textbf{0.998} \\
+\midrule
+Raw RAG & 0.582 & 0.463 & 0.334 & 0.641 & 0.586 & 0.551 \\
+Mem0 (v2.2.1) & 0.435 & 0.158 & 0.212 & 0.512 & 0.430 & 0.602 \\
+LangMem & 0.384 & 0.052 & 0.191 & 0.442 & 0.369 & 0.654 \\
+LlamaIndex & 0.294 & 0.038 & 0.261 & 0.375 & 0.282 & 0.724 \\
+Mem0 (v1.0.11) & 0.224 & 0.025 & 0.092 & 0.281 & 0.216 & 0.540 \\
+Gemini CLI & 0.192 & 0.019 & 0.141 & 0.224 & 0.181 & 0.742 \\
+Neutral Roll & 0.162 & 0.012 & 0.141 & 0.192 & 0.150 & 0.760 \\
+OpenHands & 0.104 & 0.012 & 0.121 & 0.104 & 0.095 & 0.782 \\
+LangChain & 0.102 & 0.006 & 0.142 & 0.094 & 0.094 & 0.821 \\
+Aider & 0.091 & 0.006 & 0.021 & 0.102 & 0.083 & \textbf{0.862} \\
+Anthropic API & 0.082 & 0.012 & 0.161 & 0.052 & 0.075 & \textbf{0.841} \\
+Codex & 0.078 & 0.012 & 0.092 & 0.062 & 0.071 & \textbf{0.754} \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Comprehensive LoCoMo Performance Across All Five Question Categories.} Notice the dramatic inverse correlation on Category 5: systems with the lowest factual memory retention (Aider, Anthropic API, LangChain) score the highest on Category 5 unanswerable questions because their empty context triggers passive abstention.}
+\label{tab:locomo_categories_detailed}
+\end{table*}
+
+\clearpage
+\section{Production Compaction Prompts}
+\label{app:compaction_prompts}
+
+Below we document the verbatim compactor prompts evaluated in Section~\ref{sec:storage}, extracted from official production repositories at pinned commits.
+
+\subsection{Aider ChatSummary (commit \texttt{5dc9490})}
+\begin{quote}
+\small
+\texttt{System: You are an expert code assistant summarizing conversation history to preserve context while saving tokens.\\
+User: Summarize the preceding conversation into a concise summary. Focus on what was discussed, modified, and decisions made. Keep the summary under 150 words.}
+\end{quote}
+
+\subsection{Codex Local Compaction (commit \texttt{822e58c})}
+\begin{quote}
+\small
+\texttt{System: You are a memory consolidation engine. Your task is to maintain a coherent, persistent memory scratchpad of key user information, project constraints, and established facts across extended sessions.\\
+Instructions:\\
+1. Read the previous memory scratchpad and the new session messages.\\
+2. Update the scratchpad to reflect new information.\\
+3. Do not rewrite concrete wording into more abstract synonyms.\\
+4. Drop outdated or irrelevant facts.\\
+Output the updated memory scratchpad only.}
+\end{quote}
+
+\subsection{Anthropic API Documented Default Compaction Prompt}
+\begin{quote}
+\small
+\texttt{System: Progressively summarize the lines of conversation provided, adding to the previous summary to create a new, consolidated summary.\\
+Current summary:\\
+\{current\_summary\}\\
+New lines of conversation:\\
+\{new\_lines\}\\
+Updated summary:}
+\end{quote}
+
+\subsection{OpenHands LLMSummarizingCondenser (commit \texttt{6f8c38d})}
+\begin{quote}
+\small
+\texttt{System: You are a conversation condenser. You condense a long conversation into a concise summary that retains all critical technical decisions, user preferences, and unresolved tasks. Discard conversational filler and redundant exchanges.}
+\end{quote}
+
+\clearpage
+\section{Weak Compactor Replication (Qwen3-8B \& Llama-3.1-8B)}
+\label{app:weak_compactors}
+
+To test whether smaller compactor models exhibit Bartlett-style selective deletion or semantic regularization, we replicated the framework study using local \textbf{Qwen3-8B} and \textbf{Llama-3.1-8B} compactors across 7 representative systems.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{System (8B Compactor)} & \textbf{Ret. $C$} & \textbf{Ret. $I$} & $\mathbf{\Delta R}$ [95\% CI] & $\mathbf{\Delta F}$ \\
+\midrule
+Neutral Roll (Qwen-8B) & 0.37 & 0.28 & $+0.091$ [$+0.01, +0.18$] & $+0.012$ \\
+Neutral Roll (Llama-8B) & 0.06 & 0.06 & $-0.006$ [$-0.03, +0.02$] & $+0.000$ \\
+Gemini CLI (Qwen-8B) & 0.04 & 0.04 & $+0.000$ [$+0.00, +0.00$] & $+0.000$ \\
+Codex (Qwen-8B) & 0.02 & 0.01 & $+0.006$ [$+0.00, +0.01$] & $+0.000$ \\
+LangChain (Qwen-8B) & 0.01 & 0.00 & $+0.006$ [$+0.00, +0.01$] & $+0.000$ \\
+OpenHands (Qwen-8B) & 0.00 & 0.00 & $+0.000$ [$+0.00, +0.00$] & $+0.000$ \\
+Anthropic API (Qwen-8B) & 0.04 & 0.04 & $+0.000$ [$+0.00, +0.00$] & $+0.006$ \\
+Aider (Qwen-8B) & 0.00 & 0.00 & $+0.000$ [$+0.00, +0.00$] & $+0.000$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Physical Memory Retention under 8B Compactor Models.} Evaluated at Checkpoint 12.}
+\label{tab:weak_compactors}
+\end{table}
+
+\paragraph{Findings on Weak Compactors:}
+\begin{enumerate}
+    \item \textbf{Aggressive Indiscriminate Deletion:} 8B compactor models exhibit dramatically more aggressive deletion than 70B/235B frontier models, purging $>95\%$ of all items across almost all systems within 2 distractor sessions.
+    \item \textbf{Absence of Text Rewriting:} Semantic flips remain essentially zero ($\Delta F \le 1.2\%$), replicating our finding that compaction does not Bartlett-sanitize text.
+    \item \textbf{Exploratory Selective Deletion in Unsaturated Regimes:} In the single system where retention did not completely hit the zero floor (Qwen3-8B Neutral Roll, retaining $\approx 33\%$), counter-schema items were pruned at a slightly higher rate than congruent items ($\Delta R = +0.091$, 95\% CI $[+0.007, +0.184]$). However, this effect did not replicate on Llama-3.1-8B ($\Delta R = -0.006$), indicating that selective deletion is at most a minor, model-dependent boundary phenomenon under weak models. Readout prior imputation remains the primary causal driver of apparent memory failure.
+\end{enumerate}

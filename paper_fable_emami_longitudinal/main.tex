@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,inconsolata,graphicx}
+\usepackage{amsmath,amssymb,booktabs,xspace,tikz}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input #1 }
+\makeatother
+\usetikzlibrary{shapes.geometric}
+\input{numbers}
+\input{numbers_extra}
+\input{numbers_observed}
+\newcommand{\pcme}{\textsc{PCME}\xspace}
+
+\title{When Correct Answers Outlast Agent Memory}
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agent memory is often evaluated by asking questions about earlier interactions. A correct answer can persist even after the record that supported it is gone. We inspect the notes an agent keeps about individual users and ask the same questions across sessions. In six configurations that return the entire store, we follow facts initially recorded and answered correctly. After the record lost the fact, Qwen3-235B answered \QwenDroppedC{} of questions correctly when the user's value matched its closed-book default and \QwenDroppedI{} when the user had supplied the alternative. The probe listed the default first in both cases. Llama-3.3-70B showed a similar split (\LlamaDroppedC{} versus \LlamaDroppedI{}). When the record survived, both readers answered either version correctly at least 99\% of the time. On two open-ended benchmark documents, asking the same reader to guess from unchanged contexts raised one summary writer's scores by 13 and 14 percentage points. It gained no credit on questions the readers consistently missed unaided. These observations motivate prior-controlled memory evaluation (PCME), which reports ordinary accuracy alongside accuracy on questions that resisted closed-book attempts.
+\end{abstract}
+
+\input{sec/intro}
+\input{sec/setup}
+\input{sec/pairs}
+\input{sec/results}
+\input{sec/method}
+\input{sec/related}
+\input{sec/conclusion}
+\input{sec/limitations}
+\bibliography{refs}
+\clearpage
+\appendix
+\input{sec/appendix}
+\end{document}

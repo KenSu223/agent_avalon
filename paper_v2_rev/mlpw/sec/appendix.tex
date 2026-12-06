@@ -1,0 +1,179 @@
+\section{Pre-registration, deviations and pending checks}
+\label{app:deviations}
+
+Every analysis was committed before its runs: the method specification and property tests (\S\ref{sec:procedure}), the
+protocol comparison with its replication and robustness extensions (\S\ref{sec:audit}), the item gates
+(\S\ref{sec:controlled}) and the cross-family study. Deviations, all reported in full in the supplementary log:
+\begin{itemize}
+\item The first version of the forced protocol failed the floor and context-neutral-guessing tests; the pre-registered
+remedy (estimating $g$ with the evaluation prompt) was adopted, a registered alternative (re-asking abstentions) failed
+the floor test, and both versions are reported.
+\item After the protocol comparison we changed the recommendation to compute \cpr{} under $\pi_F$, because the native
+protocol can suppress correct answers when the evidence is present; the analyses registered before this change
+(\S\ref{sec:audit}) use the native-protocol version as registered, and both versions are reported.
+\item The abstention classifier was chosen by a pre-registered agreement rule (regex vs.\ LLM, $\kappa=\absKappa<0.80$,
+so the LLM classifier was used).
+\item The item set was expanded in a second authoring round, registered before it was written, because the first round
+yielded fewer than the targeted 500 pairs; gates were unchanged and first-round items were not re-measured.
+\item Bedrock throttling caused some simulated users to fail in the cross-family study; they were re-run until all 192
+users were complete. The pre-registered Holm correction for that study was not operationalised because its primary
+criteria are confidence-interval rules; the intervals reported for the controlled study are therefore unadjusted
+individual intervals. The three main effects (near-zero retention gap, belief gap rising with deletion, cross-family rank
+agreement) are far from their thresholds except the equivalence test for the neutral rewrite, which is inconclusive
+(\S\ref{sec:controlled}).
+\item The pre-registered correlation criterion for the calibration test was not met: in a balanced design raw accuracy
+is a linear transformation of retention, so both scores correlate equally with it; the mean-absolute-error criterion
+was met (\S\ref{sec:procedure}).
+\end{itemize}
+
+\paragraph{Pending checks.} Two checks are registered but not run. (1) \emph{Option order.} Every belief probe in the
+controlled study lists the congruent option first and most question stems name it first. A re-probe of the saved
+contexts with both the stem and the option list counterbalanced is registered, with decision rules fixing which numbers
+and sentences change under each outcome; until it runs, the belief gaps, the update asymmetry, the neutral-control
+result and the \pcs{} calibration carry the position confound. (2) \emph{Human validation.} Blinded review material for
+the items and a stratified sample of judge decisions are prepared for later human annotation; the archived 150-item
+sample belongs to an earlier pipeline and is not used. Judge identities, agreement and excluded probes for the current
+study are reported with the released data.
+
+\section{Identifying assumptions}
+\label{app:assumptions}
+Table~\ref{tab:assumptions} lists the assumptions behind each \pcme{} estimand (\S\ref{sec:formulation}) and the
+diagnostic that checks each one.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.17\columnwidth}p{0.33\columnwidth}@{}}
+\toprule
+Assumption & Needed by & Diagnostic \\
+\midrule
+A1 two-state model; reading success carries over from oracle to system context & \pcs{} as delivery, oracle ratios & oracle; calibration against judge-coded retention \\
+A2 context-neutral guessing ($h=g$) & MA, \pcs{} & evidence ablation; deleted items in the controlled study \\
+A3 delivery $\perp$ guessability & \pcs{} as mean delivery & C/I retention gap \\
+A4 resistant items not answered without evidence & \cpr{} & leakage on held-out closed-book draws \\
+A5 stable judge & all & fixed judge; two-judge agreement in the controlled study; human check pending \\
+\bottomrule
+\end{tabular}
+\caption{Identifying assumptions of the \pcme{} estimands and how each is checked.}
+\label{tab:assumptions}
+\end{table}
+
+\section{Systems, prompts and reproducibility}
+The library systems run their own code with default prompts (Mem0 2.2.1 and 1.0.11, LangMem 0.0.30, the LlamaIndex
+FactExtractionMemoryBlock of llama-index-core 0.14.25, and Nemori at commit d2a6dff); LangMem raises a recursion error
+while ingesting the MemoryAgentBench documents, also with the recursion limit raised to 100, and is recorded as a
+framework failure there. The product compaction prompts are verbatim copies of the upstream sources (Codex, OpenHands,
+Aider, Gemini CLI, LangChain SummarizationMiddleware, and the documented default of the Anthropic API) with the message
+framing each product uses; some of them address a different workload than ours (Aider's prompt summarises a
+conversation ``about programming''), which is one reason to read their retention as stress results. Every prompt used
+in this study is archived: templates are exported from the code that ran the experiments, and one or more fully
+rendered requests per call site are verified byte-for-byte against the response cache of the actual runs.
+Library-internal prompts are archived from the pinned package versions and captured live from the requests the
+libraries sent.
+
+\section{Statistical details}
+Confidence intervals are percentile intervals from 2{,}000 bootstrap resamples: paired over items for benchmark
+re-scoring, over conversations as a sensitivity analysis for LoCoMo, and over simulated users in the controlled study,
+where inference is conditional on the \nSfour{} items. Equivalence claims use two one-sided tests with a margin fixed
+in advance. Pairwise rank changes count as \emph{confirmed} only if the raw and the corrected differences both have
+intervals excluding zero with opposite signs.
+
+\input{tab_state}
+
+\section{Scores of fixed policies}
+\label{app:policies}
+Under the two-state model with A2 and A4, a system that delivers no evidence ($D=0$) gets the scores in the upper part
+of Table~\ref{tab:policies} whatever its reader does when the evidence is missing; only raw accuracy depends on that
+choice. The lower part gives the measured Empty and Oracle reference systems (\S\ref{sec:procedure}). Empty is a mixed
+policy: under $\pi_F$ its reader still abstained on \noncompLocomo{} of LoCoMo items, and its \cpr{} and \pcs{} are
+nonetheless near zero because $g$ is estimated with the evaluation prompt.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy & Acc & \cpr{} & \pcs{} & $J$ \\
+\midrule
+No evidence, abstains & 0 & 0 & -- & 0 \\
+No evidence, guesses & $\bar g$ & 0 & 0 & 0 \\
+All evidence, $p_i=1$ & 1 & 1 & 1 & $\le 1$ \\
+\midrule
+Empty, LoCoMo & \emptyAccLocomo & \emptyCprLocomo & \emptyPcsLocomo & -- \\
+Empty, MAB & \emptyAccMab & \emptyCprMab & \emptyPcsMab & -- \\
+Oracle, LoCoMo & \oracleAccLocomo & \cprOracleLocomo & -- & -- \\
+Oracle, MAB & \oracleAccMab & \cprOracleMab & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Scores of fixed policies. Upper part: expected values under the two-state model; \pcs{} is defined only under
+$\pi_F$, where abstaining is not allowed, and $J=1$ requires abstaining exactly on unanswerable items. Lower part:
+measured reference systems under $\pi_F$ (MAB: MemoryAgentBench); the Oracle's scores below 1 reflect reading errors
+with gold evidence ($p_i<1$).}
+\label{tab:policies}
+\end{table}
+
+\section{Memory state and answer}
+\label{app:state}
+Table~\ref{tab:state} crosses each probe's memory state, coded by two judges from the stored memory, with the reader's
+answer. This breakdown was not pre-registered. For the six whole-memory systems the stored memory is what the reader
+sees; for Mem0 and Nemori a retained item may still not be retrieved. Pooled over these three systems, a retained
+incongruent item is answered congruently in \overrideRetQwen{} (Qwen) and \overrideRetLlama{} (Llama) of cases, against
+\overrideIQwen{} and \overrideILlama{} for the whole-memory systems, which is consistent with storage without delivery
+but does not measure delivery directly.
+
+\section{Compaction trigger}
+\label{app:trigger}
+Our harness compacts after every ingested chunk, far more often than products do. Re-running the seven compaction
+systems with a realistic trigger (compact only when the live context exceeds 64k tokens) raises their \cpr{} on QA1
+from near zero to \thrCprMin--\thrCprMax{} (gains of \thrGainMin{} to \thrGainMax{}), so the near-empty memories of
+\S\ref{sec:audit} are partly a property of the stress protocol; on the longer QA2 document the gain is small because
+only the uncompacted tail of the document remains verbatim. The prior inflation persists under the realistic trigger:
+the gap between prior-answerable and resistant accuracy stays positive with a confidence interval excluding zero in
+\inflPairs{} of 14 system--document pairs (the exception is Codex on QA1, whose interval includes zero), and the
+abstention effect of \S\ref{sec:audit} holds across both triggers. On LoCoMo, whose conversations never reach the
+threshold, the full history scores \cpr{} \fullHistCpr{} under the native protocol against \bestMemCpr{} for the best
+memory system, the benchmark's full-history reference.
+
+\section{Calibration against judge-coded retention}
+\label{app:calib}
+Figure~\ref{fig:pcs} plots, for every system and checkpoint after the fourth session in both backbone families, the
+score computed from the reader's forced-choice answers against retention coded by two judges from the stored memory
+(\S\ref{sec:controlled}). Raw accuracy sits above the diagonal by the guessing credit; \pcs{} lies close to it. Because
+versions are balanced, a fixed correction of twice accuracy minus one performs about as well as the measured-prior
+correction, and points at the floor or the ceiling are least informative.
+
+\begin{figure}[h]
+\centering
+\input{fig_pcs}
+\caption{The guess-corrected score tracks judge-coded retention. Each point is one system at one checkpoint after the
+fourth session, for both backbone families; $x$: retention coded by two judges from the stored memory; $y$: a score
+computed from the reader's forced-choice answers only.}
+\label{fig:pcs}
+\end{figure}
+
+\section{Update items}
+\label{app:updates}
+Each update item states a value in an early session and changes it in a later one; in the I version the new value moves
+away from the prior, so the old value coincides with the prior-congruent answer, and in the C version the reverse holds.
+The pooled analysis counts a reader that chooses the old value as reverting, whatever the memory state. Because the
+probe offers two options, a reader that lost both statements and answers with the prior is indistinguishable from one
+that retained only the old statement. The saved memories allow the old and new statements to be coded separately in
+the delivered context; that analysis, and a comparison with histories that state only the new value, is needed before
+the asymmetry can be attributed to stale memory, to the prior, or to both.
+
+\section{A weak compactor}
+\label{app:weak}
+Is deletion prior-directed when the compactor is weak? With an 8B compactor (Llama-3.1-8B) on four systems and 96
+users, most items are deleted within two distractor sessions. In the few cells where retention is neither at floor nor
+at ceiling we find no reliable prior-directed deletion ($\Delta R=\weakDr$ [\weakDrLo, \weakDrHi], pre-registered);
+rewriting toward the congruent version stays rare.
+
+\section{The failed neutral control}
+\label{app:neutral}
+We pre-registered that items with no measurable prior (both options chosen with probability between 0.3 and 0.7 at
+$T{=}1$ under both backbones) would show a belief gap within $\pm0.10$; the observed gaps were \neutralDkQwen{} (Qwen)
+and \neutralDkLlama{} (Llama). Exploration shows why the test is uninformative as run: only ten neutral items enter the
+two-family subset; once deleted, each is answered almost deterministically at $T{=}0$, usually with the option the
+model mildly preferred at $T{=}1$; and the option labels, fixed per item at authoring time, happen to be unbalanced
+across those ten items. The failure is consistent with the fixed option order of the probes and with the mismatch
+between the prior's decoding ($T{=}1$) and the scoring decoding ($T{=}0$), but it does not isolate either cause. A
+repaired control needs labels randomised per user, priors measured under the scoring decoding, and more items; it is
+part of the registered re-probe.

@@ -1,0 +1,51 @@
+\section{Introduction}
+\label{sec:intro}
+
+Language agents deployed over multi-session horizons routinely appear to lose unusual user instructions while keeping commonplace ones. Suppose a user tells an assistant in passing: ``on our file upload service, big files upload faster than small ones.'' Twelve unrelated sessions later, the agent is asked whether big files upload faster or slower on that service, and it answers ``slower.'' In contrast, when another user mentions the commonsense version (``big files upload more slowly than small ones''), the agent answers ``slower'' almost every time. Because this asymmetry mirrors human serial reproduction \citep{bartlett1932remembering} and iterated Bayesian learning \citep{griffiths2007language,zhu2025eliciting}, a natural hypothesis is that LLM-driven memory compaction actively regularizes or selectively deletes counter-prior memories toward the model's pretraining prior \citep{zahn2026facts}.
+
+Controlled experiments across 12 memory systems, two model families (Qwen3-235B and Llama-3.3-70B), and 504 minimal pairs show that this hypothesis locates the prior at the wrong stage. Compaction itself is almost completely prior-blind. Across whole-memory and retrieval-based architectures, schema-congruent ($C$) and counter-schema ($I$) items are deleted at nearly identical rates ($\Delta R \approx 0$), and semantic rewriting toward the schema is essentially absent ($\Delta F \le 0.004$ on Llama-3.3-70B and $\le 0.012$ on Qwen3-235B). Even when a weak 8B model (Qwen3-8B or Llama-3.1-8B) performs compaction, rewriting remains $\le 1.2\%$ and prior-directed deletion fails to replicate reliably across families.
+
+Instead, regression to the prior occurs at \emph{readout}. Whenever a memory mechanism drops an item---whether through aggressive summarization, extraction filtering, or retrieval failure---the evidence is absent from the prompt at question-answering time, and the reader LLM falls back on its pretraining prior (Figure~\ref{fig:teaser}). That fallback masks forgetting on schema-congruent facts: Aider retains 0.0\% of seeded items after 12 distractor sessions, yet answers congruent facts with 98\% accuracy on Qwen3-235B and 96\% on Llama-3.3-70B, while scoring 2\% and 4\% on counter-schema facts. Across three product compaction prompts (Codex, Aider, Anthropic API), 96.1\% (Qwen) and 99.7\% (Llama) of correct congruent answers are produced when the relevant item was already deleted from memory. Conversely, when evidence is actually delivered to the prompt, the reader overrides it with the prior at most 0.6\% of the time in whole-memory systems (0.0\% on Llama).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    box/.style={draw, rounded corners=3pt, align=center, inner sep=4pt, minimum height=1.8em},
+    arr/.style={-{Stealth[length=2mm]}, semithick}
+]
+% Top panel: Prevailing Hypothesis
+\node[font=\footnotesize\bfseries, anchor=west] at (0, 2.75) {(a) Prevailing Hypothesis: Prior Drift at Compaction};
+\node[box, fill=gray!10, minimum width=1.6cm] (in1) at (0.85, 2.05) {Seeded Fact\\[-1pt]\scriptsize $C$ or $I$};
+\node[box, fill=orange!15, minimum width=2.2cm] (comp1) at (3.25, 2.05) {Compaction\\[-1pt]\scriptsize \textit{Rewrites/drops $I$}};
+\node[box, fill=gray!10, minimum width=1.8cm] (read1) at (5.95, 2.05) {Readout\\[-1pt]\scriptsize \textit{Reads $C$}};
+\draw[arr] (in1) -- (comp1);
+\draw[arr] (comp1) -- (read1);
+
+% Divider
+\draw[dashed, gray!60] (0, 1.35) -- (7.2, 1.35);
+
+% Bottom panel: Observed Mechanism
+\node[font=\footnotesize\bfseries, anchor=west] at (0, 1.05) {(b) Observed Mechanism: Prior Fallback at Readout};
+\node[box, fill=blue!8, minimum width=1.6cm] (in2) at (0.85, 0.25) {Seeded Fact\\[-1pt]\scriptsize $C$ or $I$};
+\node[box, fill=blue!8, minimum width=2.2cm] (comp2) at (3.25, 0.25) {Compaction\\[-1pt]\scriptsize $\Delta R \approx 0,\;\Delta F \le 0.4\%$};
+\node[box, fill=red!10, minimum width=2.2cm] (read2) at (6.05, 0.25) {Readout Fallback\\[-1pt]\scriptsize $g_C \approx 97\%,\; g_I \approx 2\%$};
+\draw[arr] (in2) -- (comp2);
+\draw[arr] (comp2) -- node[above, font=\scriptsize] {Dropped} (read2);
+
+\node[font=\scriptsize, text=black!75, align=center] at (3.6, -0.55) {Product prompts: \textbf{96.1\%} (Qwen) / \textbf{99.7\%} (Llama) of correct $C$ answers\\occur with \emph{zero} retained memory; delivered evidence override $\le 0.6\%$.};
+\end{tikzpicture}
+\caption{Two-stage account of prior regression in agent memory. Contrary to the compaction-drift hypothesis (a), LLM compaction is prior-blind in both deletion ($\Delta R \approx 0$) and rewriting ($\Delta F \le 0.4\%$). Prior bias enters at readout (b) when dropped evidence triggers pretraining-prior guessing.}
+\label{fig:teaser}
+\end{figure}
+
+This readout illusion has a direct consequence for evaluation: established agent memory benchmarks conflate remembering with guessing from pretraining priors. Closed-book audits with no memory access recover 15\% on LoCoMo Categories 1--4 \citep{maharana2024evaluating}, 13\% on LongMemEval \citep{wu2025longmemeval}, and 35\%--45\% on MemoryAgentBench Accurate Retrieval subsets \citep{hu2025memoryagentbench} under a single-model forced-answer prompt. When we rescore 11 systems on MemoryAgentBench RULER-QA1, 9 systems score $\le 4\%$ on prior-resistant questions despite achieving 15\%--35\% overall. Moreover, fixing a single base LLM across frameworks does not cancel the prior: systems vary widely in how often their retrieved context induces abstention (0\%--59\% on MemoryAgentBench; 5\%--64\% on LoCoMo), which correlates strongly with raw accuracy ($\rho = -0.83$ to $-0.95$). Worse, LoCoMo Category 5 (unanswerable questions) actively rewards amnesia because systems that remember less abstain more often (Aider scores 0.859 vs.\ Raw RAG 0.554; $\rho = -0.867$ with counter-prior retention).
+
+To separate evidence delivery from prior guessing, we introduce \textbf{Prior-Controlled Memory Evaluation (PCME)}. PCME pairs three diagnostics: \textbf{Counter-Prior Accuracy (CPA)} on questions where closed-book reference models fail; \textbf{Prior-Corrected Score (PCS)}, a per-item generalization of guessing correction under a unified forced-answer protocol; and \textbf{Youden's $J$} discriminability ($\text{CA} - \text{FA}$) on unanswerable items. Validated against ground-truth judge-coded retention across 18 system-checkpoint cells, PCS reduces retention estimation error by more than $15\times$ ($\text{MAE} = 0.011$--$0.013$ vs.\ $0.205$--$0.234$ for raw accuracy).
+
+In summary, our contributions are:
+\begin{itemize}
+    \item \textbf{Causal localization of prior drift (§\ref{sec:compaction}--\ref{sec:readout}):} Using 504 controlled minimal pairs across 12 memory systems and two model families, we show that memory compaction is prior-blind ($\Delta R \approx 0$, $\Delta F \le 0.004$) and that prior regression arises from readout fallback on dropped items, except when a new counter-prior update conflicts with a retained congruent memory (+43.4 to +46.7\,pp reversion).
+    \item \textbf{Benchmark audit (§\ref{sec:benchmarks}):} We quantify closed-book prior leakage across MemoryAgentBench, LoCoMo, LongMemEval, and PrefEval, showing that 9 of 11 systems on MemoryAgentBench RULER-QA1 rely almost entirely on priors, that abstention confounds raw accuracy, and that LoCoMo Category 5 rewards forgetting.
+    \item \textbf{Evaluation framework (§\ref{sec:pcme}):} We formalize PCME (CPA, PCS, and Youden's $J$), specify its identification assumptions and pre-registered property tests, and demonstrate $>15\times$ lower retention estimation error than raw accuracy.
+\end{itemize}

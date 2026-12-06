@@ -1,0 +1,87 @@
+\section{Auditing Established Agent Memory Benchmarks}
+\label{sec:benchmarks}
+
+We apply our readout findings to audit four widely used benchmarks: LongMemEval \citep{wu2025longmemeval}, LoCoMo \citep{maharana2024evaluating}, MemoryAgentBench \citep{hu2025memoryagentbench}, and PrefEval \citep{zhao2025prefeval}. Across closed-book audits and system rescoring, we find that current benchmarks credit pretraining guesses as memory, confound scores with abstention behavior, and in one case reward forgetting.
+
+\subsection{Closed-book priors account for 7\%--47\% of benchmark items}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Benchmark / Subset} & $\boldsymbol{n}$ & \textbf{Nat.} & \textbf{Forc.} & \textbf{Multi-Draw} \\
+\midrule
+LongMemEval (all)          & 500  & .096 & .162 & \everLme{} \\
+\quad temporal-reasoning   & 127  & .01\phantom{0} & .260 & --- \\
+LoCoMo Cats 1--4           & 1540 & .005 & .160 & \everLocomo{} \\
+\quad open-domain          & 96   & .062 & .323 & --- \\
+LoCoMo Cat 5 (unansw.)     & 446  & .998 & .000 & --- \\
+LoCoMo All 5 Cats          & 1986 & .228 & .124 & --- \\
+MAB RULER-QA1              & 100  & .350 & .380 & \everQaOne{} \\
+MAB RULER-QA2              & 100  & .460 & .460 & \everQaTwo{} \\
+MAB EventQA                & 500  & .430 & .466 & --- \\
+MAB FactConsol.-SH / MH    & 100/100 & .21/.01 & .20/.00 & --- \\
+PrefEval (explicit)        & 1000 & .074 & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Closed-book audit with Qwen3-235B (judged by \texttt{gpt-oss-120b}) under natural ($\pi_A$) and forced ($\pi_F$) protocols. \textbf{Multi-Draw} reports the share guessed correctly at least once across 6 Qwen draws plus 1 Llama-3.3-70B draw.}
+\label{tab:closed_book}
+\end{table}
+
+Table~\ref{tab:closed_book} summarizes closed-book performance with zero memory access. Prior leakage varies sharply by benchmark. LongMemEval (16.2\% forced) and PrefEval (7.4\% default compliance) are relatively robust because PrefEval explicitly targets non-default preferences. By contrast, MemoryAgentBench Accurate Retrieval subsets allow Qwen3-235B to guess 38.0\% (RULER-QA1), 46.0\% (RULER-QA2), and 46.6\% (EventQA) closed-book (Llama-3.3-70B reaches 42.0\%, 53.0\%, and 47.6\%). Across 6 Qwen draws plus 1 Llama draw, \everQaOne{} of QA1 and \everQaTwo{} of QA2 items are answered correctly at least once without memory. On LoCoMo, Categories 1--4 yield 16.0\% forced (32.3\% on open-domain), and including Category 5 allows an empty memory to score 22.8\% under the native protocol by abstaining on unanswerable items.
+
+\subsection{Nine of eleven systems score at most 4\% on prior-resistant items}
+
+When we rescore 11 systems on MemoryAgentBench RULER-QA1 under chunked ingestion ($n=100$; 46 prior-resistant items), \textbf{9 of 11 systems score $\le 4.3\%$ on the prior-resistant subset} ($\le 0.043$ under $\pi_F$; 7 systems score $0.000$ under $\pi_A$), despite achieving raw accuracies of 0.150--0.350. Only Mem0 2.2.1 (0.696) and Raw RAG (0.413 under $\pi_A$, 0.457 under $\pi_F$) retain substantial non-prior information. (Mem0 1.0.11 stores an empty memory on QA1 because its default prompt extracts personal user facts rather than encyclopedia text, so its 0.350 raw score is 100\% prior guessing; LangMem fails to terminate with \texttt{GraphRecursionError} even at recursion limit 100.)
+
+Because chunked ingestion compacts $\sim$155 times on QA1, we also test a realistic 64k-token threshold trigger (3 compactions on QA1; 7 on QA2). Threshold triggering raises QA1 prior-resistant accuracy to 0.283--0.370 across 7 compaction systems, confirming that chunking frequency drives absolute loss (R1). Crucially, however, prior inflation persists: \textbf{13 of 14 system-benchmark combinations} (6 of 7 on QA1, 7 of 7 on QA2) still exhibit significant $+0.189$ to $+0.642$ gaps between answerable ($\mathcal{A}$) and prior-resistant ($\mathcal{R}$) accuracy (the sole exception is Codex on QA1 at $+0.130$ [-0.059, +0.325]).
+
+\subsection{Fixed base models do not cancel priors because abstention confounds scores}
+
+A common intuition is that fixing one reader LLM across all memory frameworks cancels out prior bias as a constant offset. That cancellation holds only if every system induces the same guessing rate when evidence is missing. In practice, retrieved contexts alter how often the reader abstains. On prior-answerable items under $\pi_A$, abstention varies from 0\% (Mem0) to 59\% (Codex) on MAB-QA1 and from 5\% (Raw RAG) to 64\% (Aider) on LoCoMo, correlating negatively with answerable accuracy ($\rho = -0.83$ on MAB; $\rho = -0.95$ on LoCoMo). Thus, among memory-poor systems on MAB-QA1 (all $\le 4\%$ on $\mathcal{R}$), raw score differences (0.150 for Codex vs.\ 0.240 for Anthropic API) measure willingness to guess rather than memory.
+
+Switching to $\pi_F$ confirms this confound: the forced-answering gain ($\text{Acc}^F - \text{Acc}^A$) correlates strongly with $\pi_A$ abstention (pre-registered H1: $\rho = 0.750$, $p=0.014$ on LoCoMo; $\rho = 0.909$, $p<0.001$ on QA1; $\rho = 0.934$ on QA2). Yet unifying the answering protocol alone does \emph{not} restore memory rankings (H2 fails on both QA1, $\Delta\tau_b = +0.016$ [$p=0.49$], and QA2, $\Delta\tau_b = -0.210$), because forced guessing compresses memory-poor systems together near the prior ceiling on $\mathcal{A}$ items. Separating memory from guessing requires prior stratification, not just prompt standardization.
+
+\subsection{LoCoMo Category 5 rewards amnesia}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Counter-Prior Accuracy ($\text{CPA}_A$ on Cats 1--4)},
+    ylabel={LoCoMo Cat 5 Raw Accuracy},
+    xmin=0.0, xmax=0.56,
+    ymin=0.50, ymax=0.90,
+    grid=both,
+    grid style={gray!20},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    nodes near coords,
+    point meta=explicit symbolic,
+    every node near coord/.append style={font=\tiny, anchor=south west, inner sep=1pt},
+]
+\addplot[only marks, mark=*, blue!75!black, mark size=2.2pt] coordinates {
+    (0.512, 0.554) [Raw RAG]
+    (0.335, 0.623) [Mem0 2.2]
+    (0.282, 0.668) [LangMem]
+    (0.250, 0.711) [LlamaIdx]
+    (0.160, 0.552) [Mem0 1.0]
+    (0.136, 0.749) [Gemini]
+    (0.115, 0.762) [NeutRoll]
+    (0.064, 0.859) [Aider]
+    (0.059, 0.783) [OpenHands]
+    (0.058, 0.818) [LangChain]
+    (0.041, 0.836) [Anthropic]
+    (0.040, 0.753) [Codex]
+};
+\end{axis}
+\end{tikzpicture}
+\caption{LoCoMo Category 5 (unanswerable) accuracy vs.\ Counter-Prior Accuracy ($\text{CPA}_A$) across 12 systems. Because memory-poor systems abstain more often, Category 5 raw accuracy correlates negatively with retention ($\rho = -0.783$; correct abstention $\rho = -0.867$).}
+\label{fig:cat5_amnesia}
+\end{figure}
+
+Figure~\ref{fig:cat5_amnesia} illustrates a structural flaw in LoCoMo's unanswerable Category 5 ($n=446$). Because systems with worse retention abstain more often across \emph{all} items, they achieve the highest Category 5 scores: Aider scores 0.859, Anthropic API 0.836, and LangChain 0.818, whereas Raw RAG scores 0.554 and Mem0 2.2.1 scores 0.623. Across the 12 systems, Category 5 correct abstention correlates negatively with $\text{CPA}_A$ ($\rho = -0.867$ [-0.900, -0.762]; raw Category 5 accuracy $\rho = -0.783$). Averaging Category 5 into the overall LoCoMo score triples Aider's total (0.083 $\to$ 0.257) and compresses the system spread from 0.483 to 0.354.

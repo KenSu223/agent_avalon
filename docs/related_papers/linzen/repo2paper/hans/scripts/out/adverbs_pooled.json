@@ -1,0 +1,9 @@
+{
+ "pooled_entailing_adverbs": {
+  "DA": 0.004,
+  "ESIM": 0.0,
+  "SPINN": 0.021,
+  "BERT": 0.0
+ },
+ "n": 1000
+}

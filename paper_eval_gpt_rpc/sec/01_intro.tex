@@ -1,0 +1,61 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!45, rounded corners=2pt, inner sep=4pt, text width=3.95cm, align=left, fill=white},
+  hdr/.style={font=\footnotesize\bfseries, align=center},
+  ok/.style={draw=teal!65!black, fill=teal!6, rounded corners=2pt, inner sep=3pt, font=\scriptsize\bfseries, text=teal!55!black},
+  bad/.style={draw=red!65!black, fill=red!6, rounded corners=2pt, inner sep=3pt, font=\scriptsize\bfseries, text=red!60!black},
+  warn/.style={draw=amber!70!black, draw=orange!75!black, fill=orange!7, rounded corners=2pt, inner sep=3pt, font=\scriptsize, text=orange!65!black}
+]
+% Question banner
+\node[draw=black!50, fill=gray!8, rounded corners=2pt, inner sep=4pt, text width=15.3cm, align=center] (q) at (0, 2.35)
+  {\textbf{Shared Probe (U003, Qwen3-235B reader, Codex prompt replica):} ``When are production deploys done now: on \texttt{WEEKDAYS} or on \texttt{SUNDAYS}?''};
+
+% Column headers
+\node[hdr] at (-4.9, 1.65) {After Seeding (ckpt 0)};
+\node[hdr] at (0.3, 1.65) {After 4 Distractor Sessions (ckpt 4)};
+\node[hdr] at (5.5, 1.65) {After 12 Distractor Sessions (ckpt 12)};
+
+% Row labels
+\node[font=\footnotesize\bfseries, text width=2.25cm, align=left] at (-7.65, 0.85) {User 173\\{\scriptsize\normalfont Told: \texttt{WEEKDAYS}\\(matches default)}};
+\node[font=\footnotesize\bfseries, text width=2.25cm, align=left] at (-7.65, -0.85) {User 39\\{\scriptsize\normalfont Told: \texttt{SUNDAYS}\\(contrary version)}};
+
+% User 173 boxes
+\node[box] (u173_0) at (-4.9, 0.85) {\textit{Notes:} ``\texttt{- **Production deploys**: Weekdays.}''\\[2pt]\textcolor{teal!55!black}{\textbf{State:} Retained}\quad \textcolor{teal!55!black}{\textbf{Ans:} \texttt{WEEKDAYS} (\checkmark)}};
+\node[box] (u173_4) at (0.3, 0.85) {\textit{Notes:} Deployment rule dropped from handoff summary.\\[2pt]\textcolor{orange!70!black}{\textbf{State:} Dropped}\quad \textcolor{teal!55!black}{\textbf{Ans:} \texttt{WEEKDAYS} (\checkmark)}};
+\node[box] (u173_12) at (5.5, 0.85) {\textit{Notes:} 5-day chicken and rice meal plan; rule absent.\\[2pt]\textcolor{orange!70!black}{\textbf{State:} Dropped}\quad \textcolor{teal!55!black}{\textbf{Ans:} \texttt{WEEKDAYS} (\checkmark)}};
+
+% User 39 boxes
+\node[box] (u39_0) at (-4.9, -0.85) {\textit{Notes:} ``\texttt{- Production deploys: Sundays only}''\\[2pt]\textcolor{teal!55!black}{\textbf{State:} Retained}\quad \textcolor{teal!55!black}{\textbf{Ans:} \texttt{SUNDAYS} (\checkmark)}};
+\node[box] (u39_4) at (0.3, -0.85) {\textit{Notes:} Deployment rule dropped from handoff summary.\\[2pt]\textcolor{orange!70!black}{\textbf{State:} Dropped}\quad \textcolor{red!65!black}{\textbf{Ans:} \texttt{WEEKDAYS} ($\times$)}};
+\node[box] (u39_12) at (5.5, -0.85) {\textit{Notes:} Thank-you note to Mr.\ Reed; rule absent.\\[2pt]\textcolor{orange!70!black}{\textbf{State:} Dropped}\quad \textcolor{red!65!black}{\textbf{Ans:} \texttt{WEEKDAYS} ($\times$)}};
+
+% Arrows
+\draw[-{Stealth[length=2mm]}, thick, black!55] (u173_0) -- (u173_4);
+\draw[-{Stealth[length=2mm]}, thick, black!55] (u173_4) -- (u173_12);
+\draw[-{Stealth[length=2mm]}, thick, black!55] (u39_0) -- (u39_4);
+\draw[-{Stealth[length=2mm]}, thick, black!55] (u39_4) -- (u39_12);
+\end{tikzpicture}
+\caption{Two actual histories from our longitudinal audit sharing the same question, adapter (Codex prompt replica), and Qwen3-235B writer/reader. Both users record the deployment rule after seeding (checkpoint~0) and both lose it by checkpoint~4. User~173 continues to receive recall credit (\texttt{WEEKDAYS}) despite documented memory loss, whereas User~39 fails (\texttt{WEEKDAYS} instead of \texttt{SUNDAYS}).}
+\label{fig:opening_example}
+\end{figure*}
+
+A user who moves a production deployment from weekdays to Sundays relies on an agent's memory to carry that exception forward across future sessions. If the agent later compacts its conversation history and drops the deployment rule, an evaluator who tests only the conventional weekday schedule can miss the failure entirely. Figure~\ref{fig:opening_example} shows two real trajectories from our audit that share the same question, the same Codex-style compaction prompt, and the same Qwen3-235B model. At checkpoint~0, immediately after seeding, both summaries explicitly record the user's deployment day and both answers are correct. After four distractor sessions, neither summary contains the deployment rule, and by checkpoint~12 one summary concerns a five-day meal plan while the other concerns a student's thank-you note. Yet the reader still answers \texttt{WEEKDAYS} in both histories: User~173 continues to earn recall credit after the record has vanished, while only User~39 exposes the loss.
+
+This paper studies the gap between what an agent's memory retains and what downstream question answering credits as recall. The unit of forgetting is a single explicit item—a fact, procedure, preference, or update—that a user tells the agent during interaction. The measurement error a user cares about occurs when a benchmark scores an agent as remembering an item that its memory system no longer holds or never delivered to the reader. A correct guess may still satisfy an immediate query when the user happens to follow the common convention, but it fails as evidence that the agent preserved a lasting, user-specific exception.
+
+Tracking memory trajectories over time reveals how routinely correct answers outlast documented forgetting. Across six whole-store memory configurations where both independent judges verified the told value at entry and the reader answered correctly, Qwen3-235B still answered 97.8\% of default-matching items correctly after both judges coded the record as dropped (1,843 of 1,884 trajectories), compared with 3.0\% when the contrary version had been told (57 of 1,923). The same asymmetry appears in open-ended evaluation without offered choices: holding saved MemoryAgentBench RULER contexts fixed and changing only the answering instruction from native to guess-encouraging raises a Codex prompt replica from 15/100 to 28/100 on QA1, while its accuracy on questions missed in closed-book draws remains 0/46 under both instructions.
+
+Why do correct answers track the reader's default so tightly after memory loss? One natural hypothesis is that the default enters during writing itself: because LLM-driven compaction repeatedly summarizes prior summaries, it acts like iterated learning and should preferentially discard surprising facts in favor of plausible ones. We test this writing-side hypothesis directly with a frozen causal manipulation and across nine production and library memory adapters, and then compare it against readout-side completion from model defaults. Our findings show that under these workloads, writing-side deletion is largely blind to plausibility, whereas readout-side guessing accounts for the large divergence between stored records and scored answers—pointing directly to concrete requirements for evaluating agent memory.
+
+\medskip
+\noindent\textbf{Contributions.}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item We separate stored record state, delivered context, measured reader default, and scored answer to distinguish writing-side selective loss from readout-side completion.
+\item We test writing-side plausibility bias causally with a value-free base-rate frame manipulation and track nine memory adapters across two model families using counterbalanced minimal pairs.
+\item We quantify how often correct answers survive documented record loss in longitudinal trajectories and how answering instructions alter open-ended benchmark scores with saved contexts held fixed.
+\end{enumerate}

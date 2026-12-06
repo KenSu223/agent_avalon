@@ -1,0 +1,1451 @@
+pair,side,sent,LS,n_tok,uni,words,uni_per_tok
+0,Good,It seems to him that Kim solved the problem.,0.8223392831538462,10,-73.36313107348312,9,-7.336313107348312
+1,Good,It appears to them that Chris is the right person for the job.,0.7998464202727273,14,-94.05416668330336,13,-6.718154763093097
+2,Good,It seems to her that Garrett should be punished for lying.,1.0680094353076923,12,-93.5042837477171,11,-7.792023645643091
+3,Good,It appears to me that Dana is an unsafe driver.,1.0239189464615386,11,-85.18967276155304,10,-7.744515705595731
+4,Good,It seems to me that Robert can't be trusted.,1.4098196122307691,11,-79.88748425498736,9,-7.262498568635214
+5,Good,It appears to her that Kyle cheated on his homework.,0.9426309356923076,12,-96.23380073154367,10,-8.019483394295305
+6,Good,It seems to them that Sandra hates cooking.,0.8114293352307692,9,-75.44880679615723,8,-8.38320075512858
+7,Good,It appears to him that Erin enjoys swimming.,0.8399075380769231,9,-76.30160688149726,8,-8.477956320166363
+8,Good,Sarah convinced Bill that he will have gone to the party by the time he goes to bed this evening.,-0.5019858144615384,21,-155.19128610771503,20,-7.390061243224525
+9,Good,Celia convinced Brad that he will have eaten dinner by the time she gets home.,0.1761573316923077,17,-142.39207668169618,15,-8.376004510688011
+10,Good,Benny convinced Cindy that she will have gotten dressed by the time he wakes up.,-0.1316166756153846,19,-157.70072273989092,15,-8.300038038941628
+11,Good,Cameron convinced Velma that she will have finished her coffee by the time the place closes.,0.5182016516363637,19,-156.98209061703173,16,-8.262215295633249
+12,Good,Judy convinced Edith that she will have forgotten about Rick by the time Christmas comes around.,0.7450489697692307,18,-149.83886670707537,16,-8.324381483726409
+13,Good,Jan convinced Emile that he will have gotten better by the time he has to go to school.,0.18310771075,20,-148.9912122822626,18,-7.44956061411313
+14,Good,The father convinced the mother that she will have forgiven her daughter by the time she comes home for a visit.,0.1793690673076923,22,-163.12771003995647,21,-7.414895910907112
+15,Good,The principal convinced the teacher that he will have finished grading before he goes on vacation.,0.982568456,17,-137.44208990272955,16,-8.08482881780762
+16,Good,John believes without a doubt that his team will win.,1.29564769,11,-86.4032776513651,10,-7.854843422851373
+17,Good,Emma thought for a moment that her friend was at the door.,0.8273219393333333,14,-99.9651438947368,12,-7.140367421052629
+18,Good,Bill heard from Sarah that their boss was fired.,0.9835022294615384,10,-83.68712213149925,9,-8.368712213149925
+19,Good,Ashley suggested to Michael that he should throw a party.,0.8056544096923077,12,-94.77032798467951,10,-7.897527332056626
+20,Good,Thomas read in the paper that the stock market crashed.,1.011997878923077,11,-83.20833004250625,10,-7.56439364022784
+21,Good,Jessica saw on the news that Michael Jackson died.,1.0050094763846154,11,-91.54491701512804,9,-8.322265183193458
+22,Good,David learned from the internet that Lindsay Lohan is back in rehab.,1.1820819296153846,15,-124.17126815945569,12,-8.278084543963713
+23,Good,Amanda hinted to Jack that there will be a pop quiz on Monday.,1.065927505,16,-131.22126338473805,13,-8.201328961546128
+24,Good,It is illegal for one to criticize the government.,1.0397874435384615,10,-70.0619096306184,9,-7.00619096306184
+25,Good,It is not wise for one to skip class.,1.107859896,10,-71.24943645063847,9,-7.124943645063847
+26,Good,It is important for one to sleep regularly.,1.294235262818182,9,-63.48645719506382,8,-7.054050799451535
+27,Good,It is suspicious for one to wear black.,0.7077727096363636,9,-65.39416498321872,8,-7.2660183314687465
+28,Good,It is silly for one to sing in the shower.,1.1869692041538462,11,-76.80506590061157,10,-6.982278718237415
+29,Good,It is possible for one to fix past mistakes.,1.2898715302307693,10,-73.45315304582977,9,-7.345315304582977
+30,Good,It is normal for one to be afraid of the dentist.,1.0288518132307691,12,-80.25366411837595,11,-6.687805343197996
+31,Good,It is unfair for one to judge the less fortunate.,1.1167078506923076,11,-80.20553298257373,10,-7.291412089324885
+32,Good,My belief that Kim is clever is sincere.,0.1480830826153846,9,-75.35750522966278,8,-8.373056136629197
+33,Good,The thought that Brian is inept is accurate.,1.0954741265833334,10,-74.06386473000826,8,-7.406386473000826
+34,Good,The announcement that Michelle is retiring surprised the office.,1.115465364846154,10,-82.06790920756069,9,-8.206790920756069
+35,Good,My discovery that Nick is a liar disappointed Miranda.,0.7001160221666667,10,-87.71350108945785,9,-8.771350108945786
+36,Good,The expectation that Lauren will graduate is reasonable.,1.1945425256666666,9,-73.77734868887045,8,-8.197483187652272
+37,Good,My suspicion that Adam is cheating is based on evidence.,1.0360324213076924,11,-87.73896833395538,10,-7.976269848541398
+38,Good,Your assumption that Kelly is lying offended her mother.,0.6169355658461538,10,-87.41265006149601,9,-8.7412650061496
+39,Good,Your allegation that Eric is untrustworthy is biased.,1.1630412150833334,11,-102.52063701318323,8,-9.320057910289385
+40,Good,"""Don't touch that dial!"" suggested the TV screen abruptly.",0.4162292765384615,13,-109.37811196280512,9,-8.413700920215778
+41,Good,“Wait one moment please!” asked the voice recording kindly.,0.1056201001666666,12,-106.60657216808377,9,-8.883881014006981
+42,Good,“This just in!” interrupted the radio announcer hastily.,0.7047329076153847,12,-102.5488075641878,8,-8.545733963682316
+43,Good,"“Ready, aim, fire!” directed the army sergeant strictly.",0.41514883575,13,-112.44977707120651,8,-8.64998285163127
+44,Good,“Click it or Ticket!” flashed the freeway sign brightly.,0.9671203056923076,14,-129.58889853498,9,-9.256349895355713
+45,Good,“Stop bullying me!” shouted the overweight child fearfully.,0.7026966874615385,12,-113.34583667448993,8,-9.445486389540827
+46,Good,“Touchdown!” screamed the football fan excitedly.,0.824053389,11,-102.31797243433664,6,-9.301633857666967
+47,Good,“Clear!” exclaimed the doctor worriedly.,0.6793443886153846,9,-81.56225187574773,5,-9.062472430638637
+48,Good,"Debbie ate chocolate, and Kathy drank milk.",1.1248911022307693,10,-95.30693946977986,7,-9.530693946977987
+49,Good,"Ryan read the sports page, and Sandra watched the news.",1.318310644923077,12,-94.16592494661569,10,-7.847160412217974
+50,Good,"Jack washed the dishes, and Kate folded the laundry.",1.206289892,11,-90.1590205708246,9,-8.19627459734769
+51,Good,"Laura set the table, and Sharon baked the cake.",0.7356527163636364,12,-94.9021497432964,9,-7.908512478608034
+52,Good,"Mark turned on the TV, and Penny loaded the DVD player.",1.0878991592307692,13,-101.33004944586779,11,-7.794619188143676
+53,Good,"Jason drove his car, and Tara rode her bike.",0.9022641962307693,12,-100.62630892371634,9,-8.385525743643027
+54,Good,"Andy ordered a cheeseburger, and Bill requested another drink.",1.174372651384615,14,-113.56399797410451,9,-8.111714141007464
+55,Good,"Heather dusted the shelves, and Madison vacuumed the carpet.",1.0222612425384616,14,-115.13787402013851,9,-8.224133858581322
+56,Good,Mary drove to Rio and John flew to Sao Paulo.,1.078844902076923,12,-105.08168389073107,10,-8.756806990894257
+57,Good,Luke swam to the shore and Gabrielle swam to the boat.,1.0827938920769231,15,-117.87529961367804,11,-7.858353307578536
+58,Good,Angela biked to the store and Sean walked to the park.,1.141596355076923,14,-105.03118780931608,11,-7.5022277006654345
+59,Good,Daniel jogged to the gym and Kayla walked to the restaurant.,0.9288386185384616,14,-114.94957670841997,11,-8.210684050601426
+60,Good,Beth hitchhiked to Los Angeles and Robert drove to San Diego.,0.6742121943846154,15,-137.74270459373955,11,-9.18284697291597
+61,Good,Paul flew to Ireland and Laura sailed to Greece.,1.318310644923077,10,-88.12217650584327,9,-8.812217650584326
+62,Good,Shannon walked to school and Corey biked to practice.,0.8043311588461539,13,-105.54523248637403,9,-8.118864037413386
+63,Good,Mark sailed to the Caribbean and Cathy flew to the Mediterranean.,0.7711305488181818,13,-104.87337669542543,11,-8.067182822725034
+64,Good,"Max may have been studying, but Jason may have been doing so too.",0.25526857625,15,-114.19510803300915,13,-7.61300720220061
+65,Good,"Tiffany may have been reading, but Melissa may have been doing so too.",0.4101238397692308,17,-135.24872330040557,13,-7.955807252965034
+66,Good,"Derek may have been sleeping, but Travis may have been doing so too.",0.2564567163076923,16,-126.49348009893055,13,-7.905842506183159
+67,Good,"Kate may have been driving, but Rebecca may have been doing so too.",-0.1083622833333333,15,-116.06406253969581,13,-7.737604169313054
+68,Good,"David may have been skiing, but William may have been doing so too.",0.5032522274615384,15,-115.30367228789194,13,-7.686911485859463
+69,Good,"Cecilia may have been dancing, but Ariel may have been doing so too.",0.1682238770833333,18,-145.41042306816468,13,-8.07835683712026
+70,Good,"Richard may have been hiding, but Blake may have been doing so too.",0.5578240796153846,15,-116.30416620310768,13,-7.753611080207179
+71,Good,"Alicia may have been shopping, but Sally may have been doing so too.",0.1927234989166666,16,-128.26887766406628,13,-8.016804854004143
+72,Good,They all have left and they have all done so deliberately.,0.4300552340769231,12,-87.25421417145856,11,-7.271184514288213
+73,Good,They all have eaten and they have all done so quickly.,-0.2122181676153846,12,-88.64944700515039,11,-7.387453917095866
+74,Good,They all have finished and they have all done so efficiently.,0.4573456346923077,12,-88.58509045672312,11,-7.3820908713935935
+75,Good,They all have helped and they have all done so generously.,0.5096945944615384,13,-97.17884552833154,11,-7.475295809871657
+76,Good,They all have practiced and they have all done so regularly.,0.062938777076923,12,-90.21465736916163,11,-7.517888114096802
+77,Good,They all have studied and they have all done so effectively.,0.3713772730909091,12,-87.42946551982493,11,-7.285788793318744
+78,Good,They all have spoken and they have all done so eloquently.,0.5704738422307692,13,-101.72730027991014,11,-7.825176944608472
+79,Good,They all have listened and they have all done so intently.,0.4928625585384615,13,-97.34850551712465,11,-7.488346578240358
+80,Good,"Chris is happy, and Pat is too.",0.9753519336923075,9,-62.340475878704886,7,-6.92671954207832
+81,Good,"Frank is foolish, and Alexis is too.",0.99329845575,10,-73.23232092490406,7,-7.3232320924904055
+82,Good,"Artemis is grumpy, and Toni is too.",1.068053144153846,13,-104.01708044063602,7,-8.001313880048924
+83,Good,"Arty is sick, and Mark is too.",0.9028880925833334,10,-70.09450025133604,7,-7.009450025133605
+84,Good,"Joanne is jealous, and Annie is too.",1.1453456435833334,10,-78.81128357836805,7,-7.881128357836805
+85,Good,"Fritz is uncomfortable, and Frannie is too.",0.8518503702307693,11,-90.24269372303577,7,-8.203881247548706
+86,Good,"Clive is nervous, and Kirsten is too.",0.9292600402307692,11,-87.01704785413051,7,-7.910640714011865
+87,Good,"Orin is skinny, and Jamal is too.",1.051781066416667,11,-81.39657470783257,7,-7.399688609802961
+88,Good,John's promise to Susan to take care of himself.,0.3746259937692308,11,-82.9801111439589,9,-7.543646467632627
+89,Good,Erica's vow to Matt to take care of herself.,0.3686631286923077,12,-93.35980312579852,9,-7.779983593816543
+90,Good,Ryan's offer to Susan to take care of himself.,0.2257125824615384,11,-83.6715611924541,9,-7.606505562950374
+91,Good,Natalie's guarantee to Robert to take care of herself.,-0.3635883226153846,13,-102.99181893666449,9,-7.922447610512653
+92,Good,Ethan's obligation to Patricia to take care of himself.,0.30260631,12,-94.15409565247946,9,-7.846174637706621
+93,Good,Debbie's pledge to Jason to take care of herself.,0.6818529125833334,12,-98.64389548643906,9,-8.220324623869923
+94,Good,Carl's pledge to Jenny to take care of himself.,0.3939295293333333,11,-86.95336562501882,9,-7.904851420456256
+95,Good,Melissa's pledge to Dan to take care of herself.,0.5577566366666666,12,-97.56567925911764,9,-8.130473271593138
+96,Good,He saw Mary and kissed her.,0.9859813542307692,7,-55.8280330964807,6,-7.975433299497243
+97,Good,She ran into Spencer and asked him out.,0.776563109076923,9,-71.08791442828854,8,-7.898657158698727
+98,Good,He thought of Sarah and contacted her.,0.8709642386923077,8,-60.11785163999714,7,-7.514731454999643
+99,Good,She called Victor and yelled at him.,0.9493999871538462,8,-64.26399273043356,7,-8.032999091304195
+100,Good,He followed Brenda and confronted her.,1.012010794846154,8,-68.17614684033822,6,-8.522018355042277
+101,Good,She chased Phillip and insulted him.,0.6578440535,8,-70.60962948124313,6,-8.826203685155392
+102,Good,He grabbed Ryan and tackled him.,1.0734364551538462,8,-66.03955876968196,6,-8.254944846210245
+103,Good,She invited Briana and ignored her.,0.3711725998333333,8,-65.12337268968692,6,-8.140421586210865
+104,Good,There has been a moose shot in the woods.,0.72473515325,11,-82.26511280722474,9,-7.478646618838613
+105,Good,There has been a necklace stolen from the jewelry store.,1.0135336165833333,11,-87.94035826492097,10,-7.994578024083725
+106,Good,There has been a new governor elected in California.,1.0184163233076924,10,-75.90442664707871,9,-7.59044266470787
+107,Good,There has been an announcement made in the newspaper.,0.7456408791666667,10,-71.92981973789854,9,-7.192981973789854
+108,Good,There has been another story written about the new healthcare law.,1.312126044083333,12,-92.30494573862039,11,-7.692078811551699
+109,Good,There has been a treaty signed between Israel and Palestine.,1.1057836093846154,11,-88.65761234762596,10,-8.05978294069327
+110,Good,There has been a deal reached between the two parties.,0.7173748438461538,11,-79.25151665716562,10,-7.204683332469602
+111,Good,There has been a verdict issued about the new marriage law.,1.0053363908333333,12,-90.642209287358,11,-7.553517440613167
+112,Good,There has been a man considered sick.,-0.6878164162307693,8,-59.564317036242684,7,-7.4455396295303355
+113,Good,There has been a suspect considered guilty.,0.2879054216923077,8,-62.02786515481693,7,-7.753483144352116
+114,Good,There has been a student considered dangerous.,0.0852713234615384,8,-61.25820769290763,7,-7.657275961613454
+115,Good,There has been a criminal considered insane.,-0.1199515086923077,8,-62.927781542693396,7,-7.865972692836674
+116,Good,There has been a woman considered desperate.,-0.640862489,8,-61.63695194937303,7,-7.7046189936716285
+117,Good,There has been a man considered violent.,-0.6612440889090909,8,-59.97437608966402,7,-7.4967970112080025
+118,Good,There has been a dog considered noisy.,-0.9344326092307692,8,-63.016508989804784,7,-7.877063623725598
+119,Good,There has been a book considered obscene.,-0.0824494213076923,9,-71.5748080628369,7,-7.952756451426321
+120,Good,He gave Mary a book.,1.1689700693846157,6,-46.199677516098475,5,-7.6999462526830795
+121,Good,She baked Jason a pie.,1.0886773843333333,6,-53.61525715463593,5,-8.935876192439322
+122,Good,He sent his mother a card.,1.0276304026923078,7,-52.61559407978426,6,-7.51651343996918
+123,Good,She wrote her boyfriend a poem.,1.0842072995,7,-58.35393370148211,6,-8.336276243068873
+124,Good,He served the guests the wine.,1.0094336413636364,7,-51.809224872627816,6,-7.401317838946831
+125,Good,She taught the students math.,1.0844428565384616,6,-48.63379274762609,5,-8.105632124604348
+126,Good,He offered Annie a loan.,0.9056842325384616,6,-50.66944944570839,5,-8.444908240951397
+127,Good,She picked Matt some flowers.,1.0077250016666666,6,-53.03196211847327,5,-8.838660353078877
+128,Good,We proclaimed John to the public to be a hero.,0.2320519749230769,11,-77.00909178709045,10,-7.000826526099132
+129,Good,We proved Susan to the authorities to be the thief.,-0.7671015892727273,11,-79.96549575598873,10,-7.269590523271702
+130,Good,We believed Ben with all our hearts to be innocent.,0.7609890122307692,11,-86.17514398416694,10,-7.8341039985606304
+131,Good,We alleged Carrie to the police to be guilty.,-0.6713824336666667,10,-73.86158929122857,9,-7.386158929122857
+132,Good,We proclaimed Ralph in the newspaper to be generous.,0.2984632387692307,10,-78.70243596433245,9,-7.870243596433245
+133,Good,We proved Amelia to the manager to be responsible.,-0.5567352876666667,11,-83.71676414868776,9,-7.6106149226079784
+134,Good,We believed Kenneth without hesitation to be trustworthy.,0.0378850767499999,9,-79.32997277653361,8,-8.814441419614845
+135,Good,We alleged Ellen to the judge to be a liar.,-0.8373800568461539,11,-81.00805203693582,10,-7.3643683669941655
+136,Good,I expected there to be three men.,0.9322693757692307,8,-54.17533899131508,7,-6.771917373914385
+137,Good,We consider there to be three problems.,0.43523488375,8,-56.12502737336875,7,-7.015628421671094
+138,Good,Jack expects there to be flowers.,0.705689994,7,-56.21062534671271,6,-8.030089335244673
+139,Good,Mrs. Price expects there to be a cake.,0.7277451186153846,10,-76.29578551010349,8,-7.629578551010349
+140,Good,Mr. Simpson considers there to be danger.,0.2782323657692307,9,-70.3843421572054,7,-7.820482461911711
+141,Good,Ms. Wiggins expected there to be fireworks.,1.0430049573076925,11,-90.25153704839322,7,-8.204685186217565
+142,Good,Mr. Telford expected there to be trouble.,0.505958472,10,-77.68895683513695,7,-7.768895683513695
+143,Good,Miss Warrington expects there to be a party.,0.7708149595833333,10,-80.95514260507963,8,-8.095514260507963
+144,Good,I don’t think that I will invite any linguists to the party.,0.9000722493846154,16,-116.6669230985533,12,-7.291682693659581
+145,Good,I don’t think that I will invite any reporters to the event.,1.0507998516666666,15,-106.08854715498578,12,-7.072569810332385
+146,Good,I don’t believe that I will invite any doctors to the ceremony.,0.7573348033846153,15,-109.07483230113415,12,-7.271655486742277
+147,Good,I don’t think that I will invite any parents to the assembly.,1.0287276218333334,15,-105.56308586333225,12,-7.037539057555483
+148,Good,I don’t believe that I will take any students to the conference.,1.1115997227692307,15,-102.65010624752821,12,-6.8433404165018805
+149,Good,I don’t think that I will take any actors to the game.,0.4191644466923077,15,-101.72817697837044,12,-6.781878465224696
+150,Good,I don’t believe that I will take any children to the concert.,1.098228164,15,-102.86170556754014,12,-6.8574470378360095
+151,Good,I don’t think that I will take any musicians to the office.,0.841732232,15,-102.9761206248556,12,-6.865074708323706
+152,Good,Who the hell is in love with who?,0.7889241501538462,9,-63.49036061168541,8,-7.05448451240949
+153,Good,Who the hell asked who out?,0.395816647076923,7,-55.2994778384421,6,-7.899925405491729
+154,Good,Who the hell kissed who?,0.507395216,6,-51.266869345024546,5,-8.544478224170758
+155,Good,Who the hell screamed at who?,0.863950111,7,-57.68602519345067,6,-8.240860741921525
+156,Good,Who the hell called who?,0.2624072146923077,6,-47.80278941954213,5,-7.967131569923688
+157,Good,Who the hell brought who to the party?,0.2826639572307692,9,-66.2133165152952,8,-7.357035168366134
+158,Good,Who the hell hugged who?,0.6752448368461539,6,-52.194570522947416,5,-8.699095087157902
+159,Good,Who the hell insulted who?,0.2895306068181818,7,-58.88407731802983,5,-8.412011045432832
+160,Good,I visited a city yesterday near the city that John did.,-0.1995582489230769,12,-91.55585165241138,11,-7.629654304367615
+161,Good,Josie read a book last week like the book that Cindy did.,-0.4208004281818182,15,-122.35469012586981,12,-8.156979341724654
+162,Good,Sandy watched a show last night like the show that Wilson did.,-0.15494337,14,-108.62796824856652,12,-7.759140589183323
+163,Good,Jody drove a car five years ago like the car that Ryan did.,-0.1706366173076923,15,-122.73593396601056,13,-8.182395597734038
+164,Good,She decided on a plan two days ago like the plan that Gregory did.,-0.227542087076923,15,-114.52493402392905,14,-7.63499560159527
+165,Good,Joan bought a last year house next to the house that Erin did.,-1.0100041547692309,15,-117.07029982283686,13,-7.80468665485579
+166,Good,We found a dog last month like the dog that Nathan did.,-0.0399079818461538,13,-99.59930226522823,12,-7.661484789632941
+167,Good,I received a gift two weeks ago like the gift that Aaron did.,-0.1295725929230769,14,-109.1546564970629,13,-7.796761178361636
+168,Good,I told you when we met that Bill will come to the party.,0.6515284708333333,14,-97.31869516000488,13,-6.951335368571777
+169,Good,I suggested when we dated that Laura should cut her hair.,0.2357908795833333,12,-97.64240232867076,11,-8.136866860722563
+170,Good,John wants for everyone to have fun that you do.,-1.054597795,11,-78.81892028695353,10,-7.165356389723048
+171,Good,Dana hopes for everyone to succeed that you do.,-1.0254240187692307,11,-83.51161370306092,9,-7.591964882096447
+172,Good,Lewis intends for everyone to be happy that you do.,-0.4665258195384615,11,-83.0176494708328,10,-7.547059042802982
+173,Good,Melanie prefers for everyone to get a raise that you do.,-1.0500818273076924,13,-101.6057805677575,11,-7.815829274442885
+174,Good,Kyle expects for everyone to be honest that you do.,-0.9082816613846154,12,-91.7820368643967,10,-7.6485030720330585
+175,Good,Sophia is anxious for everyone to arrive that you are.,-0.9605104895454544,12,-91.63079819207425,10,-7.635899849339521
+176,Good,Ben is hopeful for everyone to attend that you are.,-1.2552131953076924,11,-80.81699650414605,10,-7.346999682195095
+177,Good,Valerie is excited for everyone to graduate that you are.,-0.8469182845384615,12,-91.32287706066654,10,-7.610239755055545
+178,Good,The bureaucrat was bribed deliberately.,1.1547957086153846,8,-69.99473209045178,5,-8.749341511306472
+179,Good,The victim was deceived intentionally.,1.008143973833333,7,-59.05591350980683,5,-8.436559072829548
+180,Good,The employee was fired reluctantly.,0.6073717136923077,6,-50.97491207702003,5,-8.495818679503339
+181,Good,The patient was examined carefully.,1.2164766530833333,6,-46.681648337448465,5,-7.780274722908078
+182,Good,The waitress was insulted frequently.,1.0826506483333334,8,-66.6356879068805,5,-8.329460988360063
+183,Good,The vase was painted carelessly.,1.0796345955384616,8,-68.31028738311593,5,-8.538785922889492
+184,Good,The book was written truthfully.,0.6623215654615384,7,-55.10990167321908,5,-7.872843096174154
+185,Good,The package was handled clumsily.,0.9034973809166666,7,-61.25460276747799,5,-8.750657538211142
+186,Good,The student was arrested.,1.2544245754166667,5,-37.18892509173199,4,-7.437785018346398
+187,Good,The bureaucrat was bribed deliberately.,0.7729042160769231,8,-69.99473209045178,5,-8.749341511306472
+188,Good,The victim was deceived intentionally.,0.8048244568461539,7,-59.05591350980683,5,-8.436559072829548
+189,Good,The employee was fired reluctantly.,0.4182099673076923,6,-50.97491207702003,5,-8.495818679503339
+190,Good,The patient was examined carefully.,1.1886314816923076,6,-46.681648337448465,5,-7.780274722908078
+191,Good,The waitress was insulted frequently.,0.7986347177500001,8,-66.6356879068805,5,-8.329460988360063
+192,Good,The vase was painted carelessly.,1.084160529153846,8,-68.31028738311593,5,-8.538785922889492
+193,Good,The book was written truthfully.,1.1376268920833337,7,-55.10990167321908,5,-7.872843096174154
+194,Good,Someone better leave town.,0.7002924888461538,5,-43.980879098586726,4,-8.796175819717345
+195,Good,Someone better play soccer.,0.63052348,5,-45.61700627324334,4,-9.123401254648668
+196,Good,Someone better make dinner.,1.313364167923077,5,-43.288390652042764,4,-8.657678130408552
+197,Good,Someone better come home.,1.1063781867692308,5,-41.77771582010446,4,-8.355543164020892
+198,Good,Someone better evacuate the building.,0.692665427923077,7,-62.489782002894074,5,-8.927111714699153
+199,Good,Someone better run the marathon.,0.6395569959230769,6,-49.98548873630085,5,-8.330914789383476
+200,Good,Someone better fly the plane.,0.8855795439166667,6,-49.370224590093734,5,-8.228370765015622
+201,Good,Someone better sing the national anthem.,1.0876228804545454,7,-62.58060848178075,6,-8.940086925968679
+202,Good,John wondered what he bought.,0.9991319836153846,6,-50.569853771536486,5,-8.428308961922747
+203,Good,Maria wondered what he cooked for dinner.,0.839258428909091,8,-69.91117260731225,7,-8.738896575914032
+204,Good,Tasha wondered who she invited to the party.,0.1337944981538461,10,-82.45661227038863,8,-8.245661227038863
+205,Good,Dane wondered what she wants for her birthday.,0.709540037923077,10,-83.42526332324982,8,-8.342526332324983
+206,Good,Kelly wondered who Brian is taking to the prom.,0.8441753898461538,10,-80.91946563940954,9,-8.091946563940954
+207,Good,Peter wondered what Carl wants from the grocery store.,1.0346109433076922,10,-88.25141647792657,9,-8.825141647792657
+208,Good,Courtney wondered what Sharon will wear on her date.,0.8389256286923077,11,-97.25590450498974,9,-8.841445864089977
+209,Good,Ethan wondered what Jack would say about the scandal.,1.186136445,11,-92.01036021654699,9,-8.364578201504271
+210,Good,It seemed that yesterday John left.,-0.0009353251666666,7,-55.96571413572033,6,-7.995102019388619
+211,Good,It appeared that Friday Maude went home early.,0.2813170785384615,10,-85.90234660299144,8,-8.590234660299144
+212,Good,It seems that next week Juan will be in town.,0.6089315206923077,11,-83.53064886892997,10,-7.593695351720907
+213,Good,It appears that Monday Juanita was running late.,0.37679889275,10,-84.75691762018353,8,-8.475691762018354
+214,Good,It seems that tomorrow there will be a hurricane.,0.9565551333846154,10,-74.76815343298308,9,-7.476815343298308
+215,Good,It appears that tonight Marjorie is staying over.,0.6724579096666666,11,-93.16373670845593,8,-8.46943060985963
+216,Good,It seemed that last week everyone was calling in sick.,1.0823129846153847,11,-85.93277809773362,10,-7.812070736157602
+217,Good,It appears that next week the strikers will be back to work.,0.79919524975,14,-100.30633174742987,12,-7.164737981959276
+218,Good,Who did you see steal the wallet?,1.1452058968181815,8,-67.22186928203091,7,-8.402733660253864
+219,Good,Who did they see tag the wall?,0.3692757407499999,8,-64.40621738309322,7,-8.050777172886653
+220,Good,Who did she hear insult the manager?,0.8075243864615385,8,-69.11254295634133,7,-8.639067869542666
+221,Good,Who did we hear scream at the neighbors?,0.5221010868333333,9,-75.62474095460604,8,-8.402748994956227
+222,Good,Who did she see punch Alex?,0.4775575958333333,7,-63.844481073873936,6,-9.120640153410562
+223,Good,Who did I see hug Natalie?,0.8780300288461538,7,-64.45149486320769,6,-9.20735640902967
+224,Good,Who did they see take the cookie?,0.6576661588461539,8,-64.19239406920325,7,-8.024049258650406
+225,Good,Who did you see cut the wire?,0.56633310225,8,-63.50323069211079,7,-7.937903836513849
+226,Good,The children are almost all sleeping.,0.8263495097692307,7,-52.7123721894416,6,-7.5303388842059436
+227,Good,The students in this class are almost all passing.,0.8490153200833334,10,-71.58564195003623,9,-7.158564195003623
+228,Good,The chefs in this restaurant are almost all French.,1.1440966620833333,10,-77.51705507760096,9,-7.751705507760096
+229,Good,The employees are almost all working diligently.,0.7598708395384616,9,-75.34685056202264,7,-8.371872284669182
+230,Good,The players are almost all injured.,0.4777930762307692,7,-53.07034868656017,6,-7.581478383794311
+231,Good,The girls are almost all wearing pink.,0.8016508959166666,8,-65.23088130656635,7,-8.153860163320793
+232,Good,The doctors are almost all wealthy.,0.949511039923077,7,-55.513003487929446,6,-7.930429069704206
+233,Good,The boys are almost all interested in playing football.,0.67780930425,10,-78.52139478305165,9,-7.852139478305165
+234,Good,"It appears that a certain senator will resign, but which senator is still a secret.",1.0533042548461538,17,-130.3460024924018,15,-7.667411911317752
+235,Good,"It seems that a certain official will divulge the information, but which official is still a mystery.",0.4469362814166667,21,-155.17285995431843,17,-7.389183807348497
+236,Good,"It seems that one of the employees will steal, but which employee is still not known.",0.3160485140769231,18,-126.13956232032758,16,-7.007753462240421
+237,Good,"It seems that a certain student will cheat, but which student is still unknown.",0.6244505251538461,16,-121.4620790132138,14,-7.591379938325862
+238,Good,"It appears that a certain player will leave the team, but which player is still a secret.",0.6875592026153846,19,-135.19522105421646,17,-7.115537950221919
+239,Good,"It appears that one of the contestants will win, but which contestant is still anybody's guess.",0.7199823202307692,21,-157.5960737701441,16,-7.5045749414354335
+240,Good,"It appears that a one of the criminals will confess, but which criminal is still unknown.",0.0580498726923076,18,-128.81070316659373,16,-7.156150175921874
+241,Good,"It seems likely that a well-known celebrity will attend, but which celebrity is still a mystery.",0.8332716455833333,20,-153.17172618017318,16,-7.658586309008659
+242,Good,"She said that a biography of one of the Marx brothers is going to be published this year, but I don’t remember which.",0.6167677676923077,27,-187.0375211018032,23,-6.927315596363082
+243,Good,"Kathryn said that a picture of one of the founders is going to be posted at the end of the month, but I don’t remember which.",1.1260999656666666,32,-220.01071203642783,26,-6.87533475113837
+244,Good,"Jamie mentioned that a scene from one of the films is going to be shown this Thursday, but I don’t remember which.",1.100042192384615,27,-189.57865041647264,22,-7.021431496906394
+245,Good,"Alan said that a poster of one of the models is going to be hung by the end of the day, but I don’t remember which.",0.58359761425,30,-197.02500531770428,26,-6.567500177256809
+246,Good,"Daniel said that a scene from one of the plays is going to be reenacted at the performance this Friday, but I don’t remember which.",0.7798614281538462,31,-218.80730711915737,25,-7.0583002296502375
+247,Good,"The professor said that the score of one the assignments is going to be posted online by the end of the day, but I don’t remember which.",0.6870699756666666,31,-206.85951281030734,27,-6.672887510009914
+248,Good,"Karen said that one of the workers is going to get promoted at the end of the month, but I don’t remember which.",1.00457358925,28,-188.02984129800524,23,-6.715351474928759
+249,Good,"Alex said that a recording of one of the songs is going to be played at the event, but I don’t remember which.",0.9506750310769232,27,-179.61938827063176,23,-6.652569935949324
+250,Good,"They said they heard about a Balkan language, but I don’t know which Balkan language.",0.6515401763076923,21,-161.62117623872,15,-7.696246487558096
+251,Good,"Monica said she saw one of your videos on the internet, but I’m not sure which video.",1.2250633976363636,22,-159.00087907455983,17,-7.2273126852072656
+252,Good,"Steven said he read about a new hybrid car, but I don’t know which car.",1.0510825249230769,19,-139.94580278631375,15,-7.365568567700723
+253,Good,"Benjamin said he noticed a suspicious-looking man by the school, but I don’t know which man.",0.9596849668461538,23,-173.00492900284186,16,-7.521953434906168
+254,Good,"Melissa said she read about one of Shakespeare's plays, but I don’t know which play.",1.0149777743076922,21,-158.88521084837473,15,-7.565962421351178
+255,Good,"Oliver said he read about an interesting Supreme Court case, but I don’t know which case.",0.9284654633076924,21,-160.56434394103547,16,-7.645921140049309
+256,Good,"Jose said he dreamt about one of his High School classes, but I don’t know which class.",0.7526425449230769,22,-163.24130878148674,17,-7.420059490067579
+257,Good,"Brandon said he requested one of the tutors, but I don’t which tutor.",0.0435091197692307,19,-140.11563996339396,13,-7.374507366494419
+258,Good,Wallace and Greg like each other.,1.3070295548333333,8,-64.64931175205818,6,-8.081163969007273
+259,Good,Matthew and Jennifer hugged each other.,1.1741366335384615,7,-61.14229924517423,6,-8.734614177882033
+260,Good,Stephanie and Christopher hurt each other.,0.9885079628461538,9,-77.31604365061612,6,-8.590671516735124
+261,Good,Amber and William saw each other.,1.254265523916667,8,-63.218868958549166,6,-7.902358619818646
+262,Good,Eric and Amy found each other.,1.1037135659230768,7,-55.795058690788366,6,-7.9707226701126235
+263,Good,Kelly and Aaron love each other.,1.3011584911666667,7,-57.015425541013755,6,-8.145060791573394
+264,Good,Richard and Christine hate each other.,1.1962676136923076,7,-58.71316689491078,6,-8.38759527070154
+265,Good,Shannon and Dustin surprised each other.,1.1317548615833333,9,-76.07333148150394,6,-8.452592386833771
+266,Good,Wallace gave his favorite pet beagle an enormous chewy dog-biscuit at breakfast time.,0.8722464186153847,21,-193.98819399358672,13,-9.237533047313653
+267,Good,Susan gave her son a large tasty bologna sandwich at lunch time.,0.8603915754166667,16,-143.99796229248074,12,-8.999872643280046
+268,Good,Chris gave his wife a nice big anniversary present at dinner time.,0.878257712076923,13,-110.46982571308254,12,-8.49767890100635
+269,Good,Karen gave her friend a huge delicious plate of waffles at breakfast time.,0.5566477337692307,17,-147.52153637291985,13,-8.677737433701168
+270,Good,Thomas gave his employee a huge generous raise at lunch time.,-0.0310228261538461,12,-104.4629485193967,11,-8.705245709949725
+271,Good,Angela gave her youngest daughter a cute pink pair of earrings at dinner time.,0.9480850746153846,17,-152.24305527366494,14,-8.955473839627349
+272,Good,Sabrina gave her elderly mother a beautiful new coffee mug at breakfast time.,1.0420438260769231,16,-143.1341430770633,13,-8.945883942316456
+273,Good,Mark gave his girlfriend an expensive high tech phone at lunch time.,0.647685462,13,-114.08062402570248,12,-8.775432617361728
+274,Good,The students were punished by their parents and their teachers.,1.2795784576923075,11,-84.17965781732708,10,-7.652696165211553
+275,Good,I gave nothing to anybody.,-0.4192514550769231,6,-44.76464418834095,5,-7.460774031390159
+276,Good,Our professor gave no extensions to any students.,0.8327670874615385,9,-75.10547930172167,8,-8.345053255746853
+277,Good,My boss gave no opportunities to any employees.,0.5609461965384616,9,-74.25454769303057,8,-8.250505299225619
+278,Good,Monica gives no money to any strangers.,-0.19847220075,9,-75.07169785696158,7,-8.34129976188462
+279,Good,The trainer gives no treats to any dogs.,0.2608938746153846,9,-75.14011625748375,8,-8.348901806387083
+280,Good,My parents give no donations to any charities.,0.1269968045833333,9,-76.0861997283397,8,-8.454022192037744
+281,Good,Eloise gives no presents to any friends.,0.3180679855384615,9,-76.80233957627134,7,-8.533593286252371
+282,Good,The government gives no help to any poor people.,0.2724708454615385,10,-74.36745533045573,9,-7.436745533045572
+283,Good,"Courtney tried to read more Shakespeare, and Zachary tried to study more chemistry.",0.9361497665384616,17,-138.85121793438586,13,-8.167718702022697
+284,Good,"Scott attempted to eat more vegetables, and Erin attempted to run more laps.",0.790403689923077,15,-125.56887259269,13,-8.371258172846
+285,Good,"Allison forgot to practice her violin, and Carl forgot to finish his homework.",0.6816159116666667,16,-135.18247409184409,13,-8.448904630740255
+286,Good,"Leon intended to exercise, and Eli intended to watch a movie.",0.7081917007692308,13,-101.00123915325477,11,-7.769326088711906
+287,Good,"Kelsey hoped to win the marathon, and Christian hoped to win the tennis tournament.",0.98329518375,18,-150.47940426265504,14,-8.359966903480835
+288,Good,"Julian learned to drive, and Rita learned to compose music.",0.9387785633846154,13,-107.52693944075506,10,-8.271303033904235
+289,Good,"Natalie refused to bike to work, and Gabrielle refused to drive.",0.6623371088461538,16,-127.4150456467501,11,-7.963440352921881
+290,Good,"John intended to give the children something nice to eat, and give the children a generous handful of candy he did.",-0.203549853076923,23,-172.57433010899683,21,-7.503231743869428
+291,Good,"Becky wanted to give the students something good to write about, and give the students a great group of topics she did.",-0.0401418378333333,25,-179.62143496918182,22,-7.184857398767273
+292,Good,"Jason decided to give his teammates something healthy to drink, and give his teammates a bottle of Gatorade he did.",-0.5897365534615384,24,-195.3692105293504,20,-8.140383772056266
+293,Good,"Glen wanted to give the clients something yummy to snack on, and give the clients a platter of treats he did.",-0.51313831125,26,-199.80463655365784,21,-7.684793713602224
+294,Good,"Kimberly wanted to give the charity something warm to wear, and give the charity a bundle of jackets she did.",-0.7662912985384616,25,-191.97041978400574,20,-7.67881679136023
+295,Good,"Steve intended to give the parents something special to commemorate graduation, and give the parents a large plaque he did.",-0.2207412875,23,-179.84442123541092,20,-7.819322662409171
+296,Good,"Kylie decided to give the guests something comfortable to sleep on, and give the guests a large padded bed she did.",-0.2566351925833333,25,-196.47818456834779,21,-7.859127382733911
+297,Good,"Calvin intended to give the chefs something difficult to cook, and give the chefs a handful of challenging recipes he did.",-0.3845780378461538,24,-191.47235766345543,21,-7.978014902643976
+298,Good,We students of physics are taller than you students of chemistry.,-0.0465173221538461,12,-94.63497260010934,11,-7.886247716675778
+299,Good,We speakers of English are more numerous than you speakers of Japanese.,-0.1965129187692307,13,-101.13406814071871,12,-7.779543703132209
+300,Good,We citizens of California are tanner than you citizens of Maine.,0.2613921091538461,13,-105.26573611929342,11,-8.097364316868724
+301,Good,We graduates of college are just as unemployed as you graduates of high school.,-0.1603602005384615,15,-117.27001131397768,14,-7.818000754265179
+302,Good,We majors in biology are just as smart as you majors of mathematics.,0.6498429917692308,14,-113.10663839904059,13,-8.07904559993147
+303,Good,We drinkers of tea are just as hyper as you drinkers of coffee.,0.3826253725,16,-121.30655366063068,13,-7.581659603789418
+304,Good,We users of PCs are just as competent as you users of Macs.,0.2487041523846153,15,-112.10330125202606,13,-7.473553416801737
+305,Good,We supporters of democrats are just as worried about the economy as you supporters of republicans.,0.1638141164166666,19,-150.93722894197953,16,-7.944064681156817
+306,Good,He was the judge.,1.0993750545384615,5,-31.762711985183078,4,-6.352542397036616
+307,Good,She was the winner.,1.402645561583333,5,-33.65898318348272,4,-6.731796636696544
+308,Good,I was the loser.,1.115465364846154,5,-32.74963413630029,4,-6.549926827260057
+309,Good,He was the culprit.,1.3012966555,5,-34.5175265161911,4,-6.903505303238219
+310,Good,She was the problem.,1.3070295548333333,5,-30.94199795766562,4,-6.188399591533124
+311,Good,I was the coach.,1.0383900272307691,5,-30.35934819928342,4,-6.0718696398566845
+312,Good,She was the teacher.,0.9202624039230768,5,-33.139705590258465,4,-6.627941118051693
+313,Good,He was the assistant.,1.2280902084166667,5,-32.876193434386025,4,-6.575238686877205
+314,Good,The cat and dog that were fighting all the time had to be separated.,0.8529269685384615,15,-103.68166978121144,14,-6.91211131874743
+315,Good,The brother and sister that were playing all the time had to be sent to bed.,-0.0697774565454545,17,-115.9921313735301,16,-6.823066551384123
+316,Good,The boss and employee that were disagreeing all the time had to be transferred.,0.2224171622307692,16,-113.04745698924955,14,-7.065466061828097
+317,Good,The salesman and client that were negotiating all the time had to be reassigned.,0.1576208115384615,17,-126.31015828573373,14,-7.430009310925514
+318,Good,The husband and wife that were constantly bickering filed for divorce.,1.1214912996153847,14,-115.9287837654367,11,-8.280627411816907
+319,Good,The teacher and student that were constantly arguing had to be move to different classes.,0.7730831029999999,16,-119.8584301357766,15,-7.4911518834860376
+320,Good,The maid and butler that were constantly gossiping had to be sent to different houses.,0.420602909923077,18,-136.91747381312277,15,-7.6065263229512645
+321,Good,The actor and actress that were constantly fighting had to be moved to different scenes.,0.8077624405384616,16,-122.60561082437411,15,-7.662850676523382
+322,Good,The knife with the golden blade and the fork with the silver handle go on the left.,0.6379223283076924,18,-130.65644408504033,17,-7.258691338057797
+323,Good,The chair with the brown cushion and the desk with the large drawers are in the study.,0.6129429241666666,19,-132.23057359509872,17,-6.959503873426248
+324,Good,The pencil with the blue eraser and the binder with the black cover are in the top drawer.,0.7961944713076923,20,-147.48099987996608,18,-7.3740499939983035
+325,Good,The dress with the purple dots and the headband with the white stripes are in your dresser.,0.3762257585,20,-150.408164743388,17,-7.5204082371694
+326,Good,The shoes with the red laces and the boots with the brown buckles are in your closet.,0.6790745979230769,20,-150.85188665600958,17,-7.542594332800479
+327,Good,The laptop with the silver case and the ipod with the pink earbuds are in your suitcase.,0.5565835966923077,21,-159.8646646464863,17,-7.612603078404109
+328,Good,The hula-hoop with green stripes and the jump rope with orange handles are in the garage.,0.9797492785384616,21,-172.2007299491471,16,-8.200034759483195
+329,Good,The hammer with the black handle and the screwdriver with the square tip are in your toolbox.,0.879032966076923,20,-151.12334243368917,17,-7.556167121684458
+330,Good,The fork is silver-plated and the bowl is enameled.,0.8664103543076923,14,-106.78455966345996,9,-7.627468547389997
+331,Good,The blanket is white and the quilt is green.,0.9881468372307692,10,-73.17024716937624,9,-7.317024716937624
+332,Good,The window is broken and the door is open.,0.8717944064615385,10,-67.3294409440201,9,-6.7329440944020105
+333,Good,The peanut is sweet and the pretzel is salty.,1.001082857384615,12,-93.88310696431978,9,-7.823592247026649
+334,Good,The book is long and the essay is short.,0.9268212406923076,10,-66.72724875856169,9,-6.672724875856169
+335,Good,The sunflower is yellow and the rose is red.,1.0627426535833333,11,-82.42302040805212,9,-7.493001855277466
+336,Good,The table is hard and the bed is soft.,0.888954094,10,-67.27101979547403,9,-6.727101979547403
+337,Good,The TV is big and the radio is small.,1.210884365,10,-66.64869848181853,9,-6.664869848181853
+338,Good,This is a table.,1.1786220775384617,5,-30.8848916795312,4,-6.17697833590624
+339,Good,This is a book.,1.3319834436153846,5,-30.67885768960192,4,-6.135771537920384
+340,Good,This is a cabinet.,1.1393232247692309,5,-33.4560779493564,4,-6.6912155898712795
+341,Good,This is a car.,1.3562994015384615,5,-30.69093507351984,4,-6.138187014703968
+342,Good,This is a fan.,1.196974744153846,5,-32.17771214268945,4,-6.43554242853789
+343,Good,This is a pen.,1.611364985181818,5,-32.62394701314859,4,-6.524789402629717
+344,Good,This is a shelf.,1.3253276405384615,5,-33.66089409244309,4,-6.7321788184886175
+345,Good,This is a computer.,1.4136435642307692,5,-31.368169565750513,4,-6.273633913150102
+346,Good,The collar of the dog that I saw was leather.,0.4550333977692308,11,-78.46943295319767,10,-7.133584813927061
+347,Good,The tines of the fork with the silver handle are sharp.,0.4193601023333333,13,-97.52036658167582,11,-7.501566660128909
+348,Good,The history of the program that is sending robots to Mars is controversial.,0.2947071921538461,14,-103.15019663016885,13,-7.367871187869204
+349,Good,The roar of the dinosaur with terrible teeth was monstrous.,0.6257184904166667,12,-101.99835488154439,10,-8.499862906795366
+350,Good,The food of the restaurant that doesn't train its staff is dangerous.,-0.573891299,14,-103.52279331324904,12,-7.394485236660645
+351,Good,The noise of the bird that awakens before sunrise is annoying.,-0.084928575,14,-112.23351885456417,11,-8.016679918183154
+352,Good,The lobby of the movie theater with the fantastic sound system was empty.,0.7119670474615385,14,-107.26240766462068,13,-7.661600547472906
+353,Good,The speech of the woman with the thick accent is difficult to understand.,0.5464578752307693,14,-98.59499097608051,13,-7.042499355434322
+354,Good,One interpreter tried to be assigned to every visiting diplomat.,0.5705634973076923,11,-94.00101821610292,10,-8.54554711055481
+355,Good,One actor attempted to be the star of every scene.,1.009907914,11,-82.59153433558193,10,-7.5083213032347205
+356,Good,One protester managed to be heard during every speech.,0.8139199693076923,11,-90.05921224472404,9,-8.18720111315673
+357,Good,One child refused to complete every assignment.,1.1212211956923075,8,-67.25381399871344,7,-8.40672674983918
+358,Good,One soldier refused to obey every order.,1.0606544936923077,8,-69.03899101264926,7,-8.629873876581158
+359,Good,One mechanic managed to repair every car.,1.0314420820909092,8,-69.72169214698741,7,-8.715211518373426
+360,Good,One dog attempted to fetch every stick.,0.887012476,8,-70.3873885035734,7,-8.798423562946676
+361,Good,One athlete tried to win event.,-0.5038890993076923,7,-58.9448640309189,6,-8.420694861559843
+362,Good,Nobody has done anything.,0.808079856,5,-40.81517604252541,4,-8.163035208505082
+363,Good,Nobody has gone anywhere.,0.6337566059230769,5,-43.63259969769248,4,-8.726519939538495
+364,Good,Nobody has met anyone.,0.4961927384615385,5,-41.82368929519238,4,-8.364737859038476
+365,Good,Nobody has bought anything.,1.1238234371666669,5,-42.66984766736578,4,-8.533969533473156
+366,Good,Nobody has seen anything.,0.9293470778461538,5,-40.86393898411623,4,-8.172787796823247
+367,Good,Nobody has praised anyone.,0.6344389599166667,5,-44.698927178461126,4,-8.939785435692226
+368,Good,Nobody has desired anything.,0.5728870546923077,5,-42.34248189732726,4,-8.468496379465453
+369,Good,Nobody has found anyone.,0.2965675503333334,5,-40.41438922898075,4,-8.082877845796151
+370,Good,I only occasionally bought any books.,-0.3379355736923077,7,-57.506696480438606,6,-8.215242354348373
+371,Good,Prof. Jones only rarely met with any students.,0.5410080016923077,10,-81.32876067060664,8,-8.132876067060664
+372,Good,The store only occasionally sold any hardbacks.,0.4246060426923077,9,-77.64472612710992,7,-8.627191791901103
+373,Good,Fritz only rarely wrote any stories.,0.1893269823076923,8,-74.24646541433526,6,-9.280808176791908
+374,Good,The postman only occasionally delivers any letters.,0.4530304696153846,9,-76.71046877309989,7,-8.523385419233321
+375,Good,The virtuoso only rarely practices any pieces.,-0.140377284076923,10,-92.13871753559624,7,-9.213871753559625
+376,Good,Thin people only occasionally eat any snacks.,0.1745553705384615,9,-78.46119691107029,7,-8.717910767896699
+377,Good,Most people only rarely clean any windows.,-0.223860564,8,-69.2944967749167,7,-8.661812096864587
+378,Good,It seemed at that time that David had left.,0.3305959594615384,10,-70.86868521432203,9,-7.086868521432203
+379,Good,It seemed at that time that Mark had quit.,0.6765533635833334,10,-74.32273867833715,9,-7.432273867833715
+380,Good,It seemed at that time that Michelle had won.,0.927651881,10,-73.88753075190911,9,-7.388753075190911
+381,Good,It seemed at that time that Stacey had been hired.,0.9681709270833332,13,-100.13403474177697,10,-7.702618057059767
+382,Good,It seemed at that time that Tom had moved.,0.6994609976923077,10,-72.58484429380397,9,-7.258484429380397
+383,Good,It seemed at that time that Clara had been promoted.,0.4914704015833333,11,-83.4527087408125,10,-7.586609885528409
+384,Good,It seemed at that time that Adam had been fired.,0.6349258363333333,11,-81.78451119065964,10,-7.43495556278724
+385,Good,It seemed at that time that Robert had confessed.,0.859220278,10,-75.48132572992624,9,-7.548132572992624
+386,Good,What the students believe is that they will pass the exam.,0.2091537432307692,12,-83.54898217353964,11,-6.9624151811283035
+387,Good,What the athletes believe is that they will win the game.,0.1430416946153846,12,-83.04872939776084,11,-6.920727449813403
+388,Good,What the squirrels believe is that they will find food.,0.456633659076923,12,-91.94847839605065,10,-7.6623731996708875
+389,Good,What the robbers believe is that they will escape the cops.,0.23227942525,13,-94.43468059042418,11,-7.264206199263398
+390,Good,What the detectives believe is that they will solve the case.,0.0855284342307692,12,-84.10359227926995,11,-7.008632689939162
+391,Good,What they children believe is that they will get some candy.,-0.520131155,12,-88.37893465281385,11,-7.364911221067821
+392,Good,What the runners believe is that they will win the race.,0.2932347391538462,12,-85.00794793569716,11,-7.083995661308097
+393,Good,What the police believe is that they will catch the thief.,0.495826614,12,-85.1837733077541,11,-7.0986477756461746
+394,Good,They suspected and we believed Peter would visit the hospital.,-0.3811920553846153,11,-87.38004074014513,10,-7.943640067285921
+395,Good,They believed and we thought that Jamie would finish the assignment.,0.0542006586153846,12,-93.94893777727422,11,-7.829078148106185
+396,Good,They thought and we expected that Charles would read his speech.,-0.0952573122307692,12,-91.5929617677691,11,-7.632746813980758
+397,Good,They expected and we knew that Courtney would ride the elephant.,-0.1667216273333333,13,-101.88174463996525,11,-7.837057279997326
+398,Good,They knew and we saw that Mark would skip work.,-0.7035975017692307,11,-85.45716902208399,10,-7.76883354746218
+399,Good,They saw and we confirmed that Andrea would present her artwork.,-0.1120351215,12,-96.86990187725911,11,-8.072491823104926
+400,Good,They denied and we suspected that Sean would buy the car.,-0.580065610076923,12,-93.17455955887947,11,-7.764546629906622
+401,Good,They affirmed but we denied that Mary would tell the truth.,0.212526133076923,12,-94.38733593854784,11,-7.86561132821232
+402,Good,Mary believed that Peter finished school and Bill that Peter got a job.,-0.8666619959230769,14,-115.29423300879458,13,-8.235302357771042
+403,Good,Laurie believed that Eric won the gold medal and Sally that Eric won the silver medal.,-0.3399327409166666,18,-159.82323304767013,16,-8.879068502648341
+404,Good,Ernie believed that Jackie passed the test and Louie that Jackie got an A.,-0.6161919936153846,17,-142.68599376276273,14,-8.393293750750749
+405,Good,Donald believed that Joe finished his homework and that Dewey Joe took a nap.,-0.0773232497499999,16,-142.28997123713867,14,-8.893123202321167
+406,Good,Sarah believed that Daniel grew a few inches and Richard that Daniel gained some weight.,-0.705879609076923,16,-138.39902877211384,15,-8.649939298257115
+407,Good,Raymond believed that Amy practiced her music and Danielle that Amy won a competition.,-0.6404080756923077,17,-150.0586881507871,14,-8.826981655928654
+408,Good,Matt believed that Ben read a book and Lilly that Ben watched a movie.,-0.473792383,15,-124.41576048389614,14,-8.294384032259742
+409,Good,Mary believed that Tommy drank his milk and Brandon that Tommy ate the vegetables.,-0.6300389053076922,15,-135.37857263776118,14,-9.025238175850745
+410,Good,"That John likes Mary, Jane didn’t believe.",-0.5725546618461539,11,-90.60117743581499,7,-8.236470675983181
+411,Good,"That Chris hates vegetables, Helen didn’t believe.",-0.5514755103333333,11,-95.36583170435243,7,-8.66962106403204
+412,Good,"That Mike pushed the little girl, Bianca didn’t believe.",-0.9512692895384616,14,-114.96136285326422,9,-8.2115259180903
+413,Good,"That Emma ate the whole cake, her mother didn’t believe.",-0.4287522164166666,14,-112.60302615296321,10,-8.043073296640229
+414,Good,"That Debbie cheated on her husband, her friends didn’t believe.",-0.4365751586666666,16,-132.01991481154732,10,-8.251244675721708
+415,Good,"That Leonard drank the whole bottle, Michael didn’t believe.",-0.6620670876923077,13,-106.71478475554522,9,-8.208829596580403
+416,Good,"That Wesley stole the shirt, his girlfriend didn’t believe.",-0.4126599811538461,13,-106.48063055684126,9,-8.190817735141636
+417,Good,"That Addison bit the boy, Jena didn’t believe.",-0.975835022,14,-111.07301146656876,8,-7.93378653332634
+418,Good,"At that time, what did they believe that Peter fixed?",-0.3700445540769231,12,-89.55909455163133,10,-7.463257879302611
+419,Good,"At that time, what did the audience claim that the host promised?",-0.1354153507692307,14,-101.55261101649616,12,-7.253757929749725
+420,Good,"At that time, what did the students claim that the teacher said?",0.4661063789230769,14,-97.43224138867757,12,-6.959445813476969
+421,Good,"At that time, what did the police say that the thieves stole?",-0.0692990122727272,14,-103.59257959251066,12,-7.399469970893619
+422,Good,"At that time, what did they think that the customer bought?",0.217588553076923,13,-93.03983988072551,11,-7.156910760055808
+423,Good,At that time what did the art critic believe that Pablo painted?,0.2700447107692307,13,-108.54103346283372,12,-8.349310266371825
+424,Good,This is the man who I think will buy your house next year.,0.4746795036153846,14,-100.67498584283221,13,-7.191070417345158
+425,Good,This is the girl who I think will babysit your child next Thursday.,0.3562777025,15,-117.23467785924281,13,-7.815645190616187
+426,Good,This is the women who I think will replace the manager.,0.2799140202307692,12,-82.58743759833222,11,-6.882286466527685
+427,Good,This is the teacher who I think will tutor your son after school.,0.71344833525,14,-106.3697912423494,13,-7.597842231596386
+428,Good,This is the student who I think will copy from you during the exam.,0.51338958,15,-104.91589021703419,14,-6.994392681135612
+429,Good,This is the doctor who I think will cure your sister.,0.7607745556923077,12,-88.77457184352565,11,-7.3978809869604705
+430,Good,This is the lawyer who I think will represent your husband at trial.,0.8050691464615385,14,-102.4979759322394,13,-7.321283995159957
+431,Good,This is the child who I think will walk your dog.,0.56029067925,12,-85.63428489708673,11,-7.1361904080905605
+432,Good,I believed a friend of Andy satisfied.,-0.7453110857692308,8,-62.312624591612916,7,-7.7890780739516146
+433,Good,The maid considers a neighbor of Mary suspicious.,-0.2403027734615384,9,-78.09991320175344,8,-8.67776813352816
+434,Good,He considers a picture of Svetlana precious.,0.784432675,11,-92.05188702457824,7,-8.368353365870748
+435,Good,They consider a teacher of Chris geeky.,-0.4670528986363636,10,-81.26479829812209,7,-8.126479829812208
+436,Good,Dr. Parker considers a criticism of Jane unjustified.,0.3427753661538462,11,-96.31549428068969,8,-8.755954025517244
+437,Good,Our leaders consider an associate of Edwin untrustworthy.,0.621987084,11,-105.99294561488797,8,-9.63572232862618
+438,Good,Ralph is more tall than fit.,0.5889515658461538,9,-75.52525287550776,6,-8.391694763945306
+439,Good,Cassie is more talented than intelligent.,0.5732548251666667,8,-68.1441868468029,6,-8.518023355850362
+440,Good,Greg is more relieved than angry.,1.0973396263076922,7,-58.91947181870906,6,-8.417067402672723
+441,Good,Tom is more worried than afraid.,0.9244881675384616,7,-56.62825550141506,6,-8.089750785916438
+442,Good,Kayla is more grateful than insulted.,0.6366090358461538,9,-77.2132085828494,6,-8.579245398094379
+443,Good,Sam is more disappointed than hurt.,1.1260849673846154,7,-57.26228134902445,6,-8.180325907003493
+444,Good,Laura is more excited than nervous.,1.220021939923077,8,-66.77870781227668,6,-8.347338476534585
+445,Good,Charles is more impressed than intimidated.,0.9497611844166668,8,-68.41252849522805,6,-8.551566061903506
+446,Good,I told you when we met that Bill will come to the party.,0.5918374986153846,14,-97.31869516000488,13,-6.951335368571777
+447,Good,I told you when we met that Chris will travel to France in December.,1.065913112846154,15,-111.51705687834774,14,-7.4344704585565164
+448,Good,I told you when we met that Sarah will attend college in the fall.,0.8112075001538461,15,-112.05723764293086,14,-7.470482509528724
+449,Good,I told you when we met that Markus will be moving in June.,0.6084674948181819,15,-109.7745786756971,13,-7.318305245046473
+450,Good,I hope with all my heart that Angelina will visit us soon.,1.119166768846154,14,-110.1869043881684,12,-7.870493170583457
+451,Good,I hope with all my heart that Kevin will buy a new car.,1.2346695326923076,14,-104.10595168249094,13,-7.43613940589221
+452,Good,I hope with all my heart that Olivia will win a scholarship.,1.1870676035384615,13,-100.90047222982126,12,-7.7615747869093275
+453,Good,I hope with all my heart that Sandy will be promoted.,0.9879539876153846,12,-91.06311047268449,11,-7.5885925393903735
+454,Good,I expect that everyone will visit Mary that you do.,-0.9651962893076924,11,-81.55594971679851,10,-7.414177246981683
+455,Good,I anticipate that everyone will see John that you do.,-0.8611512601818182,11,-80.66895403826395,10,-7.333541276205813
+456,Good,We expect that everybody will hug Kimberly that you do.,-0.8602066805384615,12,-97.24619290989659,10,-8.10384940915805
+457,Good,I expect that everyone will praise Ricky that you do.,-0.80725931075,11,-86.05079139379443,10,-7.822799217617675
+458,Good,I anticipate that everybody will visit Jack that you do.,-1.0888435856923078,11,-85.4991656788314,10,-7.772651425348309
+459,Good,They anticipate that everybody will contact Fred that you do.,-0.8513089417499999,11,-88.94733456785502,10,-8.086121324350456
+460,Good,He anticipates that everyone will meet Susie that you do.,-1.06437224225,13,-101.68348628634833,10,-7.8218066374114095
+461,Good,I anticipate that everybody will watch Melissa that you do.,-0.8972445137692308,11,-87.8226069112865,10,-7.9838733555715
+462,Good,I ran for Mary.,0.466952023,5,-36.6376361065148,4,-7.32752722130296
+463,Good,Joe held the bag for Silvia.,1.0565401293333334,8,-67.6102744232024,6,-8.4512843029003
+464,Good,Fred mowed the lawn for Jamie.,1.1508861070769232,8,-72.3560832158897,6,-9.044510401986212
+465,Good,Jenny cleaned the table for her sister.,1.03509009525,9,-75.45735078714728,7,-8.384150087460808
+466,Good,Zoe did a dance for her boyfriend.,0.99307231625,9,-70.57593047301991,7,-7.841770052557767
+467,Good,Dad swept the porch for Mom.,0.9709520757692308,7,-61.15932601991409,6,-8.73704657427344
+468,Good,Sarah washed the dishes for her husband.,1.1770612640769231,8,-65.56544243698404,7,-8.195680304623005
+469,Good,Fran searched the web for Danny.,1.1039662820833334,7,-59.17352789814506,6,-8.453361128306437
+470,Good,I find it irritating that usually this street is closed.,0.4595355374615384,12,-92.13103075921478,10,-7.677585896601232
+471,Good,I find it annoying that usually this bus is late.,0.140508183,11,-83.1608773255881,10,-7.560079756871645
+472,Good,I find it upsetting that usually this theater is sold out.,0.639530709,13,-101.65547150255162,11,-7.819651654042432
+473,Good,I find it gratifying that usually our team is ranked first.,0.8724113488461539,13,-103.23192499979491,11,-7.940917307676532
+474,Good,I find it disturbing that usually those children are hungry.,0.3496056612307692,11,-86.64008354872603,10,-7.8763712317023655
+475,Good,I find it frustrating that usually this store is overpriced.,0.8196826973636364,12,-93.67531310677941,10,-7.8062760922316174
+476,Good,I find it disheartening that usually politicians are liars.,0.5713019536923077,14,-116.02295205770169,9,-8.287353718407264
+477,Good,I find it shocking that usually students are cheaters.,0.2973696313076923,11,-88.69239095529585,9,-8.062944632299622
+478,Good,A man taller than my father walked in.,0.9880957678461538,9,-70.94512044699779,8,-7.882791160777533
+479,Good,A dog bigger than my corgi started snarling.,0.5294018305833333,11,-100.22755058658369,8,-9.111595507871245
+480,Good,A woman prettier than my friend attended the show.,0.5136162904615384,11,-92.39887170749716,9,-8.399897427954288
+481,Good,A prof nicer than my advisor taught the class.,0.1198750968461538,10,-84.77632641273887,9,-8.477632641273887
+482,Good,A girl younger than my babysitter watched the children.,0.7697496808461538,12,-100.98389353891439,9,-8.4153244615762
+483,Good,Max talked to a man as tall as his father.,0.9576646160833332,11,-81.91116128315234,10,-7.4464692075593035
+484,Good,Tom argued with a man as stubborn as his brother.,0.7830013720769231,11,-85.80699106555227,10,-7.800635551413842
+485,Good,Robert yelled at a boy as obnoxious as his cousin.,0.4577085804615384,13,-112.69259952270963,10,-8.668661501746895
+486,Good,Charlie spoke to a woman as joyful as his mother.,0.3845460105833333,12,-94.02941156919354,10,-7.835784297432795
+487,Good,James whispered to a man as deaf as his grandfather.,0.4849587051538461,11,-87.23749309786602,10,-7.9306811907150925
+488,Good,Anna read to a girl as young as her sister.,0.5152056476666667,11,-82.86459495236741,10,-7.5331449956697645
+489,Good,Jessica shouted at a girl as nervous as her daughter.,-0.0744913373076923,12,-99.17788388171778,10,-8.264823656809815
+490,Good,Tanya danced with a boy as handsome as her father.,0.7632269619166667,12,-100.69627214698708,10,-8.391356012248924
+491,Good,Mary pounded the apple flat.,0.5283942424615384,7,-61.282924162257544,5,-8.754703451751078
+492,Good,John kicked the door open.,1.2630977953846154,6,-48.37417128095525,5,-8.062361880159209
+493,Good,Bill drank the glass empty.,-0.409557243,6,-52.32780886014157,5,-8.721301476690263
+494,Good,The heat turned the meat rotten.,0.7475292441538461,7,-57.24380619036323,6,-8.17768659862332
+495,Good,Nathan shook the towel dry.,1.1010384484615383,7,-64.97367706338456,5,-9.281953866197794
+496,Good,Lisa rolled the pancake flat.,1.019137514076923,8,-74.76540921125753,5,-9.345676151407192
+497,Good,Natalie pushed the window open.,0.973020285,8,-67.96083222558268,5,-8.495104028197835
+498,Good,Jason shook the shirt dry.,0.9645520053636364,6,-53.035195070231914,5,-8.839199178371986
+499,Good,It seems a man is in the room.,0.4667455403846154,9,-56.61547869845929,8,-6.290608744273254
+500,Good,It seems a woman is in the yard.,0.8745901192307692,9,-60.234538559520594,8,-6.6927265066134
+501,Good,It seems a horse is in the road.,0.3317025248461538,9,-59.770858119937124,8,-6.641206457770791
+502,Good,It seems a baby is in the car.,0.7712081661538461,9,-58.69661684633554,8,-6.521846316259504
+503,Good,It seems a dog is on the roof.,0.7816883593076923,9,-61.611559160334274,8,-6.845728795592697
+504,Good,It seems a cat is in the tree.,0.58864544725,9,-59.80722306011153,8,-6.645247006679059
+505,Good,It seems a cow is in the field.,0.8690338744615385,9,-59.55050570787581,8,-6.616722856430645
+506,Good,It seems a snake is in the garden.,0.7255650151666667,9,-62.41684308995639,8,-6.935204787772932
+507,Good,There is likely to appear a man.,0.0766254403846153,8,-54.22659025490664,7,-6.77832378186333
+508,Good,There is likely to arrive a letter.,-0.3469148955833333,8,-57.23678180316155,7,-7.154597725395194
+509,Good,There is likely to spread a disease around the world.,-0.67642392325,11,-76.06592353697599,10,-6.915083957906908
+510,Good,There is likely to depart a train at midnight.,-0.6577004351538461,10,-76.8663391336756,9,-7.68663391336756
+511,Good,There is likely to sit a table in the corner.,-0.6286669056923078,11,-74.48519634148738,10,-6.771381485589762
+512,Good,There is likely to live a snake in the garden.,-0.7453245848333333,11,-76.972999078341,10,-6.9975453707582735
+513,Good,There is likely to stand a bookshelf against the wall.,-0.2150818334615384,12,-90.66116788846311,10,-7.555097324038592
+514,Good,There is likely to run a river down the mountain.,-0.8882366118333334,11,-78.50158256581001,10,-7.1365075059827285
+515,Good,What did you give to whom?,0.4890405099230769,7,-52.1580454056005,6,-7.451149343657214
+516,Good,What did you contribute to whom?,0.1608156644166666,7,-54.118376409824826,6,-7.731196629974975
+517,Good,What did you send to whom?,0.6573417768333333,7,-53.46036795639567,6,-7.637195422342239
+518,Good,What did you administer to whom?,0.5583233912307692,7,-56.30382802041398,6,-8.043404002916283
+519,Good,What did you yield to whom?,0.0943065209999999,7,-54.21286806325528,6,-7.744695437607897
+520,Good,What did you grant to whom?,0.44216757775,7,-54.04844020414158,6,-7.721205743448797
+521,Good,What did you address to whom?,0.1630380441538461,7,-53.005506584817354,6,-7.572215226402479
+522,Good,What did you present to whom?,0.6831762534166667,7,-51.977545817658644,6,-7.425363688236949
+523,Good,Some frogs and a fish are in the pond.,0.9678475686923076,11,-78.88332619693522,9,-7.171211472448656
+524,Good,Some papers and a pen are in the drawer.,0.8153407754615385,10,-71.82484524046767,9,-7.1824845240467665
+525,Good,Some dogs and a cat are in the alley.,1.0161913071538462,10,-71.2902523109668,9,-7.129025231096681
+526,Good,Some boys and a girl are in the car.,0.9842094704615384,10,-67.04068556210876,9,-6.704068556210876
+527,Good,Some workers and a supervisor are in the office.,1.0101193113076925,10,-69.44987344451359,9,-6.944987344451358
+528,Good,Some players and a coach are in the arena.,0.7209720117272728,10,-69.82544507519798,9,-6.982544507519798
+529,Good,Some magazines and a book are in the storage box.,1.033228056,11,-78.69788616870099,10,-7.154353288063726
+530,Good,Some sweaters and a shirt are in the suitcase.,0.7241184846153846,11,-80.96173637774493,9,-7.360157852522266
+531,Good,"The less you say, the smarter you will seem.",1.013126269,11,-76.22010521385083,9,-6.929100473986439
+532,Good,"The more you save, the better off you will be.",1.2031167876923077,12,-76.3367159202281,10,-6.361392993352342
+533,Good,"The less you know, the easier it will be to lie.",0.906085471,13,-84.1570819287228,11,-6.473621686824831
+534,Good,"The more you give, the happier you will be.",1.1767805103076925,11,-70.62953453729043,9,-6.420866776117311
+535,Good,"The less you complain, the nicer this trip will be.",1.0263698889166666,12,-86.93156461050596,10,-7.244297050875496
+536,Good,"The more you talk, the less you listen.",1.1269515718333334,10,-65.63633904664349,8,-6.563633904664348
+537,Good,"The less you scratch it, the faster it will heal.",1.0272204855,12,-85.41793204352349,10,-7.118161003626958
+538,Good,"The more you learn, the more you realize you don't know everything.",1.1296279426153846,15,-102.66899045201464,12,-6.844599363467642
+539,Good,Sue asked me who bought what.,0.4575013447692307,8,-64.82692841433392,6,-8.10336605179174
+540,Good,Nina wondered who ordered what.,1.0496252094166667,7,-62.03260212788585,5,-8.861800303983694
+541,Good,Jack figured out who stole what.,0.4020282291538461,7,-61.10451581905755,6,-8.72921654557965
+542,Good,Dale asked who said what.,0.2057616905833333,7,-54.897620496283544,5,-7.842517213754792
+543,Good,Heather wondered who ate what.,0.9468891386153846,7,-63.86335447907677,5,-9.123336354153825
+544,Good,Nick figured out who found what.,0.2548013610833333,7,-57.41585358935346,6,-8.202264798479066
+545,Good,Brian asked who sent what.,0.5419277471666667,6,-49.45372413500612,5,-8.242287355834353
+546,Good,Melissa wondered who hid what.,0.6202709133076924,7,-65.83497477794077,5,-9.404996396848682
+547,Good,"I talked to Mary, with whom you danced yesterday.",0.3374286368461539,11,-85.70243108026342,9,-7.791130098205766
+548,Good,"You spoke to Anne-Marie, for whom I sang last week.",0.1678012223076923,14,-110.4432476833761,10,-7.888803405955436
+549,Good,"They envy Jacob, with whom I studied last night.",0.3501591832307692,11,-90.23826458809238,9,-8.203478598917489
+550,Good,"We need Josephine, on whom you rely a lot these days.",-0.0122743456153846,14,-105.85928682084214,11,-7.561377630060153
+551,Good,"She visited Grandma, for whom she baked the cake.",0.1087841183076923,12,-98.6912987342033,9,-8.224274894516942
+552,Good,"I depend on Andrew, with whom I grew up.",0.3954984060769231,11,-81.16535978082223,9,-7.378669070983839
+553,Good,"They nominated Lillian, through whom we contacted them.",-0.3432560225454545,12,-104.60210032731435,8,-8.716841693942863
+554,Good,I would have been elected.,0.8941098668461539,6,-41.7649434390478,5,-6.960823906507966
+555,Good,She would have been hired.,1.3386673069166666,6,-44.857552197757066,5,-7.476258699626178
+556,Good,He would have been fired.,1.2648397295,6,-43.76650959690142,5,-7.294418266150237
+557,Good,We would have been selected.,1.039959976153846,6,-41.9205536806908,5,-6.9867589467818005
+558,Good,They would have been promoted.,0.9695510852307692,6,-45.12913589252951,5,-7.521522648754918
+559,Good,I would have been chosen.,1.07160659375,6,-41.14909747352603,5,-6.858182912254338
+560,Good,She would have been recognized.,1.137846978923077,6,-43.90163373675997,5,-7.316938956126662
+561,Good,He would have been replaced.,1.0392773463333334,6,-43.260041370388464,5,-7.210006895064744
+562,Good,I hate eating sushi.,1.3855206803076925,6,-54.3275604609038,4,-9.054593410150632
+563,Good,I like drinking milkshakes.,1.3319834436153846,7,-58.083113853596096,4,-8.29758769337087
+564,Good,I prefer lifting weights.,1.164617344153846,5,-44.738416506501295,4,-8.947683301300259
+565,Good,I tried collecting coins.,1.273472629153846,5,-43.66266937884031,4,-8.732533875768063
+566,Good,I tried running marathons.,1.2547896643076923,6,-48.28798293532433,4,-8.047997155887389
+567,Good,I prefer playing tennis.,1.4318605416363637,5,-43.46664595263843,4,-8.693329190527686
+568,Good,I like taking vacations.,1.3253276405384615,6,-44.9044131514111,4,-7.4840688585685164
+569,Good,I hate missing work.,1.4652126333846154,5,-39.286649505653635,4,-7.857329901130727
+570,Good,Into which room walked three men?,-0.2138142418461538,7,-62.755289023277264,6,-8.96504128903961
+571,Good,Down which street drove two cars?,-0.7461438017500001,7,-64.81049617759304,6,-9.258642311084719
+572,Good,Up which hill ran four horses?,-0.3764041322307692,7,-66.36467773304511,6,-9.480668247577873
+573,Good,In which field played two teams?,-0.57957511975,7,-57.716743335365834,6,-8.245249047909406
+574,Good,Along which beach strolled four couples?,-0.2747744825384615,8,-78.57774372522306,6,-9.822217965652882
+575,Good,Around which track raced three drivers?,0.1532649204615384,7,-68.39139597181196,6,-9.770199424544566
+576,Good,Over which bridge drove six trucks?,-0.3965020459230769,7,-68.41257126693783,6,-9.773224466705404
+577,Good,Through which tunnel raced five sports cars?,-0.2022216534615384,8,-81.07869482862213,7,-10.134836853577767
+578,Good,Into which room did three men walk?,0.3746126470769231,8,-70.25956702414175,7,-8.782445878017718
+579,Good,Down which hill did the car roll?,0.3698102783333333,8,-68.04421490716987,7,-8.505526863396234
+580,Good,Through which door did the soldiers enter?,0.9315705145384616,8,-67.99622545627871,7,-8.499528182034839
+581,Good,From which direction did the fire come?,0.4314179513333333,8,-63.00344876703764,7,-7.875431095879705
+582,Good,Onto which floor did the wine glass fall?,0.0843916832307692,10,-83.4626748720303,8,-8.346267487203031
+583,Good,Around which corner did the survivors run?,0.5097328960769231,8,-69.14941732494768,7,-8.64367716561846
+584,Good,Over which hill did a helicopter fly?,0.3761372776923076,8,-71.74591979740738,7,-8.968239974675923
+585,Good,Up which staircase did the rescuers walk?,0.3002139429230769,9,-80.73242266774078,7,-8.97026918530453
+586,Good,"Blake said that he would beard his tormentor before the night was up, but the actual doing of it proved rather difficult.",-0.5930388161538461,26,-197.328229008352,22,-7.589547269552
+587,Good,"My roommate said that he would bring home more milk, but the actual doing of it remains to be seen.",0.4308661810769231,23,-168.66466184554096,20,-7.333246167197433
+588,Good,"Megan said that Ben might propose to her, but the actual doing of it would take much courage.",-0.1940844446923076,21,-158.18631304740956,18,-7.532681573686169
+589,Good,"The dentist said that I should start flossing, but the actual doing of it is burdensome.",-0.1461388803076923,21,-159.62876227496784,16,-7.601369632141326
+590,Good,"The label said that he should handle the package with care, but the actual doing of it was not easy for the driver.",-0.0594087406153846,25,-170.36258254721372,23,-6.814503301888549
+591,Good,"Alex said we should take Sunset Blvd, but the actual doing of it was slowed down by heavy traffic.",-0.5071973618333333,23,-183.17227825452565,19,-7.964012098022854
+592,Good,"The politicians said that we should use less gas, but the actual doing of it has proved very challenging.",-0.1822636571538461,21,-154.28576163964206,19,-7.346941030459146
+593,Good,"Mr. Ted said we should write five pages each night, but the actual doing of it turned out to be impossible.",0.0523765349166666,24,-178.25167003680178,21,-7.427152918200075
+594,Good,It will take three to five days for him to recover.,0.8410012535384616,12,-85.73209673949906,11,-7.144341394958254
+595,Good,It will take two to four hours for the plumber to fix the leak.,1.2255671423636365,16,-118.70318041909347,14,-7.418948776193342
+596,Good,It will take six to eight weeks for your furniture to be delivered.,1.138402943153846,14,-105.74452148129797,13,-7.553180105806997
+597,Good,It will take eight to ten minutes for the material to harden.,1.19967142075,14,-100.11035706988984,12,-7.150739790706417
+598,Good,It will take two to three months for the medication to work.,1.063658092846154,13,-88.52472001889177,12,-6.80959384760706
+599,Good,It will take 20 to 25 years for this roof to leak again.,0.90361008875,14,-104.82684105630895,13,-7.487631504022068
+600,Good,It will take three to four hours for most girls to get ready for the prom.,1.22818665025,17,-123.88580529495974,16,-7.28740031146822
+601,Good,It will take five to seven days for your cat to feel better.,1.080477329615385,14,-104.63945237945377,13,-7.474246598532412
+602,Good,They slept an hour and then went to work.,1.1929958238461538,10,-74.83466141834614,9,-7.483466141834614
+603,Good,We walked a few minutes and then sat down on a bench.,1.2851169041818182,13,-96.97132908000604,12,-7.459333006154311
+604,Good,The twins jogged an hour and then swam a mile.,1.0863370580769232,13,-108.8612970330043,10,-8.373945925615716
+605,Good,Sandy worked five months and then went on vacation.,0.9418785807692308,11,-90.00210454337807,9,-8.18200950394346
+606,Good,He lingered a minute and then joined the celebration.,1.1523129174615383,11,-86.1320974606537,9,-7.830190678241245
+607,Good,We shopped an entire afternoon and finally found the right dress.,0.8652513062307692,13,-105.93774357399924,11,-8.14905719799994
+608,Good,Patti and Marcia talked a while and then took a bus downtown.,0.5703236875384615,15,-122.77483985058095,12,-8.184989323372063
+609,Good,The newlyweds travelled a few days and then settled down at a motel.,1.1126453793076925,16,-128.62022814072165,13,-8.038764258795103
+610,Good,You will give the keys to Maxine.,0.9979789448333334,9,-66.27948417943534,7,-7.364387131048371
+611,Good,Sebastian lent Roxanne his history notes.,0.9982958385384616,12,-115.78616255572379,6,-9.64884687964365
+612,Good,There seems to be a man in the garden.,1.2576479083076924,10,-64.59529816083557,9,-6.459529816083557
+613,Good,There appears to be a duck in the back yard.,1.1991295310909091,11,-77.7010204949817,10,-7.063729135907428
+614,Good,There seems to be a box on your doorstep.,1.0184503593076923,12,-86.9430010143959,9,-7.245250084532992
+615,Good,There appears to be a book on the coffee table.,0.7163955273846154,11,-76.07557155078842,10,-6.915961050071675
+616,Good,There seems to be a gun under his jacket.,1.173102839,10,-73.46188929422202,9,-7.346188929422202
+617,Good,There appears to be a problem with the space shuttle.,1.3319834436153846,11,-76.93706217273811,10,-6.994278379339828
+618,Good,There seems to be a stain on my pants.,0.9276472233846154,10,-73.9978058997301,9,-7.39978058997301
+619,Good,There appears to be a scratch on this CD.,1.362829734076923,10,-70.91390966342071,9,-7.091390966342071
+620,Good,Eva was killed by John.,1.0511892083076924,7,-53.11907925304415,5,-7.588439893292021
+621,Good,Hillary was interviewed by the FBI.,1.3803379254166668,8,-64.24679537667778,6,-8.030849422084723
+622,Good,Steve was scolded by his teacher.,0.8316976989230769,9,-76.19236228605725,6,-8.465818031784138
+623,Good,Caroline was congratulated by her coworkers.,1.1209999003076925,9,-80.83636723895776,6,-8.981818582106419
+624,Good,Dale was suspended by the principal.,1.2018920155384616,8,-61.44379217243732,6,-7.680474021554665
+625,Good,Linda was hired by Theresa.,1.2621349565384616,7,-59.15149074236898,5,-8.450212963195568
+626,Good,Marcie was fired by her manager.,1.2173264297692308,8,-64.8541340012815,6,-8.106766750160187
+627,Good,John was kissed by his mother.,1.0761719445,7,-54.41929140496574,6,-7.774184486423677
+628,Good,The boat was sunk to collect the insurance.,0.9963839304615384,9,-69.25847491635622,8,-7.695386101817358
+629,Good,The chamber was flooded to drown the spiders.,0.7435757074545455,10,-83.46905807988495,8,-8.346905807988495
+630,Good,The reward was doubled to help catch the thief.,1.030292411,10,-79.65727962302967,9,-7.965727962302966
+631,Good,The freezer was defrosted to remove the ice build-up.,1.4100766493846153,14,-110.60350234149699,9,-7.900250167249785
+632,Good,The pool was emptied to find the ring.,1.2491102546153845,10,-75.70431640465465,8,-7.570431640465465
+633,Good,The balloon was burst to punish the child.,0.5388657046153846,9,-69.13562544900121,8,-7.681736161000135
+634,Good,The pond was drained to reduce mosquitoes.,1.162958901153846,8,-68.09688905242021,7,-8.512111131552526
+635,Good,The specimen was thawed to study it more closely.,1.0500155818461538,11,-86.81703143366923,9,-7.892457403060839
+636,Good,"John broke a cup, and Mary did so too.",0.6169388911538461,11,-82.35524022477759,9,-7.486840020434326
+637,Good,Lily will dance with the person the king chooses.,0.8314503048461539,11,-86.52921924834783,9,-7.866292658940711
+638,Good,Sherry met a man who she found herself very fond of.,0.5099638006153846,13,-104.96754429999581,11,-8.074426484615062
+639,Good,Nate argued with a manager who he later found himself subordinate to.,0.4117977946153846,14,-112.85943215845482,12,-8.061388011318202
+640,Good,Carrie fired an assistant who she later found herself to be dependent on.,0.7598030689230769,15,-123.24568859653724,13,-8.216379239769148
+641,Good,Pete was forced to talk to a teacher who he finds himself generally wary of.,0.2774684313636364,17,-134.19393890231504,15,-7.893761111900885
+642,Good,Helen listened to the advice of a doctor who she usually finds herself skeptical of.,0.4550833587692308,17,-135.50249741704167,15,-7.970735142178921
+643,Good,Cindy's mother cautioned her not to date a guy who she finds herself too similar to.,0.5759618813846153,21,-168.32928716892735,16,-8.015680341377493
+644,Good,Eric began a romantic relationship with an employee who he later found himself superior to.,0.1293598998461538,16,-130.00939922923018,15,-8.125587451826886
+645,Good,Rebecca married a man who she intends to stay true to.,0.9644810052307692,13,-104.84240419565664,11,-8.064800322742819
+646,Good,Who bought what?,0.99104960125,4,-35.614147766683104,3,-8.903536941670776
+647,Good,Who said what?,0.8718902006923077,4,-32.15241075194777,3,-8.038102687986942
+648,Good,Who ate what?,0.5475893124615384,4,-36.72820229662058,3,-9.182050574155145
+649,Good,Who stole what?,1.0030726954166669,4,-37.186687864368025,3,-9.296671966092006
+650,Good,Who brought what?,0.736421903,4,-34.549208010499335,3,-8.637302002624834
+651,Good,Who read what?,0.7968126249166666,4,-33.81712639334093,3,-8.454281598335232
+652,Good,Who sold what?,0.9994800216923077,4,-35.246842017986,3,-8.8117105044965
+653,Good,Who wore what?,0.9138876051666668,4,-36.37776042637392,3,-9.09444010659348
+654,Good,Ice cream gives me brain-freeze in the morning.,0.7492834318461539,12,-97.14838822550928,8,-8.09569901879244
+655,Good,She baked him a cake for his birthday.,1.1506759129166666,9,-72.70088509292182,8,-8.077876121435757
+656,Good,John picked her some flowers before their date.,0.7023497320769231,9,-74.79229695671523,8,-8.310255217412804
+657,Good,He envied me my success after the promotion.,-0.6420233158461538,10,-81.18584608973113,8,-8.118584608973112
+658,Good,He waved them goodbye at the end of the night.,0.1593752338461538,11,-79.796593952688,10,-7.254235813880727
+659,Good,They brought the animals some food after the zoo closed.,1.0892376397692307,11,-87.51724604801424,10,-7.956113277092204
+660,Good,We built them a new house after the earthquake.,1.157504444923077,10,-74.00609933536273,9,-7.400609933536273
+661,Good,She denied him the promotion after the deal fell through.,1.13428774525,11,-85.13845187869043,10,-7.73985926169913
+662,Good,You wonder which picture of Marge is on sale.,0.2445677785384615,11,-84.4184792279838,9,-7.674407202543981
+663,Good,She wonders which story about Valerie is on the front page.,0.6041137204615384,13,-106.21407945535152,11,-8.170313804257809
+664,Good,You wonder which article by Jackson is in print.,0.4796049241818182,10,-76.2641590956699,9,-7.6264159095669894
+665,Good,You wonder which letter to Harry is in the mail.,-0.303557569,11,-79.28579503963574,10,-7.207799549057795
+666,Good,Angela wonders which story about Elaine is online.,0.7896708123076923,10,-86.65257822007891,8,-8.665257822007892
+667,Good,You wonder which student of Mrs. Simpson is in trouble.,0.1839044473076923,12,-90.54072680818493,10,-7.545060567348744
+668,Good,The count gives me the creeps.,1.0387442741538462,8,-59.77275409431645,6,-7.471594261789556
+669,Good,The lighting here gives me a headache.,1.164543352818182,8,-63.87687360682858,7,-7.984609200853573
+670,Good,The teacher denied George his extra credit.,1.364436984230769,8,-68.91752209086387,7,-8.614690261357984
+671,Good,The reporter envied me my success.,-0.2997372693076923,8,-67.75217595938572,6,-8.469021994923216
+672,Good,The judge spared the murderer his life.,0.6732814803076923,8,-64.97818123426472,7,-8.12227265428309
+673,Good,The IRS denied Lilly her refund.,1.1791358883076923,7,-65.07129300052047,6,-9.295899000074353
+674,Good,The doctor envied the nurse her success.,-0.0182155023846153,9,-74.85528305094728,7,-8.317253672327475
+675,Good,The police officer spared the prisoner an ordeal.,0.5580961783076923,11,-96.07485665427757,8,-8.734077877661598
+676,Good,At that battle the generals who lost were given hell.,0.3851969823076923,11,-88.13222137246757,10,-8.012020124769778
+677,Good,In that room anyone who stays long enough is given horrible headaches.,0.0458431046153846,13,-110.23296820753467,12,-8.479459092887282
+678,Good,At that time the tables we inherited from Aunt Selma were given a good scrubbing.,-0.0075757279166666,18,-150.87427497999738,15,-8.38190416555541
+679,Good,With that Supreme Court decision minorities were denied some of their rights.,0.9409382236153846,13,-104.74543657161091,12,-8.0573412747393
+680,Good,On that day the girls who saw me were given the creeps.,0.0228028253076923,14,-101.93395025116575,12,-7.28099644651184
+681,Good,With that announcement many citizens were denied the opportunity to protest.,0.4035039208181818,12,-95.12500658229108,11,-7.92708388185759
+682,Good,During that game the team from Illinois was given hell.,0.3964214096153846,11,-83.67707382409272,10,-7.607006711281156
+683,Good,At that point the counters that had just been used were given a quick wipe.,0.6441975726923077,16,-120.36637452427712,15,-7.52289840776732
+684,Good,The tables we inherited from Aunt Selma were given a good scrubbing at that time.,0.7946207588333333,18,-150.49091597063287,15,-8.360606442812937
+685,Good,The manager that I hired was denied a promotion at the end of the year.,0.948904239153846,16,-109.76284889083345,15,-6.860178055677091
+686,Good,The prom queen was picked some flowers before the award ceremony.,-0.5016577273076923,12,-102.54311007145256,11,-8.545259172621046
+687,Good,The sick boy was baked a cake on his birthday.,-0.1849744371666666,11,-89.71627468750347,10,-8.156024971591224
+688,Good,The actor in the blockbuster movie was envied his success at the Oscars.,-0.0967527221538461,18,-142.86064780540974,13,-7.936702655856097
+689,Good,The departing guests were waved goodbye after the dinner party.,-0.1623005159166666,11,-98.0949097014799,10,-8.917719063770901
+690,Good,The animals kept at the zoo were brought some water during the heat wave.,0.4914467728461538,15,-117.381113322879,14,-7.8254075548586
+691,Good,The earthquake victims were built a new house during the cleanup.,0.1129762288333333,12,-96.11758729065373,11,-8.00979894088781
+692,Good,The man that he gave the creeps to last night is over there.,-0.293131657076923,15,-104.20555730100156,13,-6.947037153400104
+693,Good,There had hung over the fireplace all of the portraits by Picasso.,-0.4795793618461538,14,-113.02558169763702,12,-8.0732558355455
+694,Good,There had prevailed in the trial all of the defendants we were rooting for.,-0.9072157758333332,16,-110.6946256290776,14,-6.91841410181735
+695,Good,There had loomed over us all of the projects we had been putting off.,0.3581761695384615,16,-121.52995114299603,14,-7.595621946437252
+696,Good,There had lived across the street all of the kids who were vandalizing our yard.,-0.6530346593333334,18,-143.1095865323241,15,-7.950532585129117
+697,Good,There had emerged from the darkness all of the raccoons Jamie had seen earlier.,0.3319671771538461,17,-135.4428432442915,14,-7.967226073193618
+698,Good,There had stood in the corner all of the grandfather clocks Maria had collected over the years.,-0.19618229875,18,-136.20645948761316,17,-7.56702552708962
+699,Good,There have accumulated in the basement all of the trophies Trevor has won playing sports.,-0.0022520300833333,17,-137.71580592517,15,-8.100929760304117
+700,Good,There have arisen in these negotiations all of the issues the lawyers warned us about.,0.0302732405384615,16,-122.14820568250221,15,-7.634262855156388
+701,Good,Mike read things quickly.,0.5433835816153846,5,-43.33254962316948,4,-8.666509924633896
+702,Good,Katie examined things diligently.,0.8694591985833333,7,-67.58082874187575,4,-9.65440410598225
+703,Good,The thief stole things sneakily.,0.5803962706923077,7,-67.27023498654472,5,-9.610033569506388
+704,Good,The child cleaned the room reluctantly.,0.8653690578461538,7,-57.595718701307376,6,-8.227959814472483
+705,Good,The fat kid ate cookies voraciously.,1.04283281,9,-87.32348146090916,6,-9.702609051212129
+706,Good,The youngster jumped on things excitedly.,0.8700669950769231,9,-75.12797116999218,6,-8.347552352221353
+707,Good,The clown frightened people willingly.,0.4755926388461538,6,-56.471923289489375,5,-9.411987214914896
+708,Good,The bully threatened students triumphantly.,0.1991491660833333,7,-67.84919625082641,5,-9.69274232154663
+709,Good,Randy wanted to write a novel.,1.101943958076923,8,-61.8118014881798,6,-7.726475186022475
+710,Good,Sarah expected to receive a good grade.,1.075100776,8,-63.70740827597051,7,-7.9634260344963135
+711,Good,Martin tried to solve the math problem.,1.2456135642307693,8,-64.39986167183244,7,-8.049982708979055
+712,Good,Neal promised to wash the car.,1.3288296833333333,8,-62.21019915277093,6,-7.776274894096367
+713,Good,Susan forgot to walk the dog.,1.1296279426153846,8,-64.38092066260911,6,-8.04761508282614
+714,Good,Lisa learned to repair computers.,1.043558275153846,7,-63.04531526026373,5,-9.006473608609104
+715,Good,John hoped to attend college.,1.031980304923077,6,-51.77756180029939,5,-8.629593633383232
+716,Good,Tim managed to pass his exam.,1.213862406,7,-58.56790494707002,6,-8.366843563867146
+717,Good,"When last year she started to write this column, I thought she would be fine.",-0.3614299162727272,17,-125.06934068057552,15,-7.357020040033854
+718,Good,"When this week he started to perform that play, we believed he would be fine.",-0.8599969147692308,17,-122.83413343053847,15,-7.22553726061991
+719,Good,"When this afternoon you started to bake those cakes, I figured they were for tonight's dessert.",-0.1533478884615384,19,-152.85569502854736,16,-8.04503658044986
+720,Good,"When an hour ago they started to arrange these books, I thought they would tidy the rest of the room.",-0.1896330199166666,22,-164.88905985091836,20,-7.494957265950834
+721,Good,"When this morning we started to take this exam, it didn't look so long.",-0.586588548,17,-124.62845568099601,14,-7.331085628293883
+722,Good,"When yesterday Marnie started to present that report, I thought we were in for a lot of surprises.",-0.2851653216666667,21,-153.94467075917177,18,-7.330698607579608
+723,Good,"When last year Fritz started to paint these paintings, I thought he was awfully talented.",0.1820399937692307,18,-150.26615821855682,15,-8.348119901030934
+724,Good,"When last week George started to write this program, he believed it would work flawlessly.",0.3202474469166667,18,-144.8134954890969,15,-8.045194193838718
+0,Bad,He seems to that Kim solved the problem.,-1.0246537401666669,9,-66.30490215739421,8,-7.367211350821579
+1,Bad,They appear to that Chris is the right person for the job.,-1.018399355,13,-88.02693404507038,12,-6.771302618851568
+2,Bad,She seems to that Garrett should be punished for lying.,-0.4768971867272727,11,-87.67720308157391,10,-7.970654825597628
+3,Bad,I appear to that Dana is an unsafe driver.,-1.4410361374615384,10,-76.44742534845264,9,-7.644742534845264
+4,Bad,I seem to that Robert can't be trusted.,-0.8679632787692307,10,-71.55640848460648,8,-7.1556408484606475
+5,Bad,She appears to that Kyle cheated on his homework.,-1.1544049165384616,11,-90.40672006540046,9,-8.218792733218224
+6,Bad,They seem to that Sandra hates cooking.,-0.8953317091538462,8,-69.83274580064375,7,-8.729093225080469
+7,Bad,He appears to that Erin enjoys swimming.,-1.0401463833076925,8,-69.24337796540836,7,-8.655422245676045
+8,Bad,Sarah convinced Bill that he would have gone to the party by the time he goes to bed this evening.,-0.4817865451538461,21,-155.44945851832685,20,-7.4023551675393735
+9,Bad,Celia convinced Brad that he would have eaten dinner by the time she gets home.,0.0935750358461538,17,-142.65024909230803,15,-8.391191123076943
+10,Bad,Benny convinced Cindy that she would have gotten dressed by the time he wakes up.,-0.0744004826923077,19,-157.95889515050277,15,-8.313626060552778
+11,Bad,Cameron convinced Velma that she would have finished her coffee by the time the place closes.,0.3409742014615384,19,-157.24026302764355,16,-8.275803317244398
+12,Bad,Judy convinced Edith that she would have forgotten about Rick by the time Christmas comes around.,0.4272800161666666,18,-150.09703911768722,16,-8.338724395427068
+13,Bad,Jan convinced Emile that he would have gotten better by the time he has to go to school.,0.1783706277692307,20,-149.24938469287446,18,-7.462469234643723
+14,Bad,The father convinced the mother that she would have forgiven her daughter by the time she comes home for a visit.,-0.25319697775,22,-163.3858824505683,21,-7.426631020480377
+15,Bad,The principal convinced the teacher that he would have finished grading before he goes on vacation.,-0.0171824076923077,17,-137.70026231334137,16,-8.100015430196551
+16,Bad,John believes without a doubt his team will win.,0.75806679175,10,-81.16033986378535,9,-8.116033986378536
+17,Bad,Emma thought for a moment her friend was at the door.,0.8363469157692308,13,-94.72220610715705,11,-7.286323546704389
+18,Bad,Bill heard from Sarah their boss was fired.,0.14760275725,9,-78.4441843439195,8,-8.716020482657722
+19,Bad,Ashley suggested to Michael he should throw a party.,0.7345742653846153,11,-89.52739019709976,9,-8.138853654281796
+20,Bad,Thomas read in the paper the stock market crashed.,0.3028903654615384,10,-77.9653922549265,9,-7.7965392254926495
+21,Bad,Jessica saw on the news Michael Jackson died.,0.7557835273076923,10,-86.30197922754829,8,-8.630197922754828
+22,Bad,David learned from the internet Lindsay Lohan is back in rehab.,0.3789503936923076,14,-118.92833037187594,11,-8.494880740848282
+23,Bad,Amanda hinted to Jack there will be a pop quiz on Monday.,0.7949556755384615,15,-125.9783255971583,12,-8.398555039810553
+24,Bad,It is illegal one to criticize the government.,-0.8856336586153846,9,-64.69849780154298,8,-7.18872197794922
+25,Bad,It is not wise one to skip class.,-0.5635226993076923,9,-65.88602462156305,8,-7.320669402395895
+26,Bad,It is important one to sleep regularly.,-0.9923690723846154,8,-58.1230453659884,7,-7.26538067074855
+27,Bad,It is suspicious one to wear black.,-1.135853712076923,8,-60.0307531541433,7,-7.503844144267912
+28,Bad,It is silly one to sing in the shower.,-0.8234168631818182,10,-71.44165407153615,9,-7.144165407153615
+29,Bad,It is possible one to fix past mistakes.,-0.9882016326923077,9,-68.08974121675435,8,-7.565526801861594
+30,Bad,It is normal one to be afraid of the dentist.,-0.2657418239230769,11,-74.89025228930053,10,-6.808204753572776
+31,Bad,It is unfair one to judge the less fortunate.,-0.3767826508461538,10,-74.84212115349831,9,-7.484212115349831
+32,Bad,My belief Kim is clever is sincere.,-0.3714926025833333,8,-70.11456744208304,7,-8.76432093026038
+33,Bad,The thought Brian is inept is accurate.,-0.1705721764615384,9,-68.82092694242851,7,-7.646769660269835
+34,Bad,The announcement Michelle is retiring surprised the office.,0.2546021439166667,9,-76.82497141998095,8,-8.536107935553439
+35,Bad,My discovery Nick is a liar disappointed Miranda.,-0.6219324748333334,9,-82.4705633018781,8,-9.163395922430901
+36,Bad,The expectation Lauren will graduate is reasonable.,0.2905542029230769,8,-68.5344109012907,7,-8.566801362661337
+37,Bad,My suspicion Adam is cheating is based on evidence.,0.390700505,10,-82.49603054637564,9,-8.249603054637564
+38,Bad,Your assumption Kelly is lying offended her mother.,-0.2921070019999999,9,-82.16971227391626,8,-9.12996803043514
+39,Bad,Your allegation Eric is untrustworthy is biased.,-0.6554609067692307,10,-97.27769922560348,7,-9.727769922560348
+40,Bad,"""Don't touch that dial!"" suggested abruptly the TV screen.",-0.5744477037692308,13,-109.37811196280512,9,-8.413700920215778
+41,Bad,“Wait one moment please!” asked kindly the voice recording.,-0.0994675398461538,12,-106.60657216808377,9,-8.883881014006981
+42,Bad,“This just in!” interrupted hastily the radio announcer.,-0.0133883455833333,12,-102.5488075641878,8,-8.545733963682316
+43,Bad,"“Ready, aim, fire!” directed strictly the army sergeant.",-0.2723513668461538,13,-112.44977707120651,8,-8.64998285163127
+44,Bad,“Click it or Ticket!” flashed brightly the freeway sign.,0.1184228144166666,14,-129.58889853498,9,-9.256349895355713
+45,Bad,“Stop bullying me!” shouted fearfully the overweight child.,0.258631801,12,-113.34583667448993,8,-9.445486389540827
+46,Bad,“Touchdown!” screamed excitedly the football fan.,-0.4735864679230769,11,-102.31797243433664,6,-9.301633857666967
+47,Bad,“Clear!” exclaimed worriedly the doctor.,-0.0118869146153846,9,-81.56225187574773,5,-9.062472430638637
+48,Bad,"Debbie ate chocolate, and Kathy milk drank.",-0.4141357047692308,10,-95.30693946977986,7,-9.530693946977987
+49,Bad,"Ryan read the sports page, and Sandra the news watched.",-0.4636378854615385,12,-94.16592494661569,10,-7.847160412217974
+50,Bad,"Jack washed the dishes, and Kate the laundry folded.",-0.9806280496153846,11,-90.1590205708246,9,-8.19627459734769
+51,Bad,"Laura set the table, and Sharon the cake baked.",-1.0170540574615383,12,-94.9021497432964,9,-7.908512478608034
+52,Bad,"Mark turned on the TV, and Penny the DVD player loaded.",-0.903639769,13,-101.33004944586779,11,-7.794619188143676
+53,Bad,"Jason drove his car, and Tara her bike rode.",-0.2984039834615384,12,-100.62630892371634,9,-8.385525743643027
+54,Bad,"Andy ordered a cheeseburger, and Bill another drink requested.",-0.7427673837692308,14,-113.56399797410451,9,-8.111714141007464
+55,Bad,"Heather dusted the shelves, and Madison the carpet vacuumed.",-0.9906485631538462,14,-115.13787402013851,9,-8.224133858581322
+56,Bad,Mary drove Rio and John flew to Sao Paulo.,-0.1695708791818181,11,-100.69764350249856,9,-9.154331227499869
+57,Bad,Luke swam the shore and Gabrielle swam to the boat.,-0.0413030686153846,14,-113.49125922544553,10,-8.106518516103252
+58,Bad,Angela biked the store and Sean walked to the park.,0.2336405055384615,13,-100.64714742108357,10,-7.742088263160275
+59,Bad,Daniel jogged the gym and Kayla walked to the restaurant.,-0.7842523415384616,13,-110.56553632018746,10,-8.505041255399036
+60,Bad,Beth hitchhiked Los Angeles and Robert drove to San Diego.,-0.1551474946153846,14,-133.35866420550704,10,-9.525618871821932
+61,Bad,Paul flew Ireland and Laura sailed to Greece.,-0.4096638113846154,9,-83.73813611761076,8,-9.304237346401196
+62,Bad,Shannon walked school and Corey biked to practice.,-0.8630408599230769,12,-101.16119209814154,8,-8.430099341511795
+63,Bad,Mark sailed the Caribbean and Cathy flew to the Mediterranean.,1.1563064367692308,12,-100.48933630719293,10,-8.374111358932744
+64,Bad,"Max may have been studying, but Jason may have done so too.",0.2516223468461538,14,-106.97416658852866,12,-7.641011899180619
+65,Bad,"Tiffany may have been reading, but Melissa may have done so too.",-0.1258559838461538,16,-128.0277818559251,12,-8.001736365995319
+66,Bad,"Derek may have been sleeping, but Travis may have done so too.",-0.25777985375,15,-119.27253865445007,12,-7.951502576963338
+67,Bad,"Kate may have been driving, but Rebecca may have done so too.",0.273447655,14,-108.84312109521534,12,-7.774508649658238
+68,Bad,"David may have been skiing, but William may have done so too.",-0.0958397921666666,14,-108.08273084341147,12,-7.720195060243676
+69,Bad,"Cecilia may have been dancing, but Ariel may have done so too.",0.2832075492307692,17,-138.1894816236842,12,-8.128793036687306
+70,Bad,"Richard may have been hiding, but Blake may have done so too.",0.0878932259166666,14,-109.0832247586272,12,-7.791658911330514
+71,Bad,"Alicia may have been shopping, but Sally may have done so too.",0.3790817765,15,-121.04793621958581,12,-8.069862414639054
+72,Bad,They all have left and they have done all so deliberately.,-0.5316472290769231,12,-87.25421417145856,11,-7.271184514288213
+73,Bad,They all have eaten and they have done all so quickly.,-0.6891579701538462,12,-88.64944700515039,11,-7.387453917095866
+74,Bad,They all have finished and they have done all so efficiently.,0.1077260664615384,12,-88.58509045672312,11,-7.3820908713935935
+75,Bad,They all have helped and they have done all so generously.,0.0661514638461538,13,-97.17884552833154,11,-7.475295809871657
+76,Bad,They all have practiced and they have done all so regularly.,-0.5616685372307693,12,-90.21465736916163,11,-7.517888114096802
+77,Bad,They all have studied and they have done all so effectively.,-0.2410891154615384,12,-87.42946551982493,11,-7.285788793318744
+78,Bad,They all have spoken and they have done all so eloquently.,0.0494549176363636,13,-101.72730027991014,11,-7.825176944608472
+79,Bad,They all have listened and they have done all so intently.,0.4987490142307692,13,-97.34850551712465,11,-7.488346578240358
+80,Bad,"Chris is happy, and Pat does so too.",-0.9281525589166666,10,-72.67231776752516,8,-7.267231776752515
+81,Bad,"Frank is foolish, and Alexis does so too.",-1.0808558036923075,11,-83.56416281372434,8,-7.59674207397494
+82,Bad,"Artemis is grumpy, and Toni does so too.",-0.8379050178333334,14,-114.3489223294563,8,-8.167780166389736
+83,Bad,"Arty is sick, and Mark does so too.",-0.75887393125,11,-80.42634214015631,8,-7.311485649105119
+84,Bad,"Joanne is jealous, and Annie does so too.",-0.7361736021538462,11,-89.14312546718833,8,-8.103920497017121
+85,Bad,"Fritz is uncomfortable, and Frannie does so too.",-0.9064601249230768,12,-100.57453561185605,8,-8.381211300988005
+86,Bad,"Clive is nervous, and Kirsten does so too.",-0.99049000675,12,-97.34888974295077,8,-8.11240747857923
+87,Bad,"Orin is skinny, and Jamal does so too.",-1.1563395986153846,12,-91.72841659665283,8,-7.644034716387736
+88,Bad,John's promise to Susan to take care of herself.,-0.1845767748333333,11,-83.92295868952345,9,-7.629359880865769
+89,Bad,Erica's vow to Matt to take care of himself.,-0.0265488265384615,12,-92.41695558023397,9,-7.701412965019498
+90,Bad,Ryan's offer to Susan to take care of herself.,-0.1208304171538461,11,-84.61440873801865,9,-7.692218976183514
+91,Bad,Natalie's guarantee to Robert to take care of himself.,-0.3675139686153846,13,-102.04897139109994,9,-7.849920876238457
+92,Bad,Ethan's obligation to Patricia to take care of herself.,-0.2870303427692308,12,-95.096943198044,9,-7.924745266503667
+93,Bad,Debbie's pledge to Jason to take care of himself.,-0.5411221373846153,12,-97.70104794087452,9,-8.141753995072877
+94,Bad,Carl's pledge to Jenny to take care of herself.,-0.2976901988333333,11,-87.89621317058338,9,-7.990564833689398
+95,Bad,Melissa's pledge to Dan to take care of himself.,-0.3601995355384615,12,-96.62283171355308,9,-8.05190264279609
+96,Bad,He saw Mary and kissed.,-0.59605103575,6,-48.77041479580659,5,-8.128402465967765
+97,Bad,She ran into Spencer and asked out.,-0.9693060176153846,8,-63.51602027926427,7,-7.9395025349080335
+98,Bad,He thought of Sarah and contacted.,-0.840385080923077,7,-53.060233339323034,6,-7.580033334189005
+99,Bad,She called Victor and yelled at.,-0.7639020972307692,7,-56.69209858140929,6,-8.098871225915612
+100,Bad,He followed Brenda and confronted.,-0.6955038640769231,7,-61.11852853966411,5,-8.731218362809159
+101,Bad,She chased Phillip and insulted.,-1.0592485247692307,7,-63.03773533221886,5,-9.00539076174555
+102,Bad,He grabbed Ryan and tackled.,-0.27157306275,7,-58.46766462065768,5,-8.352523517236811
+103,Bad,She invited Briana and ignored.,-0.9219302201538462,7,-58.0657543890128,5,-8.295107769858971
+104,Bad,There has been shot a moose in the woods.,-0.70083751525,11,-82.26511280722474,9,-7.478646618838613
+105,Bad,There has been stolen a necklace from the jewelry store.,-0.2580926551538461,11,-87.94035826492097,10,-7.994578024083725
+106,Bad,There has been elected a new governor in California.,0.1746380449166666,10,-75.90442664707871,9,-7.59044266470787
+107,Bad,There has been made an announcement in the newspaper.,-0.6571411298333333,10,-71.92981973789854,9,-7.192981973789854
+108,Bad,There has been written another story about the new healthcare law.,-0.4608672841538461,12,-92.30494573862039,11,-7.692078811551699
+109,Bad,There has been signed a treaty between Israel and Palestine.,-0.2630313567692308,11,-88.65761234762596,10,-8.05978294069327
+110,Bad,There has been reached a deal between the two parties.,-0.5791869939166666,11,-79.25151665716562,10,-7.204683332469602
+111,Bad,There has been issued a verdict about the new marriage law.,0.0298487284615384,12,-90.642209287358,11,-7.553517440613167
+112,Bad,There has been considered a man sick.,-1.0474061152307692,8,-59.564317036242684,7,-7.4455396295303355
+113,Bad,There has been considered a suspect guilty.,-1.03092111,8,-62.02786515481693,7,-7.753483144352116
+114,Bad,There has been considered a student dangerous.,-1.099039478846154,8,-61.25820769290763,7,-7.657275961613454
+115,Bad,There has been considered a criminal insane.,-1.099819698,8,-62.927781542693396,7,-7.865972692836674
+116,Bad,There has been considered a woman desperate.,-1.0619677833846155,8,-61.63695194937303,7,-7.7046189936716285
+117,Bad,There has been considered a man violent.,-1.2947199895384616,8,-59.97437608966402,7,-7.4967970112080025
+118,Bad,There has been considered a dog noisy.,-1.0534800586363635,8,-63.016508989804784,7,-7.877063623725598
+119,Bad,There has been considered a book obscene.,-0.8741973381538461,9,-71.5748080628369,7,-7.952756451426321
+120,Bad,He gave a book Mary.,-0.5266829298333333,6,-46.199677516098475,5,-7.6999462526830795
+121,Bad,She baked a pie Jason.,-0.8388342283846154,6,-53.61525715463593,5,-8.935876192439322
+122,Bad,He sent a card his mother.,-0.07116546125,7,-52.61559407978426,6,-7.51651343996918
+123,Bad,She wrote a poem her boyfriend.,-0.6731523599166667,7,-58.35393370148211,6,-8.336276243068873
+124,Bad,He served the wine the guests.,-0.9002965678461539,7,-51.809224872627816,6,-7.401317838946831
+125,Bad,She taught math the students.,-1.6486648194615383,6,-48.63379274762609,5,-8.105632124604348
+126,Bad,He offered a loan Annie.,-0.4338030175833333,6,-50.66944944570839,5,-8.444908240951397
+127,Bad,She picked some flowers Matt.,-0.6999135276923076,6,-53.03196211847327,5,-8.838660353078877
+128,Bad,We proclaimed to the public John to be a hero.,-0.520093006,11,-77.00909178709045,10,-7.000826526099132
+129,Bad,We proved to the authorities Susan to be the thief.,-0.3346781746923077,11,-79.96549575598873,10,-7.269590523271702
+130,Bad,We believed with all our hearts Ben to be innocent.,0.5354092086666666,11,-86.17514398416694,10,-7.8341039985606304
+131,Bad,We alleged to the police Carrie to be guilty.,-0.6585578503846153,10,-73.86158929122857,9,-7.386158929122857
+132,Bad,We proclaimed in the newspaper Ralph to be generous.,-0.6405455635833334,10,-78.70243596433245,9,-7.870243596433245
+133,Bad,We proved to the manager Amelia to be responsible.,-0.6627759529166667,11,-83.71676414868776,9,-7.6106149226079784
+134,Bad,We believed without hesitation Kenneth to be trustworthy.,0.4500688826153846,9,-79.32997277653361,8,-8.814441419614845
+135,Bad,We alleged to the judge Ellen to be a liar.,-0.2822238185384615,11,-81.00805203693582,10,-7.3643683669941655
+136,Bad,I expected there three men.,-0.7736648691666667,6,-43.90549574430075,5,-7.317582624050125
+137,Bad,We consider there three problems.,-0.8249111147692307,6,-45.85518412635442,5,-7.6425306877257375
+138,Bad,Jack expects there flowers.,-1.06591439325,5,-45.94078209969838,4,-9.188156419939677
+139,Bad,Mrs. Price expects there a cake.,-0.9769752789230768,8,-66.02594226308915,6,-8.253242782886144
+140,Bad,Mr. Simpson considers there danger.,-0.5419101197692308,7,-60.114498910191074,5,-8.587785558598725
+141,Bad,Ms. Wiggins expected there fireworks.,-0.9126056730769232,9,-79.9816938013789,5,-8.886854866819878
+142,Bad,Mr. Telford expected there trouble.,-0.9903180813076924,8,-67.41911358812263,5,-8.427389198515328
+143,Bad,Miss Warrington expects there a party.,-1.1706159227692308,8,-70.68529935806531,6,-8.835662419758163
+144,Bad,"I don’t think that any linguists, I will invite to the party.",-0.9629327326923076,17,-120.16517273523851,12,-7.068539572661089
+145,Bad,"I don’t think that any reporters, I will invite to the event.",-1.0076994075384615,16,-109.58679679167099,12,-6.849174799479437
+146,Bad,"I don’t believe that any doctors, I will invite to the ceremony.",-1.1628089581666667,16,-112.57308193781937,12,-7.0358176211137105
+147,Bad,"I don’t think that any parents, I will invite to the assembly.",-1.1790397496923075,16,-109.06133550001746,12,-6.8163334687510915
+148,Bad,"I don’t believe that any students, I will take to the conference.",-1.0686063025833332,16,-106.14835588421343,12,-6.634272242763339
+149,Bad,"I don’t think that any actors, I will take to the game.",-1.0236610898461538,16,-105.22642661505566,12,-6.576651663440979
+150,Bad,"I don’t believe that any children, I will take to the concert.",-1.2415740973846154,16,-106.35995520422536,12,-6.647497200264085
+151,Bad,"I don’t think that any musicians, I will take to the office.",-1.191270530076923,16,-106.47437026154081,12,-6.654648141346301
+152,Bad,Who is in love with who the hell?,-1.011703115181818,9,-63.49036061168541,8,-7.05448451240949
+153,Bad,Who asked who the hell out?,0.0905869461538461,7,-55.2994778384421,6,-7.899925405491729
+154,Bad,Who kissed who the hell?,-1.3359508217692309,6,-51.266869345024546,5,-8.544478224170758
+155,Bad,Who screamed at who the hell?,-1.2610536850769232,7,-57.68602519345067,6,-8.240860741921525
+156,Bad,Who called who the hell?,-1.2082761211538462,6,-47.80278941954213,5,-7.967131569923688
+157,Bad,Who brought who the hell to the party?,-0.7519228729999999,9,-66.2133165152952,8,-7.357035168366134
+158,Bad,Who hugged who the hell?,-0.942805582,6,-52.194570522947416,5,-8.699095087157902
+159,Bad,Who insulted who the hell?,-1.1894698128461538,7,-58.88407731802983,5,-8.412011045432832
+160,Bad,I visited a city near the city yesterday that John did.,-0.8782803314615385,12,-91.55585165241138,11,-7.629654304367615
+161,Bad,Josie read a book like the book last week that Cindy did.,-0.4325689663846154,15,-122.35469012586981,12,-8.156979341724654
+162,Bad,Sandy watched a show like the show last night that Wilson did.,-0.5105797102727273,14,-108.62796824856652,12,-7.759140589183323
+163,Bad,Jody drove a car like the car five years ago that Ryan did.,-1.0918446326153846,15,-122.73593396601056,13,-8.182395597734038
+164,Bad,She decided on a plan like the plan two days ago that Gregory did.,-0.8612955722307692,15,-114.52493402392905,14,-7.63499560159527
+165,Bad,Joan bought a house next to the house last year that Erin did.,-0.6649173827692307,15,-117.07029982283686,13,-7.80468665485579
+166,Bad,We found a dog like the dog last month that Nathan did.,-0.97580766575,13,-99.59930226522823,12,-7.661484789632941
+167,Bad,I received a gift like the gift two weeks ago that Aaron did.,-0.6845021585384615,14,-109.1546564970629,13,-7.796761178361636
+168,Bad,I told you that Bill when we met will come to the party.,-0.8183869291538461,14,-97.31869516000488,13,-6.951335368571777
+169,Bad,I suggested that Laura when we dated should cut her hair.,-0.9245389813333332,12,-97.64240232867076,11,-8.136866860722563
+170,Bad,John wants for everyone you do to have fun.,-0.6735497176153846,10,-73.57598249937378,9,-7.357598249937378
+171,Bad,Dana hopes for everyone you do to succeed.,-0.9647324632307692,10,-78.26867591548117,8,-7.826867591548117
+172,Bad,Lewis intends for everyone you do to be happy.,-0.8178217621538462,10,-77.77471168325305,9,-7.777471168325304
+173,Bad,Melanie prefers for everyone you do to get a raise.,-0.606928876,12,-96.36284278017776,10,-8.030236898348146
+174,Bad,Kyle expects for everyone you do to be honest.,-1.0452309633076924,11,-86.53909907681695,9,-7.867190825165178
+175,Bad,Sophia is anxious for everyone you do to arrive.,-0.997420409,11,-87.59749985839186,9,-7.963409078035624
+176,Bad,Ben is hopeful for everyone you do to attend.,-0.9703583743636364,10,-76.78369817046367,9,-7.678369817046367
+177,Bad,Valerie is excited for everyone you do to graduate.,-1.1576334144615386,11,-87.28957872698415,9,-7.93541624790765
+178,Bad,The bureaucrat bribes deliberately.,0.2384018535,7,-64.63093371354238,4,-9.232990530506054
+179,Bad,The victim deceives intentionally.,-0.147376979076923,6,-52.38359124672176,4,-8.730598541120292
+180,Bad,The employee fires reluctantly.,-0.2874504405,5,-46.0126697224902,4,-9.20253394449804
+181,Bad,The patient examines carefully.,-0.8026356908333333,5,-43.21567858781381,4,-8.643135717562762
+182,Bad,The waitress insults frequently.,0.333145921,6,-54.15963638050508,4,-9.026606063417512
+183,Bad,The vase paints carelessly.,-1.0744490993076925,7,-63.98507746546783,4,-9.14072535220969
+184,Bad,The book writes truthfully.,-0.6758712312727273,6,-51.05552662830609,4,-8.509254438051014
+185,Bad,The package handles clumsily.,-0.0895279121538461,6,-55.98230743991639,4,-9.330384573319398
+186,Bad,The was arrested student.,-1.5972178139166666,5,-37.18892509173199,4,-7.437785018346398
+187,Bad,The was bribed bureaucrat deliberately.,-1.4312098502307693,8,-69.99473209045178,5,-8.749341511306472
+188,Bad,The was deceived victim intentionally.,-1.107639401076923,7,-59.05591350980683,5,-8.436559072829548
+189,Bad,The was fired employee reluctantly.,-0.9677672252307692,6,-50.97491207702003,5,-8.495818679503339
+190,Bad,The was examined patient carefully.,-1.6515664180769232,6,-46.681648337448465,5,-7.780274722908078
+191,Bad,The was insulted waitress frequently.,-1.539253226153846,8,-66.6356879068805,5,-8.329460988360063
+192,Bad,The was painted vase carelessly.,-1.5275135845833334,8,-68.31028738311593,5,-8.538785922889492
+193,Bad,The was written book truthfully.,-0.9089222266923076,7,-55.10990167321908,5,-7.872843096174154
+194,Bad,Anyone better leave town.,-0.6315907218181818,5,-44.057570690453694,4,-8.81151413809074
+195,Bad,Anyone better play soccer.,-0.985331363,5,-45.69369786511031,4,-9.138739573022061
+196,Bad,Anyone better make dinner.,-0.6457437703846154,5,-43.36508224390974,4,-8.673016448781947
+197,Bad,Anyone better come home.,-0.5119247466923077,5,-41.85440741197143,4,-8.370881482394285
+198,Bad,Anyone better evacuate the building.,-0.919463839153846,7,-62.56647359476104,5,-8.938067656394434
+199,Bad,Anyone better run the marathon.,-0.7656077938461539,6,-50.06218032816782,5,-8.343696721361303
+200,Bad,Anyone better fly the plane.,-0.7609924696153846,6,-49.4469161819607,5,-8.241152696993451
+201,Bad,Anyone better sing the national anthem.,-0.3827352375384615,7,-62.65730007364772,6,-8.95104286766396
+202,Bad,What did John wonder what he bought?,-0.861026681923077,8,-67.83127942742067,7,-8.478909928427584
+203,Bad,What did Maria wonder what he cooked for dinner?,-0.7177395971538462,10,-87.48880960441109,9,-8.74888096044111
+204,Bad,Who did Tasha wonder who she invited to the party?,-1.102859737,12,-102.46662703683663,10,-8.538885586403053
+205,Bad,What did Dane wonder what she wants for her birthday?,-0.7685693792307692,12,-100.89636985423998,10,-8.408030821186665
+206,Bad,Who did Kelly wonder who Brian is taking to the prom?,-0.9593786693846154,12,-100.84067231775435,11,-8.403389359812863
+207,Bad,What did Peter wonder what Carl wants form the grocery store?,-0.7559764130769231,12,-107.97145544115094,11,-8.997621286762579
+208,Bad,What did Courtney wonder what Sharon will wear on her date?,-0.5971877330769231,13,-113.17895728067286,11,-8.706073636974835
+209,Bad,What did Ethan wonder what Jack would say about the scandal?,-0.8436536356923077,12,-103.27734059234801,11,-8.606445049362334
+210,Bad,Yesterday seemed that John left.,-0.8753656088461538,6,-49.43817470426947,5,-8.239695784044912
+211,Bad,Friday appeared that Maude went home early.,-1.1592081325384616,9,-79.35491079457205,7,-8.817212310508005
+212,Bad,Next week seems that Juan will be in town.,-0.5071072815833333,10,-77.55642232238526,9,-7.755642232238526
+213,Bad,Monday appears that Juanita was running late.,-0.784236103076923,9,-78.13244906013038,7,-8.681383228903377
+214,Bad,Tomorrow seems that there will be a hurricane.,-0.549545284,10,-79.37370855837578,8,-7.937370855837578
+215,Bad,Tonight appears that Marjorie is staying over.,-0.2438729982307692,11,-96.89548197781215,7,-8.808680179801105
+216,Bad,Last week seemed that everyone was calling in sick.,-0.3107204511666667,10,-80.2156025333323,9,-8.02156025333323
+217,Bad,Next week appears that the strikers will be back to work.,-0.43097992225,13,-94.33210520088514,11,-7.256315784683472
+218,Bad,Who was seen steal the wallet?,-0.8550342134166666,7,-60.0638027625094,6,-8.580543251787057
+219,Bad,Who was seen tag the wall?,-1.1878161724615384,7,-56.41619809937356,6,-8.05945687133908
+220,Bad,Who was heard insult the manager?,-0.8511418966666666,7,-59.29011234473386,6,-8.470016049247695
+221,Bad,Who was heard scream at the neighbors?,-0.9365369083333334,8,-66.68128258087211,7,-8.335160322609013
+222,Bad,Who was seen punch Alex?,-1.1172184417692308,6,-55.334677136548656,5,-9.222446189424776
+223,Bad,Who was seen hug Natalie?,-0.5654113773846154,6,-57.55083397923198,5,-9.59180566320533
+224,Bad,Who was seen take the cookie?,-0.80288643875,7,-56.202374785483585,6,-8.028910683640513
+225,Bad,Who was seen cut the wire?,-0.7010356384615385,7,-56.34516417258929,6,-8.049309167512757
+226,Bad,The children almost all are sleeping.,-0.23920281325,7,-52.7123721894416,6,-7.5303388842059436
+227,Bad,The students in this class almost all are passing.,-0.2192188870833333,10,-71.58564195003623,9,-7.158564195003623
+228,Bad,The chefs in this restaurant almost all are French.,0.0001270663846153,10,-77.51705507760096,9,-7.751705507760096
+229,Bad,The employees almost all are working diligently.,0.1901651773076923,9,-75.34685056202264,7,-8.371872284669182
+230,Bad,The players almost all are injured.,-0.6926208734166667,7,-53.07034868656017,6,-7.581478383794311
+231,Bad,The girls almost all are wearing pink.,0.2269600256923077,8,-65.23088130656635,7,-8.153860163320793
+232,Bad,The doctors almost all are wealthy.,-0.1455949879166666,7,-55.513003487929446,6,-7.930429069704206
+233,Bad,The boys almost all are interested in playing football.,-0.1482666195384615,10,-78.52139478305165,9,-7.852139478305165
+234,Bad,"It appears that a certain senator will resign, but which senator it does is still a secret.",-0.9774802496666668,19,-144.472785038575,17,-7.603830791503948
+235,Bad,"It seems that a certain official will divulge the information, but which official it does is still a mystery.",-0.2727796978461538,23,-169.29964250049161,19,-7.360854021760505
+236,Bad,"It seems that one of the employees will steal, but which employee it does is still not known.",-0.8562091700833333,20,-140.26634486650076,18,-7.013317243325038
+237,Bad,"It seems that a certain student will cheat, but which student it does is still unknown.",-0.5647489698461539,18,-135.58886155938697,16,-7.532714531077054
+238,Bad,"It appears that a certain player will leave the team, but which player it does is still a secret.",-0.7958024386923077,21,-149.32200360038965,19,-7.110571600018555
+239,Bad,"It appears that one of the contestants will win, but which contestant it does is still anybody's guess.",-0.0999638218461538,23,-171.7228563163173,18,-7.466211144187708
+240,Bad,"It appears that a one of the criminals will confess, but which criminal it does is still unknown.",-0.8575851771538462,20,-142.93748571276691,18,-7.146874285638345
+241,Bad,"It seems likely that a well-known celebrity will attend, but which celebrity it does is still a mystery.",-0.6787167855384615,22,-167.29850872634637,18,-7.6044776693793805
+242,Bad,"She said that a biography of one of the Marx brothers is going to be published this year, but I don’t remember which she did.",-0.1260057934166666,29,-202.40408294264438,25,-6.979451135953254
+243,Bad,"Kathryn said that a picture of one of the founders is going to be posted at the end of the month, but I don’t remember which she did.",-0.1001427275384615,34,-235.37727387726898,28,-6.922860996390264
+244,Bad,"Jamie mentioned that a scene from one of the films is going to be shown this Thursday, but I don’t remember which she did.",-0.1326058270833333,29,-204.9452122573138,24,-7.067076284734959
+245,Bad,"Alan said that a poster of one of the models is going to be hung by the end of the day, but I don’t remember which she did.",-0.3787059053076923,32,-212.39156715854546,28,-6.6372364737045455
+246,Bad,"Daniel said that a scene from one of the plays is going to be reenacted at the performance this Friday, but I don’t remember which he did.",-0.2812204015,33,-233.32654688267104,27,-7.070501420687001
+247,Bad,"The professor said that the score of one the assignments is going to be posted online by the end of the day, but I don’t remember which he did.",-0.30584283825,33,-221.378752573821,29,-6.708447047691545
+248,Bad,"Karen said that one of the workers is going to get promoted at the end of the month, but I don’t remember which she did.",-0.4780112045384615,30,-203.3964031388464,25,-6.779880104628214
+249,Bad,"Alex said that a recording of one of the songs is going to be played at the event, but I don’t remember which he did.",-0.0549369706153846,29,-194.13862803414543,25,-6.694435449453291
+250,Bad,"They said they heard about a Balkan language, but I don’t know which Balkan language they did.",-0.2519609873846153,23,-176.46795342595556,17,-7.6725197141719805
+251,Bad,"Monica said she saw one of your videos on the internet, but I’m not sure which video she did.",-0.0446223629999999,24,-174.367440915401,19,-7.265310038141709
+252,Bad,"Steven said he read about a new hybrid car, but I don’t know which car he did.",-0.3249656033636364,21,-154.46504254982742,17,-7.355478216658448
+253,Bad,"Benjamin said he noticed a suspicious-looking man by the school, but I don’t know which man he did.",-0.18690235,25,-187.52416876635553,18,-7.5009667506542215
+254,Bad,"Melissa said she read about one of Shakespeare's plays, but I don’t know which play she did.",0.2987261859230769,23,-174.2517726892159,17,-7.576164029965908
+255,Bad,"Oliver said he read about an interesting Supreme Court case, but I don’t know which case he did.",-0.2341634846923077,23,-175.0835837045491,18,-7.612329726284744
+256,Bad,"Jose said he dreamt about one of his High School classes, but I don’t know which class he did.",-0.181702062,24,-177.76054854500038,19,-7.406689522708349
+257,Bad,"Brandon said he requested one of the tutors, but I don’t which tutor he did.",-0.2276384873076923,21,-154.6348797269076,15,-7.363565701281314
+258,Bad,Each other like Wallace and Greg.,-0.8538790370769231,7,-57.96437789610032,6,-8.280625413728618
+259,Bad,Each other hugged Matthew and Jennifer.,-0.5259827385384616,7,-63.79837688117534,6,-9.114053840167905
+260,Bad,Each other hurt Stephanie and Christopher.,-1.0579302345,7,-62.109156331871404,6,-8.872736618838772
+261,Bad,Each other saw Amber and William.,-1.118149213230769,7,-59.31205205571007,6,-8.473150293672868
+262,Bad,Each other found Eric and Amy.,-0.8846668989166666,7,-58.03946123283976,6,-8.291351604691394
+263,Bad,Each other love Kelly and Aaron.,-1.263069457153846,7,-59.22986550299789,6,-8.461409357571126
+264,Bad,Each other hate Richard and Christine.,-1.2198356095,7,-60.930638607201914,6,-8.704376943885988
+265,Bad,Each other surprised Shannon and Dustin.,-0.989183334,8,-70.0485055171002,6,-8.756063189637525
+266,Bad,Wallace gave at breakfast time his favorite pet beagle an enormous chewy dog-biscuit.,-0.7880844013333334,21,-193.98819399358672,13,-9.237533047313653
+267,Bad,Susan gave at lunch time her son a large tasty bologna sandwich.,-0.771055222,16,-143.99796229248074,12,-8.999872643280046
+268,Bad,Chris gave at dinner time his wife a nice big anniversary present.,-0.50513775275,13,-110.46982571308254,12,-8.49767890100635
+269,Bad,Karen gave at breakfast time her friend a huge delicious plate of waffles.,-0.4352015046153846,17,-147.52153637291985,13,-8.677737433701168
+270,Bad,Thomas gave at lunch time his employee a huge generous raise.,-0.8419303638461538,12,-104.4629485193967,11,-8.705245709949725
+271,Bad,Angela gave at dinner time her youngest daughter a cute pink pair of earrings.,-0.6121576198461538,17,-152.24305527366494,14,-8.955473839627349
+272,Bad,Sabrina gave at breakfast time her elderly mother a beautiful new coffee mug.,-0.7746317338461539,16,-143.1341430770633,13,-8.945883942316456
+273,Bad,Mark gave at lunch time his girlfriend an expensive high tech phone.,-0.8713369306923077,13,-114.08062402570248,12,-8.775432617361728
+274,Bad,The students were punished and their teachers by their parents.,-0.8910847326363636,11,-84.17965781732708,10,-7.652696165211553
+275,Bad,I gave anything to nobody.,-1.2180535280769231,6,-44.68917737973911,5,-7.448196229956518
+276,Bad,Our professor gave any extensions to no students.,-0.9306550213846154,9,-75.10547930172167,8,-8.345053255746853
+277,Bad,My boss gave any opportunities to no employees.,-1.2178785835384616,9,-74.25454769303057,8,-8.250505299225619
+278,Bad,Monica gives any money to no strangers.,-1.2718073503076923,9,-75.07169785696158,7,-8.34129976188462
+279,Bad,The trainer gives any treats to no dogs.,-1.3288384165,9,-75.14011625748375,8,-8.348901806387083
+280,Bad,My parents give any donations to no charities.,-1.3003052118461538,9,-76.0861997283397,8,-8.454022192037744
+281,Bad,Eloise gives any presents to no friends.,-1.074119149583333,9,-76.80233957627134,7,-8.533593286252371
+282,Bad,The government gives any help to no poor people.,-1.3684744379230769,10,-74.36745533045573,9,-7.436745533045572
+283,Bad,"Courtney tried to read more Shakespeare, and Zachary did to study more chemistry.",-0.6963234403846154,17,-137.2006704770301,13,-8.070627675119416
+284,Bad,"Scott attempted to eat more vegetables, and Erin did to run more laps.",-0.6938093510769231,15,-122.49288694908931,13,-8.16619246327262
+285,Bad,"Allison forgot to practice her violin, and Carl did to finish his homework.",-1.076629165076923,16,-131.2379733350907,13,-8.202373333443168
+286,Bad,"Leon intended to exercise, and Eli did to watch a movie.",-0.5909438539166667,13,-98.62141932039644,11,-7.58626302464588
+287,Bad,"Kelsey hoped to win the marathon, and Christian did to win the tennis tournament.",-0.7099777366153847,18,-146.93324938965813,14,-8.162958299425451
+288,Bad,"Julian learned to drive, and Rita did to compose music.",-1.0302006381666666,13,-105.0830643154493,10,-8.083312639649947
+289,Bad,"Natalie refused to bike to work, and Gabrielle did to drive.",-0.8052537838461539,16,-124.43244463612999,11,-7.777027789758124
+290,Bad,"John intended to give the children something nice to eat, and give the children he did a generous handful of candy.",-0.5302474234166666,23,-172.57433010899683,21,-7.503231743869428
+291,Bad,"Becky wanted to give the students something good to write about, and give the students she did a great group of topics.",-0.3869706053076923,25,-179.62143496918182,22,-7.184857398767273
+292,Bad,"Jason decided to give his teammates something healthy to drink, and give his teammates he did a bottle of Gatorade.",-0.4909651784166666,24,-195.3692105293504,20,-8.140383772056266
+293,Bad,"Glen wanted to give the clients something yummy to snack on, and give the clients he did a platter of treats.",-0.6523149053846153,26,-199.80463655365784,21,-7.684793713602224
+294,Bad,"Kimberly wanted to give the charity something warm to wear, and give the charity she did a bundle of jackets.",-0.5772594275,25,-191.97041978400574,20,-7.67881679136023
+295,Bad,"Steve intended to give the parents something special to commemorate graduation, and give the parents he did a large plaque.",-0.8723329572727273,23,-179.84442123541092,20,-7.819322662409171
+296,Bad,"Kylie decided to give the guests something comfortable to sleep on, and give the guests she did a large padded bed.",-0.7663836915384615,25,-196.47818456834779,21,-7.859127382733911
+297,Bad,"Calvin intended to give the chefs something difficult to cook, and give the chefs he did a handful of challenging recipes.",-0.7499526999230769,24,-191.47235766345543,21,-7.978014902643976
+298,Bad,We students of physics are taller than you of chemistry.,-0.3078032215833333,11,-85.03845181668568,10,-7.730768346971425
+299,Bad,We speakers of English are more numerous than you of Japanese.,-0.6803777397692308,12,-89.25512955802161,11,-7.437927463168467
+300,Bad,We citizens of California are tanner than you of Maine.,-0.3109575042307692,12,-94.39146144378815,10,-7.865955120315679
+301,Bad,We graduates of college are just as unemployed as you of high school.,-0.3291160228461539,14,-104.59761883511244,13,-7.471258488222317
+302,Bad,We majors in biology are just as smart as you of mathematics.,-0.3406122663076923,13,-99.8502054682316,12,-7.680785036017815
+303,Bad,We drinkers of tea are just as hyper as you of coffee.,-0.1171927096153846,14,-102.46677446947788,12,-7.31905531924842
+304,Bad,We users of PCs are just as competent as you of Macs.,-0.3260280588333333,14,-102.26513051277023,12,-7.304652179483588
+305,Bad,We supporters of democrats are just as worried about the economy as you of republicans.,-0.2697957492307692,18,-139.3702750303729,15,-7.742793057242939
+306,Bad,He was judge.,-0.3374159394166666,4,-28.147027970883173,3,-7.036756992720793
+307,Bad,She was winner.,-0.8737941626153846,4,-30.043299169182816,3,-7.510824792295704
+308,Bad,I was loser.,-0.5512272479166667,4,-29.13395012200038,3,-7.283487530500095
+309,Bad,It was culprit.,-0.64005663,4,-30.388177268955832,3,-7.597044317238958
+310,Bad,It was problem.,-0.1520264589230769,4,-26.095776308834804,3,-6.523944077208701
+311,Bad,I was coach.,0.2407842846153846,4,-26.743664184983515,3,-6.685916046245879
+312,Bad,She was teacher.,-0.16955847325,4,-29.52402157595856,3,-7.38100539398964
+313,Bad,He was assistant.,-0.6143157143076923,4,-29.260509420086123,3,-7.315127355021531
+314,Bad,Cat and dog that were fighting all the time had to be separated.,-0.8740447368461539,14,-98.34083568535605,13,-7.024345406096861
+315,Bad,Brother and sister that were playing all the time had to be sent to bed.,-0.465900557076923,16,-111.90562336048282,15,-6.994101460030176
+316,Bad,Boss and employee that were disagreeing all the time had to be transferred.,-0.9563462926363636,16,-116.73893623913773,13,-7.296183514946108
+317,Bad,Salesman and client that were negotiating all the time had to be reassigned.,-0.9223651122307692,16,-121.99779361103982,13,-7.624862100689989
+318,Bad,Husband and wife that were constantly bickering filed for divorce.,0.1263344206923077,15,-130.9740352684333,10,-8.731602351228888
+319,Bad,Teacher and student that were constantly arguing had to be move to different classes.,-0.3089850743846153,16,-125.16103555899967,14,-7.8225647224374795
+320,Bad,Maid and butler that were constantly gossiping had to be sent to different houses.,-0.5904612270769231,18,-137.34340924538782,14,-7.6301894025215455
+321,Bad,Actor and actress that were constantly fighting had to be moved to different scenes.,0.2782112639230769,15,-117.46078903767958,14,-7.830719269178639
+322,Bad,Knife with the golden blade and fork with the silver handle go on the left.,-0.1993338731538461,17,-132.81377272090018,15,-7.8125748659353045
+323,Bad,Chair with the brown cushion and desk with the large drawers are in the study.,-0.4010266878461538,18,-132.833236957807,15,-7.379624275433723
+324,Bad,Pencil with the blue eraser and binder with the black cover are in the top drawer.,-0.4278788845833333,19,-148.77018506463924,16,-7.83000974024417
+325,Bad,Dress with the purple dots and headband with the white stripes are in your dresser.,-0.7134552926153847,19,-149.72227625552154,15,-7.880119802922186
+326,Bad,Shoes with the red laces and boots with the brown buckles are in your closet.,-0.0255483325833333,19,-150.00574267154676,15,-7.895039087976145
+327,Bad,Laptop with the silver case and ipod with the pink earbuds are in your suitcase.,-0.6119186435384615,21,-169.00610297281318,15,-8.047909665372057
+328,Bad,Hula-hoop with green stripes and jump rope with orange handles are in the garage.,-0.6363581512307692,19,-161.61873103628508,14,-8.506249001909742
+329,Bad,Hammer with the black handle and screwdriver with the square tip are in your toolbox.,-0.4355884995384615,19,-150.90003261093838,15,-7.942106979523072
+330,Bad,Fork is silver-plated and bowl is enameled.,-0.6456462098333333,13,-100.54299257140073,7,-7.73407635164621
+331,Bad,Blanket is white and quilt is green.,-0.7245389198461538,10,-80.3707115130747,7,-8.037071151307469
+332,Bad,Window is broken and door is open.,-0.5149443461538461,8,-58.301842239940534,7,-7.287730279992567
+333,Bad,Peanut is sweet and pretzel is salty.,-0.1548820408461538,11,-94.98485228857308,7,-8.634986571688462
+334,Bad,Book is long and essay is short.,-0.3606487872307692,8,-58.696957697244926,7,-7.337119712155616
+335,Bad,Sunflower is yellow and rose is red.,-0.0635971448461538,9,-73.71981708449746,7,-8.191090787166385
+336,Bad,Table is hard and bed is soft.,-0.6329757069999999,8,-56.98036290037993,7,-7.122545362547491
+337,Bad,TV is big and radio is small.,-0.3733332921538461,8,-57.46556894453618,7,-7.1831961180670225
+338,Bad,This is table.,-1.1566241755384616,4,-26.30945356202751,3,-6.577363390506878
+339,Bad,This is book.,-1.006448156153846,4,-26.103419572098225,3,-6.525854893024556
+340,Bad,This is cabinet.,-1.2741440373846151,4,-28.880639831852704,3,-7.220159957963176
+341,Bad,This is car.,-0.2642608086153846,4,-26.11549695601615,3,-6.528874239004037
+342,Bad,This is fan.,-0.6869409144615385,4,-27.60227402518576,3,-6.90056850629644
+343,Bad,This is pen.,-1.058312572076923,4,-28.048508895644897,3,-7.012127223911224
+344,Bad,This is shelf.,-1.0844857891818185,4,-29.0854559749394,3,-7.27136399373485
+345,Bad,This is computer.,-0.9092815825384616,4,-26.792731448246823,3,-6.698182862061706
+346,Bad,The dog that I saw's collar was leather.,-0.6104677549230769,10,-76.82643741192891,8,-7.682643741192891
+347,Bad,The fork with the silver handle's tines are sharp.,-0.1287455017692307,12,-95.87737104040706,9,-7.989780920033922
+348,Bad,The program that is sending robots to Mars's history is controversial.,-0.0303267996666666,13,-101.50720108890009,11,-7.808246237607699
+349,Bad,The dinosaur with terrible teeth's roar was monstrous.,-0.4699233723076923,11,-100.35535934027563,8,-9.123214485479602
+350,Bad,The restaurant that doesn't train its staff's food is dangerous.,-0.90428892525,13,-101.87979777198028,10,-7.83690752092156
+351,Bad,The bird that awakens before sunrise's noise is annoying.,-0.6831213704615384,13,-110.5905233132954,9,-8.506963331791955
+352,Bad,The movie theater with the fantastic sound system's lobby was empty.,-0.0913804735384615,13,-105.61941212335192,11,-8.124570163334763
+353,Bad,The woman with the thick accent's speech is difficult to understand.,-0.4972568330769231,13,-96.95199543481175,11,-7.457845802677827
+354,Bad,One interpreter each tried to be assigned to every visiting diplomat.,-0.4245779596923077,12,-101.8758981718525,11,-8.489658180987709
+355,Bad,One actor each attempted to be the star of every scene.,-0.0688336295384615,12,-90.4664142913315,11,-7.538867857610959
+356,Bad,One protester each managed to be heard during every speech.,0.0753171723846154,12,-97.93409220047361,10,-8.161174350039468
+357,Bad,One child each refused to complete every assignment.,0.0585454788461538,9,-75.12869395446302,8,-8.347632661607001
+358,Bad,One soldier each refused to obey every order.,-0.7860836701538462,9,-76.91387096839884,8,-8.545985663155427
+359,Bad,One mechanic each managed to repair every car.,-0.319192127,9,-77.59657210273699,8,-8.621841344748553
+360,Bad,One dog each attempted to fetch every stick.,-0.5524271437272728,9,-78.26226845932298,8,-8.695807606591442
+361,Bad,One athlete each tried to win each event.,-0.4304618350769231,9,-74.69462394241806,8,-8.299402660268674
+362,Bad,Anything has nobody done.,-1.3058336317692307,5,-43.18247239478359,4,-8.636494478956717
+363,Bad,Anywhere has nobody gone.,-1.025884883153846,6,-52.48328765030902,4,-8.747214608384837
+364,Bad,Anyone has nobody met.,-1.229386900666667,5,-43.51120456733497,4,-8.702240913466994
+365,Bad,Anything has nobody bought.,-1.2385448575384617,5,-45.03714401962396,4,-9.007428803924793
+366,Bad,Anything has nobody seen.,-1.1018966430833332,5,-43.23123533637441,4,-8.646247067274881
+367,Bad,Anyone has nobody praised.,-1.3592836186923076,5,-46.38644245060372,4,-9.277288490120743
+368,Bad,Anything has nobody desired.,-0.96263806725,5,-44.70977824958544,4,-8.941955649917087
+369,Bad,Anyone has nobody found.,-1.14368019675,5,-42.10190450112334,4,-8.420380900224668
+370,Bad,I bought any books only occasionally.,-0.7316439594545454,7,-57.506696480438606,6,-8.215242354348373
+371,Bad,Prof. Jones met with any students only rarely.,-0.5733475183846154,10,-81.32876067060664,8,-8.132876067060664
+372,Bad,The store sold any hardbacks only occasionally.,-0.753164791923077,9,-77.64472612710992,7,-8.627191791901103
+373,Bad,Fritz wrote any stories only rarely.,-0.8507235891538462,8,-74.24646541433526,6,-9.280808176791908
+374,Bad,The postman delivers any letters only occasionally.,-0.7083819765384616,9,-76.71046877309989,7,-8.523385419233321
+375,Bad,The virtuoso practices any pieces only rarely.,-0.8411321962307692,10,-92.13871753559624,7,-9.213871753559625
+376,Bad,Thin people eat any snacks only occasionally.,-0.5102732764615384,9,-78.46119691107029,7,-8.717910767896699
+377,Bad,Most people clean any windows only rarely.,-0.7314514684615384,8,-69.2944967749167,7,-8.661812096864587
+378,Bad,It seemed at that time David had left.,0.4588103274166666,9,-65.62574742674228,8,-7.291749714082475
+379,Bad,It seemed at that time Mark had quit.,0.8096577383846154,9,-69.07980089075741,8,-7.675533432306379
+380,Bad,It seemed at that time Michelle had won.,0.6749829845,9,-68.64459296432936,8,-7.627176996036596
+381,Bad,It seemed at that time Stacey had been hired.,0.5782006298461538,12,-94.89109695419722,9,-7.907591412849769
+382,Bad,It seemed at that time Tom had moved.,0.4888905391666667,9,-67.34190650622422,8,-7.482434056247135
+383,Bad,It seemed at that time Clara had been promoted.,0.7015341501666666,10,-78.20977095323275,9,-7.820977095323275
+384,Bad,It seemed at that time Adam had been fired.,0.8100048823076923,10,-76.5415734030799,9,-7.654157340307989
+385,Bad,It seemed at that time Robert had confessed.,0.2914191763846154,9,-70.23838794234649,8,-7.804265326927388
+386,Bad,What the students believe is they will pass the exam.,-0.1128367008461538,11,-78.3060443859599,10,-7.118731307814536
+387,Bad,What the athletes believe is they will win the game.,0.1367457711538461,11,-77.80579161018109,10,-7.073253782743735
+388,Bad,What the squirrels believe is they will find food.,-0.0964658459230769,11,-86.7055406084709,9,-7.882321873497355
+389,Bad,What the robbers believe is they will escape the cops.,-0.1827981593076923,12,-89.19174280284444,10,-7.43264523357037
+390,Bad,What the detectives believe is they will solve the case.,0.0749428721666666,11,-78.8606544916902,10,-7.169150408335472
+391,Bad,What they children believe is they will get some candy.,-1.050834095076923,11,-83.1359968652341,10,-7.557817896839464
+392,Bad,What the runners believe is they will win the race.,-0.0744996305,11,-79.76501014811743,10,-7.251364558919766
+393,Bad,What the police believe is they will catch the thief.,-0.1333107296923077,11,-79.94083552017435,10,-7.267348683652213
+394,Bad,They suspected and we believed Peter would visit the hospital.,0.2331230626923076,11,-87.38004074014513,10,-7.943640067285921
+395,Bad,They believed and we thought Jamie would finish the assignment.,-0.3942154146153846,11,-88.70599998969448,10,-8.064181817244952
+396,Bad,They thought and we expected Charles would read his speech.,0.0675372534615384,11,-86.35002398018935,10,-7.8500021800172135
+397,Bad,They expected and we knew Courtney would ride the elephant.,-0.2358321051538461,12,-96.6388068523855,10,-8.053233904365458
+398,Bad,They knew and we saw Mark would skip work.,-1.0569150353333334,10,-80.21423123450424,9,-8.021423123450424
+399,Bad,They saw and we confirmed Andrea would present her artwork.,-0.8566335442307692,11,-91.62696408967936,10,-8.329724008152668
+400,Bad,They denied and we suspected Sean would buy the car.,-0.724760038,11,-87.93162177129972,10,-7.993783797390884
+401,Bad,They affirmed but we denied Mary would tell the truth.,-0.5351906194166667,11,-89.1443981509681,10,-8.104036195542555
+402,Bad,Mary believed Peter finished school and Bill Peter got a job.,-0.6226465,12,-104.80835743363508,11,-8.734029786136256
+403,Bad,Laurie believed Eric won the gold medal and Sally Eric won the silver medal.,-0.7917224661538461,16,-149.33735747251063,14,-9.333584842031915
+404,Bad,Ernie believed Jackie passed the test and Louie Jackie got an A.,-0.42868120025,15,-132.20011818760324,12,-8.813341212506883
+405,Bad,Donald believed Joe finished his homework and Dewey Joe took a nap.,-0.229635297076923,14,-131.80409566197918,12,-9.414578261569941
+406,Bad,Sarah believed Daniel grew a few inches and Richard Daniel gained some weight.,-0.3235088711666666,14,-127.91315319695434,13,-9.136653799782453
+407,Bad,Raymond believed Amy practiced her music and Danielle Amy won a competition.,-0.873948653076923,15,-139.5728125756276,12,-9.304854171708508
+408,Bad,Matt believed Ben read a book and Lilly Ben watched a movie.,-0.445331585076923,13,-113.92988490873665,12,-8.76383730067205
+409,Bad,Mary believed Tommy drank his milk and Brandon Tommy ate the vegetables.,-0.0781611111538461,13,-124.89269706260168,12,-9.607130543277053
+410,Bad,"John likes Mary, Jane didn’t believe.",-0.5604687964166667,10,-82.77437922783088,6,-8.277437922783088
+411,Bad,"Chris hates vegetables, Helen didn’t believe.",-0.7895688504615385,10,-87.22604357364051,6,-8.722604357364052
+412,Bad,"Mike pushed the little girl, Bianca didn’t believe.",-0.6618766915,13,-106.93872943214708,8,-8.22605611016516
+413,Bad,"Emma ate the whole cake, her mother didn’t believe.",-0.6574812423333333,14,-112.02298926457914,9,-8.001642090327081
+414,Bad,"Debbie cheated on her husband, her friends didn’t believe.",-0.7363762250769231,15,-122.53658642106002,9,-8.169105761404001
+415,Bad,"Leonard drank the whole bottle, Michael didn’t believe.",-0.3819896802307692,13,-107.05466320606259,8,-8.234974092774046
+416,Bad,"Wesley stole the shirt, his girlfriend didn’t believe.",-0.7752720605833333,14,-113.57886777098541,8,-8.1127762693561
+417,Bad,"Addison bit the boy, Jena didn’t believe.",-0.6881516423076923,13,-101.66073656447995,7,-7.82005665880615
+418,Bad,What did they believe at that time that Peter fixed?,-0.4268609206923077,11,-83.37883091979448,10,-7.579893719981317
+419,Bad,What did the audience claim at the time that the host promised?,-0.5910740529230769,13,-93.74509361137947,12,-7.21116104702919
+420,Bad,What did the students claim at that time that the teacher said?,-0.3985907549230769,13,-91.25197775684073,12,-7.019382904372364
+421,Bad,What did the police say at that time that the thieves stole?,-0.4710584391538461,13,-97.41231596067382,12,-7.493255073897986
+422,Bad,What did they think at that time that the customer bought?,-0.4457975694545454,12,-86.85957624888866,11,-7.2382980207407215
+423,Bad,What did the art critic believe at the time that Pablo painted?,-0.1623099086923077,13,-104.23176569440226,12,-8.017828130338636
+424,Bad,This is the man who I think that will buy your house next year.,-0.1599388630833333,15,-105.91792363041196,14,-7.061194908694131
+425,Bad,This is the girl who I think that will babysit your child next Thursday.,0.0827455516923077,16,-122.47761564682256,14,-7.65485097792641
+426,Bad,This is the women who I think that will replace the manager.,0.1869687904166666,13,-87.83037538591196,12,-6.756182721993228
+427,Bad,This is the teacher who I think that will tutor your son after school.,0.0722612400833333,15,-111.61272902992913,14,-7.440848601995275
+428,Bad,This is the student who I think that will copy from you during the exam.,-0.1712994569230769,16,-110.15882800461394,15,-6.884926750288371
+429,Bad,This is the doctor who I think that will cure your sister.,0.1589408898461538,13,-94.0175096311054,12,-7.232116125469646
+430,Bad,This is the lawyer who I think that will represent your husband at trial.,0.1479909184166666,15,-107.74091371981915,14,-7.182727581321276
+431,Bad,This is the child who I think that will walk your dog.,-0.2163904959230769,13,-90.87722268466648,12,-6.9905555911281905
+432,Bad,Who did you believe a friend of satisfied?,-1.2683071396923078,9,-70.38178449333756,8,-7.820198277037507
+433,Bad,Who does the maid consider a neighbor of suspicious?,-0.8132093032307692,10,-84.04289523372437,9,-8.404289523372437
+434,Bad,Who does he consider a picture of precious?,-0.5686429745384616,9,-72.59049679646678,8,-8.065610755162975
+435,Bad,Who do they consider a teacher of geeky?,-0.8305445293846153,11,-88.63010889344831,8,-8.05728262667712
+436,Bad,Who does Dr. Parker consider a criticism of unjustified?,-0.6666992323636364,12,-103.19983380151949,9,-8.599986150126623
+437,Bad,Who do our leaders consider an associate of untrustworthy?,-0.7788751716923077,12,-111.30553506795871,9,-9.275461255663226
+438,Bad,Ralph is more than fit tall.,-1.0691522825,9,-75.52525287550776,6,-8.391694763945306
+439,Bad,Cassie is more than intelligent talented.,-0.5215435053076923,8,-68.1441868468029,6,-8.518023355850362
+440,Bad,Greg is more than angry relieved.,-0.65064830325,7,-58.91947181870906,6,-8.417067402672723
+441,Bad,Tom is more than afraid worried.,-0.7448117918461539,7,-56.62825550141506,6,-8.089750785916438
+442,Bad,Kayla is more than insulted grateful.,-0.695494034,9,-77.2132085828494,6,-8.579245398094379
+443,Bad,Sam is more than hurt disappointed.,-0.6846459096153846,7,-57.26228134902445,6,-8.180325907003493
+444,Bad,Laura is more than nervous excited.,-0.7559015005384615,8,-66.77870781227668,6,-8.347338476534585
+445,Bad,Charles is more than intimidated impressed.,-0.9978022097692308,8,-68.41252849522805,6,-8.551566061903506
+446,Bad,I told you that Bill when we met will come to the party.,-0.9846365264615384,14,-97.31869516000488,13,-6.951335368571777
+447,Bad,I told you that Chris when we met will travel to France in December.,-0.852041996,15,-111.51705687834774,14,-7.4344704585565164
+448,Bad,I told you that Sarah when we met will attend college in the fall.,-0.963457672,15,-112.05723764293086,14,-7.470482509528724
+449,Bad,I told you that Markus when we met will be moving in June.,-0.7407181563076923,15,-109.7745786756971,13,-7.318305245046473
+450,Bad,I hope that Angelina with all my heart will visit us soon.,-0.1233594718181818,14,-110.1869043881684,12,-7.870493170583457
+451,Bad,I hope that Kevin with all my heart will buy a new car.,-0.1333627826923077,14,-104.10595168249094,13,-7.43613940589221
+452,Bad,I hope that Olivia with all my heart will win a scholarship.,0.2046642182307692,13,-100.90047222982126,12,-7.7615747869093275
+453,Bad,I hope that Sandy with all my heart will be promoted.,-0.4344163442307692,12,-91.06311047268449,11,-7.5885925393903735
+454,Bad,I expect that everyone you do will visit Mary.,-0.889313526,10,-76.31301192921876,9,-7.631301192921876
+455,Bad,I anticipate that everyone you do will see John.,-1.0355360435384615,10,-75.4260162506842,9,-7.54260162506842
+456,Bad,We expect that everybody you do will hug Kimberly.,-1.1147368670833333,11,-92.00325512231684,9,-8.363932283846985
+457,Bad,I expect that everyone you do will praise Ricky.,-0.7518451337692308,10,-80.80785360621468,9,-8.080785360621467
+458,Bad,I anticipate that everybody you do will visit Jack.,-0.877453112,10,-80.25622789125165,9,-8.025622789125165
+459,Bad,They anticipate that everybody you do will contact Fred.,-0.5560286841666666,10,-83.70439678027529,9,-8.370439678027529
+460,Bad,He anticipates that everyone you do will meet Susie.,-0.8674578700769231,12,-96.44054849876858,9,-8.036712374897382
+461,Bad,I anticipate that everybody you do will watch Melissa.,-0.4611138002307692,10,-82.57966912370676,9,-8.257966912370676
+462,Bad,I ran Mary.,-1.0066274045,4,-31.27422427743938,3,-7.818556069359845
+463,Bad,Joe held Silvia the bag.,-1.0523033215384616,7,-62.24686259412698,5,-8.89240894201814
+464,Bad,Fred mowed Jamie the lawn.,-1.0254254201666666,7,-66.99267138681428,5,-9.570381626687753
+465,Bad,Jenny cleaned her sister the table.,-1.180374697416667,8,-70.09393895807186,6,-8.761742369758982
+466,Bad,Zoe did her boyfriend a dance.,-0.7426635410769231,8,-65.21251864394449,6,-8.151564830493061
+467,Bad,Dad swept Mom the porch.,-1.0273087095384617,6,-55.79591419083867,5,-9.299319031806446
+468,Bad,Sarah washed her husband the dishes.,-1.0736035566666666,7,-60.202030607908625,6,-8.600290086844089
+469,Bad,Fran searched Danny the web.,-1.1909612662307694,6,-53.81011606906964,5,-8.968352678178274
+470,Bad,I find it irritating for usually this street to be closed.,-0.9267728894615384,13,-97.39796329853158,11,-7.492151022963967
+471,Bad,I find it annoying for usually this bus to be late.,-0.8574575133846154,12,-88.42780986490492,11,-7.368984155408743
+472,Bad,I find it upsetting for usually this theater to be sold out.,-1.1897169878461538,14,-106.92240404186842,12,-7.637314574419173
+473,Bad,I find it gratifying for usually our team to be ranked first.,-0.6089801991538462,14,-108.49885753911173,12,-7.7499183956508375
+474,Bad,I find it disturbing for usually those children to be hungry.,-0.9044581151538462,12,-90.9908104892375,11,-7.582567540769792
+475,Bad,I find it frustrating for usually this store to be overpriced.,-1.1366714536923077,13,-98.94224564609621,11,-7.610941972776631
+476,Bad,I find it disheartening for usually politicians to be liars.,-0.4354556859090909,15,-120.37367899821317,10,-8.024911933214211
+477,Bad,I find it shocking for usually students to be cheaters.,-0.9898810353846154,12,-93.04311789580733,10,-7.753593157983944
+478,Bad,A taller man than my father walked in.,0.0109937944999999,9,-70.94512044699779,8,-7.882791160777533
+479,Bad,A bigger dog than my corgi started snarling.,0.1211278356923077,11,-100.22755058658369,8,-9.111595507871245
+480,Bad,A prettier woman than my friend attended the show.,-0.1546201585833333,11,-92.39887170749716,9,-8.399897427954288
+481,Bad,A nicer prof than my advisor taught the class.,0.1450034191538461,10,-84.77632641273887,9,-8.477632641273887
+482,Bad,A younger girl than my babysitter watched the children.,-0.103442144076923,12,-100.98389353891439,9,-8.4153244615762
+483,Bad,Max talked to as tall a man as his father.,-0.0605635768461538,11,-81.91116128315234,10,-7.4464692075593035
+484,Bad,Tom argued with as stubborn a man as his brother.,-0.2181022963846154,11,-85.80699106555227,10,-7.800635551413842
+485,Bad,Robert yelled at as obnoxious a boy as his cousin.,-0.7622254633333333,13,-112.69259952270963,10,-8.668661501746895
+486,Bad,Charlie spoke to as joyful a woman as his mother.,-0.2961131673846154,12,-94.02941156919354,10,-7.835784297432795
+487,Bad,James whispered to as deaf a man as his grandfather.,-1.0863854763333334,11,-87.23749309786602,10,-7.9306811907150925
+488,Bad,Anna read to as young a girl as her sister.,-0.9104798548461538,11,-82.86459495236741,10,-7.5331449956697645
+489,Bad,Jessica shouted at as nervous a girl as her daughter.,-0.8094907513333334,12,-99.17788388171778,10,-8.264823656809815
+490,Bad,Tanya danced with as handsome a boy as her father.,0.00280361375,12,-100.69627214698708,10,-8.391356012248924
+491,Bad,Mary pounded the apple flattened.,-1.021085428818182,7,-63.93380225695458,5,-9.133400322422082
+492,Bad,John kicked the door opened.,0.3394034426923077,6,-49.634042596110504,5,-8.272340432685084
+493,Bad,Bill drank the glass emptied.,-0.9055499100769232,7,-64.22259361621747,5,-9.174656230888209
+494,Bad,The heat turned the meat rotted.,-0.6534656061538462,8,-67.16185488405455,6,-8.395231860506819
+495,Bad,Nathan shook the towel dried.,-0.6669935690000001,7,-66.05559555017868,5,-9.436513650025526
+496,Bad,Lisa rolled the pancake flattened.,-0.7038227843076923,8,-77.41628730595457,5,-9.677035913244321
+497,Bad,Natalie pushed the window opened.,0.7249122880769231,8,-69.22070354073793,5,-8.652587942592241
+498,Bad,Jason shook the shirt dried.,-0.7924429342307693,6,-54.117113557026045,5,-9.019518926171008
+499,Bad,It seems a man to be in the room.,-1.1788586655833333,10,-61.76193719628042,9,-6.176193719628042
+500,Bad,It seems a woman to be in the yard.,-0.8175932535384616,10,-65.38099705734172,9,-6.538099705734171
+501,Bad,It seems a horse to be in the road.,-0.962120909076923,10,-64.91731661775825,9,-6.491731661775825
+502,Bad,It seems a baby to be in the car.,-0.9867056890769232,10,-63.84307534415667,9,-6.384307534415667
+503,Bad,It seems a dog to be on the roof.,-0.9815523159166668,10,-66.75801765815541,9,-6.675801765815541
+504,Bad,It seems a cat to be in the tree.,-1.1149608656923078,10,-64.95368155793265,9,-6.495368155793265
+505,Bad,It seems a cow to be in the field.,-1.2944421643333333,10,-64.69696420569693,9,-6.469696420569693
+506,Bad,It seems a snake to be in the garden.,-0.9391485475384616,10,-67.56330158777752,9,-6.756330158777752
+507,Bad,There is likely a man to appear.,-0.438427257,8,-54.22659025490664,7,-6.77832378186333
+508,Bad,There is likely a letter to arrive.,-0.1073622105,8,-57.23678180316155,7,-7.154597725395194
+509,Bad,There is likely a disease to spread around the world.,-0.3184200683076923,11,-76.06592353697599,10,-6.915083957906908
+510,Bad,There is likely a train to depart at midnight.,0.1691463883076923,10,-76.8663391336756,9,-7.68663391336756
+511,Bad,There is likely a table to sit in the corner.,-0.5762260175833334,11,-74.48519634148738,10,-6.771381485589762
+512,Bad,There is likely a snake to live in the garden.,-0.5300726106153846,11,-76.972999078341,10,-6.9975453707582735
+513,Bad,There is likely a bookshelf to stand against the wall.,0.2590259305,12,-90.66116788846311,10,-7.555097324038592
+514,Bad,There is likely a river to run down the mountain.,-0.118308090076923,11,-78.50158256581001,10,-7.1365075059827285
+515,Bad,To whom did you give what?,0.80318689825,7,-55.823772237083006,6,-7.974824605297572
+516,Bad,To whom did you contribute what?,0.1798333608333333,7,-57.78410324130734,6,-8.254871891615334
+517,Bad,To whom did you send what?,0.58096128,7,-57.12609478787818,6,-8.160870683982598
+518,Bad,To whom did you administer what?,0.2383482139230769,7,-59.9695548518965,6,-8.567079264556643
+519,Bad,To whom did you yield what?,0.0224664338333333,7,-57.878594894737795,6,-8.268370699248257
+520,Bad,To whom did you grant what?,0.3756004947692307,7,-57.71416703562409,6,-8.244881005089155
+521,Bad,To whom did you address what?,0.0286340138333333,7,-56.67123341629987,6,-8.095890488042839
+522,Bad,To whom did you present what?,0.7281743306153846,7,-55.64327264914116,6,-7.949038949877308
+523,Bad,Some frogs and a fish is in the pond.,-0.424027051,11,-77.9671205981299,9,-7.087920054375445
+524,Bad,Some papers and a pen is in the drawer.,0.1429897373846154,10,-70.90863964166235,9,-7.0908639641662345
+525,Bad,Some dogs and a cat is in the alley.,-0.4491525541538461,10,-70.37404671216149,9,-7.037404671216149
+526,Bad,Some boys and a girl is in the car.,-0.1945776804615384,10,-66.12447996330343,9,-6.612447996330343
+527,Bad,Some workers and a supervisor is in the office.,-0.4215557884615384,10,-68.53366784570827,9,-6.853366784570826
+528,Bad,Some players and a coach is in the arena.,-0.3373596034615385,10,-68.90923947639266,9,-6.890923947639266
+529,Bad,Some magazines and a book is in the storage box.,-0.5546292566363636,11,-77.78168056989566,10,-7.071061869990515
+530,Bad,Some sweaters and a shirt is in the suitcase.,0.1276766776923077,11,-80.04553077893961,9,-7.2768664344490555
+531,Bad,"That much the less you say, the smarter you will seem.",-0.7309639899230769,13,-90.45795528051428,11,-6.9583042523472525
+532,Bad,"That much the more you save, the better off you will be.",-0.7097835713076923,14,-90.57456598689156,12,-6.46961185620654
+533,Bad,"That much the less you know, the easier it will be to lie.",-0.9322088440769232,15,-98.39493199538626,13,-6.559662133025751
+534,Bad,"That much the more you give, the happier you will be.",-0.5407676675454546,13,-84.86738460395388,11,-6.528260354150299
+535,Bad,"That much the less you complain, the nicer this trip will be.",-0.6912451055384615,14,-101.16941467716941,12,-7.2263867626549585
+536,Bad,"That much the more you talk, the less you listen.",-0.6778646243333334,12,-79.87418911330694,10,-6.656182426108912
+537,Bad,"That much the less you scratch it, the faster it will heal.",-1.273295059,14,-99.65578211018695,12,-7.118270150727639
+538,Bad,"That much the more you learn, the more you realize you don't know everything.",-0.7094229426923077,17,-116.9068405186781,14,-6.876872971686947
+539,Bad,Sue asked what who bought.,-0.7986824809166666,7,-57.49902605373634,5,-8.214146579105192
+540,Bad,Nina wondered what who ordered.,-0.7581693885384615,7,-62.03260212788585,5,-8.861800303983694
+541,Bad,Jack figured out what who stole.,-0.5462794070833333,7,-61.10451581905755,6,-8.72921654557965
+542,Bad,Dale asked what who said.,-0.7460514224615384,7,-54.897620496283544,5,-7.842517213754792
+543,Bad,Heather wondered what who ate.,-0.731821757,7,-63.86335447907677,5,-9.123336354153825
+544,Bad,Nick figured out what who found.,-0.9574983128333332,7,-57.41585358935346,6,-8.202264798479066
+545,Bad,Brian asked what who sent.,-1.0131573780769232,6,-49.45372413500612,5,-8.242287355834353
+546,Bad,Melissa wondered what who hid.,-0.5927008243076923,7,-65.83497477794077,5,-9.404996396848682
+547,Bad,I talked to with whom you danced yesterday.,-0.8249466424545454,9,-71.47288111810818,8,-7.941431235345353
+548,Bad,You spoke to for whom I sang last week.,-1.1068714606923076,10,-77.6934878986524,9,-7.769348789865241
+549,Bad,They envy with whom I studied last night.,-0.8420781083846154,9,-75.17640383288855,8,-8.35293375920984
+550,Bad,We need on whom you rely a lot these days.,-1.122867991076923,11,-82.57482309073724,10,-7.506802099157931
+551,Bad,She visited for whom she baked the cake.,-0.7067358806923077,9,-74.76123519881239,8,-8.306803910979154
+552,Bad,I depend on with whom I grew up.,-0.9935404006923078,9,-66.2793056083192,8,-7.364367289813245
+553,Bad,They nominated through whom we contacted them.,-1.1927539517692307,8,-69.299874227044,7,-8.6624842783805
+554,Bad,Me would have been elected.,-1.2197149835,6,-45.61581314557999,5,-7.602635524263332
+555,Bad,Her would have been hired.,-1.0159101811666666,6,-46.483032430393585,5,-7.7471720717322645
+556,Bad,Him would have been fired.,-1.2630186115384616,7,-53.53051200005278,5,-7.64721600000754
+557,Bad,Us would have been selected.,-1.0106597029230768,6,-45.48924931365248,5,-7.5815415522754135
+558,Bad,Them would have been promoted.,-0.9828358070833332,7,-49.37972371311845,5,-7.054246244731208
+559,Bad,Me would have been chosen.,-1.239277833615385,6,-44.99996718005822,5,-7.499994530009704
+560,Bad,Her would have been recognized.,-0.7077408683333333,6,-45.52711396939649,5,-7.587852328232748
+561,Bad,Him would have been replaced.,-1.3437771968461538,7,-53.02404377353982,5,-7.574863396219975
+562,Bad,I seem eating sushi.,-1.322089553153846,6,-53.227157459910785,4,-8.871192909985131
+563,Bad,I tend drinking milkshakes.,-1.0674726177692309,7,-61.23455404052594,4,-8.74779343436085
+564,Bad,I appear lifting weights.,-0.5855128503846154,5,-43.65046156980599,4,-8.730092313961197
+565,Bad,I turned out collecting coins.,-0.1164409508461538,6,-50.78886478206538,5,-8.464810797010896
+566,Bad,I turned out running marathons.,-0.5808324206923077,7,-55.41417833854939,5,-7.916311191221341
+567,Bad,I appear playing tennis.,-0.9282197193076924,5,-42.378691015943126,4,-8.475738203188625
+568,Bad,I tend taking vacations.,-0.913562337818182,6,-48.055853338340945,4,-8.00930888972349
+569,Bad,I seem missing work.,-1.223050988,5,-38.18624650466062,4,-7.637249300932124
+570,Bad,Into which room did walk three men?,-0.7639090985384616,8,-70.25956702414175,7,-8.782445878017718
+571,Bad,Down which street did drive two cars?,-1.2090667516923077,8,-71.34155837978734,7,-8.917694797473418
+572,Bad,Up which hill did run four horses?,-1.0078871735833332,8,-72.9069458249545,7,-9.113368228119313
+573,Bad,In which field did play two teams?,-1.2231555044615383,8,-64.83915593196242,7,-8.104894491495303
+574,Bad,Along which beach did stroll four couples?,-0.9073969815,8,-78.97033786605718,7,-9.871292233257147
+575,Bad,Around which track did race three drivers?,-0.9279969195384616,8,-73.63804124257905,7,-9.204755155322381
+576,Bad,Over which bridge did drive six trucks?,-0.6140699895384616,8,-74.94363346913214,7,-9.367954183641517
+577,Bad,Through which tunnel did race five sports cars?,-0.8423615128461539,9,-86.32534009938922,8,-9.591704455487692
+578,Bad,Into which room three men walked?,-0.990066083,7,-62.755289023277264,6,-8.96504128903961
+579,Bad,Down which hill the car rolled?,-0.7336376904615385,7,-60.743331219126226,6,-8.677618745589461
+580,Bad,Through which door the soldiers entered?,-0.2727907081666667,7,-60.04188465335301,6,-8.577412093336145
+581,Bad,From which direction came the fire?,-0.1066394551538461,7,-55.40181754624,6,-7.914545363748571
+582,Bad,Onto which floor fell the wine glass?,-0.1000962053333333,9,-76.02641543996548,7,-8.447379493329498
+583,Bad,Around which corner ran the survivors?,-0.0884647893076923,7,-62.60714923303829,6,-8.943878461862614
+584,Bad,Over which hill flew a helicopter?,-0.3436601275384615,7,-64.86922117071387,6,-9.267031595816267
+585,Bad,Up which staircase walked the rescuers?,-0.7171161644615385,8,-73.2281446668763,6,-9.153518083359538
+586,Bad,"Blake said that he would beard his tormentor before the night was up, but the actual doing of so proved rather difficult.",-0.97644619425,26,-198.65667310019225,22,-7.640641273084317
+587,Bad,"My roommate said that he would bring home more milk, but the actual doing of so remains to be seen.",-0.2265150912307692,23,-169.99310593738122,20,-7.391004605973096
+588,Bad,"Megan said that Ben might propose to her, but the actual doing of so would take much courage.",-0.3604233462307692,21,-159.51475713924984,18,-7.595940816154754
+589,Bad,"The dentist said that I should start flossing, but the actual doing of so is burdensome.",-0.3071511503076923,21,-160.9572063668081,16,-7.664628874609909
+590,Bad,"The label said that he should handle the package with care, but the actual doing of so was not easy for the driver.",0.0600177465384615,25,-171.69102663905397,23,-6.867641065562159
+591,Bad,"Alex said we should take Sunset Blvd, but the actual doing of so was slowed down by heavy traffic.",-0.2572832792307692,23,-184.5007223463659,19,-8.021770536798517
+592,Bad,"The politicians said that we should use less gas, but the actual doing of so has proved very challenging.",-0.1843530376666666,21,-155.61420573148234,19,-7.410200272927731
+593,Bad,"Mr. Ted said we should write five pages each night, but the actual doing of so turned out to be impossible.",-0.434584402076923,24,-179.58011412864207,21,-7.482504755360086
+594,Bad,It will take from three five days for him to recover.,0.4059040565833333,12,-87.4892546961717,11,-7.290771224680975
+595,Bad,It will take from two four hours for the plumber to fix the leak.,-0.7986146255384615,16,-120.4603383757661,14,-7.528771148485381
+596,Bad,It will take from six eight weeks for your furniture to be delivered.,0.0257849894999999,14,-107.50167943797061,13,-7.678691388426472
+597,Bad,It will take from eight ten minutes for the material to harden.,-0.1501421246153846,14,-101.86751502656247,12,-7.2762510733258905
+598,Bad,It will take from two three months for the medication to work.,-0.213702679,13,-90.28187797556441,12,-6.944759844274186
+599,Bad,It will take from 20 25 years for this roof to leak again.,-0.6048580141666666,14,-106.5839990129816,13,-7.613142786641542
+600,Bad,It will take from three four hours for most girls to get ready for the prom.,-0.2156359917692308,17,-125.64296325163238,16,-7.390762544213669
+601,Bad,It will take from five seven days for your cat to feel better.,-0.0523743002307692,14,-106.39661033612641,13,-7.599757881151887
+602,Bad,"An hour, they slept, and then went to work.",-0.1286410498461538,12,-82.40978358380285,9,-6.867481965316904
+603,Bad,"A few minutes, we walked, and then sat down on a bench.",-0.3836107480833333,15,-104.62415184679632,12,-6.974943456453088
+604,Bad,"An hour, the twins jogged, and then swam a mile.",-0.6207208779090909,15,-116.0517291168317,10,-7.736781941122113
+605,Bad,"Five months, Sandy worked, and then went on vacation.",-0.032195445,12,-92.81372835383391,9,-7.734477362819493
+606,Bad,"A minute, he lingered, and then joined the celebration.",-0.1816033172307692,13,-93.31482610546135,9,-7.17806354657395
+607,Bad,"An entire afternoon, we shopped, and finally found the right dress.",0.1914207689230769,15,-114.58596160850682,11,-7.639064107233788
+608,Bad,"A while, Patti and Marcia talked, and then took a bus downtown.",-0.8805410875384615,17,-130.16011057205984,12,-7.656477092474108
+609,Bad,"A few days, the newlyweds travelled, and then settled down at a motel.",-0.0482188506923076,18,-134.81526495683173,13,-7.489736942046207
+610,Bad,Who will you give the keys?,0.7075969095,7,-53.80768103535749,6,-7.686811576479641
+611,Bad,Who did Sebastian lend his history notes?,0.3359307506153846,8,-77.2614176767015,7,-9.657677209587687
+612,Bad,There seems a man to be in the garden.,-0.5618739868461539,10,-64.59529816083557,9,-6.459529816083557
+613,Bad,There appears a duck to be in the back yard.,-0.3991908381538461,11,-77.7010204949817,10,-7.063729135907428
+614,Bad,There seems a box to be on your doorstep.,0.331674966,12,-86.9430010143959,9,-7.245250084532992
+615,Bad,There appears a book to be on the coffee table.,-0.633226485923077,11,-76.07557155078842,10,-6.915961050071675
+616,Bad,There seems a gun to be under his jacket.,-0.6018270746153846,10,-73.46188929422202,9,-7.346188929422202
+617,Bad,There appears a problem to be with the space shuttle.,0.646095331,11,-76.93706217273811,10,-6.994278379339828
+618,Bad,There seems a stain to be on my pants.,-0.0370082186153846,10,-73.9978058997301,9,-7.39978058997301
+619,Bad,There appears a scratch to be on this CD.,-0.1448213506923076,10,-70.91390966342071,9,-7.091390966342071
+620,Bad,Eva was killed from John.,-0.9007525328333332,7,-53.28331280938525,5,-7.611901829912179
+621,Bad,Hillary was interviewed from the FBI.,-0.5361054365384615,8,-64.41102893301888,6,-8.05137861662736
+622,Bad,Steve was scolded from his teacher.,-0.47025751125,9,-76.35659584239835,6,-8.484066204710928
+623,Bad,Caroline was congratulated from her coworkers.,0.0809305539230769,9,-81.00060079529887,6,-9.000066755033208
+624,Bad,Dale was suspended from the principal.,-0.6719596193076923,8,-61.60802572877842,6,-7.701003216097303
+625,Bad,Linda was hired from Theresa.,-0.3129564333846154,7,-59.31572429871008,5,-8.473674899815725
+626,Bad,Marcie was fired from her manager.,-0.5744009978461538,8,-65.01836755762258,6,-8.127295944702823
+627,Bad,John was kissed from his mother.,-0.4915338063076923,7,-54.58352496130684,6,-7.797646423043835
+628,Bad,The boat sank to collect the insurance.,-0.2578306125384615,8,-63.20736485637723,7,-7.900920607047154
+629,Bad,The chamber flooded to drown the spiders.,0.2690942661538461,9,-77.72297299443683,7,-8.635885888270758
+630,Bad,The reward doubled to help catch the thief.,0.8405521177,9,-73.91119453758154,8,-8.21235494862017
+631,Bad,The freezer defrosted to remove the ice build-up.,0.5262987531538461,13,-104.85741725604886,8,-8.06595517354222
+632,Bad,The pool emptied to find the ring.,-0.612791984923077,9,-69.95823131920653,7,-7.77313681324517
+633,Bad,The balloon burst to punish the child.,-0.0723808558461538,8,-63.38954036355309,7,-7.923692545444136
+634,Bad,The pond drained to reduce mosquitoes.,-0.0603509736153846,7,-62.35080396697209,6,-8.90725770956744
+635,Bad,The specimen thawed to study it more closely.,-0.6074279010769231,10,-81.0709463482211,8,-8.10709463482211
+636,Bad,"John broke a cup, and Mary did so with a saucer.",-0.1523148204166667,14,-103.11769322321526,11,-7.365549515943947
+637,Bad,Lily will dance who the king chooses.,-0.9715162279090908,9,-75.5626681535497,7,-8.395852017061078
+638,Bad,Sherry met a man very fond of whom she found herself.,-0.9419314273846154,13,-107.80897983163923,11,-8.292998448587634
+639,Bad,Nate argued with a manager technically subordinate to who he later found himself.,-1.0630758946923078,15,-125.02211229563754,13,-8.334807486375835
+640,Bad,Carrie fired an assistant dependent on who she later found herself.,-0.9879186563076924,13,-112.9758453495229,11,-8.690449642270993
+641,Bad,Pete was forced to talk to a teacher generally wary of who he finds himself.,-1.0449885132307692,17,-134.19393890231504,15,-7.893761111900885
+642,Bad,Helen listened to the advice of a doctor usually skeptical of who she finds herself.,-0.6710543509090909,17,-135.50249741704167,15,-7.970735142178921
+643,Bad,Cindy's mother cautioned her not to date a guy too similar to who she finds herself.,-0.6584894087692308,21,-168.32928716892735,16,-8.015680341377493
+644,Bad,Eric began a romantic relationship with an employee superior to who later found himself.,-1.1744675183076922,15,-123.43628894763752,14,-8.229085929842501
+645,Bad,Rebecca married a man true to who she intends to stay.,-0.9227761920769232,13,-104.84240419565664,11,-8.064800322742819
+646,Bad,What did who buy?,-0.935527794846154,5,-40.22595931566959,4,-8.045191863133919
+647,Bad,What did who say?,-0.3270587789230769,5,-38.604331787602284,4,-7.720866357520457
+648,Bad,What did who eat?,-0.4320075610833333,5,-40.58596256555689,4,-8.117192513111378
+649,Bad,What did who steal?,-0.3858889373846154,5,-42.12135810557578,4,-8.424271621115157
+650,Bad,What did who bring?,-0.4178906553333333,5,-39.858083924645655,4,-7.971616784929131
+651,Bad,What did who read?,-0.3017170746923077,5,-39.12438337514979,4,-7.824876675029958
+652,Bad,What did who sell?,-0.5202933817500001,5,-40.62805716423127,4,-8.125611432846254
+653,Bad,What did who wear?,-0.2434100023333333,5,-40.84617892781399,4,-8.169235785562798
+654,Bad,Ice cream gives me in the morning brain-freeze.,-0.8331694956666666,12,-97.14838822550928,8,-8.09569901879244
+655,Bad,She baked him for his birthday a cake.,-0.902407982,9,-72.70088509292182,8,-8.077876121435757
+656,Bad,John picked her before their date some flowers.,-0.8053623601666666,9,-74.79229695671523,8,-8.310255217412804
+657,Bad,He envied me after the promotion my success.,-1.0366585547692306,10,-81.18584608973113,8,-8.118584608973112
+658,Bad,He waved them at the end of the night goodbye.,-0.5420934957692308,11,-79.796593952688,10,-7.254235813880727
+659,Bad,They brought the animals after the zoo closed some food.,-0.8589349846153846,11,-87.51724604801424,10,-7.956113277092204
+660,Bad,We built them after the earthquake a new house.,-1.293364291153846,10,-74.00609933536273,9,-7.400609933536273
+661,Bad,She denied him after the deal fell through the promotion.,-0.2185740493076923,11,-85.13845187869043,10,-7.73985926169913
+662,Bad,Who do you wonder which picture of is on sale?,-1.0137037773076922,11,-83.94575307455798,10,-7.63143209768709
+663,Bad,Who does she wonder which story about is on the front page?,-1.255802843846154,13,-100.4595834625535,12,-7.727660266350269
+664,Bad,Who do you wonder which article by is in print?,-1.3745412744615384,11,-84.19250792884624,10,-7.65386435716784
+665,Bad,Who do you wonder which letter to is in the mail?,-0.8685425599090909,12,-86.99919080378412,11,-7.24993256698201
+666,Bad,Who does Angela wonder which story about is online?,-1.1959070662307691,10,-87.10031179665596,9,-8.710031179665595
+667,Bad,Who do you wonder which student of is in trouble?,-1.0635169810769232,11,-83.06743214514118,10,-7.55158474046738
+668,Bad,The count gives the creeps to me.,-0.3711465151538461,9,-64.15679448254895,7,-7.128532720283216
+669,Bad,The lighting here gives a headache to me.,-0.2166810216153846,9,-68.26091399506109,8,-7.584545999451232
+670,Bad,The teacher denied his extra credit to George.,0.1211057275454545,9,-73.30156247909638,8,-8.14461805323293
+671,Bad,The reporter envied my success to me.,-1.114887883923077,9,-72.13621634761822,7,-8.015135149735357
+672,Bad,The judge spared his life to the murderer.,-0.7902296322307693,9,-69.36222162249722,8,-7.706913513610802
+673,Bad,The IRS denied her refund to Lilly.,-0.5256812288461539,8,-69.45533338875298,7,-8.681916673594122
+674,Bad,The doctor envied her success to the nurse.,-0.7833967131538462,10,-79.23932343917978,8,-7.923932343917978
+675,Bad,The police officer spared an ordeal to the prisoner.,-0.3643091713846154,12,-100.45889704251007,9,-8.371574753542506
+676,Bad,At that battle were given the generals who lost hell.,-1.026961994846154,11,-88.13222137246757,10,-8.012020124769778
+677,Bad,In that room is given anyone who stays long enough horrible headaches.,-1.2578028277692308,13,-110.23296820753467,12,-8.479459092887282
+678,Bad,At that time were given the tables we inherited from Aunt Selma a good scrubbing.,-0.8740583266153846,18,-150.87427497999738,15,-8.38190416555541
+679,Bad,With that Supreme Court decision were denied minorities some of their rights.,-0.4890799590833333,13,-104.74543657161091,12,-8.0573412747393
+680,Bad,On that day were given the girls who saw me the creeps.,-1.0988104565384615,14,-101.93395025116575,12,-7.28099644651184
+681,Bad,With that announcement were many citizens denied the opportunity to protest.,-0.4183514233846154,12,-95.12500658229108,11,-7.92708388185759
+682,Bad,During that game was given the team from Illinois hell.,-1.0825807816363635,11,-83.67707382409272,10,-7.607006711281156
+683,Bad,At that point were given the counters that had just been used a quick wipe.,-1.1680343432307692,16,-120.36637452427712,15,-7.52289840776732
+684,Bad,At that time were given the tables we inherited from Aunt Selma a good scrubbing.,-1.0146539405384616,18,-150.87427497999738,15,-8.38190416555541
+685,Bad,At the end of the year was denied the manager that I hired a promotion.,-1.0016623925384616,16,-110.14620790019796,15,-6.884137993762373
+686,Bad,Before the award ceremony was picked the prom queen some flowers.,-0.9615784705833332,12,-102.1788891648915,11,-8.514907430407625
+687,Bad,On his birthday was baked the sick boy a cake.,-0.9994643607692308,11,-90.13300066460498,10,-8.193909151327725
+688,Bad,At the Oscars was envied the actor in the blockbuster movie his success.,-0.9029045158333332,18,-143.24400681477425,13,-7.95800037859857
+689,Bad,After the dinner party were waved the departing guests goodbye.,-0.86341908,11,-97.2274349448869,10,-8.838857722262444
+690,Bad,During the heat wave were brought the animals kept at the zoo some water.,-1.1813364375,15,-117.0064541860146,14,-7.80043027906764
+691,Bad,During the cleanup were built the earthquake victims a new house.,-1.0368450639166666,12,-95.74292815378932,11,-7.97857734614911
+692,Bad,The man that he gave the creeps last night to is over there.,-0.7829063538461539,15,-104.20555730100156,13,-6.947037153400104
+693,Bad,There had all hung over the fireplace the portraits by Picasso.,-0.8077452074166667,13,-108.84545974806892,11,-8.372727672928379
+694,Bad,There had all prevailed in the trial the defendants we were rooting for.,-0.953623637846154,15,-106.51450367950952,13,-7.100966911967301
+695,Bad,There had all loomed over us the projects we had been putting off.,-0.518322716,15,-117.34982919342792,13,-7.823321946228528
+696,Bad,There had all lived across the street the kids who were vandalizing our yard.,-0.5706433480769231,17,-138.929464582756,14,-8.17232144604447
+697,Bad,There had all emerged from the darkness the raccoons Jamie had seen earlier.,-0.339569542,16,-131.26272129472343,13,-8.203920080920215
+698,Bad,There had all stood in the corner the grandfather clocks Maria had collected over the years.,-0.668351843,17,-132.02633753804506,16,-7.766255149296768
+699,Bad,There have all accumulated in the basement the trophies Trevor has won playing sports.,-0.8362253976153846,16,-133.5356839756019,14,-8.345980248475119
+700,Bad,There have all arisen in these negotiations the issues the lawyers warned us about.,-0.311352127,15,-117.9680837329341,14,-7.86453891552894
+701,Bad,"Read things, Mike did quickly.",-1.3036646014166666,7,-55.25287568401125,5,-7.89326795485875
+702,Bad,"Examine things, Katie did diligently.",-0.6723894768461538,9,-81.06741650924944,5,-9.007490723249937
+703,Bad,"Steal things, the thief did sneakily.",-0.8310816410833334,10,-82.47493929847151,6,-8.24749392984715
+704,Bad,"Clean the room, the child did reluctantly.",-0.7075052111538461,9,-66.35221144237089,7,-7.3724679380412095
+705,Bad,"Eat cookies, the fat kid did voraciously.",-0.6071971302307693,12,-99.67092468422716,7,-8.305910390352263
+706,Bad,"Jump on things, the youngster did excitedly.",-0.6208744406153847,12,-94.78335294317337,7,-7.8986127452644475
+707,Bad,"Frighten people, the clown did willingly.",-0.961671475,10,-87.08411475334817,6,-8.708411475334817
+708,Bad,"Threaten students, the bully did triumphantly.",-0.7094280353846154,11,-95.43817351349925,6,-8.676197592136296
+709,Bad,"Want to write, Randy did a novel.",-1.3472369675384617,9,-68.93806688474285,7,-7.6597852094158725
+710,Bad,"Expect to receive, Sarah did a good grade.",-1.2421316725384617,10,-77.294525259605,8,-7.729452525960499
+711,Bad,"Try to solve, Martin did the math problem.",-1.30506147725,10,-76.45904972367302,8,-7.645904972367302
+712,Bad,"Promise to wash, Neal did the car.",-1.3934569297692307,9,-69.50238768745965,7,-7.7224875208288495
+713,Bad,"Forget to walk, Susan did the dog.",-1.6713000929166666,9,-68.32111065794334,7,-7.5912345175492595
+714,Bad,"Learn to repair, Lisa did computers.",-1.2462593644615385,8,-66.34145138351298,6,-8.292681422939122
+715,Bad,"Hope to attend, John did college.",-1.1698174373076924,8,-62.46501280823963,6,-7.8081266010299535
+716,Bad,"Manage to pass, Tim did his exam.",-1.2964872996923078,10,-78.47604040502216,7,-7.847604040502216
+717,Bad,"When this column she started to write last year, I thought she would be fine.",-0.6734614908461538,17,-125.06934068057552,15,-7.357020040033854
+718,Bad,"When that play he started to perform this week, we believed he would be fine.",-0.9463346350769232,17,-122.83413343053847,15,-7.22553726061991
+719,Bad,"When those cakes you started to bake this afternoon, I figured they were for tonight's dessert.",-0.8801152978333333,19,-152.85569502854736,16,-8.04503658044986
+720,Bad,"When these books they started to arrange an hour ago, I thought they would tidy the rest of the room.",-0.827799736923077,22,-164.88905985091836,20,-7.494957265950834
+721,Bad,"When this exam we started to take this morning, it didn't look so long.",-1.0600307386666667,17,-124.62845568099601,14,-7.331085628293883
+722,Bad,"When that report Marnie started to present yesterday, I thought we were in for a lot of surprises.",-0.7977106700769231,21,-153.94467075917177,18,-7.330698607579608
+723,Bad,"When these paintings Fritz started to paint last year, I thought he was awfully talented.",-0.468374275,18,-150.26615821855682,15,-8.348119901030934
+724,Bad,"When this program George started to write last week, he believed it would work flawlessly.",-0.9104317601666668,18,-144.8134954890969,15,-8.045194193838718

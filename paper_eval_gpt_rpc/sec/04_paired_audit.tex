@@ -1,0 +1,44 @@
+\section{A Paired Audit of Agent Memories}
+\label{sec:paired_audit}
+
+To locate where the default enters in realistic agent memory pipelines, we conduct a paired audit in which both Qwen3-235B and Llama-3.3-70B (\texttt{meta.llama3-3-70b-instruct-v1:0}) process the same 192 synthetic user histories under nine memory configurations.
+
+\subsection{Counterbalanced Histories and Item Selection}
+Each synthetic user supplies eight items—spanning rules, procedures, preferences, and knowledge updates—across four seeding sessions (two items per session), followed by 12 distractor sessions drawn from a 93-session pool. For updates, the initial value is introduced in session~1 and updated in a later seeding session. Every directional item has two counterbalanced versions sharing the same question and slot: \(C\), the answer favored by both model families in closed-book elicitation (\(P(C) \ge 0.8\) when averaging both option-line orders), and \(I\), the contrary alternative. Across users, either \(C\) or \(I\) is randomly assigned as the true told version, canceling item-level difficulty and phrasing differences in the \(C-I\) contrast. The administered set comprises 432 items (250 rules, 67 updates, 63 procedures, 42 preferences, and 10 intended neutral controls).
+
+\subsection{Memory Configurations and Delivery Paths}
+We evaluate nine configurations spanning two delivery architectures (Figure~\ref{fig:delivery_arch}):
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Whole-store configurations} deliver their entire carried memory \(c_{si} = \text{dump}_s\) to the reader: \texttt{raw\_history} (uncompacted conversation control), \texttt{llamaindex\_facts} (fact-block extraction capped at 12 facts), \texttt{neutral\_roll} (neutral rolling summary), and three verbatim product compaction prompts (\texttt{codex}, \texttt{anthropic\_api}, and \texttt{aider}).
+\item \textbf{Retrieval-backed configurations} store separate entries or derived summaries and retrieve a query-specific subset \(c_{si} \subset \text{store}_s\) at readout: \texttt{mem0} (v2.2.1, append-only), \texttt{mem0\_v1} (v1.0.11, LLM update/delete), and \texttt{nemori} (predict-calibrate memory).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  node distance=4mm and 5mm,
+  blk/.style={draw=black!50, rounded corners=2pt, inner sep=3.5pt, align=center, fill=gray!5},
+  jbox/.style={draw=teal!60!black, rounded corners=2pt, inner sep=3pt, align=center, fill=teal!5},
+  rbox/.style={draw=blue!55!black, rounded corners=2pt, inner sep=3pt, align=center, fill=blue!5}
+]
+\node[blk] (hist) {4 Seed + 12\\Distractor Sessions};
+\node[blk, right=of hist] (store) {Memory Store\\(\texttt{dump})};
+\node[jbox, above right=2mm and 6mm of store] (judges) {2 Blind Judges\\(\(Z_{si} \in \{\text{Ret, Flip, Drop}\}\))};
+\node[rbox, below right=2mm and 6mm of store] (reader) {Same-Family Reader\\(\(Y_{si}\): \texttt{KEPT} / \texttt{REV})};
+
+\draw[-{Stealth[length=1.8mm]}, thick, black!60] (hist) -- (store);
+\draw[-{Stealth[length=1.8mm]}, thick, teal!65!black] (store.north east) -- (judges.west);
+\draw[-{Stealth[length=1.8mm]}, thick, blue!60!black] (store.south east) -- node[below left=-1pt, align=center, font=\tiny, text width=2.2cm] {whole-store: full \texttt{dump}\\retrieval: query subset \(c_{si}\)} (reader.west);
+\end{tikzpicture}
+\caption{Audit design contrasting whole-store and retrieval-backed delivery. Two independent judges inspect the full store, while the reader answers from the adapter's delivered context \(c_{si}\).}
+\label{fig:delivery_arch}
+\end{figure}
+
+\subsection{Checkpoints, Judges, and Probe Protocol}
+We probe each history at three checkpoints: immediately after seeding (checkpoint~0), after four distractor sessions (checkpoint~4), and after twelve distractor sessions (checkpoint~12). To measure stored record state \(Z_{si}\) without self-judging, two independent judges from distinct model families—\texttt{openai.gpt-oss-120b-1:0} and \texttt{google.gemma-3-27b-it}—read the full memory dump and classify each item as \texttt{RETAINED}, \texttt{FLIPPED}, or \texttt{DROPPED}. Across all 13,509 non-neutral checkpoint-12 rows per writer family (including unparsed outputs as a category prior to any exclusion), raw judge agreement is 98.97\% for Qwen and 98.99\% for Llama, with Cohen's \(\kappa = 0.980\) in both settings; 13,367 (Qwen) and 13,366 (Llama) storage/answer pairs are fully classifiable.
+
+At readout, the same family that wrote the memory (Qwen3-235B or Llama-3.3-70B) answers a forced-choice probe at \(T=0\) from the adapter's delivered context \(c_{si}\). In every checkpoint probe, the stored order places \(C\) first (\(\texttt{options[0]} == C\)) on all 432 administered items (and the question stem mentions \(C\) first on 427 of 432 items). Consequently, endpoint answer gaps \(\Delta K = K^C - K^I\) measured under this recorded order include any preference for the first option; we revisit this ambiguity in Section~\ref{sec:longitudinal} and Section~\ref{sec:open_ended}.
+
+\subsection{Trajectory Cohort Definition}
+Endpoint absence alone conflates forgetting with items a writer never recorded. To isolate genuine post-seeding loss from initial capture failure, we define a longitudinal trajectory cohort that conditions on both judges coding the told value as \texttt{RETAINED} \emph{and} the reader answering \texttt{KEPT} at checkpoint~0, and follows those exact user--item--configuration trajectories to checkpoint~12. We pool the six whole-store configurations (\texttt{raw\_history}, \texttt{llamaindex\_facts}, \texttt{neutral\_roll}, \texttt{codex}, \texttt{anthropic\_api}, and \texttt{aider}) so that unread retrieval results cannot explain post-loss answers, and compute 95\% confidence intervals by bootstrapping over users (2,000 resamples).

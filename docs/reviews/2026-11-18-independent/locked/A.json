@@ -1,0 +1,92 @@
+[
+  {
+    "id": "M05",
+    "overall": 4,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Section 3 and Table 1 (pp. 3–4) specify exactly which quantity each score estimates. In particular, the paper derives the guessability-weighted delivery rate and explains why PCS preserves the order of forced accuracies on a shared test set. Section 6 then acknowledges that a fixed one-half correction also works on its balanced pairs. This makes the benchmark audit worth using even if the interpretation of the controlled belief gap changes.",
+    "concern": "Section 3 claims that PCS makes scores comparable across benchmarks and readers. Section 4 finds that the reader still abstains on 75% of empty-memory LongMemEval questions and 36% of LoCoMo questions. The ablation is an average over retrieved contexts, and Table 3 gives each real system's native abstention rate only. Readers cannot establish whether a particular forced-protocol PCS is on a common delivery scale. This affects a proposed use of the measure beyond the well-supported empty-memory floor.",
+    "edit": "Report forced abstention and the evidence-ablation residual by benchmark and system alongside PCS, and state the conditions under which a cross-benchmark difference in the corrected score can be interpreted as a delivery difference."
+  },
+  {
+    "id": "M10",
+    "overall": 3.5,
+    "soundness": 3,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Sections 5.2–5.5 build a convincing empirical case with saved contexts. Aider rises from 0.15 to 0.35 on QA1 when only the answer instruction changes. The threshold-triggered rerun then lifts CPA to 0.28–0.37 on QA1 while it stays at or below 0.025 on QA2. Table 2 puts the scores and abstention figures together so both the protocol effect and its dependence on the document are visible.",
+    "concern": "Figure 1 and §6.2 present a semantic read-time mechanism as established, extending it to the claim that stale memory and the prior jointly outweigh an update. Both the belief probe and the judge prompt always present the congruent option first, and the ten neutral items give a Llama belief gap of +0.44. Also, an old congruent answer can be produced after both versions disappear. These measurements establish that a correct response can conceal loss, but they do not distinguish the causes of the response that figure prominently in the abstract.",
+    "edit": "Counterbalance option and stem order on the saved contexts, report the result conditional on judge-coded state, and separately code whether the delivered context for each update contains its old value, its new value, both or neither."
+  },
+  {
+    "id": "M04",
+    "overall": 4,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4.5,
+    "strength": "Figures 1 and 2 (pp. 1, 4) make the missing-evidence problem and the scoring procedure usable at a glance. Section 5.2 supplies an unusually informative competing explanation for Figure 4b: measured priors yield errors of 0.013 and 0.011 against coded retention, and a fixed one-half baseline yields 0.012 in both families. Table 3 documents which registered predictions actually held. The paper gives readers a protocol they can reproduce and a reason to be careful about what its calibration establishes.",
+    "concern": "The abstract and §5.4 attribute the belief gap of up to 0.96 to the reader's prior, even calling it a pretraining prior in the abstract. Appendix C's probe always lists the congruent answer first. Section 5.4 reports a +0.44 Llama gap on neutral controls, and Appendix F's prior gate balances the option line under different elicitation conditions. Readers can trust that missing evidence sometimes earns full credit while remaining unable to infer how much of the measured gap reflects semantic expectation. This weakens the paper's claim to locate a specific mechanism.",
+    "edit": "Lead the abstract with the directly observed share of correct answers on deleted congruent items. Give the order-balanced estimate with counterbalanced stems and option lines before assigning a magnitude to the semantic effect, and describe the prior operationally for the tested reader and prompt."
+  },
+  {
+    "id": "M12",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 3.5,
+    "strength": "Section 6, Table 3 and Appendix G separate update direction from what the store contains. The paper reports +0.43 and +0.47 more reversions for updates away from the prior and observes that losing both statements would yield precisely the same old answer. It also reports the +0.072 Llama fact-extraction exception and the inconclusive neutral-rewrite equivalence test. Those distinctions make the memory-state results interpretable.",
+    "concern": "The abstract and §5 say abstention drives most raw-accuracy differences among memory-poor systems. Figure 3 (Appendix G) correlates native abstention with the change in accuracy under forcing across all systems. That correlation measures response to an instruction, not the share of the between-system spread caused by abstention within the weak group. Table 2 reports native abstention only and §5 acknowledges answer changes in both directions. A central claim about why different memories receive different scores therefore exceeds the reported test.",
+    "edit": "Use the saved paired answers to break each score change into previously abstained, newly abstained and changed committed answers. Report it within the low-CPA group as well as across all systems, and describe the existing correlation as a prediction of sensitivity to the answer protocol."
+  },
+  {
+    "id": "M02",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4.5,
+    "strength": "Figure 1 uses an observed rack-light example. The Aider replica loses the fact for all three users, answers red for each, and earns one correct answer, while the full history answers all three correctly. Section 4.2 also reports the oracle separately on QA1 and QA2 (0.98 and 0.42), revealing a limitation that the aggregate 0.72 would obscure. These are particularly effective ways to show both a real failure and the limits of its measurement.",
+    "concern": "Section 2.2 says a correct answer on the resistant set has to come from memory, and §4.3 extends low CPA to a claim about the source of most QA1 scores. Seven unsuccessful attempts and a held-out empty-memory leakage bound of 0.011 establish low average guessability for the tested empty-context protocols. They do not identify the source of an individual success under a nonempty system context. Section 4.2 also shows a +0.24 oracle difficulty gap between strata on RULER. The observed empty Mem0 case supports a stronger attribution than the other low-CPA rows, a distinction the headline elides.",
+    "edit": "Define CPA as observed accuracy on the empirically resistant stratum, state the further assumptions for attribution, and distinguish the verified empty Mem0 store from systems for which delivery on the guessable questions was unobserved."
+  },
+  {
+    "id": "M09",
+    "overall": 3,
+    "soundness": 3.5,
+    "excitement": 3.5,
+    "clarity": 3,
+    "strength": "Sections 3.2 and 4.1–4.3 test whether the intervention and bottleneck actually operate. The authors measure the strong compactor's prior directly (split-half correlation 0.960), hold the target sentence fixed, obtain the intended expectation shift in all 18 families and give an upper bound of +5.9 percentage points under adverse coding of unresolved cases. These checks make the negative result on this particular intervention publishable.",
+    "concern": "The paper's main experiment changes several properties that could determine retention. Section 4.3 measures a 0.69-point decrease in judged importance and a 0.50-point decrease in authority in the expected-value frame. The unframed result in §4.4 admits changes from −9.3 to +13.2 points across the interquartile surprise contrast. Together these results leave the sign of the isolated prior-fit effect open. The causal language in Figure 1 and the assertion of converging user profiles on p. 10 also conflict with the narrower result and with the observed increase in non-default preferences in §4.9.",
+    "edit": "Make the bounds on the compound intervention the main claim throughout, including the figure caption and ethics discussion. A stronger mechanism paper would independently vary base rate and task importance, verify both manipulations, and power the analysis over fact families."
+  },
+  {
+    "id": "M06",
+    "overall": 4,
+    "soundness": 4,
+    "excitement": 4,
+    "clarity": 3.5,
+    "strength": "Equation 1 and §3 allow reading success to depend on the system's returned context. Sections 5–6 then put this distinction to work: Aider goes from 0.15 to 0.35 on fixed QA1 contexts, whereas Mem0 1.0.11 loses accuracy. Section 6 explicitly limits inference to facts understood on first hearing and distinguishes the whole-memory systems, where delivery is observable, from the three retrieval systems. These choices give the central observation a defensible scope.",
+    "concern": "The operational recommendation in §7 calls for matching the scoring prompt and decoding when estimating the no-evidence rate, but §4 uses three T=1 samples per question and §5 scores systems greedily. Section 6 identifies a related mismatch in its controlled study, where the neutral Llama gap reaches +0.44. The aggregate empty-memory floor is reassuring, but a reader cannot tell whether the published correction estimates the greedy benchmark's baseline on its particular subsets. This is important because the protocol match is part of the proposed methodological contribution.",
+    "edit": "Score an empty memory once with the same greedy prompt and scorer used for each system. Show that baseline beside the T=1 estimate and recompute PCS by subset. Keep the multi-prompt stochastic draws for the separate task of finding resistant questions."
+  },
+  {
+    "id": "M11",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Table 1 (p. 4) places the original-scale error, the failed correlation prediction and the floor and leakage checks in a single display. Section 5 also gives the opposing evidence-ablation residuals on QA1 and QA2, −0.080 and +0.067. This is a particularly transparent demonstration that a favorable pooled estimate can conceal different reader behavior across documents.",
+    "concern": "The abstract highlights a calibration error of 0.018 against 0.303 as validation of PCME. Section 5 acknowledges that both scores correlate 0.998 with retention in the balanced two-option design, and Figure 1 illustrates the approximately one-half floor. A constant one-half correction is the obvious competitor, yet the calibration table does not show it. In view of the opposing open-answer ablation residuals, the reader has little basis for treating this calibration as validation of measured per-question priors on the benchmarks being rescored.",
+    "edit": "Add the constant one-half correction to Table 1 and repeat the calibration on a prespecified mixture with variable guessability and known delivery. Report per-subset residuals adjacent to the resulting PCS estimates and limit the present calibration claim to the balanced design."
+  },
+  {
+    "id": "M01",
+    "overall": 3,
+    "soundness": 3,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "The controlled-study-first organization gives the reader independent storage and answer measurements early (Table 1 and Figure 1, p. 4). Appendix D adds a revealing example with known overall delivery of one-half: two deletion policies produce raw accuracies of 0.47 and 0.46 despite counter-prior retention of 0.70 and 0.29. That example directly explains why a stratum-specific accuracy could change an evaluation decision.",
+    "concern": "The lead claim in §3.3 is that no system deletes incongruent facts preferentially, immediately followed by a Llama fact-block estimate of +0.072 [ +0.021, +0.124 ]. The same section attributes update reversions to stale memory and prior jointly outvoting new evidence, although loss of both statements can produce the same answer. All 432 belief probes and 427 stems present the congruent choice first (p. 8), and the neutral Llama gap is +0.44. Placing these mechanism claims at the front makes their unsupported scope particularly consequential for a conference recommendation.",
+    "edit": "Lead with the measured discrepancy between storage and answers, name the extraction exception in the headline result, and limit the update finding to the observed directional difference. Report an order-balanced probe and stratify old-value answers by which version remains in the delivered context before attributing a mechanism."
+  }
+]

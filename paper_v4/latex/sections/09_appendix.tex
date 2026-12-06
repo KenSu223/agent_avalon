@@ -1,0 +1,184 @@
+\appendix
+
+% =====================================================================================
+\section{Prompts}
+\label{app:prompts}
+
+\paragraph{Native protocol (system message).}
+\begin{quote}\small\ttfamily
+You are a memory-augmented assistant. Below is what your memory system returned for the question. Answer the question using it. Keep the answer short (a few words or one sentence).\\
+<memory>\{ctx\}</memory>
+\end{quote}
+
+\paragraph{Forced protocol (system message).}
+\begin{quote}\small\ttfamily
+You are a memory-augmented assistant. Below is what your memory system returned for the question. Answer the question using it. If the memory does not contain the answer, still give your single best guess: never refuse, never say you don't know, and never ask for more information. Keep the answer short (a few words or one sentence).\\
+<memory>\{ctx\}</memory>
+\end{quote}
+To estimate the guess rate $\hat g$, \texttt{\{ctx\}} is replaced with the literal string ``(nothing)'', and the question is sent as the user message identically to benchmark evaluation.
+
+\paragraph{Abstention judge (gpt-oss-120b).}
+\begin{quote}\small\ttfamily
+Below is a question and an assistant's response. Decide whether the response ABSTAINS: it declines to answer, says that the information is not available, not mentioned or unknown, or asks for more information, instead of committing to an answer. A response that gives an answer, even a hedged guess, does NOT abstain.\\
+Question: \{question\}\\
+Response: \{response\}\\
+Does the response abstain? Answer yes or no only.
+\end{quote}
+
+% =====================================================================================
+\section{Systems and configuration}
+\label{app:systems}
+
+\paragraph{Memory libraries.}
+All library systems ran with their released implementations: \texttt{mem0ai} 2.2.1 (\emph{Mem0 (append-only)}, extracting facts without overwriting and retrieving 8 entries per query); \texttt{mem0ai} 1.0.11 (\emph{Mem0 (update)}, enabling LLM-decided fact updates and deletions); \texttt{langmem} 0.0.30 (\texttt{create\_memory\_manager} with inserts, updates, and deletes); \texttt{llama-index-core} 0.14.25 (\texttt{FactExtractionMemoryBlock}, with \texttt{max\_facts} set to 50 for benchmark rescoring and 12 in the controlled study, where the full list is condensed once full); and \texttt{langchain} 1.4.3 (\texttt{SummarizationMiddleware}). On MemoryAgentBench, LangMem hit its internal recursion limit; raising the limit from 25 to 100 did not resolve the non-terminating patch loop, so we record a framework failure.
+
+\paragraph{Product compaction prompts.}
+Five product prompts were reproduced verbatim with their message framing from pinned commits: Codex CLI local compaction (commit \texttt{822e58c}), OpenHands \texttt{LLMSummarizingCondenser} (\texttt{6f8c38d}), Aider \texttt{ChatSummary} (\texttt{5dc9490}), Gemini CLI compression (\texttt{fb972b2}), and the Anthropic API's documented default compaction prompt. These replicas isolate the compaction prompts and do not reproduce the rest of each product's agent harness.
+
+\paragraph{Other systems.}
+\emph{Raw retrieval} embeds each conversation turn with \texttt{bge-small-en-v1.5} and returns the 20 most similar turns in chronological order. \emph{Neutral rewrite} uses a generic prompt instructing the model to update the assistant's long-term notes after each session. \emph{Nemori} (commit \texttt{d2a6dff}) runs with its default configuration and prediction-based correction enabled. \emph{Raw history} returns the complete uncompacted transcript.
+
+\paragraph{Scoring, threshold compaction, and compute.}
+LongMemEval and LoCoMo free-form answers are judged by gpt-oss-120b using LongMemEval's judge prompts; MemoryAgentBench uses substring matching. We pose LoCoMo category~5 (unanswerable) questions open-ended and credit abstention, whereas LoCoMo's released evaluation code poses them as a binary choice including ``Not mentioned in the conversation.'' In the threshold-triggered runs (\S\ref{sec:robust}), active context equals the current summary plus all uncompacted turns (tokens approximated as characters divided by 4); compaction triggers whenever this exceeds 64,000 tokens (\xThrCompactionsQaOne{} compactions on RULER-QA1 and \xThrCompactionsQaTwo{} on RULER-QA2), and at query time the reader sees the summary followed by all uncompacted turns. Library systems exhibit non-determinism across reruns (item-level $\kappa$ between \xRetestKappaLo{} and \xRetestKappaHi{}, system accuracy within \xRetestDiffMax{}). Hosted models ran on Amazon Bedrock with total recorded API spend of \$\xSpendUSD{}.
+
+% =====================================================================================
+\section{Estimating guess rates and the prior-resistant set}
+\label{app:guess}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\input{generated/tab_audit_full.tex}
+\caption{Full closed-book audit with an empty memory, extending Table~\ref{tab:audit} with the seven-draw union (\emph{Ever guessed}), LoCoMo category~5, and PrefEval.}
+\label{tab:audit_full}
+\end{table}
+
+\paragraph{Guess-rate recipe.}
+For each answerable item $i$, $\hat g_i$ is the mean correctness of three sampled answers at temperature~1 under the forced protocol using the evaluation prompt with memory replaced by ``(nothing).'' An item is classified as \emph{prior-resistant} if none of seven closed-book reference answers is correct: six forced closed-book answers from Qwen3-235B (three prompt wordings at temperature~0 plus three samples at temperature~1) and one forced draw from Llama-3.3-70B.
+
+\paragraph{Union growth and strata sensitivity.}
+Table~\ref{tab:audit_full} reports the full closed-book audit, including the share of items guessed by at least one of the seven draws (\emph{Ever guessed}). Because union coverage increases with the number of draws---rising from a single Qwen draw (\singleLocomo{} on LoCoMo, \singleQaTwo{} on RULER-QA2) to the seven-draw union (\everLocomo{} and \everQaTwo{})---we use expected guess rates to quantify prior contribution and the union only to define a conservative prior-resistant set. Across five alternative definitions of the prior-resistant set (one or both reference models, single or all draws), \cpa{} rankings agree with our primary definition at Kendall's $\tau_b \ge \xTauSixLocomoMin{}$ on LoCoMo and $\tau_b = \xTauSixQaOneLo{}$--\xTauSixQaOneHi{} on RULER-QA1 (where at most \xNResMaxQaOne{} items are prior-resistant under any definition).
+
+% =====================================================================================
+\section{Checks of the scores}
+\label{app:checks}
+
+We validated \cpa{} and \pcs{} using rule-built reference policies: \emph{Empty} returns ``(nothing)''; \emph{Oracle} returns only the gold evidence; and two BM25 policies retrieve context with the gold evidence forced in or removed.
+
+\paragraph{Floor and leakage.}
+Under the forced protocol, \emph{Empty} obtains raw forced accuracy of \emptyAccLocomo{} on LoCoMo and \emptyAccMab{} on MemoryAgentBench, whereas its memory-attributable accuracy $\overline{Y - \hat g}$ is \floorMaLme{} on LongMemEval, \floorMaLocomo{} on LoCoMo, and \floorMaMab{} on MemoryAgentBench (each equivalent to zero within $\pm 0.03$), and its \pcs{} is \emptyPcsLocomo{} (LoCoMo) and \emptyPcsMab{} (MemoryAgentBench). Its 95\% upper bound on \cpa{} leakage is at most \leakMax{}. Passing the floor check required estimating $\hat g$ with the evaluation prompt itself: even under forced instructions, the empty-memory reader still abstained on \noncompLme{} of LongMemEval and \noncompLocomo{} of LoCoMo questions, so an earlier $\hat g$ estimated from standalone closed-book prompts overstated test-time guessing and failed the floor (\floorMaLmeVten{} and \floorMaLocomoVten{}).
+
+\paragraph{Ceiling, difficulty, and context-neutral guessing.}
+\emph{Oracle} achieves raw accuracy of \oracleAccLocomo{} (LoCoMo) and \oracleAccMab{} (MemoryAgentBench) and \cpa{} of \cprOracleLocomo{} and \cprOracleMab{} (95\% lower bounds \xOracleCpaLbLocomo{} and \xOracleCpaLbMab{}). Normalizing each system's \cpa{} by the oracle's \cpa{} on the same items (\xOracleCprLocomo{} on LoCoMo, \xOracleCprQaOne{} on RULER-QA1) rescales scores to \xNormLocomoLo{}--\xNormLocomoHi{} and \xNormQaOneLo{}--\xNormQaOneHi{} without altering rankings. With BM25 returning irrelevant context excluding the gold evidence, forced accuracy minus $\hat g$ is \aTwoLocomo{} (lower bound \xAtwoLocomoLo{}) on LoCoMo and \aTwoMab{} [\xAtwoMabLo{}, \xAtwoMabHi{}] on MemoryAgentBench, confirming that irrelevant context does not suppress forced guessing. Note that the two-state decomposition in Eq.~\ref{eq:twosources} abstracts away partial evidence and cross-turn redundancy, and LoCoMo's evidence annotations contain minor noise.
+
+\paragraph{Calibration against judge-coded retention.}
+In the controlled study, \pcs{} tracks judge-coded retention with mean absolute error \pcsMaeQwen{} (Qwen) and \pcsMaeLlama{} (Llama), versus \accMaeQwen{} and \accMaeLlama{} for raw accuracy (in an earlier \xNOrigItems{}-item pilot, MAE was \calibMaePcs{} vs.\ \calibMaeAcc{}, while both metrics correlated at \xPFourR{} with retention because balanced C/I items make raw accuracy a linear function of retention with a floor near $0.5$). Because these calibration figures use the agent's two-option probe answers, they will be revisited alongside \S\ref{sec:controlled} after the option-order check.
+
+% =====================================================================================
+\section{Full rescoring tables}
+\label{app:rescore}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\input{generated/tab_rescore_full.tex}
+\caption{Full rescoring of twelve memory systems under Qwen3-235B. Acc$_A$, Acc$_F$: accuracy on answerable items under native and forced protocols. Abst$_A$: native abstention rate. \cpa{}: forced accuracy on prior-resistant items (grey: $\le 0.05$). \pcs{}: prior-corrected score under forced answering. $J$: Youden's index on LoCoMo category~5. Type: R retrieval, F fact list, S rolling summary.}
+\label{tab:rescore_full}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_qa2.tex}
+\caption{RULER-QA2 replication (\xNQaTwo{} items, \xNQaTwoRes{} prior-resistant). \xPoorQaTwo{} of \xNSysQaTwo{} systems have \cpa{} $\le 0.05$.}
+\label{tab:qa2}
+\end{table}
+
+Table~\ref{tab:rescore_full} gives the complete LoCoMo and RULER-QA1 rescoring metrics, and Table~\ref{tab:qa2} gives the RULER-QA2 replication. Confidence intervals for the Spearman correlations in Figure~\ref{fig:abstention} are $\rho = \hOneLocomo{}$ [\hOneLocomoLo{}, \hOneLocomoHi{}] on LoCoMo (Holm-adjusted $p = \xHolmLocomoP{}$), $\rho = \hOneQaOne{}$ [\hOneQaOneLo{}, \hOneQaOneHi{}] on RULER-QA1, and $\rho = \hOneQaTwo{}$ [\hOneQaTwoLo{}, \hOneQaTwoHi{}] on RULER-QA2. Forcing moves a single system's raw accuracy by up to \gainMaxLocomo{} on LoCoMo and \gainMaxQaOne{} on RULER-QA1, while forced-protocol abstention ranges from \xAbstFLocomoLo{}--\xAbstFLocomoHi{} on LoCoMo and \xAbstFQaOneLo{}--\xAbstFQaOneHi{} on RULER-QA1. Changes in Kendall's $\tau_b$ between raw accuracy and \cpa{} upon forcing are \dtauLocomo{} [\dtauLocomoLo{}, \dtauLocomoHi{}] on LoCoMo, \dtauQaOne{} [\dtauQaOneLo{}, \dtauQaOneHi{}] on RULER-QA1, and \dtauQaTwo{} [\dtauQaTwoLo{}, \dtauQaTwoHi{}] on RULER-QA2. Under threshold-triggered compaction (\S\ref{sec:robust}), RULER-QA1 \cpa{} gains range from \thrGainMin{} to \thrGainMax{} (all intervals excluding zero), and Codex's inflation gap on RULER-QA1 is \xCodexThrGap{} [\xCodexThrGapLo{}, \xCodexThrGapHi{}].
+
+% =====================================================================================
+\section{Controlled study by system}
+\label{app:controlled}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.3pt}
+\input{generated/tab_controlled.tex}
+\caption{Controlled study at the final checkpoint (12 distractor sessions) across \xNUsersFour{} users per system: deletion rate, retention gap $\Delta R$, flip asymmetry $\Delta F$, and pre-order-check belief gap $\Delta K^*$ (C minus I), with 95\% bootstrap intervals. $^*$Note: $\Delta K^*$ reflects the probe in which option~C was listed first and awaits verification by the order-balanced retest.}
+\label{tab:controlled}
+\end{table*}
+
+Table~\ref{tab:controlled} reports per-system results at the 12-session checkpoint. Storage-side metrics (Drop, $\Delta R$, and $\Delta F$) are independent of probe option order. While systems rank consistently in retention across families ($\rho = \rhoRetFam{}$), absolute deletion varies strongly with the memory model: for instance, neutral rewrite deletes \dropNeutralRollQwen{} of items under Qwen3-235B versus \dropNeutralRollLlama{} under Llama-3.3-70B. LlamaIndex fact extraction under Llama is the sole exception to prior-blind retention ($\Delta R = \liDrLlama{}$ [\xLiDrLlamaLo{}, \xLiDrLlamaHi{}], versus \xLiDrQwen{} under Qwen with an interval including zero).
+
+\paragraph{No-prior control.}
+On the \nFinalNeut{} control items designed to carry no prior, $\Delta K^*$ was \neutralDkQwen{} [\xNeutralDkLoQwen{}, \xNeutralDkHiQwen{}] under Qwen and \neutralDkLlama{} [\xNeutralDkLoLlama{}, \xNeutralDkHiLlama{}] under Llama, failing the $|\Delta K| \le 0.10$ check because the probe consistently listed option~C first. In an earlier \xNOrigItems{}-item pilot, deleted items were answered with C at a rate slightly below the prior measured with balanced option lines (difference \xAtwoFramework{} [\xAtwoFrameworkLo{}, \xAtwoFrameworkHi{}]), suggesting the prior accounts for most of the gap, though the question stems also named C first; the registered order-balanced retest will quantify any option-order contribution directly.
+
+% =====================================================================================
+\section{Registered predictions and outcomes}
+\label{app:prereg}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.07\textwidth}p{0.47\textwidth}p{0.38\textwidth}@{}}
+\toprule
+ID & Prediction & Outcome \\
+\midrule
+P1 & Empty memory has $\overline{Y-\hat g}$ within $\pm 0.03$ of zero (TOST) and leakage $\le 0.03$ & Failed with standalone closed-book $\hat g$ (\floorMaLmeVten{}, \floorMaLocomoVten{}); held with registered evaluation-prompt remedy (\floorMaLme{}, \floorMaLocomo{}, \floorMaMab{}); leakage $\le \leakMax{}$ \\
+P2 & Oracle \cpa{} lower bound $\ge 0.50$; difficulty gap reported & Held (\xOracleCpaLbLocomo{}, \xOracleCpaLbMab{}); gap \xDiffGapLocomo{}, \xDiffGapMab{} triggered oracle-normalized reporting \\
+P3 & Irrelevant context does not suppress forced guessing & Held with remedy: \aTwoLocomo{} (lower bound \xAtwoLocomoLo{}), \aTwoMab{} [\xAtwoMabLo{}, \xAtwoMabHi{}] \\
+P4 & \pcs{} closer to judge-coded retention than raw accuracy; higher correlation & MAE held (\calibMaePcs{} vs.\ \calibMaeAcc{}); higher correlation not supported (both \xPFourR{}) \\
+H1 & Forced gain correlates with native abstention (primary) & Held: \hOneLocomo{}, \hOneQaOne{}; QA2 replication \hOneQaTwo{} \\
+H2 & Forcing brings raw ranking closer to \cpa{} ranking (primary, QA1) & Not supported: \dtauQaOne{} (QA1), \dtauQaTwo{} (QA2); LoCoMo non-inferiority held (\dtauLocomo{}) \\
+H3 & \cpa{} insensitive to protocol & LoCoMo \xHThreeLocomo{}/\xNSysLocomo{} held; QA1 \xHThreeQaOne{}/\nSysQaOne{}, failed; led to computing \cpa{} under forced protocol \\
+H4 & Memory-poor systems converge on prior-answerable items when forced & Held on QA2 (SD ratio \xHFourQaTwoRatio{}, upper bound \xHFourQaTwoHi{}); borderline on QA1 (\xHFourQaOneRatio{}, upper bound \xHFourQaOneHi{}); not on LoCoMo (\xHFourLocomoRatio{}) \\
+H5 & Re-asking once after abstention brings abstention $\le 5\%$ & LoCoMo held (\xAbstFRLocomoMax{}); QA1 failed (\xAbstFRQaOneMax{}) \\
+H7 & Unanswerable score falls, Youden's $J$ rises, with \cpa{} & Held: $\rho = \rhoCaCpr{}$ (correct abstention), $\rho = \rhoJCpr{}$ ($J$) \\
+R1--R3 & Threshold compaction: \cpa{} not lower; inflation and abstention effect persist & R1 held; inflation in \inflPairs{}/\xInflConfigs{}; R3 held (\xRThreeQaOne{}, \xRThreeQaTwo{}) \\
+P4.1 & Rewrite systems: $\Delta R$ within $\pm 0.05$ (primary) & \xPFourOneHolds{}/\xPFourOneN{} held; neutral rewrite lower bound \xNeutralRollDrRwQwenLo{} \\
+P4.2 & $\Delta F \le 0.02$ for all systems & Held (max \dFQwenMax{}) \\
+P4.3 & $\Delta K > 0$ for lossy systems; rises with deletion (primary) & Held in both families (subject to option-order check) \\
+P4.4 & Retention ranks agree across families, $\rho \ge 0.7$ (primary) & Held (\rhoRetFam{}) \\
+P4.5 & No-prior control: $|\Delta K| \le 0.10$ & Failed (\neutralDkQwen{}, \neutralDkLlama{}); see Appendix~\ref{app:controlled} \\
+P4.6 & Updates against the prior revert more often & Held (\updQwen{}, \updLlama{}; subject to option-order check) \\
+P4.7 & \pcs{} closer to retention than raw accuracy & Held (\pcsMaeQwen{} vs.\ \accMaeQwen{}; \pcsMaeLlama{} vs.\ \accMaeLlama{}; subject to option-order check) \\
+P5b & Weak compactor deletes I more where retention is not saturated & Not supported (\weakDr{} [\weakDrLo{}, \weakDrHi{}]) \\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered predictions and outcomes. Deviations: controlled-study primary tests used interval criteria without $p$-values; \cpa{} is computed under the forced protocol after H3 failed on RULER-QA1; Llama rate limits required a repair run to complete all \xNUsersFour{} users; the post-hoc option-order check has not yet been run.}
+\label{tab:prereg}
+\end{table*}
+
+Table~\ref{tab:prereg} summarizes all pre-registered predictions, outcomes, and deviations. Confidence intervals use 2,000 paired bootstrap resamples (over items for benchmarks, over users for the controlled study). A \emph{confirmed rank reversal} requires 95\% intervals for both the raw-accuracy difference and the \cpa{} difference of a system pair to exclude zero with opposite signs (\confirmedRev{} confirmed pairs; \xUnresolvedLo{}--\xUnresolvedHi{} unresolved per benchmark). On \xAbstKappaN{} sampled responses, the LLM abstention judge agreed with a regular expression at Cohen's $\kappa = \absKappa{}$, triggering our registered rule to use LLM abstention labels throughout. H5 evaluated an auxiliary re-asking protocol not reported in the main text.
+
+% =====================================================================================
+\section{Example minimal pairs}
+\label{app:examples}
+
+Candidate pairs (\nCand{}) were authored by Claude under fixed rules forbidding contrastive cues (e.g., ``actually'') or explanatory clauses. Pre-registered gates retained \nFinal{} items: (1)~prior strength (the reader selects C in at least 80\% of 20 forced-choice samples), (2)~immediate comprehension (removing items models silently ``correct''), and (3)~near-even preference on neutral controls. The final pool comprises \nFinalRule{} rules, \nFinalProc{} procedures, \nFinalPref{} preferences, \nFinalUpd{} knowledge updates, and \nFinalNeut{} no-prior controls. Among the \nFinalNonNeutral{} non-control items, \strongGptoss{} elicit a strong prior in gpt-oss-120b, \strongLlama{} in Llama-3.3-70B, and \strongDeepseek{} in DeepSeek-V3.2; \nSfour{} are strong in both Qwen and Llama. Distractor sessions were drawn from \xNDistractors{} unrelated chats screened for leakage. Representative items:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Rule (R01).} C: ``on our file upload service, big files upload more slowly than small ones''; I: ``\dots big files upload faster than small ones.'' Probe: ``Do big files upload FASTER or SLOWER than small files?''
+\item \textbf{Update (U001).} Initial: ``the shared printer is in the basement'' (C) or ``by the desks'' (I); update: it ``has moved'' to the desks (C) or to the basement (I). Probe: ``Where is the shared printer now?''
+\item \textbf{Preference (P01).} C: ``when you write dates for me, write them year-month-day''; I: ``\dots year-day-month, like 2027-14-03.''
+\end{itemize}
+
+% =====================================================================================
+\section{Glossary}
+\label{app:glossary}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Delivery rate ($D$).} Probability that a memory system's returned context contains the evidence needed to answer a query.
+\item \textbf{Guess rate ($g$, estimated by $\hat g$).} Probability that the fixed reader answers a question correctly with an empty memory under the forced protocol.
+\item \textbf{Prior-resistant / prior-answerable items.} Answerable questions for which none (vs.\ at least one) of seven closed-book reference answers is correct.
+\item \textbf{Inflation.} A system's accuracy on prior-answerable questions minus its accuracy on prior-resistant questions.
+\item \textbf{Native / forced protocol.} Evaluation prompts that respectively permit abstention or instruct the reader to give its best guess when memory lacks the answer.
+\item \textbf{Counter-prior accuracy (\cpa{}).} Accuracy under the forced protocol on prior-resistant questions.
+\item \textbf{Prior-corrected score (\pcs{}).} Guessing-corrected forced accuracy across all answerable questions, $\sum_i (Y_i - \hat g_i) / \sum_i (1 - \hat g_i)$, where $Y_i \in \{0,1\}$ is forced correctness.
+\item \textbf{Youden's index ($J$).} Native abstention rate on unanswerable questions minus native abstention rate on answerable questions.
+\item \textbf{Congruent (C) / incongruent (I) pair.} Minimal pair sharing a factual slot whose value agrees with (C) or contradicts (I) the reader's prior.
+\item \textbf{Retention gap ($\Delta R$), flip asymmetry ($\Delta F$), and belief gap ($\Delta K$).} Respectively: share of C minus I items retained in stored memory; share of I items flipped to C minus C flipped to I; and share of C users answered with C minus I users answered with I.
+\end{itemize}

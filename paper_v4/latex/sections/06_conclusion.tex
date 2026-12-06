@@ -1,0 +1,7 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+% The sentence on read-time entry rests on the agent's answers in sec:controlled; revise it with that
+% subsection if the option-order check returns D3.
+
+Raw accuracy on agent memory benchmarks conflates what a memory system retained with what a reader model can guess from its pretraining prior. Auditing existing benchmarks with an empty memory shows that this prior contribution varies widely across datasets and differs across memory-poor systems through abstention; scoring systems on the questions the reader cannot guess separates memory delivery from guessing. Controlled minimal pairs further reveal where the prior enters: compaction deletes expected and unexpected facts alike, and the prior fills the gap only at read time when the agent answers. Measuring progress in agent memory therefore requires questions that the prior cannot supply, because the counter-expectation facts about a user are precisely the ones an agent most needs to remember.

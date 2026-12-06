@@ -1,0 +1,27 @@
+{
+ "n": 261,
+ "labels": {
+  "contradiction": 179,
+  "neutral": 82
+ },
+ "categories": {
+  "negation in premise dropped": 129,
+  "non-contiguous, no negation cue": 94,
+  "identical strings": 22,
+  "contiguous subsequence (no negation cue)": 16
+ },
+ "by_label": {
+  "negation in premise dropped|contradiction": 118,
+  "non-contiguous, no negation cue|contradiction": 51,
+  "identical strings|contradiction": 6,
+  "contiguous subsequence (no negation cue)|neutral": 12,
+  "negation in premise dropped|neutral": 11,
+  "non-contiguous, no negation cue|neutral": 43,
+  "identical strings|neutral": 16,
+  "contiguous subsequence (no negation cue)|contradiction": 4
+ },
+ "order_among_nonneg_nonidentical": {
+  "order preserved": 67,
+  "order changed": 43
+ }
+}

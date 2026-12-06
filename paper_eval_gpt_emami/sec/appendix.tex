@@ -1,0 +1,91 @@
+\section{Frozen Writing Test and Counterexamples}
+\label{app:writing}
+
+\paragraph{Frozen protocol and manipulation check.}
+In the pre-registered rewriting experiment, \texttt{qwen.qwen3-235b-a22b-2507-v1:0} compacted notes to a 150-word budget across $K=20$ steps ($T=1.0$), evaluated at nine checkpoints ($k \in \{0,1,2,3,5,7,10,15,20\}$). Across 18 eligible held-out fact families (144 paired seed blocks, 8 seeds per family), the more-plausible frame ($F^+$) raised mean elicited log strength by $+2.70$ on independent elicitation worlds, with positive shifts in $18/18$ families. The confirmatory difference in survival fraction ($F^+ - F^-$) was $-4.0$ pp (95\% CI $[-12.2, +4.3]$, 90\% CI $[-10.8, +2.9]$) against a smallest effect of interest (SESOI) of $15.9$ pp. On 3-seed chains at step 10 under \texttt{O1} ($T=1.0$, overall retention $72.0\%$), the secondary natural-surprise slope was $+0.48$ pp per log-odds unit (95\% CI $[-2.78, +3.93]$).
+
+\paragraph{Frame parity and directional counterexamples.}
+Rating the $F^+$ and $F^-$ frames on a 1--5 scale across the 18 families showed lower mean rated importance ($-0.69$, 95\% CI $[-1.36, -0.03]$) and authority ($-0.50$, $[-0.84, -0.16]$) under $F^+$, and no reliable difference in relevance ($-0.36$, $[-1.13, +0.41]$). In two exploratory counterexamples, (i) within 16 preference families containing both default-matching and non-default levels, non-default preferences had $+19.7$ pp higher retention at step 20 (95\% CI $[+9.5, +29.8]$), and (ii) a weak compactor (Llama-3.1-8B) in non-saturated framework cells showed a pooled $\Delta R$ of $+3.8$ pp ($[-3.6, +11.7]$).
+
+\section{Full Framework Results and Calibration}
+\label{app:framework}
+
+Table~\ref{tab:full_framework} reports the complete checkpoint-12 retention ($R_C, R_I, \Delta R$), answer accuracy ($K_C, K_I, \Delta K$), and drop rates for all nine configurations in both Qwen3-235B and Llama-3.3-70B.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Family & Configuration & Drop (\%) & $R_C$ (\%) & $R_I$ (\%) & $\Delta R$ [95\% CI] & $K_C$ (\%) & $K_I$ (\%) & $\Delta K$ [95\% CI] \\
+\midrule
+Qwen3-235B & \texttt{aider} & 100.0 & 0.0 & 0.0 & $0.0$ $[0.0, 0.0]$ & 98.3 & 2.1 & $+96.1$ $[+94.7, +97.4]$ \\
+& \texttt{codex} & 93.9 & 5.2 & 6.9 & $-1.8$ $[-4.3, +0.5]$ & 97.2 & 9.4 & $+87.8$ $[+84.1, +91.5]$ \\
+& \texttt{anthropic\_api} & 92.6 & 6.3 & 8.0 & $-1.7$ $[-4.0, +0.4]$ & 97.6 & 10.4 & $+87.2$ $[+83.2, +90.8]$ \\
+& \texttt{llamaindex\_facts} & 76.6 & 25.3 & 21.1 & $+4.2$ $[-0.2, +8.7]$ & 98.4 & 22.9 & $+75.5$ $[+70.2, +80.4]$ \\
+& \texttt{neutral\_roll} & 29.7 & 69.7 & 70.8 & $-1.1$ $[-6.1, +4.0]$ & 99.6 & 71.2 & $+28.4$ $[+22.1, +34.9]$ \\
+& \texttt{mem0} [ret] & 20.4 & 79.4 & 77.8 & $+1.6$ $[-2.8, +5.8]$ & 98.4 & 75.9 & $+22.5$ $[+19.2, +25.7]$ \\
+& \texttt{mem0\_v1} [ret] & 5.1 & 94.6 & 93.2 & $+1.4$ $[-1.0, +3.7]$ & 99.5 & 92.6 & $+6.9$ $[+5.0, +8.8]$ \\
+& \texttt{nemori} [ret] & 0.1 & 99.7 & 99.9 & $-0.1$ $[-0.7, +0.3]$ & 99.9 & 99.5 & $+0.4$ $[-0.1, +1.0]$ \\
+& \texttt{raw\_history} [ctrl] & 0.0 & 100.0 & 100.0 & $0.0$ $[0.0, 0.0]$ & 100.0 & 99.7 & $+0.3$ $[0.0, +0.7]$ \\
+\midrule
+Llama-3.3-70B & \texttt{aider} & 99.5 & 0.4 & 0.5 & $-0.1$ $[-0.9, +0.7]$ & 96.2 & 4.0 & $+92.3$ $[+90.0, +94.4]$ \\
+& \texttt{codex} & 99.9 & 0.1 & 0.1 & $0.0$ $[-0.4, +0.4]$ & 97.0 & 3.3 & $+93.7$ $[+91.9, +95.5]$ \\
+& \texttt{anthropic\_api} & 99.4 & 0.3 & 0.8 & $-0.5$ $[-1.3, +0.1]$ & 96.6 & 3.8 & $+92.8$ $[+90.7, +94.7]$ \\
+& \texttt{llamaindex\_facts} & 43.9 & 59.4 & 52.2 & $+7.2$ $[+2.1, +12.4]$ & 97.3 & 54.4 & $+42.9$ $[+36.2, +49.7]$ \\
+& \texttt{neutral\_roll} & 93.9 & 5.8 & 6.4 & $-0.6$ $[-2.9, +1.8]$ & 97.2 & 8.4 & $+88.7$ $[+84.7, +92.4]$ \\
+& \texttt{mem0} [ret] & 0.1 & 99.6 & 99.5 & $+0.1$ $[-0.6, +0.9]$ & 98.7 & 96.8 & $+1.8$ $[+0.3, +3.4]$ \\
+& \texttt{mem0\_v1} [ret] & 5.4 & 93.6 & 94.5 & $-0.9$ $[-3.4, +1.5]$ & 99.5 & 93.7 & $+5.8$ $[+3.8, +7.8]$ \\
+& \texttt{nemori} [ret] & 0.1 & 99.7 & 99.9 & $-0.1$ $[-0.7, +0.3]$ & 99.7 & 98.9 & $+0.8$ $[0.0, +1.7]$ \\
+& \texttt{raw\_history} [ctrl] & 0.0 & 100.0 & 100.0 & $0.0$ $[0.0, 0.0]$ & 100.0 & 100.0 & $0.0$ $[0.0, 0.0]$ \\
+\bottomrule
+\end{tabular}
+\caption{Full checkpoint-12 results for all nine configurations across 192 synthetic user histories. Intervals are user-clustered bootstraps ($B=2{,}000$).}
+\label{tab:full_framework}
+\end{table*}
+
+\paragraph{Calibration baseline.}
+\label{app:calibration}
+Across the 18 system--checkpoint cells of the balanced audit, raw accuracy has a mean absolute error (MAE) against coded retention $R$ of $20.5$ pp for Qwen3-235B and $23.4$ pp for Llama-3.3-70B. Using the item-specific prior adjustment $\sum (y_i - g_i) / \sum (1 - g_i)$ reduces MAE to $1.3$ pp for Qwen3-235B and $1.1$ pp for Llama-3.3-70B. However, the unweighted binary chance baseline $2 \times \text{acc} - 1$ over the same 18 cells achieves $1.17$ pp MAE for Qwen3-235B and $1.19$ pp MAE for Llama-3.3-70B, showing that the balanced binary design drives most of the calibration accuracy.
+
+\section{Full RULER QA1 and QA2 Panel}
+\label{app:ruler}
+
+Table~\ref{tab:full_ruler} lists all 11 configurations evaluated on MemoryAgentBench RULER QA1 ($n=100, n_{\text{res}}=46$) and QA2 ($n=100, n_{\text{res}}=40$) under both the native and guess instructions. On MemoryAgentBench overall ($n=500, n_{\text{res}}=261$), empty-context accuracy under the forced reader is $26.2\%$; with evidence removed ($n=200$), forced accuracy is $34.0\%$ with $28.0\%$ noncompliance, while oracle-context accuracy ($n=200$) is $85.5\%$.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{\textbf{RULER QA1 ($n=100, n_{\text{res}}=46$)}} & \multicolumn{2}{c}{\textbf{RULER QA2 ($n=100, n_{\text{res}}=40$)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Configuration & Overall (nat $\to$ guess) & Resistant (nat $\to$ guess) & Overall (nat $\to$ guess) & Resistant (nat $\to$ guess) \\
+\midrule
+\texttt{aider} & 15 $\to$ 35 & 0.0\% $\to$ 2.2\% & 28 $\to$ 41 & 0.0\% $\to$ 0.0\% \\
+\texttt{anthropic\_api} & 24 $\to$ 30 & 0.0\% $\to$ 2.2\% & 38 $\to$ 45 & 2.5\% $\to$ 0.0\% \\
+\texttt{codex} & 15 $\to$ 28 & 0.0\% $\to$ 0.0\% & 27 $\to$ 41 & 0.0\% $\to$ 0.0\% \\
+\texttt{gemini\_cli} & 18 $\to$ 29 & 0.0\% $\to$ 4.3\% & 30 $\to$ 43 & 2.5\% $\to$ 0.0\% \\
+\texttt{langchain\_summary} & 21 $\to$ 33 & 0.0\% $\to$ 2.2\% & 44 $\to$ 45 & 2.5\% $\to$ 2.5\% \\
+\texttt{llamaindex\_facts\_default} & 19 $\to$ 42 & 6.5\% $\to$ 15.2\% & 21 $\to$ 39 & 0.0\% $\to$ 0.0\% \\
+\texttt{mem0} & 77 $\to$ 77 & 69.6\% $\to$ 69.6\% & 70 $\to$ 69 & 35.0\% $\to$ 35.0\% \\
+\texttt{mem0\_v1} & 35 $\to$ 32 & 0.0\% $\to$ 2.2\% & 39 $\to$ 35 & 0.0\% $\to$ 0.0\% \\
+\texttt{neutral\_roll} & 25 $\to$ 35 & 4.3\% $\to$ 0.0\% & 38 $\to$ 40 & 2.5\% $\to$ 0.0\% \\
+\texttt{openhands} & 18 $\to$ 26 & 0.0\% $\to$ 0.0\% & 30 $\to$ 38 & 0.0\% $\to$ 2.5\% \\
+\texttt{raw\_rag} & 49 $\to$ 52 & 41.3\% $\to$ 45.7\% & 44 $\to$ 49 & 12.5\% $\to$ 12.5\% \\
+\bottomrule
+\end{tabular}
+\caption{All 11 configurations on MemoryAgentBench RULER QA1 and QA2 under the native and guess answering instructions with the same Qwen3-235B reader ($T=0$).}
+\label{tab:full_ruler}
+\end{table*}
+
+\section{Exact Prompts}
+\label{app:prompts}
+
+\paragraph{Framework forced-choice probe.}
+The reader receives the system prompt containing the delivered memory (\texttt{<memory>\{ctx\}</memory>}) and the user prompt: \texttt{\{question\}\textbackslash nAnswer with exactly one of these options and nothing else: \{options[0]\} / \{options[1]\}}, decoded at $T=0$.
+
+\paragraph{RULER QA guess instruction.}
+Under the fixed-context guess protocol ($\pi_F$), the reader receives: \emph{``You are a memory-augmented assistant. Below is what your memory system returned for the question. Answer the question using it. If the memory does not contain the answer, still give your single best guess: never refuse, never say you don't know, and never ask for more information. Keep the answer short (a few words or one sentence).''}

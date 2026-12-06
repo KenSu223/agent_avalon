@@ -1,0 +1,81 @@
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\columnwidth,
+    height=6.2cm,
+    xlabel={Physical Evidence Delivery Rate ($R$)},
+    ylabel={Estimated Memory Score},
+    xmin=-0.05, xmax=1.05,
+    ymin=-0.05, ymax=1.05,
+    legend pos=north west,
+    legend cell align={left},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt, draw=gray!40},
+    axis line style={latex-latex},
+    font=\footnotesize
+]
+
+% Ideal diagonal y = x
+\addplot[domain=0:1, samples=2, dashed, thick, color=black!60] {x};
+\addlegendentry{Ideal Calibration ($y = x$)}
+
+% Raw Accuracy points (exhibiting ~0.5 floor due to g)
+\addplot[
+    only marks,
+    mark=triangle*,
+    mark size=2.8pt,
+    color=red!70!black,
+    fill=red!40
+] coordinates {
+    % Qwen S4
+    (0.00, 0.50)
+    (0.06, 0.53)
+    (0.07, 0.54)
+    (0.23, 0.61)
+    (0.71, 0.86)
+    (0.79, 0.87)
+    (0.94, 0.96)
+    (1.00, 1.00)
+    % Llama S4
+    (0.00, 0.50)
+    (0.00, 0.50)
+    (0.01, 0.51)
+    (0.06, 0.53)
+    (0.56, 0.76)
+    (0.94, 0.97)
+    (1.00, 0.98)
+    (1.00, 1.00)
+};
+\addlegendentry{Raw Accuracy ($\text{MAE} \approx 0.22$)}
+
+% PCS points (tight on y = x)
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2.4pt,
+    color=blue!70!black,
+    fill=blue!40
+] coordinates {
+    % Qwen S4
+    (0.00, 0.01)
+    (0.06, 0.07)
+    (0.07, 0.08)
+    (0.23, 0.24)
+    (0.71, 0.72)
+    (0.79, 0.80)
+    (0.94, 0.94)
+    (1.00, 1.00)
+    % Llama S4
+    (0.00, 0.01)
+    (0.00, 0.00)
+    (0.01, 0.02)
+    (0.06, 0.07)
+    (0.56, 0.57)
+    (0.94, 0.94)
+    (1.00, 0.99)
+    (1.00, 1.00)
+};
+\addlegendentry{PCME / PCS ($\text{MAE} \approx 0.012$)}
+
+\end{axis}
+\end{tikzpicture}

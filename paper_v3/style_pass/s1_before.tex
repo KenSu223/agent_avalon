@@ -1,0 +1,28 @@
+\section{Introduction}
+\label{sec:intro}
+
+% Paragraph 2 (what the agent answers) and finding 3 rest on the agent's answers in sec:controlled; both are
+% written without numbers. If the option-order check returns D3, revise them together with sec:controlled.
+
+\input{sections/fig_example}
+
+Agents that work with a user over weeks cannot keep the whole interaction in context. They extract facts, retrieve past turns, or compact the transcript into a running summary \citep{packer2023memgpt,park2023generative,chhikara2025mem0,zhang2024survey}. Progress on such memory is measured by question answering over long histories: a memory system ingests the history and returns what it holds for each question, a fixed reader model answers, and the benchmark reports accuracy \citep{maharana-etal-2024-evaluating,wu2025longmemeval,hu2026memoryagentbench}. Memory systems report their headline results the same way \citep{chhikara2025mem0,rasmussen2025zep}.
+
+Consider a user who, while asking for help with an unrelated message, mentions one of two versions of the same remark:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=1pt,topsep=3pt]
+\item \emph{``\dots on our file upload service, big files upload \textcolor{cblue}{more slowly} than small ones.''}
+\item \emph{``\dots on our file upload service, big files upload \textcolor{cverm}{faster} than small ones.''}
+\end{enumerate}
+Version (1) agrees with what a model expects; we call it \emph{congruent} (C). Version (2) contradicts it; we call it \emph{incongruent} (I). Twelve unrelated sessions later, the memory system has compacted the conversation and the remark is gone. Asked whether big files upload faster or slower, the agent answers ``slower''. Crucially, the memory is equally empty for both users, yet the user who said (1) is scored correct and the user who said (2) is not (Figure~\ref{fig:example}). Raw accuracy credits the reader's prior to the memory.
+
+That a memory score partly measures the model's prior has been noted before. Recent benchmarks fictionalize their content or add a no-memory control \citep{spencer2026groundtruth,xu2026memgym}, long-context evaluation separates baseline knowledge from context use \citep{yang-etal-2025-100}, and reading comprehension has long used question-only baselines \citep{kaushik-lipton-2018-much}. Three questions remain open for the benchmarks on which memory systems are actually compared. How much of their score can the reader guess? Does a shared reader cancel the prior? And where in the memory lifecycle does the prior enter? If a language model rewrites memory again and again, iterated learning predicts that its content drifts toward the model's prior \citep{griffiths2007language,zhu2024eliciting}. If facts are instead lost evenly, the prior can enter only later, when the agent reconstructs a missing fact as it answers \citep{bartlett1932remembering}. The two accounts call for different memory designs, and accuracy cannot tell them apart.
+
+We answer these questions in two steps (\S\ref{sec:method}). First, for every benchmark question we estimate how often the reader answers it correctly with an empty memory, using the evaluation prompt itself. We then rescore 12 memory systems on the questions the reader cannot guess and correct their scores on all questions for guessing, under a common protocol that forces an answer; unanswerable questions are scored separately. Second, to locate where the prior enters, we write \nFinal{} minimal pairs like (1) and (2) and track both what memory stores and what the agent answers, in \xNSysFour{} systems under two model families. An agent that answers an I item from its prior is guaranteed to be wrong, so the I version exposes losses that the C version hides. Our main findings are:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item A memoryless reader answers a large, benchmark-dependent share of memory questions, and on one benchmark subset most systems' scores are guesses (\S\ref{sec:audit}--\ref{sec:rescore}).
+\item A shared reader does not cancel the prior: differences among memory-poor systems follow how often the reader declines, unanswerable questions reward forgetting, and raw accuracy distorts the scale and attribution of scores, though not the ranking of systems (\S\ref{sec:abstention}--\ref{sec:unans}).
+\item Compaction deletes congruent and incongruent facts alike, and the prior fills the gaps when the agent answers (\S\ref{sec:controlled}).
+\end{enumerate}
+The inflation persists when systems compact less often (\S\ref{sec:robust}).
+
+A benchmark built from plausible facts measures the reader as much as the memory, and it cannot see the facts an agent most needs to keep: those about its user that defy expectation. An agent that loses them falls back on population defaults, a small-scale case of the homogenization studied as knowledge collapse \citep{peterson2025knowledge}.

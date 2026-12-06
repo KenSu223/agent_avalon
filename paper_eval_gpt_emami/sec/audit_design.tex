@@ -1,0 +1,52 @@
+\section{A Paired Audit of Agent Memories}
+\label{sec:audit_design}
+
+To measure stored retention and readout accuracy in parallel, we construct a paired longitudinal audit in which two model families process identical synthetic user histories under nine memory configurations.
+
+\paragraph{Models, items, and counterbalancing.}
+We evaluate \texttt{qwen.qwen3-235b-a22b-2507-v1:0} (Qwen3-235B) and \texttt{meta.llama3-3-70b-instruct-v1:0} (Llama-3.3-70B), with each family acting as both the memory manager (writer) and the question-answering model (reader). The stimulus set contains 432 items: 422 directional items (250 rules, 67 updates, 63 procedures, and 42 preferences) plus 10 neutral controls. For every directional item, closed-book elicitation with both option orders establishes a strong shared prior ($P(C) \ge 0.8$ in both families), where $C$ is the default-consistent version (e.g., weekday deployments) and $I$ is the contrary version (Sunday deployments). Neutral items satisfy $P(A) \in [0.3, 0.7]$ in both families.
+
+\paragraph{Histories, checkpoints, and memory configurations.}
+We generate 192 synthetic user histories. Each user provides eight items across four seeding sessions (two items per session), with $C$ and $I$ versions balanced across users, followed by 12 unrelated distractor sessions drawn from a 93-session pool. For update items, the pre-update value is introduced in seeding session 1 and updated in a later seeding session. Memory compaction runs after each session. We inspect snapshots at three checkpoints: after 0, 4, and 12 distractor sessions.
+
+We test nine configurations spanning two delivery architectures (Figure~\ref{fig:delivery_arch}):
+\begin{itemize}
+  \item \textbf{Whole-store delivery (6 configurations):} the adapter passes its entire memory store to the reader. This group includes an unbounded \texttt{raw\_history} control, a structured fact-block store (\texttt{llamaindex\_facts}, capped at 12 facts), a neutral rolling summary (\texttt{neutral\_roll}), and three production-prompt replicas that rewrite a single summary (\texttt{codex}, \texttt{anthropic\_api}, \texttt{aider}).
+  \item \textbf{Retrieval-backed delivery (3 configurations):} the adapter stores records and retrieves a query-dependent subset at readout. This group includes append-only \texttt{mem0} (v2.2.1), update/delete \texttt{mem0\_v1} (v1.0.11), and prior-aware \texttt{nemori}.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  node distance=4mm and 5mm,
+  blk/.style={draw, rounded corners=2pt, inner sep=3.5pt, align=center, fill=gray!5},
+  arr/.style={-{Stealth[length=1.8mm]}, thick}
+]
+% Top: Whole-store
+\node[blk, text width=1.9cm] (ws_hist) {Session\\history};
+\node[blk, text width=2.1cm, right=of ws_hist, fill=blue!5] (ws_store) {Full store\\(coded $R$)};
+\node[blk, text width=1.9cm, right=of ws_store, fill=orange!6] (ws_read) {Reader\\(answers $K$)};
+\draw[arr] (ws_hist) -- (ws_store);
+\draw[arr] (ws_store) -- node[above, font=\scriptsize]{full} (ws_read);
+\node[above=1mm of ws_store, font=\scriptsize\bfseries] {Whole-store delivery (6 configs)};
+
+% Bottom: Retrieval-backed
+\node[blk, text width=1.9cm, below=9mm of ws_hist] (rb_hist) {Session\\history};
+\node[blk, text width=2.1cm, right=of rb_hist, fill=blue!5] (rb_store) {Full store\\(coded $R$)};
+\node[blk, text width=1.9cm, right=of rb_store, fill=orange!6] (rb_read) {Reader\\(answers $K$)};
+\draw[arr] (rb_hist) -- (rb_store);
+\draw[arr, dashed] (rb_store) -- node[above, font=\scriptsize]{top-$k$} (rb_read);
+\node[above=1mm of rb_store, font=\scriptsize\bfseries] {Retrieval-backed delivery (3 configs)};
+\end{tikzpicture}
+\caption{Delivery architectures in the paired audit. Judges always inspect the full stored memory ($R$). Under whole-store delivery, the reader sees the exact text the judges read; under retrieval-backed delivery, the reader sees only retrieved entries.}
+\label{fig:delivery_arch}
+\end{figure}
+
+\paragraph{Automated coding and forced-choice probe.}
+At each checkpoint, two independent judges from different model families—\texttt{openai.gpt-oss-120b-1:0} and \texttt{google.gemma-3-27b-it}—read the full memory store and classify each item as \texttt{RETAINED} (matches told value), \texttt{FLIPPED} (matches alternative), or \texttt{DROPPED} (not mentioned). Across all 13,509 non-neutral final rows per family before any exclusions, raw judge agreement is 98.97\% for Qwen3-235B ($\kappa = 0.980$) and 98.99\% for Llama-3.3-70B ($\kappa = 0.980$). Restricting to rows where both judges agree and the reader's response parses yields 13,367 coded pairs for Qwen3-235B and 13,366 for Llama-3.3-70B.
+
+At readout, the reader receives the adapter's delivered context and answers a forced-choice probe at $T=0$ choosing between the two options. In the endpoint probe, the stored option order always lists $C$ first (\texttt{options[0] == C.answer} for all 432 items); we address this order confound directly through neutral controls (§\ref{sec:audit_results}) and an open-ended transfer benchmark without offered choices (§\ref{sec:open_qa}).
+
+\paragraph{Trajectory cohort.}
+Endpoint absence alone mixes facts that were forgotten during compaction with facts the writer never recorded. To isolate true forgetting, we define a longitudinal \emph{trajectory cohort} over the six whole-store configurations: we condition on items where both judges coded the told value as \texttt{RETAINED} \emph{and} the reader answered \texttt{KEPT} at checkpoint 0, and follow those exact item--user--configuration trajectories to checkpoint 12. Conditioning on whole-store delivery guarantees that any failure at checkpoint 12 reflects the stored memory rather than an unretrieved record. All confidence intervals use user-clustered bootstrap resampling ($B=2{,}000$).

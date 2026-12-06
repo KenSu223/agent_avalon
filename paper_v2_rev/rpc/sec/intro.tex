@@ -1,0 +1,27 @@
+\section{Introduction}
+\label{sec:intro}
+
+Long-running LLM agents keep a memory of past interactions as rewritten summaries, extracted fact lists, or retrieval indexes over raw turns \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep}. Memory systems
+are compared on benchmarks that feed a long history and then ask questions about it
+\citep{maharana2024locomo,wu2025longmemeval,hu2025memoryagentbench}, and a correct answer is read as evidence that the
+memory delivered the relevant fact: wrote it, kept it through later updates, and retrieved it when asked.
+
+That reading is unsafe. Whichever stage fails, the reader model can still answer from what it already expects: a
+memory that kept nothing about a user still lets it guess that someone who volunteers for a support group might study
+psychology, a gold answer in LoCoMo. Raw accuracy cannot tell such an answer from one the memory supported, and a shared reader does not make the prior cancel across systems: its share of a score depends on how often the memory fails to deliver the evidence and on how readily the reader then guesses rather than abstains, both of which depend on the context the system returns. The prior also settles conflicts: an agent whose memory lost an update that moved away from what the model expects has nothing left to oppose the old value.
+
+Question-only and hypothesis-only baselines exposed benchmarks that could be solved without the evidence
+\citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation}, and recent memory benchmarks build fictional
+worlds or filter guessable items \citep{groundtruthfirst2026,memgym2026,longmemevalvtwo2026}. Still missing are a measurement of how much of a score on the benchmarks in use comes from the prior, which needs a baseline
+matched to the exact prompt and decoding used for scoring, and a check of such a correction against what a memory actually kept, which no benchmark supplies because none inspects the memory. Both must work from final answers alone, since a guess can rescue a failure at any stage. This paper provides both.
+
+\paragraph{Contributions.} (1) \textbf{An audit} of four agent-memory benchmarks with two reader models: the share of each a reader answers with no history, under the evaluation and best-guess prompts (\S\ref{sec:audit}). (2) \textbf{\pcme{}}, a prior-controlled evaluation procedure
+(\S\ref{sec:formulation}--\S\ref{sec:procedure}): a per-item guess rate estimated with the scoring prompt itself,
+accuracy on prior-resistant items (\cpr{}) as the primary score, a guess-corrected score (\pcs{}) identified only under
+a forced-answer protocol, and discrimination for unanswerable items, each with its assumptions and a pre-registered
+diagnostic; the components are classical; the contribution is the protocol that makes them valid and the diagnostics that show when they fail. (3) \textbf{A re-scoring} of twelve memory systems under two
+answer protocols (\S\ref{sec:audit}), separating what the prior and the reader's abstention policy add to raw accuracy
+from what the memory delivered. (4) \textbf{A controlled instrument} of same-slot counter-schema minimal pairs with the
+stored memory inspected at every checkpoint (\S\ref{sec:controlled}), used to check the correction against judge-coded
+retention and to locate where the prior enters the score.
+All analyses not labelled exploratory were pre-registered (deviations: Appendix~\ref{app:deviations}); code, items, all prompts (verified byte-for-byte against the requests that produced the results) and model outputs will be released.

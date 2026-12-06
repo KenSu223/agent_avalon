@@ -1,0 +1,29 @@
+\section{The Same Saved Memory Under Open-Ended QA}
+\label{sec:open_ended}
+
+To test whether recall credit outlasts memory in open-ended evaluation without offered options, we turn to MemoryAgentBench RULER QA1 (197k-token document, \(n=100\)) and QA2 (421k-token document, \(n=100\)). Each system ingests the document in 1,000-word chunks and saves the resulting context per question. We then hold each system's saved context fixed and query the same Qwen3-235B reader (\(T=0\)) under two instructions: the benchmark's native instruction (\(\pi_A\)), which asks the reader to answer using the supplied memory, and a guess-encouraging instruction (\(\pi_F\)), which asks for a single best guess if the answer is missing. We also score the \emph{prior-resistant subset} for each document—questions missed in all six Qwen3-235B and one Llama-3.3-70B forced closed-book draws (\(n_{\text{res}} = 46\) on QA1, \(n_{\text{res}} = 40\) on QA2).
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{\textbf{RULER QA1} (\(n=100,\ n_{\text{res}}=46\))} & \multicolumn{2}{c}{\textbf{RULER QA2} (\(n=100,\ n_{\text{res}}=40\))} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Configuration} & \textbf{Overall (\(\pi_A \to \pi_F\))} & \textbf{Resistant (\(\pi_A \to \pi_F\))} & \textbf{Overall (\(\pi_A \to \pi_F\))} & \textbf{Resistant (\(\pi_A \to \pi_F\))} \\
+\midrule
+Codex prompt replica, per chunk & 15/100 \(\to\) 28/100 & 0/46 \(\to\) 0/46 & 27/100 \(\to\) 41/100 & 0/40 \(\to\) 0/40 \\
+Mem0, per chunk & 77/100 \(\to\) 77/100 & 32/46 \(\to\) 32/46 & 70/100 \(\to\) 69/100 & 14/40 \(\to\) 14/40 \\
+\midrule
+Codex prompt replica, 64k trigger (\(\pi_A\)) & 44/100 & 17/46 & 36/100 & 1/40 \\
+\bottomrule
+\end{tabular}
+\caption{Open-ended MemoryAgentBench RULER QA1 and QA2 accuracy under native (\(\pi_A\)) and guess-encouraging (\(\pi_F\)) instructions on the identical saved context, plus the changed-trigger comparison (\texttt{codex@thr64k}, native \(\pi_A\), 3 compactions on QA1 and 7 on QA2).}
+\label{tab:ruler}
+\end{table*}
+
+Table~\ref{tab:ruler} shows that changing only the answering instruction substantially alters ordinary QA scores with the underlying memory untouched. On QA1, the per-chunk Codex prompt replica jumps from 15/100 under \(\pi_A\) to 28/100 under \(\pi_F\), and on QA2 it jumps from 27/100 to 41/100. Yet on the prior-resistant subsets, Codex scores 0/46 on QA1 and 0/40 on QA2 under both instructions: every net gain came from questions that closed-book draws had already answered. By contrast, Mem0 serves as a positive retrieved-memory control, earning substantial credit on resistant questions under either instruction (32/46 on QA1, 14/40 on QA2) while remaining stable across protocols (77/100 to 77/100 on QA1; 70/100 to 69/100 on QA2).
+
+Across all 11 evaluated configurations, native abstention propensity drives how much an instruction shift inflates scores: the Spearman rank correlation between native abstention rate and overall accuracy gain (\(\pi_F - \pi_A\)) is \(\rho = 0.91\) on QA1 (95\% CI \([0.63, 0.95]\)) and \(\rho = 0.93\) on QA2 (95\% CI \([0.60, 0.95]\)). At the same time, the protocol analysis found zero confirmed system rank reversals on either RULER document under either native or forced evaluation, bounding claims that protocol choice alone reorders systems here.
+
+Finally, what changes the underlying evidence rather than the readout? Delaying Codex compaction from every 1,000-word chunk to an estimated 64k-token threshold (resulting in 3 compactions on QA1 and 7 on QA2) changes the saved context itself, including the uncompacted document tail. Under the native \(\pi_A\) instruction, resistant accuracy rises from 0/46 to 17/46 on QA1 and from 0/40 to 1/40 on QA2 (overall 44/100 and 36/100). Two interpretive caveats apply to this open-ended transfer test: first, unlike our paired audit, RULER questions have no independently coded storage state, and a finite closed-book screen (six Qwen and one Llama draws) can select questions that are intrinsically harder in addition to being non-guessable—though diagnostic controls show that an empty-context forced reader scores 0.4\% on MemoryAgentBench resistant items (vs.\ 26.4\% overall) while an oracle context reaches 70.9\% on resistant items (84.5\% overall). Second, each split evaluates questions over a single long document, so item-level intervals reflect within-document variation.

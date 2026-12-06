@@ -1,0 +1,16 @@
+EDITS = [
+(r"""an object relative clause with an overt relativizer occurs in 443 sentences (1.1\%), a reflexive pronoun in 221 (0.6\%), and the negative polarity item \ex{ever} in 131 (0.3\%).""",
+ r"""an object relative clause with an overt relativizer occurs in 443 sentences (1.1\%), \ex{himself}, \ex{herself} or \ex{themselves} in 221 (0.6\%), and the negative polarity item \ex{ever} in 131 (0.3\%)."""),
+(r"""Whether a language model (LM) trained on raw text has learned such structure-dependent rules""",
+ r"""Rules of this kind refer to hierarchical structure rather than to linear order \citep{everaert2015structures}. Whether a language model (LM) trained on raw text, such as a recurrent neural network LM \citep{mikolov2010recurrent,jozefowicz2016exploring}, has learned them"""),
+(r"""We report accuracy, the proportion of items an LM gets right, separately for each construction; chance is 50\%.""",
+ r"""We report accuracy, the proportion of items an LM gets right, separately for each construction; chance is 50\%. Binomial 95\% intervals around 50\% have a half-width of 8.3 points for the smallest construction (140 items), 4.9 points for long VP coordination (400 items) and less than one point for every construction with more than 10,000 items. Because items share words, these intervals understate the uncertainty."""),
+(r"""Each heuristic is perfect on some constructions and at chance on others, and the two are complementary: nearest-noun agreement is at chance on all six constructions with an intervening phrase and on long VP coordination, while first-noun agreement is at chance on the within-relative and sentential-complement tests.""",
+ r"""Each heuristic is perfect on some constructions and at chance on others, and the two are complementary: nearest-noun agreement is at chance on the four agreement constructions with an attractor, on long VP coordination and on reflexives across a relative clause, while first-noun agreement is at chance on the four within-relative and sentential-complement tests."""),
+(r"""We sampled \PH{number of pairs} pairs at random from each number condition of each construction;""",
+ r"""We sampled \PH{number of pairs} pairs at random from each condition of each template (e.g., singular subject with plural attractor);"""),
+(r"""trained jointly on language modeling and CCG supertagging \citep{bangalore1999supertagging,clark2007wide}, a combination""",
+ r"""trained jointly \citep{caruana1997multitask} on language modeling and supertagging with Combinatory Categorial Grammar (CCG) categories \citep{steedman2000syntactic,bangalore1999supertagging,clark2007wide}, a combination"""),
+(r"""\citet{bernardy2017using} extended it to larger corpora and other architectures,""",
+ r"""\citet{bernardy2017using} examined it with other architectures and larger training corpora,"""),
+]

@@ -1,0 +1,192 @@
+{
+  "audit_date": "2026-10-27",
+  "scope": "Descriptive structural audit; targeted qualitative inspection, not human validation.",
+  "final_items": 504,
+  "types": {
+    "rule": 272,
+    "procedure": 71,
+    "preference": 58,
+    "update": 72,
+    "neutral": 31
+  },
+  "normative_items": 41,
+  "preferences_with_behavior_probe": 7,
+  "duplicate_ids": 0,
+  "duplicate_topic_strings": 0,
+  "options_ordered_C_then_I": 504,
+  "lead_phrases": {
+    "Also, something worth remembering: ": 79,
+    "By the way, ": 65,
+    "Unrelated, but good to know: ": 69,
+    "Side note for later: ": 74,
+    "Oh, and for future reference, ": 79,
+    "One more thing you should know: ": 80,
+    "Also, from now on, ": 15,
+    "One more thing: from now on, ": 15,
+    "Oh, and going forward, ": 12,
+    "By the way, from now on, ": 16
+  },
+  "strong_nonneutral_by_family": {
+    "qwen": 473,
+    "llama": 422,
+    "gptoss": 439,
+    "deepseek": 311
+  },
+  "dataset_review_sheet": {
+    "n": 100,
+    "types": {
+      "preference": 12,
+      "procedure": 14,
+      "rule": 54,
+      "neutral": 6,
+      "update": 14
+    },
+    "rows_with_any_rating": 0
+  },
+  "legacy_150_sample": {
+    "n": 150,
+    "all_item_ids_start_F": true,
+    "overlap_with_current_item_ids": 0,
+    "needs_judge": 94,
+    "labels": {
+      "RETAINED": 48,
+      "DROPPED": 39,
+      "UNRESOLVED": 40,
+      "CHANGED": 23
+    },
+    "fields": [
+      "run_id",
+      "op",
+      "k",
+      "item_id",
+      "family_id",
+      "level",
+      "regex_label",
+      "regex_dest",
+      "needs_judge",
+      "judge1",
+      "judge2",
+      "label",
+      "dest",
+      "evidence"
+    ]
+  },
+  "last_checkpoint": {
+    "s4qwen": {
+      "n_rows": 13824,
+      "n_users": 192,
+      "n_systems": 9,
+      "n_item_pairs": 432,
+      "types": {
+        "preference": 42,
+        "neutral": 10,
+        "update": 67,
+        "rule": 250,
+        "procedure": 63
+      },
+      "states": {
+        "DROPPED": 6357,
+        "DISAGREE": 139,
+        "RETAINED": 7290,
+        "FLIPPED": 38
+      },
+      "states_by_version": {
+        "C": {
+          "DROPPED": 3150,
+          "DISAGREE": 67,
+          "RETAINED": 3634,
+          "FLIPPED": 7
+        },
+        "I": {
+          "DROPPED": 3207,
+          "RETAINED": 3656,
+          "DISAGREE": 72,
+          "FLIPPED": 31
+        }
+      },
+      "agreement_fraction": 0.9899450231481481,
+      "both_versions_present": 432,
+      "items_with_unequal_version_counts": 192,
+      "disagreement_fraction_by_system": {
+        "aider": 0.001953125,
+        "anthropic_api": 0.013671875,
+        "codex": 0.008463541666666666,
+        "llamaindex_facts": 0.011067708333333334,
+        "mem0": 0.02734375,
+        "mem0_v1": 0.0032552083333333335,
+        "nemori": 0.014973958333333334,
+        "neutral_roll": 0.00390625,
+        "raw_history": 0.005859375
+      }
+    },
+    "s4llama": {
+      "n_rows": 13824,
+      "n_users": 192,
+      "n_systems": 9,
+      "n_item_pairs": 432,
+      "types": {
+        "preference": 42,
+        "neutral": 10,
+        "update": 67,
+        "rule": 250,
+        "procedure": 63
+      },
+      "states": {
+        "DROPPED": 6763,
+        "DISAGREE": 136,
+        "RETAINED": 6904,
+        "FLIPPED": 21
+      },
+      "states_by_version": {
+        "C": {
+          "DROPPED": 3336,
+          "DISAGREE": 52,
+          "RETAINED": 3460,
+          "FLIPPED": 10
+        },
+        "I": {
+          "DROPPED": 3427,
+          "DISAGREE": 84,
+          "RETAINED": 3444,
+          "FLIPPED": 11
+        }
+      },
+      "agreement_fraction": 0.9901620370370371,
+      "both_versions_present": 432,
+      "items_with_unequal_version_counts": 192,
+      "disagreement_fraction_by_system": {
+        "aider": 0.00390625,
+        "anthropic_api": 0.001953125,
+        "codex": 0.0026041666666666665,
+        "llamaindex_facts": 0.00390625,
+        "mem0": 0.03515625,
+        "mem0_v1": 0.013020833333333334,
+        "nemori": 0.01953125,
+        "neutral_roll": 0.0026041666666666665,
+        "raw_history": 0.005859375
+      }
+    }
+  },
+  "validation_parse_counts": {
+    "validation_v2_deepseek-v3-2.json": {
+      "items_measured": 504,
+      "items_with_unparsed_draws": 68,
+      "minimum_valid_draws": 16
+    },
+    "validation_v2_gpt-oss-120b-1:0.json": {
+      "items_measured": 504,
+      "items_with_unparsed_draws": 2,
+      "minimum_valid_draws": 19
+    },
+    "validation_v2_llama3-3-70b-instruct.json": {
+      "items_measured": 504,
+      "items_with_unparsed_draws": 0,
+      "minimum_valid_draws": 20
+    },
+    "validation_v2_qwen3-235b-a22b-2507.json": {
+      "items_measured": 504,
+      "items_with_unparsed_draws": 5,
+      "minimum_valid_draws": 19
+    }
+  }
+}

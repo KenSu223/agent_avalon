@@ -1,0 +1,104 @@
+{
+ "edit_kinds": {
+  "substitution/mixed": 293,
+  "deletion": 148,
+  "reordering": 235,
+  "insertion": 48,
+  "identical": 1
+ },
+ "top_deleted_words": [
+  [
+   "that",
+   63
+  ],
+  [
+   "the",
+   46
+  ],
+  [
+   "to",
+   16
+  ],
+  [
+   "for",
+   9
+  ],
+  [
+   "be",
+   8
+  ],
+  [
+   "a",
+   8
+  ],
+  [
+   ",",
+   7
+  ],
+  [
+   "was",
+   7
+  ],
+  [
+   "her",
+   4
+  ],
+  [
+   "him",
+   4
+  ],
+  [
+   "students",
+   1
+  ],
+  [
+   "speakers",
+   1
+  ]
+ ],
+ "top_inserted_words": [
+  [
+   "did",
+   16
+  ],
+  [
+   "that",
+   16
+  ],
+  [
+   "each",
+   9
+  ],
+  [
+   "it",
+   8
+  ],
+  [
+   "does",
+   8
+  ],
+  [
+   "he",
+   8
+  ],
+  [
+   "much",
+   8
+  ],
+  [
+   "she",
+   7
+  ],
+  [
+   "they",
+   1
+  ]
+ ],
+ "n_bad_shorter": 243,
+ "n_bad_shorter_pure_deletion": 148,
+ "frac_bad_shorter_pure_deletion": 0.6090534979423868,
+ "frac_good_higher_ubar": 0.49517241379310345,
+ "frac_good_higher_ubar_bad_shorter": 0.9176954732510288,
+ "frac_good_higher_ubar_equal": 0.2745664739884393,
+ "frac_good_higher_ubar_bad_longer": 0.3014705882352941
+}

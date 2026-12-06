@@ -1,0 +1,48 @@
+\section{Which losses show up in the answer?}
+\label{sec:pairs}
+
+\subsection{Following the same fact across sessions}
+\label{sec:trajectory}
+
+The deployment example shows one correct answer surviving the loss of its supporting record. How common is this outcome across users and systems? We follow the same user, item, configuration and model family from the first checkpoint to the last. We start with observations where both judges found the told value in the first record and the reader answered correctly. We then ask how often the reader still answered correctly after both judges coded the final record as dropped. A parallel set of observations ends with the value still recorded. We use the six configurations that pass their entire store to the reader, so we can see all the notes the reader saw. This retrospective comparison holds the question and its option order fixed along each trajectory.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Final record & Default correct & Contrary correct \\
+\midrule
+\tablerows{tables/longitudinal.tex}
+\bottomrule
+\end{tabular*}
+\caption{Final answers for facts that were both recorded and answered correctly at the first checkpoint. Each denominator counts user--item--configuration observations with the indicated version and final state. Counts pool the six configurations that deliver their whole store. Full history contributes only retained observations.}
+\label{tab:trajectory}
+\end{table}
+
+Table~\ref{tab:trajectory} shows what happened when the notes lost the fact. Qwen still answered \QwenDroppedC{} correctly when the told value matched the default, compared with \QwenDroppedI{} when the user had supplied the alternative. The difference was 94.9 percentage points (95\% user-bootstrap interval \QwenGapInterval). Llama showed the same pattern, with a difference of 92.4 points (\LlamaGapInterval). When the notes still held the fact, both readers answered at least 99\% correctly for \emph{either} version. The readers could follow an unusual rule while it was in the record. Once the record lost it, the ordinary rule kept earning credit almost every time.
+
+An evaluator starting from correct answers can ask the complementary question. Among correctly answered default-version probes in the three product-prompt replicas at the last checkpoint, the judges marked the fact absent in 2,071 of 2,155 observations for Qwen and 2,142 of 2,148 for Llama. These counts cover all initial states. They include facts that may already have been missing when we first inspected the notes. The trajectories in Table~\ref{tab:trajectory} establish that even facts with a documented record can end this way.
+
+\subsection{Do the notes favor the same answers?}
+\label{sec:deletion}
+
+A weekday advantage in the answers could also arise if the writer kept weekday schedules more often. To check this possibility, we use all directional items at the final checkpoint and compute two differences for each configuration. The \emph{retention gap} is the fraction of default versions still recorded minus the fraction of contrary versions still recorded. The \emph{answer gap} makes the same comparison for correct answers. Both use the value each user actually supplied as ground truth.
+
+\begin{figure*}[t]
+\centering
+\input{figures/gaps}
+\caption{Advantage for the default version after twelve unrelated sessions, in percentage points. Each row compares histories that received opposite versions of the same items. Circles measure retention in the stored text, diamonds measure correct answers from the returned context, and bars give 95\% intervals from resampling users. A dagger marks configurations that retrieve a subset of the store.}
+\label{fig:gaps}
+\end{figure*}
+
+The two measurements diverge most clearly in the prompt replicas (Figure~\ref{fig:gaps}). Under the Qwen Codex prompt the judges found 5.2\% of default values and 6.9\% of contrary values in the final record, a gap of $-1.8$ points ($[-4.3,+0.5]$). The reader nevertheless answered 97.2\% and 9.4\% correctly, a gap of $+87.8$ points ($[+84.1,+91.5]$). With the full history the answer gap was 0.3 points for Qwen and zero for Llama. For each family, all four configurations that dropped at least half the items had a positive answer gap with an interval above zero. Appendix~\ref{app:pairs} gives the rates and intervals by configuration.
+
+The writer showed some selectivity. LlamaIndex's fact block kept default versions 7.2 points more often with Llama ($[+2.1,+12.4]$). Among the four full-summary writers, three Qwen intervals for the retention gap fell within the prespecified five-point margin. The neutral summary prompt's interval extended to $-6.1$ points. Some prompt replicas had little left of either version by the last checkpoint, leaving little room for a retention difference.
+
+\paragraph{Changing plausibility while holding the fact fixed.}
+In a separate writing experiment, we surrounded an identical target fact with one of two descriptions of a fictional workplace. Neither description stated a possible value of the target. On held-out elicitation worlds, the description chosen to favor the target raised its mean log strength in closed-book comparisons by 2.70 units. Qwen rewrote its notes to a 150-word budget for twenty steps. We measured survival as the fraction of classifiable checkpoints at which the notes retained the target. Across \FrameFamilies{} held-out fact families and \FrameBlocks{} paired seed blocks, the difference in survival under the more plausible frame was $\FrameDiff$ points (95\% interval $\FrameInterval$). The upper bound is below the prespecified 15.9-point advantage. The descriptions also changed rated importance and authority, so this comparison measures the combined effect of changing the description. Appendix~\ref{app:writing} gives the endpoint and secondary checks.
+
+\paragraph{What the question contributes.}
+We measured the default by varying the order of the option line during closed-book elicitation. At the three memory checkpoints the default always appeared first, often already in the question stem. On the ten neutral control items, whose two values lacked a strong preference in elicitation, the first-listed value had an answer advantage of $-11.6$ points for Qwen and $+43.5$ for Llama in the high-loss configurations. Readers can favor a displayed option for reasons beyond its meaning. The recorded trajectories establish which losses still earned credit under this probe. An open-ended question gives us a second way to examine the reader's contribution.

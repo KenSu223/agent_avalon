@@ -1,0 +1,14 @@
+\section*{Limitations}
+\label{sec:limitations}
+
+\paragraph{Option-order confound in Step~4 belief probes.}
+In the Step~4 forced-choice belief probes and judge prompt, the schema-congruent option $C$ was consistently listed first (and 427 of 432 $\mathcal{S}_4$ question stems mentioned $C$ first). While V1 prior gating balanced option order and physical storage metrics ($\Delta R$, $\Delta F$) were judged directly from raw memory dumps without options, the behavioral belief gap $\Delta K$ on dropped items and the exploratory state-by-answer decomposition (\S\ref{sec:readout}) may include a first-option preference component. A pre-registered order-balanced replication is planned to isolate this effect.
+
+\paragraph{Automated judge validation.}
+Consistent with our non-human-subjects protocol, memory retention and flip states were coded by two independent LLM judges from distinct model families (retaining agreed items), and abstention was classified by an LLM judge ($\kappa = \absKappa{}$ against regex heuristics). A 100-item stratified human-review sheet has been prepared for subsequent human validation, and no human-annotated statistics are reported here.
+
+\paragraph{Reader dependence and benchmark scope.}
+Closed-book guessing rates $\hat{g}_i$ are specific to the reader model and must be re-estimated when changing backbones. MemoryAgentBench RULER-QA1 and QA2 each contain 100 items from a single long episode, limiting episode-level clustering and statistical power for pairwise rank-reversal tests. Furthermore, chunk-by-chunk ingestion ($\sim 155$ compactions on QA1) stresses compaction more aggressively than 64k-token threshold triggers, though prior inflation persists under threshold compaction in 13 of 14 system-by-benchmark settings.
+
+\paragraph{Data licensing.}
+LoCoMo and PrefEval are distributed under CC BY-NC 4.0 and were audited solely for non-commercial research without redistribution.

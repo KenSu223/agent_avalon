@@ -1,0 +1,42 @@
+\section{The Same Saved Memory Under Open-Ended QA}
+\label{sec:open_qa}
+
+Does the same readout problem appear in open-ended question answering without offered choices? We test this on two long-document splits of MemoryAgentBench \citep{hu2025memoryagentbench} derived from RULER \citep{hsieh2024ruler}: QA1 and QA2 ($n=100$ questions each, one document per split). Scoring uses exact substring match against the gold answer.
+
+\subsection{Inviting a guess raises accuracy without changing memory}
+
+To hold the memory store strictly fixed, we reuse the exact saved context produced by each adapter and evaluate the same Qwen3-235B reader ($T=0$) under two answering instructions: a \emph{native} instruction asking the reader to answer using the supplied context, and a \emph{guess} instruction asking the reader to give its single best guess if the memory does not contain the answer (never refusing or saying it does not know). To separate memory-dependent answers from prior-guessable ones, we also score the \emph{closed-book-resistant} subset: questions missed in every one of seven forced closed-book draws (six Qwen3-235B draws and one Llama-3.3-70B draw; $n_{\text{res}} = 46$ on QA1 and $40$ on QA2).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{RULER QA1}} & \multicolumn{2}{c}{\textbf{RULER QA2}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Configuration & Overall & Resistant & Overall & Resistant \\
+\midrule
+\multicolumn{5}{l}{\emph{Fixed saved context (native $\to$ guess)}} \\
+\texttt{codex} (per chunk) & 15 $\to$ 28 & 0 $\to$ 0 & 27 $\to$ 41 & 0 $\to$ 0 \\
+\texttt{mem0} (per chunk) & 77 $\to$ 77 & 32 $\to$ 32 & 70 $\to$ 69 & 14 $\to$ 14 \\
+\midrule
+\multicolumn{5}{l}{\emph{Changed compaction trigger (native: chunk $\to$ 64k)}} \\
+\texttt{codex} (chunk $\to$ @thr64k) & --- & 0 $\to$ 17 & --- & 0 $\to$ 1 \\
+\bottomrule
+\end{tabular}
+\caption{Open-ended QA accuracy on MemoryAgentBench RULER QA1 ($n=100$, resistant $n=46$) and QA2 ($n=100$, resistant $n=40$), each comprising questions on a single long document. Top: changing only the answering instruction on identical saved contexts. Bottom: delaying \texttt{codex} compaction until an estimated 64k tokens (3 compactions on QA1 vs.\ 7 on QA2), which preserves the uncompacted tail.}
+\label{tab:ruler_qa}
+\end{table}
+
+Table~\ref{tab:ruler_qa} (top) shows the effect of changing only the answering instruction. For the \texttt{codex} per-chunk adapter, inviting a guess raises overall accuracy from $15/100$ to $28/100$ on QA1 and from $27/100$ to $41/100$ on QA2—entirely with the identical saved memory. Every single net gain occurs on questions that at least one closed-book draw already answered; on the resistant subset, \texttt{codex} scores $0/46 \to 0/46$ on QA1 and $0/40 \to 0/40$ on QA2. By contrast, \texttt{mem0} (per chunk) serves as a positive control: it earns substantial credit on the resistant subset under either instruction ($32/46 \to 32/46$ on QA1; $14/40 \to 14/40$ on QA2) and shows virtually no change overall ($77 \to 77$ and $70 \to 69$).
+
+Across all 11 tested memory configurations on RULER QA1 and QA2, the native abstention rate correlates strongly with the overall accuracy gain when guessing is invited (Spearman $\rho = 0.91$, 95\% CI $[0.63, 0.95]$ on QA1; $\rho = 0.93$, $[0.60, 0.95]$ on QA2). At the same time, switching from native to forced evaluation produces zero confirmed system rank reversals on either document.
+
+\subsection{Delaying compaction changes available evidence}
+
+To contrast a pure readout change with an actual change in stored evidence, Table~\ref{tab:ruler_qa} (bottom) evaluates the same \texttt{codex} adapter when compaction is triggered only once the buffer reaches an estimated 64k tokens (\texttt{@thr64k}, including the uncompacted tail) rather than after every chunk. Under the native instruction, delaying compaction raises resistant accuracy from $0/46$ to $17/46$ on QA1 (where only 3 compactions occurred), compared to $0/40$ to $1/40$ on QA2 (where 7 compactions occurred). Changing the trigger alters what evidence remains in the context, whereas changing the answering instruction alters only how much credit the reader claims without stored evidence.
+
+\subsection{Limits of a finite closed-book screen}
+
+Two boundaries govern this benchmark comparison. First, unlike our synthetic audit, RULER QA1 and QA2 have no independently coded storage state; the closed-book screen relies on seven finite forced draws, and items missed in all seven draws may also be intrinsically harder. Second, empty-context and evidence-removed controls on MemoryAgentBench show that even when evidence is absent, a forced Qwen3-235B reader still achieves $26.2\%$ accuracy with an empty context and $34.0\%$ with evidence removed (with $28.0\%$ noncompliance), demonstrating that open-ended QA accuracy cannot be inverted into a pure storage rate.

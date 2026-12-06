@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{xcolor}
+
+\newcommand{\PH}[1]{\textcolor{red}{[#1]}}
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
+\newcommand{\ent}{\textsc{e}}
+\newcommand{\nonent}{\textsc{n}}
+\newcommand{\hans}{HANS}
+\newcommand{\pair}[2]{\emph{#1} $\Rightarrow$ \emph{#2}}
+
+\title{Same Words, Different Meaning:\\Testing NLI Models for Shallow Syntactic Heuristics}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A natural language inference (NLI) model that scores well on a benchmark drawn from its training distribution may have learned how sentence structure determines meaning, or it may have learned shortcuts that happen to work on that distribution. We separate the two with \hans{}, a controlled evaluation set of 30,000 template-generated sentence pairs in which every hypothesis is built entirely from words of its premise. Half of the pairs are entailed and half are not, so a model that equates word overlap, contiguous overlap, or constituency with entailment scores 100\% on one half and 0\% on the other. Four MNLI-trained models with very different architectures (decomposable attention, ESIM, SPINN, and BERT) label between 92.7\% and 98.8\% of \hans{} pairs as entailed, and their accuracy on the non-entailed half ranges from 1.2\% to 12.1\%. No model rejects a single passive-voice role reversal out of 1,000. Where the models do reject a hypothesis, the decision tracks individual words (\emph{not}, \emph{unless}, \emph{hoped}) and, for BERT, coarse clause position, rather than who did what to whom. The MNLI training set offers little evidence against these shortcuts: about half of its full-overlap counterexamples are cued by a negation word.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+
+Consider the premise \emph{The president advised the doctor} and the hypothesis \emph{The doctor advised the president}. Every word of the hypothesis appears in the premise, yet the premise does not entail it. A BERT model fine-tuned on the MultiNLI corpus \citep[MNLI;][]{williams2018mnli} labels 999 of 1,000 pairs of this form as entailment. None of three other MNLI-trained models gets more than 3\% of them right.
+
+A standard test set is unlikely to reveal this failure, because a test set sampled from the same distribution as the training set rewards any strategy that works on that distribution. If most training pairs whose hypothesis reuses the premise's words happen to be entailed, a learner can reach high accuracy by predicting entailment whenever the words match. Annotation artifacts in NLI data have already shown that models exploit such regularities: hypothesis-only classifiers perform far above chance on SNLI and MNLI \citep{gururangan2018annotation,poliak2018hypothesis,tsuchiya2018performance}. Those artifacts concern the hypothesis alone. Here we ask about the relation between the two sentences, and in particular whether models treat shared words, or shared word strings, as sufficient for entailment.
+
+We formalize three such shortcuts, each a \emph{syntactic heuristic} that assumes the premise entails any hypothesis that it contains in a particular way (\S\ref{sec:heuristics}). The \emph{lexical overlap} heuristic accepts a hypothesis whose words all occur in the premise; the \emph{subsequence} heuristic accepts a hypothesis that is a contiguous substring of the premise; the \emph{constituent} heuristic accepts a hypothesis that is a full clause in the premise's parse tree. Each heuristic is correct for many sentence pairs and wrong for many others, and the cases where it is wrong are exactly those where the structure of the premise matters.
+
+To test whether models rely on these heuristics, we built \hans{} (Heuristic Analysis for NLI Systems; \S\ref{sec:hans}), 30,000 template-generated premise--hypothesis pairs organized into 30 linguistic subcases. Every pair satisfies the lexical overlap heuristic, many also satisfy the stronger two, and half of the pairs are not entailed. A model that uses the heuristic therefore reaches 100\% accuracy on the entailed half and 0\% on the non-entailed half. We evaluate four MNLI-trained models that span the main families of current NLI architectures: decomposable attention, ESIM, the tree-structured SPINN, and the pretrained transformer BERT (\S\ref{sec:setup}).
+
+Our findings are as follows.
+\begin{itemize}\setlength\itemsep{1pt}
+\item All four models label at least 92.7\% of \hans{} pairs as entailment, whatever the gold label. Accuracy on non-entailed pairs is 1.2--12.1\% (\S\ref{sec:results}).
+\item The failures cover all three heuristics. Even SPINN, which reads a correct parse of every premise, accepts 89.5\% of the non-entailed constituent pairs.
+\item The few correct rejections follow individual words and, for BERT, the position of a clause, rather than compositional structure (\S\ref{sec:analysis}). BERT rejects 30.9\% of hypotheses that pair a verb with a noun from a modifier, but only 0.5\% of hypotheses that reverse the verb's own subject and object.
+\item MNLI contains few pairs that contradict the lexical overlap heuristic, and about half of them can be resolved by spotting a negation word (\S\ref{sec:mnli}).
+\end{itemize}
+
+%=====================================================================
+\section{Three syntactic heuristics}
+\label{sec:heuristics}
+
+Let $P$ and $H$ be the premise and hypothesis as word sequences. We consider three conditions, each of which a heuristic takes as sufficient for entailment.
+\begin{description}\setlength\itemsep{1pt}
+\item[Lexical overlap:] every word of $H$ occurs in $P$.
+\item[Subsequence:] $H$ is a contiguous subsequence of $P$.
+\item[Constituent:] $H$ is the yield of a clause in the parse tree of $P$.
+\end{description}
+The three conditions are nested (Figure~\ref{fig:nested}). A clause's yield is a contiguous string, and a contiguous string shares all its words with the sentence that contains it. A model that has adopted only the weakest heuristic, lexical overlap, will therefore accept every hypothesis that the other two accept as well. Conversely, testing the stronger heuristics separately requires pairs that meet a weaker condition but not a stronger one.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners=3pt, line width=0.5pt, inner sep=0pt}]
+\draw[box, fill=gray!8]  (0,0) rectangle (7.5,4.55);
+\draw[box, fill=gray!18] (0.25,0.2) rectangle (7.25,3.05);
+\draw[box, fill=gray!32] (0.5,0.4) rectangle (7.0,1.55);
+\node[anchor=north west, align=left, text width=7.1cm] at (0.12,4.47)
+ {\textbf{Lexical overlap}: all words of $H$ occur in $P$\\[1pt]
+  \emph{The president advised the doctor.}\\
+  \hspace*{6pt}$\not\Rightarrow$ \emph{The doctor advised the president.}};
+\node[anchor=north west, align=left, text width=6.6cm] at (0.37,2.97)
+ {\textbf{Subsequence}: $H$ is a contiguous substring of $P$\\[1pt]
+  \emph{The managers next to the professors performed.}\\
+  \hspace*{6pt}$\not\Rightarrow$ \emph{The professors performed.}};
+\node[anchor=north west, align=left, text width=6.2cm] at (0.62,1.47)
+ {\textbf{Constituent}: $H$ is a clause in the parse of $P$\\[1pt]
+  \emph{The lawyers believed that the tourists shouted.}\\
+  \hspace*{6pt}$\not\Rightarrow$ \emph{The tourists shouted.}};
+\end{tikzpicture}}
+\caption{The three heuristics are nested. Each example is a non-entailed \hans{} pair that meets its own condition and, for the outer two, fails the next inner one.}
+\label{fig:nested}
+\end{figure}
+
+\paragraph{Why a learner might adopt them.}
+\label{sec:mnli}
+A statistical learner has a reason to adopt a heuristic if its training data rarely contradict it. We searched the MNLI training set for pairs that meet each condition, using lowercased whitespace tokens and, for the constituent condition, the binary parses distributed with MNLI (any constituent counts). Of the \PH{number of MNLI training pairs with full lexical overlap} pairs with full lexical overlap, only 261 are labeled contradiction (179) or neutral (82). The corresponding counts of non-entailed pairs for the subsequence and constituent conditions are \PH{non-entailed / total MNLI pairs meeting the subsequence condition} and \PH{non-entailed / total MNLI pairs meeting the constituent condition}.
+
+The 261 counterexamples are also of a particular kind (Appendix~\ref{app:mnli}). In 129 of them (49.4\%) the premise contains a negation word that the hypothesis drops, as in \pair{I don't know.}{I know.} Another 22 (8.4\%) have identical premise and hypothesis strings and are most likely annotation noise. Only 43 (16.5\%) change the order of the premise's words at all, as in \pair{Kingston replaced Port Royal \ldots}{Port Royal replaced Kingston \ldots} So MNLI does contain some counterexamples, but a learner can account for half of them with a single lexical rule (a negation in the premise blocks entailment) without learning anything about word order or clause structure.
+
+\paragraph{Heuristics in human processing.}
+People also take shortcuts when interpreting sentences. Readers often misinterpret passives and other noncanonical sentences as if they followed the canonical agent--verb--patient order \citep{ferreira2003misinterpretation}, and temporarily ambiguous sentences lead them to commit early to an analysis that later proves wrong \citep{bever1970cognitive,frazier1982making}. Heuristics in this sense, cheap rules that are usually right \citep{tversky1974judgment}, are not a defect by themselves. They become a defect when a system uses them in cases where they give the wrong answer. Several \hans{} subcases borrow constructions from this literature, such as NP/S and NP/Z ambiguities and reduced relative clauses.
+
+%=====================================================================
+\section{The \hans{} evaluation set}
+\label{sec:hans}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}l c p{5.4cm} p{6.6cm}@{}}
+\toprule
+Heuristic & Label & Subcases & Example \\
+\midrule
+Lexical overlap & \nonent & subject/object swap, PP modifier, relative clause, passive, conjunction & \pair{The managers were advised by the athlete.}{The managers advised the athlete.} \\
+ & \ent & relative clause, across PP, across relative clause, conjunction, passive & \pair{The bankers near the secretary called the doctor.}{The bankers called the doctor.} \\
+\addlinespace[2pt]
+Subsequence & \nonent & NP/S, PP on subject, relative clause on subject, past participle, NP/Z & \pair{The manager knew the tourists supported the author.}{The manager knew the tourists.} \\
+ & \ent & conjunction, adjective, understood object, relative clause on object, PP on object & \pair{The presidents paid the scientists.}{The presidents paid.} \\
+\addlinespace[2pt]
+Constituent & \nonent & embedded under \emph{if}, after \emph{if} clause, embedded under verb, disjunction, adverb & \pair{Unless the professor slept, the tourist saw the scientist.}{The tourist saw the scientist.} \\
+ & \ent & embedded under \emph{since}, after \emph{since} clause, embedded under verb, conjunction, adverb & \pair{The managers knew that the students slept.}{The students slept.} \\
+\bottomrule
+\end{tabular}
+\caption{Organization of \hans{}: 3 heuristics $\times$ 2 labels (\ent{} = entailment, \nonent{} = non-entailment) $\times$ 5 subcases, with 1,000 pairs per subcase. All examples are items from the released set; Appendix~\ref{app:examples} gives one per subcase.}
+\label{tab:design}
+\end{table*}
+
+\subsection{Design}
+\hans{} crosses the three heuristics with the two labels. For each heuristic, five subcases contain pairs that satisfy the heuristic and are not entailed, and five contain pairs that satisfy it and are entailed (Table~\ref{tab:design}). Each subcase isolates one construction. For example, the \emph{passive} subcase of lexical overlap pairs a passive premise with an active hypothesis in which the agent and patient are reversed, while the \emph{embedded under verb} subcases of the constituent heuristic contrast non-factive verbs (\emph{hoped, claimed, thought, believed, said, assumed}), which do not entail their complement, with factive verbs (\emph{forgot, learned, remembered, knew}), which do \citep{kiparsky1970fact}. The entailed subcases guard against a trivial fix: a model cannot score well on \hans{} by rejecting everything with high overlap.
+
+Labels are binary. Many non-entailed pairs are neutral rather than contradictory (the president advising the doctor does not rule out the doctor advising the president), and we did not try to control the neutral/contradiction distinction. Three-way predictions are scored by mapping both \emph{neutral} and \emph{contradiction} to \emph{non-entailment}.
+
+\subsection{Generation}
+Each subcase is defined by one or more templates (60 in total) with slots for nouns, verbs, prepositions, adverbs, and connectives. A template specifies the premise, the hypothesis as a reordering of the premise's slots, and a parse tree for both sentences in the format of the Stanford PCFG parser \citep{klein2003accurate}, so that tree-structured models receive correct parses. We sample a template according to fixed weights, fill each slot uniformly from its word list, and keep the pair unless it duplicates an earlier pair or its premise repeats a word (ignoring \emph{the}, and treating singular and plural nouns as the same word). The repetition filter ensures that every content word of the hypothesis maps to a single position in the premise. We generate until each subcase has 1,000 pairs.
+
+The vocabulary is small and frequent: 16 occupational nouns in singular and plural form, 16 transitive and 8 intransitive verbs, and short lists of special verb classes, prepositions, adjectives, adverbs, and connectives, 168 word types in all. Where a subcase depends on a word class, such as prepositions, adjectives, adverbs, or verbs with an optional object, we chose words that occur at least 100 times in MNLI (for verbs, in each of the relevant argument frames). Premises average 9.2 tokens (range 4--15) and hypotheses 5.6 (range 3--7). Because the sentences are short, use familiar words, and contain no world knowledge beyond the meaning of function words and a few verbs, a failure on \hans{} is unlikely to reflect unfamiliar vocabulary or reasoning outside the scope of MNLI.
+
+\subsection{Validation}
+We checked the released set automatically (Appendix~\ref{app:audit}). Every pair meets the condition of the heuristic it targets. All lexical overlap pairs fail the subsequence condition, and all subsequence pairs fail the clause-constituent condition. (The hypotheses of the past-participle subcase are noun-phrase constituents, such as \emph{the scientist presented in the school}, but never clauses.) All 30,000 pairs are distinct. We also generated a disjoint training set of 30,000 pairs from the same templates for the experiment in \S\ref{sec:augmentation}; it shares no pair with the evaluation set and 149 of its premises (0.5\%). One template has a defect: in 100 non-entailed relative-clause items the hypothesis contains a doubled determiner (\emph{the the}). Excluding these items changes no accuracy in Table~\ref{tab:main} by more than 0.3 points, so we report results on the full set.
+
+%=====================================================================
+\section{Models and setup}
+\label{sec:setup}
+
+We evaluate four models with different inductive biases. \textbf{DA}, the decomposable attention model \citep{parikh2016decomposable}, aligns words across the two sentences and aggregates the comparisons without modeling word order. \textbf{ESIM} \citep{chen2017esim} encodes both sentences with bidirectional LSTMs before and after cross-sentence attention. \textbf{SPINN} \citep{bowman2016spinn} composes each sentence along a binary parse tree; on \hans{} it receives the template-generated parses, which are correct by construction. \textbf{BERT} \citep{devlin2018bert} is a transformer pretrained with a masked language modeling objective and fine-tuned for NLI.
+
+All four were trained on the MNLI training set and evaluated on \hans{} without any further training. \PH{training details: implementations, BERT variant, hyperparameters, checkpoint selection}. Each model was trained once, so our confidence intervals reflect sampling of test items but not variation across training runs. With 5,000 items per heuristic and label, the 95\% Wilson interval of every cell in Table~\ref{tab:main} spans at most $\pm$1.1 points.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}l c c c cc cc cc@{}}
+\toprule
+ & MNLI & \multicolumn{2}{c}{\hans{} overall} & \multicolumn{2}{c}{Lexical overlap} & \multicolumn{2}{c}{Subsequence} & \multicolumn{2}{c}{Constituent} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Model & dev acc. & Acc. & \% pred.\ \ent & \ent & \nonent & \ent & \nonent & \ent & \nonent \\
+\midrule
+\tabinput{tables/headline.tex}
+\midrule
+Heuristic & -- & 50.0 & 100.0 & 100.0 & 0.0 & 100.0 & 0.0 & 100.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) on \hans{}, by targeted heuristic and gold label (\ent{} = entailed, \nonent{} = not entailed). ``\% pred.\ \ent'' is the share of all \hans{} pairs labeled entailment. The last row is a model that always applies the heuristics.}
+\label{tab:main}
+\end{table*}
+
+\paragraph{All models behave like the heuristics.}
+Table~\ref{tab:main} shows the main result. Every model labels the large majority of \hans{} pairs as entailment, from 92.7\% (BERT) to 98.8\% (ESIM), and so every model is near ceiling on the entailed half and near floor on the non-entailed half. Overall accuracy ranges from 50.0\% to 54.8\%, close to the 50\% of a model that always applies the heuristics. On non-entailed pairs, DA is correct on 2.2\%, ESIM on 1.2\%, SPINN on 6.2\%, and BERT on 12.1\%. All four are far below the same models' MNLI accuracies (\PH{MNLI dev accuracies, Table~\ref{tab:main}}), even though \hans{} sentences are much shorter and use only frequent words.
+
+The pattern holds for each heuristic separately. On non-entailed subsequence pairs, the best model is correct on 5.9\%. On non-entailed constituent pairs, SPINN is correct on only 10.5\%, although it composes each premise along its correct parse, and the parse shows the hypothesis clause to be embedded under \emph{if} or a non-factive verb, the consequent of a conditional, a disjunct, or modified by a hedging adverb. Having the right tree is not enough if the model has not learned what the material above the embedded clause contributes.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}l rrrr l rrrr@{}}
+\toprule
+\multicolumn{5}{c}{Gold label: non-entailment} & \multicolumn{5}{c}{Gold label: entailment} \\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+Subcase & DA & ESIM & SPINN & BERT & Subcase & DA & ESIM & SPINN & BERT \\
+\midrule
+\tabinput{tables/subcases.tex}
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) on each \hans{} subcase (1,000 pairs each). Bold marks departures from the heuristics' prediction on more than 10\% of a subcase: accuracy above 10 on non-entailed subcases, or below 90 on entailed ones.}
+\label{tab:subcases}
+\end{table*}
+
+\paragraph{Subcases.}
+Table~\ref{tab:subcases} breaks the results down by subcase. In 8 of the 15 non-entailed subcases, every model is at or below 10\%. The passive subcase is the starkest: none of the four models rejects any of its 1,000 pairs, such as \pair{The professor was helped by the doctors.}{The professor helped the doctors.} The simple subject/object swap from the introduction is close behind, with at most 3.0\% (SPINN). No model reaches 50\% on any non-entailed subcase; the highest score is BERT's 49.9\% on clauses embedded under \emph{if}-type connectives.
+
+The departures from the heuristics are scattered and model-specific. BERT exceeds 10\% on six non-entailed subcases, SPINN on three, DA on one and ESIM on none. On entailed pairs, BERT accepts only 76.5\% of the lexical overlap conjunction subcase, and SPINN accepts only 83.7\% of the understood-object subcase. The latter failure comes almost entirely from two verbs: SPINN accepts \pair{The presidents wrote the poem}{The presidents wrote} and similar pairs for only 18.1\% of the \emph{wrote} items and 71.9\% of the \emph{left} items, but for 98.9--100\% of the items with the other five verbs.
+
+\paragraph{Agreement across models.}
+The four models mostly fail together. Of the 15,000 non-entailed pairs, all four label 12,346 (82.3\%) as entailment and only 9 are rejected by all four. Across the 15 non-entailed subcases, the accuracies of DA, ESIM and SPINN are strongly rank-correlated (Spearman $\rho$ between 0.78 and 0.83), whereas BERT's ranking is unrelated to theirs ($\rho$ between $-0.06$ and $0.15$). BERT's rejections are also more informative. When BERT predicts non-entailment it is right 82.7\% of the time, whereas the corresponding precision of DA (57.2\%), SPINN (54.5\%) and ESIM (50.6\%) is close to the 50\% expected from rejecting pairs at random. In short, DA, ESIM and SPINN deviate from the heuristics mostly by noise, while BERT deviates in a systematic way that is often correct. The next section asks what that systematic component is.
+
+%=====================================================================
+\section{What drives the rare rejections?}
+\label{sec:analysis}
+
+Within a subcase, \hans{} varies the words that fill each slot while holding the construction fixed. Comparing items within and across subcases therefore shows which properties of a pair make a model reject it. We find three: individual words, the position of the hypothesis clause, and whether the verb's arguments were in that verb's frame in the premise. None of them is the compositional meaning of the premise.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/connectives.pdf}
+\caption{Share of pairs labeled non-entailment for premises of the form \emph{[Connective] $S_1$, $S_2$}, when the hypothesis is the subordinate clause $S_1$ (filled circles) or the main clause $S_2$ (open squares). Color gives the gold label. Left of the dashed line are connectives that do not commit the speaker to $S_1$. An ideal model would place every orange marker at 100 and every blue one at 0. Each marker averages 101--512 pairs.}
+\label{fig:connectives}
+\end{figure*}
+
+\paragraph{Words.}
+Some rejections are triggered by a word wherever it occurs. DA labels 53.1\% of pairs with \emph{whether or not} as non-entailed when the hypothesis is the subordinate clause (correctly) and 47.6\% when it is the main clause (incorrectly), while it rejects at most 2.6\% of pairs with any other connective (Figure~\ref{fig:connectives}). The word \emph{not} appears to be the trigger, irrespective of the clause it attaches to. Similarly, DA and ESIM reject 30.9\% and 21.4\% of pairs like \pair{The doctors forgot that the professor performed}{The professor performed}, which are entailed because \emph{forget} is factive, but they reject none of the pairs with \emph{remembered, knew,} or \emph{learned} (Table~\ref{tab:verbs}). Both triggers carry negation: \emph{whether or not} literally, and \emph{forget} through its implicative use (\emph{forgot to leave} entails not leaving; \citealp{karttunen1971implicative}). This matches the MNLI evidence in \S\ref{sec:mnli}, where a dropped negation accounts for half of the non-entailed full-overlap pairs.
+
+BERT's lexical sensitivities are better aligned with meaning, but they are still lexical (Table~\ref{tab:verbs}). Among non-factive verbs, it rejects 59.9\% of complements of \emph{hoped} and 39.1\% of \emph{assumed}, but 2.1\% or less of \emph{believed}, \emph{claimed} and \emph{said}. Among non-committal adverbs, it rejects 30.3\% of clauses after \emph{maybe} and 1.2\% or less after \emph{hopefully}, \emph{probably} and \emph{supposedly}. All four adverbs leave the speaker uncommitted to the clause, and all four occur in the same template. BERT also reserves its neutral predictions, 181 in all, for three of these hedged constructions (complements of non-factive verbs, clauses after non-committal adverbs, and clauses embedded under \emph{if}-type connectives), where neutral is a sensible label.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}l rrrr@{}}
+\toprule
+Word & DA & ESIM & SPINN & BERT \\
+\midrule
+\tabinput{tables/verbs.tex}
+\bottomrule
+\end{tabular}
+\caption{Share (\%) of pairs labeled non-entailment when the hypothesis is the clause under a given embedding verb (\emph{The X \underline{hoped} that the Y slept}) or sentence adverb (\emph{\underline{Maybe} the Y slept}). Each word row averages 131--269 pairs; the pooled row averages 1,000.}
+\label{tab:verbs}
+\end{table}
+
+\paragraph{Clause position.}
+Figure~\ref{fig:connectives} contrasts the two clauses of premises like \emph{Unless the professor slept, the tourist saw the scientist.} The subordinate clause is not entailed after \emph{if, unless, in case} and \emph{whether or not}, but it is entailed after the seven other connectives. The main clause is not entailed after \emph{if} and \emph{unless}, and it is entailed otherwise.
+
+BERT treats the two positions very differently. Averaged over connectives, it rejects the subordinate clause in 49.9\% of pairs after the four non-committal connectives (range 27.3--73.2\%) and in 7.5\% after the seven others (range 0.0--29.8\%). It almost never rejects the main clause: across all eleven connectives, its rejection rate for main clauses is at most 0.4\%, including after \emph{if} and \emph{unless}, where the gold label is non-entailment in every case. BERT thus behaves as if it had learned a refinement of the constituent heuristic: a main clause is asserted, and a subordinate clause is asserted unless a particular connective says otherwise. The refinement is right for \emph{since}-type sentences and wrong for conditionals. It is also applied loosely. BERT rejects 29.8\% of subordinate clauses after \emph{before} and 17.5\% after \emph{while}, which \hans{} labels as entailed, though \emph{before} clauses are in fact not always veridical \citep{beaver2003uniform}.
+
+SPINN shows position without word meaning. It rejects subordinate clauses more often than main clauses (20.2\% vs.\ 5.0\%, averaged over connectives), but its rejection rate for subordinate clauses after \emph{if}, \emph{unless} and \emph{in case} (13.6--31.1\%) overlaps the range after the seven connectives that do not block entailment (9.7--23.4\%). Only \emph{whether or not} stands out (56.0\%), as it does for DA. SPINN appears to have learned that embedded clauses are less reliable, but not which embeddings make them so. ESIM rejects at most 4.8\% of pairs for any connective in either position.
+
+\paragraph{Argument roles.}
+The non-entailed lexical overlap pairs rearrange the premise's nouns in three ways. In a \emph{reversal}, the premise contains the hypothesis verb with the same two nouns as its arguments, in the opposite roles (\pair{The judge in front of the manager saw the doctors}{The doctors saw the judge}; also the passive subcase). In a \emph{transplant}, the hypothesis gives the verb an argument that sat inside a modifier in the premise (\pair{The president next to the professor stopped the doctor}{The professor stopped the president}). In a \emph{conjunct re-pairing}, two conjoined nouns become subject and object (\pair{The professor and the senator encouraged the scientist}{The senator encouraged the professor}). We assigned each of the 25 non-entailed lexical overlap templates to one of these classes.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l r rrrr@{}}
+\toprule
+Class & Pairs & DA & ESIM & SPINN & BERT \\
+\midrule
+Reversal & 2,661 & 0.5 & 0.7 & 2.0 & 0.5 \\
+Transplant & 1,339 & 2.0 & 2.3 & 3.4 & 30.9 \\
+Re-pairing & 1,000 & 0.0 & 0.0 & 0.7 & 39.2 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) on non-entailed lexical overlap pairs, grouped by how the hypothesis rearranges the premise's nouns.}
+\label{tab:roles}
+\end{table}
+
+BERT's lexical overlap accuracy comes almost entirely from transplants and re-pairings (Table~\ref{tab:roles}). It rejects about a third of them, but only 0.5\% of the 2,661 reversals. BERT therefore appears to register which nouns stand in a subject--object relation to a verb, but not which noun is the subject. A hypothesis that keeps the verb and its two arguments and swaps their roles is accepted, which is exactly the case that distinguishes \emph{The president advised the doctor} from its converse. The other three models do not distinguish the classes.
+
+BERT's departures on the entailed side also depend on where material is dropped rather than on what it means. It accepts 99.0\% of pairs that drop the second of two conjoined subjects (\pair{The tourists and the senators admired the athletes}{The tourists admired the athletes}) but only 54.7\% of pairs that drop the first of two conjoined objects (\pair{The secretaries encouraged the scientists and the actors}{The secretaries encouraged the actors}), although dropping a conjunct preserves entailment in both (Appendix~\ref{app:templates}).
+
+%=====================================================================
+\section{Training on \hans{}-like pairs}
+\label{sec:augmentation}
+
+Do the models fail because their architectures cannot represent the relevant distinctions, or because MNLI never required them to? We retrained each model on the union of the MNLI training set and the 30,000-pair \hans{} training set (\S\ref{sec:hans}), mapping \hans{} non-entailment to \PH{MNLI label used for non-entailed augmentation pairs}, and evaluated it again on the \hans{} evaluation set and on MNLI (Table~\ref{tab:aug}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l ccc@{}}
+\toprule
+Model & MNLI dev & \hans{} \ent & \hans{} \nonent \\
+\midrule
+DA & \PH{MNLI acc.} & \PH{\ent{} acc.} & \PH{\nonent{} acc.} \\
+ESIM & \PH{MNLI acc.} & \PH{\ent{} acc.} & \PH{\nonent{} acc.} \\
+SPINN & \PH{MNLI acc.} & \PH{\ent{} acc.} & \PH{\nonent{} acc.} \\
+BERT & \PH{MNLI acc.} & \PH{\ent{} acc.} & \PH{\nonent{} acc.} \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) of each model after retraining on MNLI plus the \hans{} training set. Before augmentation, \hans{} \ent{} / \nonent{} accuracy was 98.4 / 2.2 (DA), 98.8 / 1.2 (ESIM), 94.8 / 6.2 (SPINN) and 97.5 / 12.1 (BERT).}
+\label{tab:aug}
+\end{table}
+
+\PH{summary of augmentation results: change in non-entailed \hans{} accuracy per model and heuristic, and change in MNLI accuracy}. This experiment has a clear limit. The training and evaluation pairs come from the same 60 templates and the same 168-word vocabulary, so a gain shows that the models can fit these constructions when shown them, not that they have acquired the underlying syntactic knowledge. Testing that would require holding out whole subcases or constructions during training, which we leave to future work.
+
+%=====================================================================
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Artifacts in NLI data.}
+Crowdsourced NLI datasets \citep{bowman2015snli,williams2018mnli} contain cues that reveal the label without the premise, such as negation words in contradictions \citep{gururangan2018annotation,poliak2018hypothesis,tsuchiya2018performance}; reading comprehension benchmarks have analogous shortcuts \citep{kaushik2018much}. These studies diagnose shortcuts that live in the hypothesis. \hans{} targets a relational shortcut. Our MNLI analysis suggests that negation, which these studies identify as a hypothesis-side cue to contradiction, is also the most common cue among non-entailed pairs with full overlap, where it appears in the premise.
+
+\paragraph{Challenge sets for NLI.}
+Expert-built entailment test suites and evaluation sets predate neural models \citep{cooper1996fracas,dagan2006pascal}, and GLUE includes a diagnostic NLI set organized by linguistic phenomena \citep{wang2018glue}. Closer to our goals, \citet{dasgupta2018evaluating} showed that sentence-embedding models fail on comparisons whose two sentences contain the same words, \citet{nie2019analyzing} built adversarial pairs, such as subject/object swaps, on which NLI models relying on lexical features fail, \citet{glockner2018breaking} replaced single words to test lexical inference, and \citet{naik2018stress} built stress tests for phenomena such as negation, antonymy and word overlap. \hans{} differs in being organized around explicit heuristics, in balancing labels so that each heuristic predicts a specific error pattern, and in covering 30 constructions with 1,000 pairs each, which makes item-level analyses like those in \S\ref{sec:analysis} possible.
+
+\paragraph{Targeted evaluation.}
+Controlled minimal contrasts are an established way to test syntactic knowledge in language models \citep{linzen2016assessing,marvin2018targeted} and machine translation \citep{sennrich2017grammatical,isabelle2017challenge}, and adversarial or noisy inputs expose brittleness that standard test sets hide \citep{jia2017adversarial,belinkov2018synthetic}. We apply the minimal-contrast logic to entailment: within each pair the words are held fixed and only the structure that relates them varies.
+
+%=====================================================================
+\section{Discussion and conclusion}
+\label{sec:discussion}
+
+We asked whether NLI models trained on MNLI treat shared words as sufficient for entailment. For four architectures, the answer is largely yes. Each labels at least 92.7\% of \hans{} pairs as entailed, and the non-entailed pairs that the models do reject are picked out by individual words and coarse positional cues rather than by the compositional meaning of the premise.
+
+\paragraph{Architecture.}
+Neither explicit tree structure nor large-scale pretraining prevented the heuristics. SPINN reads a correct parse but does not use what the parse says about embedding. BERT, the only model whose rejections are mostly correct, comes closest to a structural strategy. It partly distinguishes main from subordinate clauses and arguments from modifiers, but it is blind to argument roles and to non-committal main clauses. Because we compare one trained instance of four models that differ in many ways, we cannot attribute BERT's partial structure to pretraining specifically. Multiple fine-tuning runs and matched architectures with and without pretraining would be needed for that.
+
+\paragraph{Data.}
+The MNLI analysis suggests that the heuristics are a sensible response to the training data. When the entire training set contains only 261 non-entailed pairs with full overlap, and half of those are marked by a dropped negation, a learner that minimizes training loss has little incentive to represent word order or embedding. On this view, improving NLI may require training data in which the heuristics fail, or learners with stronger structural biases, rather than more data from the same distribution.
+
+\paragraph{Limitations.}
+\hans{} is synthetic. Its sentences are short and its vocabulary small, which isolates structure but leaves open how often the same failures occur in natural text. It tests only three heuristics, and only English. The gold labels encode standard semantic judgments, which in a few cases (\emph{before}-clauses) admit exceptions. Finally, each model was trained once, so we cannot separate architectural effects from training variance.
+
+\paragraph{Conclusion.}
+High accuracy on a benchmark does not show that a model reads sentences compositionally. Controlled evaluation sets organized around explicit hypotheses about shortcuts can show what a model has learned instead. We will release \hans{}, its templates, the training set and the evaluation scripts.
+
+\bibliography{refs}
+
+
+\clearpage
+\appendix
+\renewcommand{\dbltopfraction}{0.98}
+\renewcommand{\dblfloatpagefraction}{0.9}
+\setcounter{dbltopnumber}{3}
+\begin{table*}[!t]
+\centering
+\small
+\begin{tabular}{@{}l c p{11.3cm}@{}}
+\toprule
+Subcase & Label & Premise $\Rightarrow$ Hypothesis \\
+\midrule
+\tabinput{tables/examples_appendix.tex}
+\bottomrule
+\end{tabular}
+\caption{One example from each \hans{} subcase (\ent{} = entailed, \nonent{} = not entailed).}
+\label{tab:allexamples}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}l r r rrrr l r r rrrr@{}}
+\toprule
+Subcase & T & $n$ & DA & ESIM & SPINN & BERT & Subcase & T & $n$ & DA & ESIM & SPINN & BERT \\
+\midrule
+\tabinput{tables/templates_appendix.tex}
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) on each template (T). LO/SS/C = lexical overlap, subsequence, constituent; E/N = entailed / not entailed. Template numbers follow the released generation code; templates 50, 60 and 68 each pool several connective or adverb variants.}
+\label{tab:templates}
+\end{table*}
+
+
+\section{One example per subcase}
+\label{app:examples}
+
+Table~\ref{tab:allexamples} lists the first pair of each subcase in the released evaluation set.
+
+
+
+\section{Dataset audit}
+\label{app:audit}
+
+We checked each pair against the three heuristic conditions, computed on lowercased tokens without punctuation. The constituent check compares the hypothesis with the yield of every S node in the template-generated parse of the premise.
+\begin{itemize}\setlength\itemsep{1pt}
+\item Lexical overlap holds for 30,000 of 30,000 pairs.
+\item Subsequence holds for all 20,000 subsequence and constituent pairs and for none of the 10,000 lexical overlap pairs.
+\item Clause constituency holds for all 10,000 constituent pairs and for none of the 20,000 others. If any constituent is allowed, the 1,000 past-participle pairs also qualify, because their hypotheses are reduced-relative noun phrases in the premise.
+\item The evaluation set has 30,000 distinct pairs and 29,913 distinct premises. The training set shares no pair and 149 premises with it.
+\item Template 15 (lexical overlap, relative clause, non-entailed) produces a doubled determiner in the hypothesis, as in \emph{The lawyers admired the the secretaries}. This affects 100 evaluation pairs and 85 training pairs. BERT accepts fewer of these 100 pairs than of the rest of the subcase (29.0\% accuracy against 18.1\% for the subcase), possibly because the hypothesis is ungrammatical. Without them, non-entailed lexical overlap accuracy is 0.8 (DA), 0.8 (ESIM), 2.1 (SPINN) and 16.1 (BERT).
+\end{itemize}
+
+\section{MNLI counterexamples to lexical overlap}
+\label{app:mnli}
+
+The 261 MNLI training pairs with full lexical overlap and a non-entailment label fall into four groups. (i) 129 pairs (118 contradiction, 11 neutral) have a negation word (\emph{not, n't, no, never, nor, none, nothing, nobody, neither, without, cannot}) in the premise and none in the hypothesis. (ii) 22 pairs (6 contradiction, 16 neutral) have identical strings, e.g.\ \emph{Sorry, Tuppence.} labeled contradiction. (iii) 43 pairs have no negation cue and change the order of the premise's words, e.g.\ \pair{hi Fernando i'm Bill}{hi Bill i'm Fernando}. (iv) The remaining 67 pairs keep the premise's word order and drop material, e.g.\ \pair{Is there someone in there?}{Is someone in there?} (neutral).
+
+\section{Accuracy by template}
+\label{app:templates}
+
+
+
+\end{document}

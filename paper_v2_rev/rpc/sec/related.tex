@@ -1,0 +1,29 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Agent-memory benchmarks and the prior.} LoCoMo \citep{maharana2024locomo}, LongMemEval
+\citep{wu2025longmemeval}, MemoryAgentBench \citep{hu2025memoryagentbench} and PrefEval \citep{zhao2025prefeval} are the standard yardsticks for memory systems \citep{packer2023memgpt,chhikara2025mem0,rasmussen2025zep,xu2025amem,nemori2025}. That a model's own knowledge
+contaminates such scores is recognised: newer benchmarks use fictional worlds \citep{groundtruthfirst2026,memgym2026}
+or counterfactual edits \citep{hu2025memoryagentbench}, drop items a model answers without context
+\citep{longmemevalvtwo2026,recon2026}, or score the gain over a no-memory run of the same reasoner \citep{memgym2026}
+and long-context accuracy relative to short-context accuracy \citep{longbench100}. PersonaMem-v2 \citep{personamemv2}
+finds that personalisation accuracy falls from stereotypical to anti-stereotypical preferences, and
+\citet{feng2026knowit} that this gap reverses once memory is retrieved; Nemori's Predict-Calibrate step is a prior-aware write policy. We differ on three axes: we audit and re-score the benchmarks the
+community already reports on; our baseline is estimated with the scoring prompt and decoding themselves, because a
+differently worded closed-book prompt gives a biased correction (\S\ref{sec:procedure}), which the no-memory deltas
+above do not control; and we hold the item fixed while manipulating its congruence with the prior, with the memory
+inspected directly, so that a corrected score can be checked against what was kept. LoCoMo's unanswerable category is handled inconsistently across papers \citep{acm2026}; we show that scoring it by accuracy rewards forgetting.
+
+\paragraph{Locating memory failures.} Stage-wise analyses attribute errors to extraction and updating
+\citep{chen2025halumem}, indexing, retrieval and reading \citep{wu2025longmemeval,yuan2026diagnosing}, knowing versus acting on a preference \citep{feng2026knowit}, or abstention despite retrieved evidence \citep{shu2026remem}. Taxonomies built from wrong answers never see a stage failure that a correct guess rescues;
+\pcme{} is complementary: from final answers and the reader's guess rate it identifies the correct answers that carry no evidence of memory, without saying which stage failed. Agent-abstention work scores both sides of the
+decision to act \citep{liu2026agentabstain,luo2026agentic}, and PFaithBench \citep{zhang2026pfaith} pairs each question
+with a supporting and an insufficient context and scores answering and abstaining together; with a memory, whether the context is sufficient is itself the unknown, decided by the memory system many sessions before the question.
+
+\paragraph{Evidence-free baselines, knowledge conflicts and guessing corrections.} Question-only and hypothesis-only baselines \citep{kaushik2018much,poliak2018hypothesis,gururangan2018annotation} are the ancestors of our no-memory baseline. Knowledge-conflict studies ask when models follow
+a counterfactual context over their parametric knowledge
+\citep{longpre2021entity,xie2024adaptive,wu2024clasheval,ming2025faitheval}; our counter-schema items are a memory-side analogue, where the fact must survive the memory before it can override the prior. Correcting test scores for guessing is classical in psychometrics \citep{lord1968statistical};
+\pcs{} is that correction with the guess rate measured under the scoring protocol, not a new formula. Serial
+reproduction \citep{bartlett1932remembering} and iterated learning \citep{griffiths2007language,kirby2007innateness}
+predict drift toward the learners' prior; what we observe instead is the reader filling deleted slots, a memory-side counterpart of the unsupported attributes personalised models add on
+their own \citep{sun2026mirage}.

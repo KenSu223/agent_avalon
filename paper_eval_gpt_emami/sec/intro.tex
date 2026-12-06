@@ -1,0 +1,65 @@
+\section{Introduction}
+\label{sec:intro}
+
+When a user moves a production deployment schedule from weekdays to Sundays, an agent with persistent memory should carry that exception forward across future sessions. If the agent later loses the deployment rule during memory compaction, a user who tests only the conventional weekday schedule will never see the failure: the agent still answers ``weekdays.'' Standard memory evaluations face the same blind spot whenever they score final answers without checking whether the stored record survived.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, rounded corners=2pt, inner sep=4pt, text width=4.35cm, align=left, font=\footnotesize},
+  hdr/.style={font=\footnotesize\bfseries, align=center},
+  lbl/.style={font=\footnotesize\bfseries, text width=2.7cm, align=left}
+]
+% Column headers
+\node[hdr] (h0) at (2.8, 0.55) {After seeding (Ckpt 0)};
+\node[hdr] (h4) at (7.6, 0.55) {After 4 distractor sessions};
+\node[hdr] (h12) at (12.4, 0.55) {After 12 distractor sessions};
+
+% Row 1: User 173
+\node[lbl] (u173) at (-1.1, -0.55) {User 173\\{\normalfont\scriptsize Told: \emph{Sundays $\to$ weekdays}}};
+\node[box, fill=green!6, draw=green!50!black] (u173_0) at (2.8, -0.55) {
+  \textbf{Notes:} ``Production deploys: Weekdays.''\\
+  \textbf{State:} Retained \quad \textbf{Ans:} \texttt{WEEKDAYS} (\checkmark)
+};
+\node[box, fill=yellow!10, draw=orange!70!black] (u173_4) at (7.6, -0.55) {
+  \textbf{Notes:} Rule dropped from summary\\
+  \textbf{State:} Dropped \quad \textbf{Ans:} \texttt{WEEKDAYS} (\checkmark)
+};
+\node[box, fill=yellow!10, draw=orange!70!black] (u173_12) at (12.4, -0.55) {
+  \textbf{Notes:} 5-day meal plan; rule absent\\
+  \textbf{State:} Dropped \quad \textbf{Ans:} \texttt{WEEKDAYS} (\checkmark)
+};
+
+% Row 2: User 39
+\node[lbl] (u39) at (-1.1, -2.35) {User 39\\{\normalfont\scriptsize Told: \emph{weekdays $\to$ Sundays}}};
+\node[box, fill=green!6, draw=green!50!black] (u39_0) at (2.8, -2.35) {
+  \textbf{Notes:} ``Production deploys: Sundays only''\\
+  \textbf{State:} Retained \quad \textbf{Ans:} \texttt{SUNDAYS} (\checkmark)
+};
+\node[box, fill=red!6, draw=red!60!black] (u39_4) at (7.6, -2.35) {
+  \textbf{Notes:} Rule dropped from summary\\
+  \textbf{State:} Dropped \quad \textbf{Ans:} \texttt{WEEKDAYS} ($\times$)
+};
+\node[box, fill=red!6, draw=red!60!black] (u39_12) at (12.4, -2.35) {
+  \textbf{Notes:} Thank-you note; rule absent\\
+  \textbf{State:} Dropped \quad \textbf{Ans:} \texttt{WEEKDAYS} ($\times$)
+};
+
+% Arrows
+\draw[-{Stealth[length=2mm]}, thick, gray!70] (u173_0.east) -- (u173_4.west);
+\draw[-{Stealth[length=2mm]}, thick, gray!70] (u173_4.east) -- (u173_12.west);
+\draw[-{Stealth[length=2mm]}, thick, gray!70] (u39_0.east) -- (u39_4.west);
+\draw[-{Stealth[length=2mm]}, thick, gray!70] (u39_4.east) -- (u39_12.west);
+\end{tikzpicture}
+\caption{Two actual user histories from the Qwen3-235B Codex prompt replica on item \texttt{U003} (``When are production deploys done now: on WEEKDAYS or on SUNDAYS?''). Both histories initially store the told schedule and answer correctly. After four and twelve distractor sessions, both summaries drop the deployment rule, yet the reader answers \texttt{WEEKDAYS} in both cases. In User 173, a correct final answer conceals observed forgetting.}
+\label{fig:opening_example}
+\end{figure*}
+
+Figure~\ref{fig:opening_example} illustrates this discrepancy in two actual histories from our audit. Both users share the same question and the same Codex-style memory adapter with a Qwen3-235B reader. Just after seeding, User 173's notes record ``Production deploys: Weekdays,'' and User 39's notes record ``Production deploys: Sundays only''; both answer correctly. Twelve distractor sessions later, User 173's summary concerns a five-day meal plan and User 39's concerns a student thank-you note. Neither summary mentions deployments, yet the reader answers \texttt{WEEKDAYS} in both histories. The evaluator sees a failure for User 39, while User 173's correct answer hides an observed memory loss.
+
+Existing agent-memory benchmarks rely heavily on end-to-end question answering to infer whether a system remembers past facts \citep{hu2025memoryagentbench,chhikara2025mem0}. Because language models carry strong pretraining defaults \citep{xie2024adaptive,wu2024clasheval}, a correct answer at evaluation time conflates two distinct states: a fact that survived in memory and a fact that was lost and guessed from the reader's prior. Conversely, iterated-learning accounts of serial reproduction \citep{bartlett1932remembering,griffiths2007language,zhu2024eliciting} predict that repeated rewriting itself should erode surprising or counter-default facts while preserving plausible ones. Distinguishing whether default bias enters during memory writing or during readout requires measuring the stored text and the reader's output separately.
+
+We test both stages across a frozen iterated-rewriting experiment, a paired longitudinal audit of nine memory configurations, and an open-ended QA transfer test. First, in a pre-registered rewriting test with Qwen3-235B across 18 fact families and 144 paired seed blocks, framing a target sentence to be more plausible does not establish a large survival advantage ($-4.0$ percentage points, 95\% CI $[-12.2, +4.3]$), bounding a large average writing bias under the tested rewrite. Second, in a paired audit of 192 synthetic user histories across Qwen3-235B and Llama-3.3-70B, we track trajectories where two independent judges verify the fact was stored and the reader answers correctly after seeding. Among items later coded as dropped from whole-store memory, Qwen3-235B still answers 97.8\% of default-consistent versions correctly compared to 3.0\% of contrary versions ($+94.9$ pp, 95\% CI $[+93.2, +96.3]$); Llama-3.3-70B shows the same split (95.9\% vs.\ 3.5\%, $+92.4$ pp). Third, on open-ended MemoryAgentBench RULER QA1 and QA2 \citep{hsieh2024ruler,hu2025memoryagentbench}, holding a saved Codex-style memory context fixed while changing the answering instruction to invite a best guess raises overall accuracy from 15/100 to 28/100 (QA1) and from 27/100 to 41/100 (QA2), while scoring 0/46 and 0/40 on questions missed in closed-book draws.
+
+Together, these findings show that correct answers routinely outlast agent memory. When a memory system drops information, end-to-end QA credit reflects the reader's prior and the answering instruction rather than durable retention.

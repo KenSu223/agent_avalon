@@ -1,0 +1,19 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Returning to the deployment schedule in Figure~\ref{fig:opening_example}, both User 173 and User 39 lost the deployment rule from their summaries after four distractor sessions, yet only User 39's failure was visible in the final answer. Across a pre-registered rewriting test, a paired audit of nine memory configurations in two model families, and an open-ended QA transfer benchmark, we find that default-consistent answers routinely outlast the memories that were supposed to store them. Separating what a memory system retains from what a reader can answer unaided is essential whenever evaluations are used as evidence that an agent retained an exception.
+
+\section*{Limitations}
+\label{sec:limitations}
+
+\paragraph{Fixed option order in the framework probe.}
+In the paired framework audit, the endpoint forced-choice probe always listed the default-consistent option $C$ first (\texttt{options[0]}). While the closed-book elicitation counterbalanced option order, the endpoint answer gaps ($\Delta K$) include any preference for the first option. The neutral-control failure—especially Llama-3.3-70B's $+43.5$ pp neutral gap—leaves order-independent attribution in the synthetic forced-choice probe open, motivating our open-ended RULER QA transfer test.
+
+\paragraph{Synthetic histories and item selection.}
+The 192 user histories and 432 items are synthetic, and directional items were selected to have strong priors ($P(C) \ge 0.8$) and easy initial comprehension. Real user conversations vary more widely in phrasing, salience, and update structure.
+
+\paragraph{Automated judge labels without human validation.}
+Memory state labels (\texttt{RETAINED}, \texttt{FLIPPED}, \texttt{DROPPED}) rely on two independent LLM judges (GPT-OSS-120B and Gemma-3-27B). Although their raw agreement exceeds 98.9\% ($\kappa = 0.980$), no human annotation was collected to validate these labels, so shared judge errors remain possible.
+
+\paragraph{Document-level scope and finite closed-book screen.}
+Each RULER split (QA1 and QA2) contains 100 questions drawn from a single long document, so item-level patterns describe variation within that document rather than across independent corpora. Moreover, RULER questions have no independently coded storage state, and our resistant subset is defined by seven finite closed-book draws, which may also select for intrinsically harder questions.

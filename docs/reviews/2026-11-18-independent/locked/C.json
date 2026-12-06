@@ -1,0 +1,82 @@
+[
+  {
+    "id": "M07",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4.5,
+    "strength": "Figure 1 gives the reader one file-upload fact to follow from the original statement through deletion to a correct guess. Sections 4.2 and 4.7 then show why the distinction matters in practice. Eight of 11 systems score at most 0.05 on resistant RULER-QA1 questions under frequent compaction, but the seven compaction systems reach 0.28–0.37 with a 64k trigger. Presenting both measurements makes the stress test interpretable.",
+    "concern": "The abstract asks how much of current memory scores is guessing and headlines 15% for LoCoMo. That number measures success under six closed-book draws in Table 1. Section 4.5 reports 0.10 for an empty context under the actual forced evaluation prompt, and §4.1 reports about 0.01 when the reader may abstain. All three answer meaningful but different questions. Even the matched empty-context rate does not establish how many correct answers in an actual system came from guessing. This ambiguity affects the headline quantity of an evaluation paper.",
+    "edit": "Put all three LoCoMo conditions side by side in Table 1, lead the abstract with the evaluation-prompt baseline, and reserve numerical attribution of answers to deleted facts for the controlled histories in §4.6."
+  },
+  {
+    "id": "M11",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4.5,
+    "strength": "Section 5 and Table 1 give the reader an empirical reason to use the scoring prompt for the baseline. The separate-prompt LoCoMo floor misses zero by 0.045, whereas the registered remedy gives +0.003. The same section reports the −0.080 and +0.067 evidence-ablation residuals on QA1 and QA2 that a pooled test would conceal. That evidence makes the choice of CPA as the primary score understandable.",
+    "concern": "Figure 1, the abstract, and §9 interpret the high accuracy on deleted congruent facts as recovery of the user's population default. Yet §7 reports that the congruent response was always first and that the supposedly prior-free controls produced a +0.44 belief gap for Llama. With the item gone, choosing the first option gives the same observable answer as choosing its meaning. The controlled arm therefore establishes a discrepancy between stored facts and answers more convincingly than its proposed explanation.",
+    "edit": "Report the saved-context order-reversal check, crossing the order in the question stem and answer list and stratifying by retained versus deleted evidence. Pending that result, describe Figure 1 and the closing claim in terms of performance on the congruent-first probe."
+  },
+  {
+    "id": "M12",
+    "overall": 4,
+    "soundness": 4,
+    "excitement": 4,
+    "clarity": 3.5,
+    "strength": "Sections 3–4 derive what the scores can identify, including the conditions under which an oracle-normalized score estimates average delivery. Section 6 then tests the limits of that derivation with a concrete comparator. A fixed binary guessing correction performs about as well as the estimated correction, despite PCS errors of only 0.013 and 0.011. This makes clear exactly what the experiment validates, and why the per-item strata still matter.",
+    "concern": "The four-cell decomposition on p. 4 labels a wrong response on a guessable item 'prior interference.' The observed data are its stratum and its correctness. A failure to retrieve, a refusal with relevant evidence present, and a reading error can all occupy that cell. Section 5 itself reports an accuracy change of up to 0.23 after only the prompt changes. Calling the cell a mechanism conflicts with the more careful aggregate derivations and gives benchmark users a misleading individual-answer attribution.",
+    "edit": "Use observational names for the four cells and give one worked example. Make explicit which cells permit an inference under the leakage bound and which require direct inspection of the delivered evidence."
+  },
+  {
+    "id": "M08",
+    "overall": 3,
+    "soundness": 3,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Figure 2a and Table 1 show congruent and incongruent accuracy separately. At complete deletion, the Aider prompt yields 0.98 versus 0.02 under Qwen and 0.96 versus 0.04 under Llama. Section 6.1 also supplies a positive control for the materials: gist-based retelling changes 3.6% of incongruent items toward the schema. These measurements give the reader more to inspect than a single gap statistic.",
+    "concern": "The abstract attributes the answer to a pretraining prior and §6.1 says the prior and old memory jointly outweigh an update. The Limitations on p. 9 report that both the probe and nearly every stem put the congruent value first, while the Llama neutral-control gap was +0.44. In the update design the expected response is also the stale value in one direction. The observed answer thus fails to distinguish semantic preference, first position, and retained stale evidence. The title and conclusion put substantial weight on this mechanism.",
+    "edit": "Run the registered re-probe with counterbalanced stems and options. For updates, code whether old and new evidence are present in the context actually shown to the reader. Use the observed congruent-choice rates for the headline until the alternatives can be distinguished."
+  },
+  {
+    "id": "M04",
+    "overall": 4,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Section 5.2 reports a particularly revealing calibration baseline: a constant one-half guess rate gives errors of 0.012 in both families, comparable to 0.013 and 0.011 with the measured rates. Appendix F goes beyond the final pair experiment by reporting the earlier 20-step study's null result for selective retention and the 20.6-point advantage of rebuilding from raw sessions. This gives readers evidence from a second design with different weaknesses.",
+    "concern": "The claim of nearly equal deletion in §5.4 rests heavily on a checkpoint at which the named Qwen rewrite prompts have already dropped 93%, 94%, and 100% of the material (Table 7). Equal final retention at zero cannot reveal which facts disappeared first. The neutral rewrite supplies a more informative Qwen checkpoint at 30% deletion, but its interval of −0.061 to +0.040 misses the registered ±0.05 equivalence bound. A late snapshot can therefore support the end-state description while leaving the lifecycle claim open.",
+    "edit": "Show version-specific retention at the earlier saved checkpoints, with paired intervals for the gap where both versions still survive in meaningful numbers. Tie the deletion claim to the checkpoints for which the equivalence test is informative."
+  },
+  {
+    "id": "M13",
+    "overall": 2.5,
+    "soundness": 2.5,
+    "excitement": 3.5,
+    "clarity": 3.5,
+    "strength": "Section 5, Table 3 and Figure 1 show the reader what the answering protocol can change while the memory is held fixed. Aider's RULER-QA1 accuracy rises from 0.15 to 0.35, and the corresponding across-system association with native abstention replicates on QA2. Showing native and forced CPA in the same table also makes visible the protocol sensitivity of the proposed primary metric.",
+    "concern": "Section 6 and Figure 2 infer semantic reconstruction after deletion, and the update paragraph on pp. 7–8 attributes errors jointly to stale memory and the prior. The neutral control itself shows a +0.44 Llama gap, and the paper provides neither an order-balanced recognition result nor a breakdown by whether the reader actually saw the stale and updated values. The proposed explanation for the failed control is compatible with the observations, but does not identify their cause. The abstract presents that unresolved mechanism as demonstrated.",
+    "edit": "Counterbalance question and option order and tabulate the old and new evidence delivered on update trials. Also correct the oracle-ratio interpretation in §3: with varying reading success it yields a reading-weighted rate even when oracle reading success transfers."
+  },
+  {
+    "id": "M06",
+    "overall": 4,
+    "soundness": 4,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Section 3 gives reader success a system index, recognizing that a gold sentence alone and the same evidence in a long retrieved context can be read differently. Section 6 applies that distinction: the frequency of answering against a retained incongruent fact is 0.6% and 0.0% in whole-memory systems, and the authors correctly leave failures of stored-but-unretrieved items unresolved. The text and Figure 1 also identify the option-order limitation at the point where the reader sees the result.",
+    "concern": "The strongest quantitative validation of PCS is on balanced binary probes for which twice raw accuracy minus one performs nearly as well (§6, p. 8; Figure 3). For the open-answer benchmarks where the correction is meant to be used, §4 acknowledges opposing evidence-ablation residuals across the two RULER subsets and only an aggregate floor check. That leaves little direct validation of its scale for moderately lossy systems on real open questions, the deployment setting in which a secondary score could change interpretation.",
+    "edit": "Use the existing oracle and evidence-ablation contexts to construct controlled intermediate delivery rates on open-answer items. Plot PCS against known delivery by subset alongside raw accuracy and an aggregate-baseline correction, including the forced-protocol abstention rates."
+  },
+  {
+    "id": "M03",
+    "overall": 3.5,
+    "soundness": 3.5,
+    "excitement": 4,
+    "clarity": 4,
+    "strength": "Section 6, Table 5 and Appendix I separate a behavioral update error from a stale-memory explanation. The reader gives the old value 0.43 and 0.47 more often for updates away from the prior, but losing both versions produces exactly that answer too. The paper identifies the missing observation, namely which old and new statements actually reached the reader. Table 2 also puts native and forced CPA side by side, making the post-study change in scoring inspectable.",
+    "concern": "Section 5's claim that abstention explains most raw-score differences among memory-poor systems is stronger than its outcome. Figure 1 correlates native abstention with the change in accuracy under a prompt intervention (QA1 ρ = 0.91). Systems with more abstentions have more answers available to change, and §5 acknowledges that committed answers can change too. Low CPA on one selected stratum does not establish equal delivery elsewhere. The experiment demonstrates prompt sensitivity but does not apportion most of the between-system score spread to abstention.",
+    "edit": "Decompose the paired answers on the saved contexts into abstention-to-correct, abstention-to-wrong, and transitions among already committed answers, with counts by stratum. Narrow the section heading and contribution claim to the share of the spread that the decomposition supports."
+  }
+]

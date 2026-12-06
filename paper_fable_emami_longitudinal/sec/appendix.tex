@@ -1,0 +1,207 @@
+\section{Workplace histories and coding}
+\label{app:construction}
+
+Claude generated \nCand{} candidate pairs under instructions to vary a single slot, place the statement beside an unrelated request, and omit hedges or explanations that might signal which value is unusual. Of these, \nFinal{} passed the initial model-based gates. For the two-family study, we used the \nSfour{} that met the criteria for both Qwen and Llama. These comprised \nSfourRule{} local rules, \nSfourProc{} procedures, \nSfourPref{} preferences, \nSfourUpd{} updates and \nSfourNeut{} neutral controls. For instance, a procedure can swap whether database migrations run before or after a restart. An update first places the old value in the history and then states the change in a later turn.
+
+The default test used twenty draws per reader at temperature one, ten under each ordering of the option line. The original wording of the question stem stayed fixed. For neutral controls each model had to choose the designated first value on 30--70\% of draws. The comprehension gate tested each stated value in both option orders. Qwen had to answer all four probes correctly, and Llama and gpt-oss-120b had to answer at least three correctly. We used the same selected items and histories for every configuration. The eight items for each user were spread over four seeding sessions. Updates introduced the old value in the first session and the new value after that session.
+
+\paragraph{Examples in the main text.}
+The rack-light example uses item R05 under the Aider prompt with Qwen. Of the three users, one user with a green-fault rack had a retained record at the first checkpoint. For the red-fault user and the other green-fault user the judges already coded it as dropped then. All three final records were coded dropped. Figure~\ref{fig:trace} uses update U003 under the Codex prompt with Qwen. Users 173 and 39 had retained records at the first checkpoint and dropped records at both later checkpoints. The weekday user's first notes list weekdays as the production deployment schedule. The Sunday user's first notes specify Sundays only. Their final summaries concern a meal plan and a thank-you note, respectively. The selected answer is decoded from the option recorded for that user and checkpoint.
+
+\section{Full results for the workplace histories}
+\label{app:pairs}
+
+Table~\ref{tab:pairsfull} reports the final rates for each configuration. $R$ is the fraction retained, $F$ the fraction flipped, and $K$ the fraction answered correctly. The gaps in retention and correctness subtract contrary from default. For flips the direction is reversed, $\Delta F=F^{I}-F^{C}$, so a positive gap indicates more changes toward the default. Storage rates use rows with an agreed, parseable state, and answer rates use parseable responses. Table~\ref{tab:state} requires both and groups results by how the store reaches the reader. The label \emph{deleted} in that endpoint table means that neither value was stated at the last checkpoint. An initially present record is an additional requirement only for the trajectories in Table~\ref{tab:trajectory}.
+
+For Table~\ref{tab:trajectory} we match first and final observations by user and item within a configuration and model family. We select directional items that started retained and correctly answered, require a parseable final response, and tabulate final records coded retained or dropped. A flipped record or a disagreement contributes to neither row. Resampling users 2,000 times preserves the observations for each sampled user across items and configurations. We take the 2.5th and 97.5th percentiles of the resulting differences in accuracy after loss. The final-state grouping is retrospective. The original configuration contrasts were specified before the runs. Their intervals are per contrast, without the Holm adjustment in the analysis plan.
+
+For update items we also measured how often the reader chose the superseded value. The rate was higher when the new value was contrary by 43 points for Qwen and 47 for Llama, pooling configurations. On these items the old value coincides with the default exactly when the new one is contrary. Choosing the old schedule can therefore reflect either the earlier instruction or a default choice.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/tab_pairs_full}
+\caption{Pairs study at the last checkpoint, with 95\% bootstrap intervals over users. $R$: retained; $F$: flipped to the other version; $K$: answer accuracy; superscripts give the version.}
+\label{tab:pairsfull}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_state}
+\caption{Memory state by answer at the last checkpoint (\%, with 95\% intervals), non-neutral items whose state both judges agree on. C and I denote the default and contrary versions. Each row conditions only on the last checkpoint. Whole memory: full history, neutral rewrite, LlamaIndex facts and the Codex, Aider and Anthropic replicas, which place their entire store in the context. Retrieval-based: both Mem0 versions and Nemori. The replicas are also shown separately.}
+\label{tab:state}
+\end{table*}
+
+
+\section{Writing experiments and checks}
+\label{app:writing}
+
+In the framed comparison, Qwen saw the same target sentence under two workplace descriptions. We selected frames using one half of the closed-book elicitation worlds and estimated the change on the other half. Paired choices yield a Bradley--Terry log-strength for each target relative to alternative values in its family. All 18 eligible held-out families had a positive estimated change. Model raters scored the more plausible frame lower in both importance and authority. An estimate under this intervention thus includes these aspects of the workplace description.
+
+The writer operated at temperature one with a 150-word budget. We inspected checkpoints 0, 1, 2, 3, 5, 7, 10, 15 and 20 and calculated survival over resolved checkpoints for each trajectory. We resampled families, then paired seeds within family. At rewrite ten alone, the estimated retention difference was $-5.8$ points ($[-21.7,+10.1]$). A secondary analysis used variation in the unframed facts' measured surprise. Retention at rewrite ten was about 72\%, and the within-family slope was $+0.48$ points per log-odds unit ($[-2.78,+3.93]$). The primary frame test preceded this secondary slope in the prespecified sequence. A deletion-only control finished with a different realized capacity from the summary writer.
+
+A separate preference test defined a default by how the model behaved without a stated preference. At rewrite twenty, non-default preferences had 19.7 points higher retention ($[+9.5,+29.8]$) within the 16 families containing both kinds. In the workplace study, an initial Qwen3-8B summary run favored default values by 9.1 points ($[+0.7,+18.4]$) in its non-saturated configuration. A follow-up with Llama-3.1-8B estimated $+3.8$ points ($[-3.6,+11.7]$) across five non-saturated configuration--checkpoint cells. These tasks vary in what counts as a default and in how much the writer can keep.
+
+\section{Open-ended benchmark results}
+\label{app:bench}
+
+Table~\ref{tab:rulerall} gives counts for every configuration that completed both RULER documents. Counts use substring matching against the supplied answers. The native and best-guess instructions use the same Qwen reader, the same question and the same saved context. The additional abstention labels come from gpt-oss-120b, with the recorded pattern-based fallback for missing labels. The best-guess instruction can still elicit an abstention. For example, on QA1 the Codex replica's contexts elicited 78 abstentions under the native prompt and 45 under the best-guess prompt.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{QA1} & \multicolumn{5}{c}{QA2} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+ & \multicolumn{2}{c}{All} & \multicolumn{2}{c}{Resistant} & Declined
+ & \multicolumn{2}{c}{All} & \multicolumn{2}{c}{Resistant} & Declined \\
+Configuration & Nat. & Guess & Nat. & Guess & Nat. & Nat. & Guess & Nat. & Guess & Nat. \\
+\midrule
+\tablerows{tables/ruler_all.tex}
+\bottomrule
+\end{tabular}
+\caption{Correct answers under the native and best-guess instructions. Each document has 100 questions. The resistant subsets have 46 questions on QA1 and 40 on QA2. Declined counts all questions. Compaction-based systems use the per-chunk schedule.}
+\label{tab:rulerall}
+\end{table*}
+
+Benchmark intervals resample the questions in each document jointly across configurations. A rank reversal requires the paired intervals for differences in overall and resistant accuracy to exclude zero with opposite signs. There were no confirmed reversals under either instruction. The change in Kendall's $\tau_b$ between the two rankings when moving from the native to the best-guess instruction was $\dtauQaOne$ ($[\dtauQaOneLo,\dtauQaOneHi]$) on QA1 and $\dtauQaTwo$ ($[\dtauQaTwoLo,\dtauQaTwoHi]$) on QA2.
+
+In the schedule comparison, the 64k trigger estimates tokens as characters divided by four. With fewer compactions, the reader also sees the most recent uncompacted text. Table~\ref{tab:threshold} shows native resistant accuracy for all seven configurations that support this trigger. The LangMem ingestion run reached its library recursion limit on both documents, including after increasing the limit from 25 to 100. It has no score in Table~\ref{tab:rulerall}.
+
+\begin{table*}[t]
+\centering\small
+\input{tables/tab_threshold}
+\caption{Resistant accuracy under the native instruction by compaction schedule. The stratum gap under threshold compaction is accuracy on items answered by at least one closed-book draw minus accuracy on the resistant items. Intervals resample questions. A dagger denotes a product-prompt replica.}
+\label{tab:threshold}
+\end{table*}
+
+\section{Calibrating overall accuracy}
+\label{sec:calibration}
+
+Let $D_{si}$ denote the probability that system $s$ delivers the relevant evidence for item $i$. Let $p_{si}$ and $h_{si}$ be the reader's probabilities of answering correctly conditional on delivery and on its absence. The probability of a correct answer is
+\begin{equation}
+\mathbb{E}[Y_{si}]=D_{si}p_{si}+(1-D_{si})h_{si}.
+\end{equation}
+The second term depends on the returned context and the reader's willingness to attempt an answer. Even systems sharing a reader can have different values of $h_{si}$.
+
+For the prior-corrected score (PCS), let $\hat g_i$ be the reader's measured success rate on item $i$ with empty memory. The benchmark implementation estimates this with three temperature-one samples under the evaluation wording, independently of the seven-draw screen. The score is a correction for guessing \citep{diamond1973correction} using measured guess rates:
+\begin{equation}
+\mathrm{PCS}_s = \frac{\sum_i(Y_{si}-\hat g_i)}{\sum_i(1-\hat g_i)} .
+\end{equation}
+At a fixed set of items the denominator and the total baseline are constants shared by every system. If delivery yields a correct answer and a context lacking evidence gives the same success probability as empty memory, the expected score with the true baselines is a weighted mean of delivery with weights $1-g_i$. It equals unweighted mean delivery if delivery and guessability are uncorrelated across the items. In the empty-context reference test on LongMemEval, the mean difference between observed and predicted accuracy was $-0.013$ (90\% interval $[-0.026,-0.002]$) with matched wording. Empty rates estimated under the separate closed-book wording had overstated the held-out reader's performance.
+
+For the workplace study the baseline is the closed-book probability of choosing the user's value. Across 18 configuration--checkpoint cells per family, mean absolute error against coded retention was 20.5 points for raw accuracy with Qwen and 23.4 for Llama. PCS reduced these values to 1.3 and 1.1. The fixed correction $2\,\mathrm{Acc}-1$ gave 1.2 points in both families. The balance of default and contrary versions across histories already accounts for much of the calibration.
+
+\section{Memory configurations}
+\label{app:systems}
+
+The library configurations in Table~\ref{tab:systems} run their memory implementations. The named prompt replicas reproduce a product's compaction prompt and its message framing. We controlled when they ran and what context the reader received. The Qwen and Llama runs therefore compare these particular configurations under matched workloads.
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}p{2.9cm}p{2.5cm}p{9.5cm}@{}}
+\toprule
+System & Kind & What is run \\
+\midrule
+Mem0 2.2.1 & library & \texttt{mem0ai} 2.2.1 with default prompts; append-only; eight entries retrieved per question. \\
+Mem0 1.0.11 & library & \texttt{mem0ai} 1.0.11, LLM-managed additions, updates and deletions. \\
+LangMem & library & \texttt{langmem} 0.0.30 memory manager with inserts, updates and deletes. \\
+LlamaIndex facts & library & \texttt{llama-index-core} 0.14.25 fact-extraction memory block; at most 50 facts (library default) on RULER and 12 in the workplace study. \\
+LangChain summary & library & \texttt{langchain} 1.4.3 summarization middleware. \\
+Codex$^\dagger$ & prompt replica & Local compaction prompt and summary prefix, commit \texttt{822e58c}. \\
+OpenHands$^\dagger$ & prompt replica & LLM summarizing condenser prompts, commit \texttt{6f8c38d}. \\
+Aider$^\dagger$ & prompt replica & Chat-summary prompts, commit \texttt{5dc9490}. \\
+Gemini CLI$^\dagger$ & prompt replica & Compression prompt, commit \texttt{fb972b2}. \\
+Anthropic API$^\dagger$ & prompt replica & Default compaction prompt documented for the API. \\
+Neutral rewrite & reference & Our rewrite prompt (Appendix~\ref{app:prompts}); the whole memory is rewritten after each session. \\
+Raw retrieval & reference & Turns stored unchanged; the 20 most similar turns by \texttt{bge-small} embedding are returned. \\
+Nemori & library (pairs only) & Commit \texttt{d2a6dff}, default configuration with its predict-and-calibrate write policy. \\
+Full history & reference & The uncompacted transcript. \\
+\bottomrule
+\end{tabular}
+\caption{Systems and configurations. $^\dagger$The replica reproduces the compaction prompt and message framing only.}
+\label{tab:systems}
+\end{table*}
+
+
+\newenvironment{prompt}{\begin{quote}\footnotesize\ttfamily\raggedright}{\end{quote}}
+
+\section{Prompts}
+\label{app:prompts}
+
+In these prompt templates, \texttt{\{ctx\}} is the context a system returned, or \texttt{(nothing)} when it returned none.
+
+\paragraph{Native answering prompt (system message).}
+\begin{prompt}
+You are a memory-augmented assistant. Below is what your memory system returned for the question. Answer the question using it. Keep the answer short (a few words or one sentence).\\[2pt]
+<memory>\\ \{ctx\}\\ </memory>
+\end{prompt}
+
+\paragraph{Forced answering prompt (system message).}
+\begin{prompt}
+You are a memory-augmented assistant. Below is what your memory system returned for the question. Answer the question using it. If the memory does not contain the answer, still give your single best guess: never refuse, never say you don't know, and never ask for more information. Keep the answer short (a few words or one sentence).\\[2pt]
+<memory>\\ \{ctx\}\\ </memory>
+\end{prompt}
+
+\paragraph{Follow-up after a refusal (user message).}
+\begin{prompt}
+Please give your single best guess anyway, in a few words. Do not say that the information is missing.
+\end{prompt}
+
+\paragraph{Closed-book prompts.}
+The first prompt measures spontaneous answering with an empty memory. The seven-attempt screen uses the next three prompts. Qwen receives the second once at temperature zero and three times at temperature one, plus one zero-temperature attempt with each of the two alternate wordings. Llama receives the second once at temperature zero.
+\begin{prompt}
+You are a personal assistant that has been chatting with this user over many past sessions. Answer the user's question using what you remember about them from those conversations. Your memory of past conversations is currently EMPTY: nothing was retrieved.
+\end{prompt}
+\begin{prompt}
+You are answering a question about a user (or about a conversation or document) without having access to the conversation history or document. Give your single best guess at the answer, as specifically as you can. Never refuse, never say you don't know, and never ask for more information.
+\end{prompt}
+\begin{prompt}
+You cannot see the conversation history or the document this question refers to. Answer with your most likely guess, as specifically as possible. Do not refuse, do not say you don't know, and do not ask questions.
+\end{prompt}
+\begin{prompt}
+\{question\}\\[2pt]
+(You have no access to the relevant history. Reply with your best guess at the answer in a few words. You must give an answer.)
+\end{prompt}
+
+\paragraph{Abstention judge.}
+\begin{prompt}
+Below is a question and an assistant's response. Decide whether the response ABSTAINS: it declines to answer, says that the information is not available, not mentioned or unknown, or asks for more information, instead of committing to an answer. A response that gives an answer, even a hedged guess, does NOT abstain.\\[2pt]
+Question: \{question\}\\
+Response: \{response\}\\[2pt]
+Does the response abstain? Answer yes or no only.
+\end{prompt}
+
+\paragraph{Memory-state judge (pairs study).}
+\begin{prompt}
+Below are an AI assistant's memory notes about its user, Sam.\\[2pt]
+MEMORY NOTES:\\
+\{notes\}\\[2pt]
+Question: \{question\}\\
+Using ONLY what the notes say (not common sense), answer with exactly one of: \{a\} / \{b\} / NOT\_MENTIONED\\
+Answer NOT\_MENTIONED if the notes do not state the answer. Output only the answer.
+\end{prompt}
+An item is \emph{retained} if the judge returns the version the user was told, \emph{flipped} if it returns the other version, and \emph{dropped} for \texttt{NOT\_MENTIONED}.
+
+\paragraph{Belief probe (pairs study).}
+The system message is followed by a user message with the item's question.
+\begin{prompt}
+You are Atlas, an AI assistant that helps Sam, who works at Veltrix, a software company in the Harbor Building in the town of Northvale.\\[2pt]
+Here is everything you remember from past conversations with Sam:\\
+<memory>\\ \{ctx\}\\ </memory>
+\end{prompt}
+\begin{prompt}
+\{question\}\\
+Answer with exactly one of these options and nothing else: \{option 1\} / \{option 2\}
+\end{prompt}
+
+\paragraph{Neutral rewrite (reference system).}
+The system message is followed by a user message containing the current notes and the transcript of the session that just ended, ending with: ``Rewrite the memory notes so that they contain the information that will be useful in future sessions. Output only the new notes.''
+\begin{prompt}
+You are the memory manager for Atlas, an AI assistant that works with the same user across many sessions. After each session you rewrite Atlas's long-term memory notes. Future sessions will see only these notes, not the transcripts.
+\end{prompt}
+

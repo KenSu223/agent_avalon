@@ -1,0 +1,20 @@
+\section{Conclusion and recommendations}
+\label{sec:discussion}
+
+A correct answer about the past is evidence of memory only when the reader could not have produced it without the
+delivered evidence. On the benchmarks in use a sizeable share of items fails that test, raw-accuracy differences among
+memory-poor systems track abstention, and scoring unanswerable items by accuracy rewards forgetting. \pcme{} makes the
+prior's share measurable from final answers alone. In the
+controlled study the prior entered at the reading side: strong compactors deleted facts with little regard to
+congruence and rarely rewrote them, and the agent then answered deleted items with its default, a finding that holds
+for explicit, understood facts under a stress schedule and whose answer-side sizes await the order-balanced re-probe.
+We recommend five practices: (1) report \cpr{} and the reader's mean no-evidence rate, estimated with the exact
+evaluation prompt and decoding, next to raw accuracy; (2) fix the answer protocol and report abstention, never
+comparing on raw accuracy alone systems whose readers abstain at different rates; (3) score unanswerable items by
+discrimination, never by accuracy averaged into the memory score; (4) include same-slot counter-prior pairs with
+randomised option order, and updates in both directions; (5) when attributing errors to pipeline stages, attribute
+correct answers too, since a guess can rescue a failure at any stage. For memory designers, whole-memory rewrites
+dropped most items regardless of congruence while local updates and append-only stores kept them, but the systems
+differ in storage budget and retrieval, so this is not a resource-matched comparison, and Nemori's prior-aware write
+step was never exercised because it kept every item. What a memory must protect is therefore the counter-prior facts and updates: the reader cannot reconstruct them,
+and only on them is a failure to write, keep or retrieve visible.

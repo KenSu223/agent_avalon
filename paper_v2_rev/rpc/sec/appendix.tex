@@ -1,0 +1,121 @@
+\section{Pre-registration and deviations}
+\label{app:deviations}
+
+Every analysis was committed before its runs: the method specification and property tests (\S\ref{sec:procedure}),
+the protocol comparison with its replication and robustness extensions (\S\ref{sec:audit}), the item gates
+(\S\ref{sec:controlled}) and the cross-family study. Deviations, all reported in full in the supplementary log:
+\begin{itemize}
+\item The first version of the forced protocol failed the floor and context-neutral-guessing tests; the pre-registered
+remedy (estimating $g$ with the evaluation prompt) was adopted, a registered alternative (re-asking abstentions) failed
+the floor test, and both versions are reported.
+\item After the protocol comparison we changed the recommendation to compute \cpr{} under $\pi_F$, because the native
+protocol can suppress correct answers when the evidence is present; the analyses registered before this change
+(\S\ref{sec:audit}) use the native-protocol version as registered, and both versions are reported.
+\item The abstention classifier was chosen by a pre-registered agreement rule (regex vs.\ LLM, $\kappa=\absKappa<0.80$,
+so the LLM classifier was used).
+\item The item set was expanded in a second authoring round, registered before it was written, because the first round
+yielded fewer than the targeted 500 pairs; gates were unchanged and first-round items were not re-measured.
+\item Bedrock throttling caused some simulated users to fail in the cross-family study; they were re-run until all 192
+users were complete. The Holm correction pre-registered for that study was not operationalised because its primary
+criteria are confidence-interval rules; the intervals reported for it are therefore unadjusted for multiplicity.
+\item After the cross-family study we found that the forced-choice probes list the congruent option first for every
+item (\S\ref{sec:controlled}). An order-balanced re-probe of the saved contexts was registered but has not been run;
+all answer-level quantities in this paper come from the original probes.
+\end{itemize}
+
+\section{Systems, prompts and reproducibility}
+\label{app:systems}
+The library systems run their own code with default prompts (Mem0 2.2.1 and 1.0.11, LangMem 0.0.30, the LlamaIndex
+FactExtractionMemoryBlock of llama-index-core 0.14.25, and Nemori at commit d2a6dff); the product compaction prompts are
+verbatim copies of the upstream sources (Codex, OpenHands, Aider, Gemini CLI, LangChain SummarizationMiddleware, and the
+documented default of the Anthropic API) with the message framing each product uses. They are applied to short
+non-coding conversations and compacted after every chunk, so they are stress tests of the prompts, not of the products.
+Every prompt used in this study is archived: templates are exported from the code that ran the experiments, and one or
+more fully rendered requests per call site are verified byte-for-byte against the response cache of the actual runs.
+Library-internal prompts are archived from the pinned package versions and captured live from the requests the
+libraries sent. In the controlled study, memory states are coded by gpt-oss-120b and gemma-3-27b from the full memory
+dump, independently of the reader; probes on which they disagree, or whose answer cannot be parsed, are excluded from
+all rates.
+
+\section{Items, gates and additional checks}
+\label{app:items}
+\paragraph{Gates.} V1 (prior strength): with no information and a best-guess prompt, the reader picks the C option with
+probability $\geq0.8$ over 20 samples at $T{=}1$. V2 (comprehension): the stated version is reported correctly right
+after hearing it, in all four immediate checks for Qwen3-235B and in at least three of four for Llama-3.3-70B and
+gpt-oss-120b. Both gates were registered before measurement and every passing item was kept. Among the
+\nFinalNonNeutral{} non-neutral items that passed, the strong-prior criterion holds for \strongLlama{} under
+Llama-3.3-70B, \strongGptoss{} under gpt-oss-120b and \strongDeepseek{} under DeepSeek-V3.2. The cross-family subset of
+\nSfour{} pairs requires a strong prior under both Qwen3-235B and Llama-3.3-70B, and a balanced prior for neutral items.
+\paragraph{Positive control.} Serial-reproduction chains over the same materials, with each generation summarising the
+previous one, rewrite incongruent statements toward the schema at a low rate and never in the other direction, so the
+materials can elicit schema-driven regularisation even though the compactors we test rarely show it.
+\paragraph{Compaction trigger.} The main harness compacts after every ingested chunk. Re-running the seven compaction
+systems with compaction only when the live context exceeds 64k tokens raises their \cpr{} on QA1 from near zero to
+\thrCprMin--\thrCprMax{}; the prior inflation (prior-answerable minus resistant accuracy) keeps an interval excluding
+zero in \inflPairs{} of 14 system--document pairs across QA1 and QA2, and the abstention effect holds under both triggers.
+\paragraph{Weak compactor.} With an 8B compactor (Llama-3.1-8B), most items are deleted within two distractor sessions;
+in the few cells where retention is neither at floor nor at ceiling, the pre-registered test finds no reliable
+prior-directed deletion ($\Delta R=\weakDr$ [\weakDrLo, \weakDrHi]).
+
+\section{Statistical details}
+\label{app:stats}
+Confidence intervals are percentile intervals from 2{,}000 bootstrap resamples: paired over items for benchmark
+re-scoring, over conversations as a sensitivity analysis for LoCoMo, and over simulated users in the controlled study.
+Equivalence claims use two one-sided tests with a margin fixed in advance ($0.03$ for the property tests, $0.05$ for
+the cross-family retention gaps). Pairwise rank changes count as \emph{confirmed} only if the raw and the corrected
+differences both have intervals excluding zero with opposite signs. The user-level bootstrap in the controlled study
+conditions on the item set: the same items recur across users and systems, so the intervals describe sampling of
+histories, not of facts.
+
+\input{tab_state}
+
+\section{Scores of fixed policies}
+\label{app:policies}
+Under the two-state model with A2 and A4, a system that delivers no evidence ($D=0$) gets the scores in the upper part
+of Table~\ref{tab:policies} whatever its reader does when the evidence is missing; only raw accuracy depends on that
+choice. The lower part gives the measured Empty and Oracle reference systems (\S\ref{sec:procedure}). Empty is a mixed
+policy: under $\pi_F$ its reader still abstained on \noncompLocomo{} of LoCoMo items, and its \cpr{} and \pcs{} are
+nonetheless near zero because $g$ is estimated with the evaluation prompt.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy & Acc & \cpr{} & \pcs{} & $J$ \\
+\midrule
+No evidence, abstains & 0 & 0 & -- & 0 \\
+No evidence, guesses & $\bar g$ & 0 & 0 & 0 \\
+All evidence, $p_i=1$ & 1 & 1 & 1 & $\le 1$ \\
+\midrule
+Empty, LoCoMo & \emptyAccLocomo & \emptyCprLocomo & \emptyPcsLocomo & -- \\
+Empty, MAB & \emptyAccMab & \emptyCprMab & \emptyPcsMab & -- \\
+Oracle, LoCoMo & \oracleAccLocomo & \cprOracleLocomo & -- & -- \\
+Oracle, MAB & \oracleAccMab & \cprOracleMab & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Scores of fixed policies. Upper part: expected values under the two-state model; \pcs{} is defined only under
+$\pi_F$, where abstaining is not allowed, and $J=1$ requires abstaining exactly on unanswerable items. Lower part:
+measured reference systems under $\pi_F$ (MAB: MemoryAgentBench); the Oracle's scores below 1 reflect reader difficulty
+($p_i<1$).}
+\label{tab:policies}
+\end{table}
+
+\section{Memory state and answer; calibration figure}
+\label{app:state}
+\begin{figure}[t]
+\centering
+\input{fig_pcs}
+\caption{The guess-corrected score tracks judge-coded retention. Each point is one system at one checkpoint after the
+fourth session, for both backbone families; the $x$-axis is retention coded by two judges from the stored memory, the
+$y$-axis is computed from the agent's forced-choice answers only. Raw accuracy sits above the diagonal by the guessing
+credit; \pcs{} lies close to it, as would a fixed correction with a guess rate of one half in this balanced design.}
+\label{fig:pcs}
+\end{figure}
+
+Table~\ref{tab:state} crosses each probe's memory state, coded by two judges from the stored memory, with the agent's
+answer. This breakdown was not pre-registered. For the six whole-memory systems the stored memory is what the reader
+sees; for Mem0 and Nemori a retained item may still not be retrieved. Pooled over these three systems, a retained
+incongruent item is answered congruently in \overrideRetQwen{} (Qwen) and \overrideRetLlama{} (Llama) of cases, against
+\overrideIQwen{} and \overrideILlama{} for the whole-memory systems, which is consistent with items that were stored
+but not delivered, although delivery was not coded directly. The answer-level cells share the option-order caveat of
+\S\ref{sec:controlled}.

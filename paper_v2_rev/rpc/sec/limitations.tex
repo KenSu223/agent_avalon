@@ -1,0 +1,33 @@
+\section*{Limitations}
+
+\pcme{} inherits the limits of its components. The guess rate is specific to a reader, prompt and decoding and must be
+re-estimated when any of them changes; it measures the reader's default under those conditions and does not separate
+pretraining from post-training. \pcme{} works from final answers and does not say at which stage a memory failed. The
+resistant and answerable strata are not randomly assigned and differ in difficulty, which the oracle quantifies but
+cannot remove, and resistance measured on an empty context does not exclude help from non-evidence context. LoCoMo
+evidence annotations are noisy and conversations repeat information, so our evidence ablations are approximate.
+MemoryAgentBench subsets have 100 items, which limits power; we therefore report only statistically confirmed rank
+changes, of which there are none.
+
+The controlled instrument has limits of its own. Its forced-choice probes list the congruent option first for every
+item; a registered order-balanced re-probe of the saved contexts is pending, so answer-level quantities may include a
+first-option preference (\S\ref{sec:controlled}). Prior strength was measured by sampling with a best-guess prompt,
+whereas the probes decode greedily under a memory prompt. The items were selected for strong priors and immediate
+comprehension, so the findings are conditional on that population and do not cover facts the reader corrects on hearing
+them. The minimal-pair property was checked automatically (word overlap and immediate comprehension), not by a semantic audit. The same items recur across users and systems, and our user-level bootstrap conditions on this item set.
+Retention is coded by two LLM judges and only agreeing probes are used; agreement is high but is not independent
+validity. No human validation is reported: an archived 150-item sample belongs to an earlier version of the judges and
+does not apply to the current instrument, and a blinded review platform for the pairs has been built but not yet run.
+The Holm correction registered for the cross-family study was not operationalised because its criteria are interval
+rules, so those intervals are unadjusted. The probes test recognition of a stated value, not application of a
+preference or procedure in a new task. All items are in English, set in one fictional workplace, and written by a
+single LLM, which likely makes them homogeneous. Our harness compacts more often than deployed products do and applies
+product prompts outside their intended task; we report a realistic-trigger check, but absolute retention values should
+not be read as product evaluations. Preference benchmarks have no closed-book analogue of a guess rate and are only
+described.
+
+\section*{Ethics statement}
+The study uses public benchmarks under their licences (LoCoMo and PrefEval are CC BY-NC 4.0 and are not redistributed)
+and a fictional setting with no personal data. The incongruent items state unusual local conventions or relations that
+contradict a common expectation; they are stipulated facts of a fictional workplace, intended only for evaluating
+memory, and are labelled as such in the datasheet.

@@ -1,0 +1,71 @@
+\section{Prior-Controlled Memory Evaluation (PCME)}
+\label{sec:pcme}
+
+To address the severe distortions uncovered in Section~\ref{sec:benchmarks}, we introduce \textbf{Prior-Controlled Memory Evaluation (PCME)}, an evaluation standard designed to measure genuine evidence delivery while neutralizing pretraining priors and abstention artifacts.
+
+\subsection{PCME Metric Suite}
+\label{subsec:pcme_metrics}
+
+PCME defines three complementary, mathematically grounded metrics:
+
+\paragraph{1. Counter-Prior Accuracy (CPA).}
+The primary benchmark metric restricts evaluation to the prior-resistant stratum $\mathcal{R} \subset \mathcal{Q}^+$ where zero-context guessing accuracy is strictly zero across reference model families:
+\begin{equation}
+    \text{CPA}_s \triangleq \frac{1}{|\mathcal{R}|} \sum_{i \in \mathcal{R}} Y_{si}.
+\end{equation}
+Because guessing is impossible on $\mathcal{R}$ ($g_i \approx 0$), Equation~\eqref{eq:two_state} simplifies to $\mathbb{E}[Y_{si}] = R_{si} \cdot p_i$. CPA requires minimal statistical assumptions (requiring only Gate V1 prior calibration) and serves as an uncompromised upper bound on true retention.
+
+\paragraph{2. Prior-Corrected Score (PCS).}
+When evaluating over the complete question set $\mathcal{Q}^+$, PCME adapts classical psychometric guessing corrections \citep{lord1968statistical} to item-level prior baselines. Evaluated under forced-choice prompting ($\pi_F$):
+\begin{equation}
+    \text{PCS}_s \triangleq \frac{\sum_{i \in \mathcal{Q}^+} (Y_{si}^F - \hat{g}_i)}{\sum_{i \in \mathcal{Q}^+} (1 - \hat{g}_i)},
+\end{equation}
+where $\hat{g}_i \in [0, 1]$ represents the item-level guessing baseline, estimated by querying reading model $f$ with the verbatim evaluation prompt over an empty context ($c = \emptyset$). Under the two-state evidence delivery model, PCS provides an unbiased estimator of average evidence delivery $R_s$, penalizing systems exactly in proportion to the difficulty-weighted guessing baseline.
+
+\paragraph{3. Discriminability Index ($J$).}
+To evaluate unanswerable queries without rewarding amnesia, PCME decouples omission from detection. On unanswerable queries $\mathcal{Q}^-$, we compute Youden's $J$ statistic \citep{youden1950index}:
+\begin{equation}
+    J_s \triangleq \text{CA}_s - \text{FA}_s = \mathbb{P}(\text{Abs} \mid \mathcal{Q}^-) - \mathbb{P}(\text{Abs} \mid \mathcal{Q}^+),
+\end{equation}
+where $\text{CA}_s$ is the Correct Abstention rate on unanswerable questions and $\text{FA}_s$ is the False Abstention rate on answerable questions. A system with complete amnesia abstains indiscriminately ($\text{CA} \approx 1, \text{FA} \approx 1$), yielding $J \approx 0$. High-retrieval systems that distinguish missing facts from known history achieve $J > 0.30$. Under PCME, $J$ must be reported as an independent coordinate, never averaged into factual recall.
+
+\subsection{Empirical Validation of PCME}
+\label{subsec:pcme_validation}
+
+We rigorously validate the calibration and fidelity of PCME against our gold-standard physical memory states across 18 distinct experimental evaluation cells:
+
+\paragraph{Order-of-Magnitude Error Reduction.}
+Figure~\ref{fig:calibration} compares raw accuracy and PCS against the true physical retention rate ($R$) verified by dual-blind coding:
+\begin{itemize}
+    \item Raw accuracy severely overestimates true retention, exhibiting a Mean Absolute Error of:
+    \begin{align}
+        \text{MAE}(\text{Raw Acc}, R) &= \accMaeQwen{} \text{ (Qwen)}, \\
+        \text{MAE}(\text{Raw Acc}, R) &= \accMaeLlama{} \text{ (Llama)}.
+    \end{align}
+    \item PCS eliminates this distortion, collapsing estimation error by over $15\times$:
+    \begin{align}
+        \text{MAE}(\text{PCS}, R) &= \pcsMaeQwen{} \text{ (Qwen)}, \\
+        \text{MAE}(\text{PCS}, R) &= \pcsMaeLlama{} \text{ (Llama)}.
+    \end{align}
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \input{sec/fig_calibration.tex}
+  \caption{\textbf{Calibration of PCME vs.\ Raw Accuracy against Physical Retention ($R$).} Across 18 system configurations in Qwen and Llama, raw accuracy (red triangles) exhibits massive positive bias ($+0.21\text{--}0.23$), while PCS (blue circles) aligns tightly with the diagonal $y=x$ ($\text{MAE} \approx 0.012$).}
+  \label{fig:calibration}
+\end{figure}
+
+\paragraph{Lower-Bound Soundness.}
+When evaluated on a null system that stores no memory ($s = \text{Empty}, R = 0$), PCS yields:
+\begin{equation}
+    \text{PCS}_{\text{Empty}} = \begin{cases}
+    \emptyPcsLocomo{} & \text{on LoCoMo}, \\
+    \emptyPcsMab{} & \text{on MemoryAgentBench}, \\
+    -0.013 & \text{on LongMemEval}.
+    \end{cases}
+\end{equation}
+In all cases, 95\% confidence intervals span zero, proving that PCME successfully eliminates phantom memory points.
+
+\paragraph{Robustness to Evaluation Protocol.}
+In LoCoMo, CPA rankings across systems remain highly invariant across natural ($\pi_A$) and forced ($\pi_F$) prompting protocols, achieving Kendall $\tau_b \ge 0.93$. PCME successfully isolates the underlying memory capability from superficial prompting artifacts.

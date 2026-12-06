@@ -1,0 +1,516 @@
+{
+ "eval": {
+  "n": 30000,
+  "labels": {
+   "non-entailment": 15000,
+   "entailment": 15000
+  },
+  "satisfaction": {
+   "ln_subject/object_swap": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "ln_preposition": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "ln_relative_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "ln_passive": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "ln_conjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_relative_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_around_prepositional_phrase": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_around_relative_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_conjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_passive": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "sn_NP/S": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "sn_PP_on_subject": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "sn_relative_clause_on_subject": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "sn_past_participle": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 0
+   },
+   "sn_NP/Z": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_conjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_adjective": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_understood_object": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_relative_clause_on_obj": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_PP_on_obj": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "cn_embedded_under_if": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "cn_after_if_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "cn_embedded_under_verb": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "cn_disjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "cn_adverb": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_embedded_under_since": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_after_since_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_embedded_under_verb": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_conjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_adverb": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   }
+  },
+  "the_the_bug": {
+   "ln_relative_clause|temp15": 100
+  },
+  "the_the_examples": {
+   "ln_relative_clause|temp15": "The doctor recognized the scientist who called the actor . || The scientist recognized the the actor ."
+  },
+  "mean_len_premise": 9.1508,
+  "mean_len_hyp": 5.612933333333333,
+  "min_max_len_premise": [
+   4,
+   15
+  ],
+  "min_max_len_hyp": [
+   3,
+   7
+  ],
+  "vocab_size": 168,
+  "n_unique_pairs": 30000,
+  "n_unique_premises": 29913
+ },
+ "train": {
+  "n": 30000,
+  "labels": {
+   "non-entailment": 15000,
+   "entailment": 15000
+  },
+  "satisfaction": {
+   "ln_subject/object_swap": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "ln_preposition": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "ln_relative_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "ln_passive": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "ln_conjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_relative_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_around_prepositional_phrase": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_around_relative_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_conjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "le_passive": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 0,
+    "const": 0,
+    "const_clause": 0
+   },
+   "sn_NP/S": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "sn_PP_on_subject": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "sn_relative_clause_on_subject": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "sn_past_participle": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 0
+   },
+   "sn_NP/Z": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_conjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_adjective": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_understood_object": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_relative_clause_on_obj": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "se_PP_on_obj": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 0,
+    "const_clause": 0
+   },
+   "cn_embedded_under_if": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "cn_after_if_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "cn_embedded_under_verb": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "cn_disjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "cn_adverb": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_embedded_under_since": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_after_since_clause": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_embedded_under_verb": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_conjunction": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   },
+   "ce_adverb": {
+    "n": 1000,
+    "lex": 1000,
+    "subseq": 1000,
+    "const": 1000,
+    "const_clause": 1000
+   }
+  },
+  "the_the_bug": {
+   "ln_relative_clause|temp15": 85
+  },
+  "the_the_examples": {
+   "ln_relative_clause|temp15": "The presidents supported the actors who thanked the senators . || The actors supported the the senators ."
+  },
+  "mean_len_premise": 9.160733333333333,
+  "mean_len_hyp": 5.626633333333333,
+  "min_max_len_premise": [
+   4,
+   15
+  ],
+  "min_max_len_hyp": [
+   3,
+   7
+  ],
+  "vocab_size": 168,
+  "n_unique_pairs": 30000,
+  "n_unique_premises": 29910
+ },
+ "overlap": {
+  "pairs_shared": 0,
+  "premises_shared": 149,
+  "eval_premises": 29913,
+  "pairs_shared_by_subcase": {}
+ },
+ "train_subcase_counts": {
+  "ln_subject/object_swap|non-entailment": 1000,
+  "ln_preposition|non-entailment": 1000,
+  "ln_relative_clause|non-entailment": 1000,
+  "ln_passive|non-entailment": 1000,
+  "ln_conjunction|non-entailment": 1000,
+  "le_relative_clause|entailment": 1000,
+  "le_around_prepositional_phrase|entailment": 1000,
+  "le_around_relative_clause|entailment": 1000,
+  "le_conjunction|entailment": 1000,
+  "le_passive|entailment": 1000,
+  "sn_NP/S|non-entailment": 1000,
+  "sn_PP_on_subject|non-entailment": 1000,
+  "sn_relative_clause_on_subject|non-entailment": 1000,
+  "sn_past_participle|non-entailment": 1000,
+  "sn_NP/Z|non-entailment": 1000,
+  "se_conjunction|entailment": 1000,
+  "se_adjective|entailment": 1000,
+  "se_understood_object|entailment": 1000,
+  "se_relative_clause_on_obj|entailment": 1000,
+  "se_PP_on_obj|entailment": 1000,
+  "cn_embedded_under_if|non-entailment": 1000,
+  "cn_after_if_clause|non-entailment": 1000,
+  "cn_embedded_under_verb|non-entailment": 1000,
+  "cn_disjunction|non-entailment": 1000,
+  "cn_adverb|non-entailment": 1000,
+  "ce_embedded_under_since|entailment": 1000,
+  "ce_after_since_clause|entailment": 1000,
+  "ce_embedded_under_verb|entailment": 1000,
+  "ce_conjunction|entailment": 1000,
+  "ce_adverb|entailment": 1000
+ }
+}
