@@ -1,298 +1,347 @@
 # 补充实验运行手册：第二 Reader 跨模型重评 & LongMemEval 系统重评
 
-写于 2026-12-03。本手册用于指导执行两项独立审稿人集中提出的基准重评补充实验（在 ubuntu 机器 `/home/ubuntu/agent_avalon/memory_prior/` 上执行）：
-- **实验 A（对应审稿建议第 2 条，高性价比、强烈推荐）**：使用第二阅读器模型 **Llama-3.3-70B**（`meta.llama3-3-70b-instruct-v1:0`），直接复用 `benchmark_audit/results_v2_packed/` 中**已保存的记忆上下文**，在现有基准（MemoryAgentBench RULER-QA1/QA2、64k 阈值压缩变体、以及 LoCoMo）上重跑 $\pi_A$（原生协议）和 $\pi_F$（强迫作答协议），验证“拒答率混淆（H1）”“不可答题奖励遗忘（H7）”“先验膨胀与 CPA/PCS 行为”是否跨 reader 模型家族稳健成立。
-- **实验 B（对应审稿建议第 3 条，预算允许时执行）**：将代表性记忆系统扩展到 **LongMemEval**（此前仅做了闭卷审计与参考系统测试，未对真实记忆系统重评），采用**分层子集 + `--dry-run` 严格预算门控**的方式，避免全量 500 题 × 12 系统击穿 Bedrock 预算上限。
+写于 2026-12-03，**2026-12-06 修订 v2**：
+- 实验 A 改为全量，并按实际保存的上下文长度重算费用：约 $273，原估计 $28–35 低估了约 8 倍。
+- 实验 A 按信息量分阶段，每个阶段前查余额；加入零成本的一致性检查（S0）、Llama 参照系统和长上下文对照。
+- 实验 B 补了数据一致性核对、π_F+R 追问、按试跑实测外推费用，以及漏掉的提交文件。
+- 要复现哪些结论、怎么判定，以预先登记 [EXTRA_PREREG.md](EXTRA_PREREG.md) 为准；两者冲突时以预先登记为准，并记进文末的偏离记录。
+
+在 ubuntu 机器 `/home/ubuntu/agent_avalon/memory_prior/` 上执行：
+- **实验 A（Track 2）**：第二阅读器 Llama-3.3-70B（`meta.llama3-3-70b-instruct-v1:0`）读取 `benchmark_audit/results_v2_packed/` 中已保存的全部 49 组记忆上下文，重跑 π_A、π_F、π_F+R，检验论文 §3.2–§3.6 的基准重评结论是否跨 reader 成立。
+- **实验 B（Track 3）**：在 LongMemEval-S 的 120 题分层子集上，让 8 个代表性记忆系统真正读入历史并重评（Qwen 读题）。
 
 ---
 
 ## 给执行者的硬规则（人或 agent 都适用）
 
-1. **严格按顺序执行，不跳步。** 每一步都有“通过条件”和“停止条件”；不通过就停下，记入文末“偏离记录”并报告 PI，不要自行绕过。
-2. **禁止覆盖已有 Qwen 主实验产物**（`benchmark_audit/results/`、`benchmark_audit/results_v2_packed/`、`method/results/protocols_*.jsonl`、`method/results/protocol_analysis.*`）。所有新脚本和新输出文件必须带显式后缀（如 `_llama` 或 `_lme`）。
-3. **禁止修改论文**（`paper_v2/`、`paper_scratch/`、`paper_v2_rev/` 等目录下任何文件）。本次只产出实验代码、原始结果、分析报告与成本记录；改论文是之后的单独一步。
-4. **严格遵守项目预算与代理规则（`CLAUDE.md`）**：
-   - 所有 Bedrock 调用必须经由 `infra/llm.py` 和本地预算代理 `http://127.0.0.1:8787/v1`；
-   - **运行期间绝不重启代理**，不触碰代理凭证；
-   - 任何预计花费超过 `$2` 的正式运行前，**必须先运行 `--dry-run` 打印预估费用**，并在正式跑完后记录实际花费到 `COST_LOG.md`；
-   - 遇到 `BudgetExceeded` 或 HTTP 402 **立刻停止并报告**，不要重试；
-   - 只 `git commit`，**不要 `git push`**。
-5. **所有命令输出必须落盘到日志**（`benchmark_audit/logs_extra/`），后台任务不要用 `tail -f`，改用 `tail -n 20` 和 `pgrep` 轮询检查。
+1. **严格按顺序执行，不跳步。**每一步都有"通过条件"和"停止条件"；不通过就停下，记入文末"偏离记录"并报告 PI，不要自行绕过。
+2. **禁止覆盖已有 Qwen 主实验产物**（`benchmark_audit/results/`、`benchmark_audit/results_v2_packed/`、`method/results/` 下已有的所有文件）。新脚本和新输出一律放在新文件里：`method/results_llama/`、`benchmark_audit/results_lme/`、`method/results_lme/`；长上下文对照中 Qwen 的新结果也写进 `method/results_llama/`，文件名带 `_qwen`。
+3. **禁止修改论文**（任何 `paper*` 目录）。
+4. **预算与代理**（`CLAUDE.md`）：
+   - 所有 Bedrock 调用只经由 `infra/llm.py` 和 `http://127.0.0.1:8787/v1`；**运行期间绝不重启代理**，不碰凭证。
+   - 任何预计 > $2 的运行，先 `--dry-run` 打印调用数和预估金额，再正式运行；正式跑完把实际花费记进 `COST_LOG.md`。
+   - 遇到 `BudgetExceeded` 或 HTTP 402 立刻停止并报告，不要重试。
+   - 只在本地 `git commit`，**不要推送到任何远程**。
+5. **并发**：上下文短的阶段 `--workers 16`；上下文 ≥ 20k token 的配置（raw_rag、全部 `@thr64k`、`full_history`、长上下文对照）`--workers 6`，否则会撞上 Bedrock 的每分钟 token 限额。**同一时间只运行一个付费进程。**
+6. **日志**：全部输出落盘到 `benchmark_audit/logs_extra/`；后台任务用 `nohup`，轮询用 `tail -n 20` 和 `pgrep`，不要用 `tail -f`。
+7. 失败的调用（429 等）不写入结果；用同一条命令重跑，会命中缓存并只补缺的行，直到 dry-run 显示 `0 calls`。补了 3 次仍有缺行，记下缺行数，继续往下，在结果里如实报告。
 
 ---
 
 ## 0. 环境与前置条件检查（两个实验共用）
 
-在 ubuntu 机器 `/home/ubuntu/agent_avalon/memory_prior` 执行：
-
 ```bash
 cd /home/ubuntu/agent_avalon/memory_prior
+mkdir -p benchmark_audit/logs_extra method/results_llama benchmark_audit/results_lme method/results_lme
 git status --short
 git branch --show-current
 curl -s 127.0.0.1:8787/v1/budget | tee benchmark_audit/logs_extra/budget_start.json
-mkdir -p benchmark_audit/logs_extra benchmark_audit/results_llama method/results_llama
 FW=/home/ubuntu/llm_infra/fw-env/bin/python
-V1=/home/ubuntu/llm_infra/mem0v1-env/bin/python
 $FW -c "import numpy, pandas; print('ok')"
 ls -la cache/llm_cache.sqlite
-ls benchmark_audit/results_v2_packed/*.contexts.json.gz | wc -l
+ls benchmark_audit/results_v2_packed/*.contexts.json.gz | wc -l          # 应为 49
+ls benchmark_audit/results/closed_book_llama3-3-70b-instruct.jsonl
+git log --oneline -- benchmark_audit/EXTRA_PREREG.md | tail -1            # 预先登记已提交
 ```
 
 **通过条件**：
-- 代理有响应；记下当前剩余预算（`remaining_usd`）。
-  - 仅跑 **实验 A-1（RULER-QA1/QA2 + 64k 阈值）**：剩余预算需 **≥ $10**（预计花费约 **$3–$5**）。
-  - 跑 **实验 A-1 + A-2（含 LoCoMo 全量 12 系统）**：剩余预算需 **≥ $45**（预计总花费约 **$25–$35**）。
-  - 跑 **实验 B（LongMemEval 分层子集）**：需在执行前按 Step B2 的 `--dry-run` 预估确认剩余预算充足（建议预算上限控制在 **$40–$60** 以内，若超标则按 Step B2 缩减系统数或题量）。
-- `results_v2_packed/*.contexts.json.gz` 文件数应为 **49**（含 LoCoMo 13 个、MAB RULER-QA1 18 个、MAB RULER-QA2 18 个）。
-- `benchmark_audit/results/closed_book_llama3-3-70b-instruct.jsonl` 存在（此前已跑完，可直接复用其中的闭卷 `forced` 抽样）。
+- 代理有响应。记下 `remaining_usd`：开始实验 A 时需 **≥ $290**（实验 A 约 $273 + 预留 $15）；还要跑实验 B 则需 **≥ $350**。不够就停下报告 PI，不要自行缩减。
+- 压缩上下文文件为 **49** 个：LoCoMo 13 个，RULER-QA1 18 个，RULER-QA2 18 个。
+- `closed_book_llama3-3-70b-instruct.jsonl` 存在。
+- `EXTRA_PREREG.md` 已提交，且 `method/results_llama/`、`benchmark_audit/results_lme/` 下还没有任何结果文件。
 
 ---
 
 # 实验 A：第二 Reader（Llama-3.3-70B）跨模型重评
 
-## A0. 实验设计（核心思路）
+## A0. 设计与费用
 
-- **为什么不需要重跑记忆系统**：`benchmark_audit/results_v2_packed/` 已经完整保存了每个系统在每个问题上返回给 reader 的上下文 `ctx`。要检验“换成另一个 reader 模型家族，拒答率混淆（H1）、不可答题奖励遗忘（H7）、以及 CPA/PCS 关系是否依然成立”，只需将 `ctx` 原样喂给 **Llama-3.3-70B**（`meta.llama3-3-70b-instruct-v1:0`），完全固定记忆输出、只切换 reader。
-- **使用与主实验逐字一致的 Prompt 与 Judge**：
-  - $\pi_A$（原生协议）：复用 `benchmark_audit/rescore.py` 的 `ANSWER_SYS`（`temperature=0.0, max_tokens=120`）。
-  - $\pi_F$（强迫作答协议）：复用 `method/common.py` 的 `ANSWER_SYS_F`（`temperature=0.0, max_tokens=120`）。
-  - 答案判分：MemoryAgentBench 用 `closed_book.substring_em`（本地免费）；LoCoMo 用 `method/common.py` 的 `judge_rows`（`openai.gpt-oss-120b-1:0`，`reasoning_effort="low"`），cat. 5 用 `lme_prompts.get_anscheck_prompt(..., abstention=True)`，与 `rescore.py` 逐字一致。
-  - 拒答判定：复用 `method/property_tests.py` 的 `ABS` 正则 + `method/abstention_judge.py` 的 `PROMPT`（`openai.gpt-oss-120b-1:0`），先做 50/层抽样验证 $\kappa$，若 $\kappa < 0.80$ 再对全量跑 LLM 拒答分类器。
-  - 闭卷先验 $g'_i$（用于计算 Llama 版本的 PCS 和单模型抗先验分层 $R_{\text{llama}}$）：用 `ANSWER_SYS_F.format(ctx="(nothing)")` 在 `T=1.0, sample_idx=1..3` 下为 Llama-3.3-70B 跑 3 次 `evalprompt` 抽样（与 `method/prior_draws.py --variant eval` 逻辑完全一致）。
-- **分两阶段执行（先低成本跑通、再视预算扩 LoCoMo）**：
-  - **Stage A-1（必跑，约 $3–$5）**：MemoryAgentBench RULER-QA1（11 个主系统 + 7 个 `@thr64k` 系统）+ RULER-QA2（11 个主系统 + 7 个 `@thr64k` 系统），每组仅 100 题且判分免费。
-  - **Stage A-2（推荐，约 $25–$30）**：LoCoMo（12 个主系统 + `full_history`，每系统 1,986 题，含 cat. 1–4 可答题 1,540 道与 cat. 5 不可答题 446 道），用于跨 reader 复现 H1（拒答-增益相关性）和 H7（cat. 5 奖励遗忘 $\rho < 0$ vs. Youden's $J$ 转正）。
+- **只换读题模型**：记忆内容固定为 Qwen3-235B 当年生成并保存的上下文，所以 Llama 读到的和 Qwen 逐字相同；π_A 也要用 Llama 重新作答（原版 `protocols.py` 直接拷贝了 Qwen 的 `pred_A`）。
+- **Prompt、评判、拒答判定、分层**：全部见 `EXTRA_PREREG.md` §A.1。
+- **为什么要全量**：
+  - QA1 主系统中有 8/11 个 CPA ≤ 0.05，任何 reader 读空记忆都会得到约 0，这些系统上的复现几乎是必然的。
+  - 真正能检验"CPA/PCS 是否依赖 reader"的，是部分送达的配置：`@thr64k`（Qwen CPA 0.28–0.37）、raw_rag、Mem0（只追加），以及完全送达的 `full_history`。
+  - 论文 §3.6（阈值压缩）和 §3.2（完整历史差距）也只能由这些配置复现。
+
+**费用表**（Llama 输入 $0.72/M；按已保存上下文的字符数 / 4 + 250 token 估算）：
+
+| 阶段 | 内容 | 估计 | dry-run 门槛 |
+|---|---|---:|---:|
+| 2-0 | Llama 闭卷抽样（F1_T0、F2_T0、F0_T1×3，用于 R_llama）+ 评测 prompt 抽样（E_T1×3，用于 g'）+ Llama 参照系统 empty / oracle / bm25_ev / bm25_noev，只覆盖 LoCoMo 第 1–4 类和 RULER-QA1/QA2 | ~$8 | ≤ $12 |
+| 2-1 | 核心：QA1、QA2 各 11 个主系统 + LoCoMo 12 个主系统（含 langmem）；π_A、π_F、π_F+R、LoCoMo 评判 | ~$80 | ≤ $95 |
+| 2-2 | 阈值压缩：QA1、QA2 各 7 个 `@thr64k`（上下文 25k–64k token） | ~$99 | ≤ $115 |
+| 2-3 | LoCoMo `full_history`（平均 27.7k token） | ~$72 | ≤ $85 |
+| 2-4 | 长上下文对照：bm25_ev，长度与该子集 `@thr64k` 的平均上下文匹配，QA1 + QA2 共 200 题，Llama 和 Qwen 各跑 π_F 和 π_F+R | ~$9 | ≤ $13 |
+| 2-5 | Llama 回答的拒答验证与（如需要）LLM 拒答分类，按 (问题, 回答) 去重 | ~$5 | ≤ $8 |
+| | **合计** | **~$273** | |
+
+**每个付费阶段开始前的余额门槛**：
+- `remaining_usd` ≥ 本阶段 dry-run 估计 + 之后各阶段的估计 + $15 预留 + 实验 B 的 $60（如果还要跑 B）。
+- 不满足就停下报告 PI，由 PI 决定是否放弃后面的阶段或实验 B。
 
 ## A1. 解压已保存的记忆上下文
 
 ```bash
 cd /home/ubuntu/agent_avalon/memory_prior/benchmark_audit
 $FW pack_contexts.py unpack
-ls results_v2/*.jsonl | wc -l
+ls results_v2/*.jsonl | wc -l          # 应为 49
+$FW pack_contexts.py verify            # 应打印 round-trip mismatches: 0
 ```
 
-**通过条件**：`results_v2/*.jsonl` 数量为 **49**。
+**通过条件**：49 个文件，`verify` 打印 `round-trip mismatches: 0`。
 
-## A2. 编写 Llama 第二 Reader 专用脚本（不改原脚本）
+## A2. 新建脚本（不改原脚本）
 
-新建 3 个独立脚本（不修改 `method/prior_draws.py`、`method/protocols.py`、`method/protocol_analysis.py`）：
+全部脚本都有 `--model`、`--tag`、`--dry-run`、`--check-cache`、`--workers` 参数。`--check-cache` 是离线模式：只重建请求、到缓存里查，不发请求。
 
-### 1) `method/prior_draws_reader.py`
-基于 `method/prior_draws.py` 改造，增加 `--model` 与 `--tag` 参数，支持任意 reader（默认 `meta.llama3-3-70b-instruct-v1:0`，tag `llama3-3-70b-instruct`）：
-- 支持 `--variant eval`（跑 `E_T1_s1..3`，即 `ANSWER_SYS_F.format(ctx="(nothing)")`，`T=1.0`，`max_tokens=120`）；
-- 支持 `--bench` 过滤（如 `--bench mab_ruler` 或 `--bench all`）；
-- 支持 `--dry-run`（调用 `infra.llm.estimate_cost` 打印调用数与预估金额后退出）；
-- 输出到 `method/results_llama/prior_draws_<tag>_evalprompt.jsonl`，字段与原版一致：`{id, bench, sub, model, draw, pred, correct}`。
+1. **`method/prior_draws_reader.py`**：基于 `method/prior_draws.py`。
+   - 加 `--bench locomo mab_ruler`，只取 LoCoMo 第 1–4 类和 RULER-QA1/QA2 的可答题。
+   - `--variant default` 跑 F1_T0、F2_T0、F0_T1_s1–3；`--variant eval` 跑 E_T1_s1–3。
+   - 请求构造与原脚本逐字相同，只换 `model`。
+   - 输出 `method/results_llama/prior_draws_<tag>.jsonl` 和 `..._evalprompt.jsonl`，字段与原版一致。
+2. **`method/reference_systems_reader.py`**：从 `method/reference_systems.py` 导入 `build`、`select`、`BM25` 等，不改原脚本。
+   - 加 `--bench`、`--only qa1|qa2`（只取一个 RULER 文档）、`--k-mab`（默认 3，即原设计；阶段 2-4 用长上下文值）。
+   - 先跑 π_F，再对 π_F 中按 ABS 正则判为拒答的回答跑 π_F+R，与 `refsys_*_Freask.jsonl` 的做法相同。
+   - 输出 `method/results_llama/refsys_<system>[_k<k>]_<tag>_{F,Freask}.jsonl`。
+3. **`method/protocols_reader.py`**：基于 `method/protocols.py`。
+   - 参数 `--bench <locomo|mab_ruler|mab_ruler_qa2> --systems ...`。
+   - π_A 对全部题用 `ANSWER_SYS` 重新作答，请求与 `rescore.run_episode` 中的那次调用逐字相同（`temperature=0.0, max_tokens=120`）。判分与 `rescore.judge` 逐字相同：LoCoMo 第 5 类用 abstention 版本，MemoryAgentBench 用 `substring_em`。
+   - π_F 和 π_F+R 与 `protocols.py` 逐字相同，只换 `model`。
+   - 输出 `method/results_llama/protocols_<tag>_<bench>_<system>.jsonl`，去掉 `ctx`，字段与 `method/results/protocols_*.jsonl` 完全兼容。
+4. **`method/analyse_second_reader.py`**：
+   - 不重写统计。用参数指定结果目录、先验抽样文件、拒答分类文件和 oracle 文件，然后调用 `protocol_analysis.py` 的 `analyse`、`h7` 和 `robustness_analysis.py` 中的同名计算。必要时在内存中替换这些模块的路径常量，不改源文件。
+   - 输出 `method/results_llama/second_reader_analysis.{txt,json}`，按 `EXTRA_PREREG.md` §A.2 逐条给出 SR1–SR9 的数值和判定。
+   - 另外调用 Track 0 的 `abstention_transitions.py --res method/results_llama` 和 `greedy_baseline.py`（Llama 的 `refsys_empty`）。
 
-### 2) `method/protocols_reader.py`
-基于 `method/protocols.py` 改造，关键区别在于**原生协议 $\pi_A$ 也要用新 reader 重新作答**（原版直接拷贝了 Qwen 的 `pred_A`）：
-- 参数：`--model meta.llama3-3-70b-instruct-v1:0 --tag llama --bench <mab_ruler|mab_ruler_qa2|locomo> --systems <s1> [<s2> ...] [--dry-run] [--workers 16]`
-- 注意：Llama-3.3-70B 在 Bedrock 上此前在 Step 4 遇到过限流（HTTP 429），**`--workers` 默认设为 `16`（不要超过 24）**。
-- 对每个 `(bench, system)` 读取 `benchmark_audit/results_v2/rescore_<bench>_<system>.jsonl`（QA2 读 `_qa2.jsonl`）：
-  - **$\pi_A$（全量题目，含 LoCoMo cat. 5）**：用 `ANSWER_SYS.format(ctx=r["ctx"])` + `user: r["question"]`，`temperature=0.0, max_tokens=120` 调用 Llama；判分逻辑与 `rescore.py:judge()` 逐字一致（LoCoMo cat. 5 传 `abstention=True`）。
-  - **$\pi_F$（仅可答题目）**：用 `ANSWER_SYS_F.format(ctx=r["ctx"])` + `user: r["question"]`，`temperature=0.0, max_tokens=120` 调用 Llama；判分逻辑与 `method/common.py:judge_rows()` 逐字一致。
-  - **$\pi_{F+R}$（可选，默认开启或用 `--with-reask` 控制）**：对 `abst_F_regex == True` 的条目追加 `reask.FOLLOW`（`sample_idx=100`）并判分。
-  - 每次写入前去除 `ctx` 字段以节省空间，输出到 `method/results_llama/protocols_<tag>_<bench>_<system>.jsonl`，字段结构与 `method/results/protocols_*.jsonl` 完全兼容：
-    `id, system, bench, cluster, category, sub, answerable, question, gold, ctx_chars, pred_A, correct_A, abst_A_regex, pred_F, correct_F, abst_F_regex, pred_FR, correct_FR, abst_FR_regex`。
-  - **断点续跑与容错**：由于 `infra/llm.py` 按请求哈希自动缓存，若某次运行中有少量条目因限流失败（`pred == ""` 或 `correct is None`），重新运行同一命令即可命中缓存并仅补跑缺失条目。
+## A2.5 S0：一致性检查（免费，必须通过才能花钱）
 
-### 3) `method/analyse_second_reader.py`
-复用 `method/pcme.py` 中的 `acc`、`cpr`、`pcs`、`spearman`、`kendall_tau_b`、`bootstrap_weights`、`holm`、`confirmed_reversals`，读取 `method/results_llama/protocols_llama_*.jsonl` 与 `prior_draws_llama3-3-70b-instruct_evalprompt.jsonl`，输出 `method/results_llama/second_reader_analysis.txt` 和 `.json`，必须同时报告两套抗先验分层下的结果：
-1. **跨模型并集分层 $R_{\text{D5}}$**（与主文完全相同的 `D5_union_all`，方便直接与 Qwen3-235B 逐系统对比）；
-2. **Llama 自身闭卷抗先验分层 $R_{\text{llama}}$**（仅在 `closed_book_llama3-3-70b-instruct.jsonl` 的 `forced` 抽样与 3 次 `evalprompt` 抽样均未答对的题目），检验分层依赖性。
-
-必报核心统计量（与主文 Table 2 / Figure 2 / H1 / H7 一一对应）：
-- 各系统 `acc_A`, `acc_F`, `CPA_A`, `CPA_F`, `abst_A`, `abst_F`, `PCS_F`（分别列出主系统组与 `@thr64k` 组）；
-- **H1**：`Spearman(acc_F - acc_A, abst_A)` 及 95% bootstrap CI（2,000 次）和 p 值；
-- **H2**：`tau_b(acc_A, CPA_A)` vs `tau_b(acc_F, CPA_F)` 及其差值 $\Delta\tau$ 的 95% CI；
-- **弱记忆子集（$\text{CPA}_A \le 0.05$）**：原始分 `acc_A` 跨度及 `Spearman(abst_A, acc_A)`；
-- **H7（完成 Stage A-2 后）**：LoCoMo cat. 5 上 `Spearman(cat5_raw_acc, CPA_A)`、`Spearman(CA, CPA_A)` 与 `Spearman(Youden_J, CPA_A)` 及其 95% CI；
-- **跨 Reader 一致性**：Qwen3-235B 与 Llama-3.3-70B 在各基准上的系统级 `CPA_F`、`acc_A`、`abst_A` 的 Kendall $\tau_b$ 与 Spearman $\rho$。
-
-## A3. 执行 Stage A-1（MemoryAgentBench RULER-QA1/QA2 + 64k 阈值，约 $3–$5）
+用新脚本以 **Qwen** 重建当年的请求。若缓存全部命中、答案逐字复现，就说明新脚本构造的请求与主实验完全相同，换成 Llama 后唯一的差别就是读题模型。
 
 ```bash
 cd /home/ubuntu/agent_avalon/memory_prior
-
-# 1. 先跑 dry-run 核对费用
-$FW method/prior_draws_reader.py --model meta.llama3-3-70b-instruct-v1:0 --tag llama3-3-70b-instruct --variant eval --bench mab_ruler --dry-run
-$FW method/protocols_reader.py --model meta.llama3-3-70b-instruct-v1:0 --tag llama --bench mab_ruler \
+Q=qwen.qwen3-235b-a22b-2507-v1:0
+$FW method/protocols_reader.py --model $Q --tag qwencheck --check-cache --bench mab_ruler \
   --systems raw_rag mem0 mem0_v1 llamaindex_facts_default langchain_summary neutral_roll codex openhands aider gemini_cli anthropic_api \
             codex@thr64k openhands@thr64k aider@thr64k gemini_cli@thr64k anthropic_api@thr64k langchain_summary@thr64k neutral_roll@thr64k \
-  --dry-run
-```
-
-**通过条件**：Stage A-1（QA1 + QA2 全部 18×2=36 个系统配置 + `evalprompt` 抽样）总预估费用应 **≤ $8**。若明显偏高，先停下检查上下文长度与 token 估算。
-
-正式运行（后台执行 + 写日志）：
-
-```bash
-nohup $FW method/prior_draws_reader.py --model meta.llama3-3-70b-instruct-v1:0 --tag llama3-3-70b-instruct --variant eval --bench mab_ruler \
-  > benchmark_audit/logs_extra/llama_prior_mab.log 2>&1 &
-
-# 等 prior_draws 跑完后（或并行，但控制总并发 <= 24）跑 QA1 和 QA2
-nohup $FW method/protocols_reader.py --model meta.llama3-3-70b-instruct-v1:0 --tag llama --bench mab_ruler --workers 16 \
-  --systems raw_rag mem0 mem0_v1 llamaindex_facts_default langchain_summary neutral_roll codex openhands aider gemini_cli anthropic_api \
-            codex@thr64k openhands@thr64k aider@thr64k gemini_cli@thr64k anthropic_api@thr64k langchain_summary@thr64k neutral_roll@thr64k \
-  > benchmark_audit/logs_extra/llama_mab_qa1.log 2>&1 &
-
-nohup $FW method/protocols_reader.py --model meta.llama3-3-70b-instruct-v1:0 --tag llama --bench mab_ruler_qa2 --workers 16 \
-  --systems raw_rag mem0 mem0_v1 llamaindex_facts_default langchain_summary neutral_roll codex openhands aider gemini_cli anthropic_api \
-            codex@thr64k openhands@thr64k aider@thr64k gemini_cli@thr64k anthropic_api@thr64k langchain_summary@thr64k neutral_roll@thr64k \
-  > benchmark_audit/logs_extra/llama_mab_qa2.log 2>&1 &
+  2>&1 | tee benchmark_audit/logs_extra/s0_mab_qa1.log
+# 同样对 --bench mab_ruler_qa2（同一 18 个系统）和 --bench locomo（12 个主系统 + full_history）各跑一次
+$FW method/prior_draws_reader.py --model $Q --tag qwencheck --check-cache --variant eval --bench locomo mab_ruler
+$FW method/reference_systems_reader.py --model $Q --tag qwencheck --check-cache --bench locomo mab_ruler --systems empty oracle bm25_ev bm25_noev
+$FW method/analyse_second_reader.py --reader qwen 2>&1 | tee benchmark_audit/logs_extra/s0_analysis.log
 ```
 
 **通过条件**：
-- 36 个输出文件全部生成，每个文件恰有 **100 行**，且 `unjudged == 0`、空预测（`pred_A == ""` 或 `pred_F == ""`）为 0；
-- 若有少量限流失败，重跑一次补齐；
-- 跑一次拒答分类器验证（基于 `method/abstention_judge.py` 逻辑，输出到 `method/results_llama/abstention_validation_llama.json`），若 $\kappa < 0.80$ 则跑全量 LLM 拒答分类（对 QA1/QA2 约 7,200 条回答，去重后成本 < $1）。
+- 49 个配置中，每个配置的 π_A、π_F、π_F+R 请求，以及 LoCoMo 的评判请求，缓存命中率 ≥ 0.99，且答案和判分复现率 ≥ 0.99。
+- 先验抽样和参照系统同样 ≥ 0.99。
+- 用 Qwen 输入运行时，`analyse_second_reader.py` 复现 `method/results/protocol_analysis.json` 和 `robustness_analysis.json` 中的关键数值，差 < 0.001：
+  - 各系统的 acc、CPA、abst、PCS；
+  - H1 的 ρ 和置信区间（LoCoMo 0.750，QA1 0.909，QA2 0.934）；
+  - H2 的 Δτ、H7，以及 R1–R4。
 
-## A4. 执行 Stage A-2（LoCoMo 12 系统 + full_history，约 $25–$30）
+**不通过就停下**，把输出贴进偏离记录，报告 PI。
 
-先检查当前剩余预算，再运行 `--dry-run`：
+## A3. 阶段 2-0：Llama 闭卷抽样与参照系统（约 $8）
+
+```bash
+L=meta.llama3-3-70b-instruct-v1:0
+curl -s 127.0.0.1:8787/v1/budget
+$FW method/prior_draws_reader.py --model $L --tag llama3-3-70b-instruct --variant default --bench locomo mab_ruler --dry-run
+$FW method/prior_draws_reader.py --model $L --tag llama3-3-70b-instruct --variant eval --bench locomo mab_ruler --dry-run
+$FW method/reference_systems_reader.py --model $L --tag llama --bench locomo mab_ruler --systems empty oracle bm25_ev bm25_noev --dry-run
+```
+
+三个 dry-run 合计 ≤ $12 后，依次用 `nohup ... --workers 16 > benchmark_audit/logs_extra/llama_s20_<名字>.log 2>&1 &` 正式运行，一个跑完再跑下一个。
+
+**通过条件**：
+- 每个输出文件的行数等于可答题数 × 抽样次数，`unjudged == 0`。
+- 计算泄漏门槛 L0（`EXTRA_PREREG.md` §A.1：Llama 空记忆 T=0 在 R_D5 上的正确率，按基准）。把数值和据此确定的主分层写进文末的"阶段记录"。**此时不看任何系统结果。**
+
+## A4. 阶段 2-1：核心配置（约 $80）
 
 ```bash
 curl -s 127.0.0.1:8787/v1/budget
-$FW method/prior_draws_reader.py --model meta.llama3-3-70b-instruct-v1:0 --tag llama3-3-70b-instruct --variant eval --bench locomo --dry-run
-$FW method/protocols_reader.py --model meta.llama3-3-70b-instruct-v1:0 --tag llama --bench locomo \
-  --systems raw_rag mem0 mem0_v1 langmem llamaindex_facts_default langchain_summary neutral_roll codex openhands aider gemini_cli anthropic_api full_history \
-  --dry-run
+MAIN="raw_rag mem0 mem0_v1 llamaindex_facts_default langchain_summary neutral_roll codex openhands aider gemini_cli anthropic_api"
+$FW method/protocols_reader.py --model $L --tag llama --bench mab_ruler     --systems $MAIN --dry-run
+$FW method/protocols_reader.py --model $L --tag llama --bench mab_ruler_qa2 --systems $MAIN --dry-run
+$FW method/protocols_reader.py --model $L --tag llama --bench locomo        --systems $MAIN langmem --dry-run
 ```
 
-- **成本优化选项（若预算偏紧）**：LoCoMo 共 10 段对话（`locomo_c0..c9`，1,986 题）。若剩余预算紧张（例如 `< $40`），可在 `protocols_reader.py` 加 `--episodes locomo_c0 locomo_c1 locomo_c2 locomo_c3 locomo_c4`（前 5 段对话，约 1,000 题，成本减半至 ~$14），并在分析报告中明确标注“5/10 conversations subset”；若预算充足则跑全量 10 段对话。
-- **通过条件**：13 个 LoCoMo 输出文件全部生成（全量每文件 1,986 行，含 1,540 可答 + 446 不可答），`unjudged == 0`。
+三个 dry-run 合计 ≤ $95，且余额满足 A0 的门槛后，逐个正式运行：
+- raw_rag 单独一条命令，用 `--workers 6`；
+- 其余系统用 `--workers 16`。
 
-## A5. 运行分析与验收
+**通过条件**：
+- QA1、QA2 各 11 个文件，每个 100 行；LoCoMo 12 个文件，每个 1,986 行（1,540 可答 + 446 不可答）。
+- `unjudged == 0`，空预测为 0。
+
+## A5. 阶段 2-2：阈值压缩配置（约 $99）
 
 ```bash
-$FW method/analyse_second_reader.py 2>&1 | tee benchmark_audit/logs_extra/second_reader_analysis.log
+curl -s 127.0.0.1:8787/v1/budget
+THR="codex@thr64k openhands@thr64k aider@thr64k gemini_cli@thr64k anthropic_api@thr64k langchain_summary@thr64k neutral_roll@thr64k"
+$FW method/protocols_reader.py --model $L --tag llama --bench mab_ruler     --systems $THR --dry-run
+$FW method/protocols_reader.py --model $L --tag llama --bench mab_ruler_qa2 --systems $THR --dry-run
+```
+
+两个 dry-run 合计 ≤ $115、余额满足门槛后，用 `--workers 6` 逐个子集正式运行。
+
+**通过条件**：14 个文件，每个 100 行，`unjudged == 0`。
+
+## A6. 阶段 2-3：LoCoMo 完整历史（约 $72）
+
+```bash
+curl -s 127.0.0.1:8787/v1/budget
+$FW method/protocols_reader.py --model $L --tag llama --bench locomo --systems full_history --dry-run
+```
+
+dry-run ≤ $85、余额满足门槛后，用 `--workers 6` 正式运行。
+
+**通过条件**：1,986 行，`unjudged == 0`。
+
+## A7. 阶段 2-4 和 2-5：长上下文对照与拒答分类（约 $14）
+
+**长上下文对照**：
+- 对 QA1 和 QA2 分别选一个 k，使 bm25_ev 上下文的平均长度落在该子集 7 个 `@thr64k` 上下文平均长度的 ±10% 以内：QA1 约 60k token，QA2 约 28k token。
+- 先用 `--dry-run` 打印平均长度，确认后再跑。证据块仍强制包含在内，按文档顺序放回。
+- 两个 reader 各跑一次。
+
+```bash
+$FW method/reference_systems_reader.py --model $L --tag llama --bench mab_ruler --systems bm25_ev --k-mab <k_qa1> --only qa1 --dry-run
+$FW method/reference_systems_reader.py --model $L --tag llama --bench mab_ruler --systems bm25_ev --k-mab <k_qa2> --only qa2 --dry-run
+# Qwen 同样两条，--model $Q --tag qwen（输出写进 method/results_llama/，文件名带 _qwen）
+```
+
+四个 dry-run 合计 ≤ $13 后，用 `--workers 6` 正式运行。
+
+**拒答分类**：
+- 在 Llama 的全部回答上，按 `method/abstention_judge.py validate` 的同一抽样设计，跑 ABS 正则与 LLM 分类器的 κ。输出 `method/results_llama/abstention_validation.json`。
+- κ < 0.80 时对全部 Llama 回答跑 LLM 分类，输出 `method/results_llama/abstention_llm.jsonl`，按 (问题, 回答) 去重，dry-run ≤ $8。
+
+## A8. 分析（只运行一次）与提交
+
+```bash
+$FW method/analyse_second_reader.py --reader llama 2>&1 | tee benchmark_audit/logs_extra/second_reader_analysis.log
 curl -s 127.0.0.1:8787/v1/budget | tee benchmark_audit/logs_extra/budget_after_A.json
 ```
 
-**验收标准**：`method/results_llama/second_reader_analysis.txt` 和 `.json` 成功生成，清晰回答：
-1. Llama-3.3-70B 上 H1（拒答率预测强迫增益）的 $\rho$ 及 95% CI 是否显著为正；
-2. 64k 阈值下与 1k 词高频压缩下的 CPA 变化是否在 Llama 上一致复现；
-3. LoCoMo cat. 5 在 Llama 上是否同样呈现“原始分与 CPA 负相关、Youden's $J$ 转正”；
-4. 跨 reader（Qwen vs. Llama）的系统排名一致性 $\tau_b$。
+**验收**：
+- `second_reader_analysis.txt` 逐条给出 SR1–SR7 的估计、置信区间和判定（复现 / 部分复现 / 未复现 / 未检验），以及 SR8、SR9 和两项 Track 0 分析的数值。
+- 把判定和 `EXTRA_PREREG.md` §A.3 规定的论文影响写进 `framework_study/FINDINGS_AND_DIRECTION.md` 新的一节。
+
+**提交**（只提交下面这些；`results_v2/` 和日志不进 git）：
+
+```bash
+git add method/prior_draws_reader.py method/reference_systems_reader.py method/protocols_reader.py method/analyse_second_reader.py \
+        method/results_llama/ benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md \
+        COST_LOG.md PLAN.md STATUS.md framework_study/FINDINGS_AND_DIRECTION.md
+git status --short
+git commit -m "Track 2: Llama-3.3-70B second reader on all 49 saved contexts; SR1-SR9 per EXTRA_PREREG"
+```
 
 ---
 
-# 实验 B：LongMemEval 真实记忆系统重评（预算门控版）
+# 实验 B：LongMemEval 真实记忆系统重评（预算门控）
 
-## B0. 为什么要做分层子集而不是全量 500 题？
+## B0. 为什么是子集
 
-- **数据结构差异**：LoCoMo 只有 10 段长对话（共享 1,986 题），RULER-QA1 只有 1 篇长文档（共享 100 题）；但 **LongMemEval 的 500 道题每一题都有自己独立的多会话历史**。
-  - `longmemeval_oracle.json` 每题只包含 1–5 个含答案的 oracle session（不含干扰会话，无法测试记忆系统的检索/压缩取舍能力）。
-  - 真正用于评测记忆系统的是 **`longmemeval_s_cleaned.json`**（每题约 40 个 session、约 115k tokens，共 ~20,000 个 session）。
-- **算力与预算现实**：如果让 12 个系统全量跑 500 题 × 40 sessions = 20,000 次 ingest × 12 系统 = 24 万次 LLM 调用，花费将远超项目 $500 预算。因此必须采用**预先登记的分层抽样 + 代表性系统组合**，把预算严格控制在 **$30–$60** 以内。
+- LongMemEval 的 500 道题各有独立的多会话历史：`longmemeval_s_cleaned.json` 每题约 40–50 个 session、约 115k token。
+- `longmemeval_oracle.json` 只含答案所在的 session，测不了记忆系统的取舍，**不得替代**。
+- 12 个系统 × 500 题远超预算，所以按 `EXTRA_PREREG.md` §B.1 固定的 120 题子集，用 8 个代表性系统。
+- 注意：闭卷审计中，即使在强制作答下，空记忆读题模型在 LongMemEval 上仍有最高约 75% 拒答。所以这里必须跑 π_F+R，并按 LB0 报告强制拒答率。
 
-## B1. 确认并准备 LongMemEval-S 数据集
-
-在 ubuntu 机器上检查 `benchmark_audit/data/` 是否已有 `longmemeval_s_cleaned.json`（注意：数据目录可能只在 ubuntu 机器本地，未同步到 iCloud）：
+## B1. 数据与一致性核对
 
 ```bash
-ls -lh /home/ubuntu/agent_avalon/memory_prior/benchmark_audit/data/longmemeval*
+ls -lh benchmark_audit/data/longmemeval*
 ```
 
-- 如果**没有** `longmemeval_s_cleaned.json`，从官方 HuggingFace 仓库 `xiaowu0162/longmemeval-cleaned` 下载 `longmemeval_s_cleaned.json` 到 `benchmark_audit/data/`（**切勿用 `longmemeval_oracle.json` 冒充完整历史**）：
-  ```bash
-  $FW -c "
-  from huggingface_hub import hf_hub_download
-  p = hf_hub_download('xiaowu0162/longmemeval-cleaned', 'longmemeval_s_cleaned.json', repo_type='dataset', local_dir='benchmark_audit/data')
-  print('downloaded:', p)
-  "
-  ```
-- **通过条件**：`benchmark_audit/data/longmemeval_s_cleaned.json` 存在，加载后共 500 条，包含 `question_id`、`question_type`、`question_date`、`question`、`answer`、`haystack_sessions`、`haystack_dates`、`answer_session_ids`。
+- 如果没有 `longmemeval_s_cleaned.json`，从 HuggingFace 数据集 `xiaowu0162/longmemeval-cleaned` 下载到 `benchmark_audit/data/`（用 `huggingface_hub.hf_hub_download`，`repo_type='dataset'`）。PI 在执行 prompt 中只授权下载这一个文件；不要下载同一仓库的其他文件，也不要从别的来源下载。下载后把文件大小和 sha256 记进阶段记录。
+- 加载后应有 500 条，包含 `question_id`、`question_type`、`question_date`、`question`、`answer`、`haystack_sessions`、`haystack_dates`、`answer_session_ids`。
+- **一致性核对**：
+  - 闭卷审计（`closed_book.load_lme`）用的是 `longmemeval_oracle.json`。逐题比较两个文件的 `question_id` 集合，以及每题的 `question`、`answer`、`question_type`、`question_date`。
+  - 结果写进 `benchmark_audit/results_lme/lme_file_check.json`。
+  - 不一致的题按 `EXTRA_PREREG.md` §B.1 处理；超过 5% 就停下。
 
-## B2. 固定分层抽样方案与代表性系统集合（先锁定再运行）
+## B2. 子集与脚本（先提交，再花钱）
 
-新建 `benchmark_audit/rescore_lme.py`（不改动 `rescore.py`），严格执行以下抽样与配置：
-
-1. **固定随机种子分层抽样（`seed=2026`）**：
-   - 将 500 题按 `question_type`（6 类：`single-session-user`、`single-session-assistant`、`single-session-preference`、`multi-session`、`temporal-reasoning`、`knowledge-update`）及 `abstention`（`question_id.endswith("_abs")`，共 30 题）分层；
-   - **默认子集（120 题）**：
-     - 全部 **30 道不可答题（`_abs`）**（用于检验 LongMemEval 上是否同样出现类似 LoCoMo cat. 5 的“不可答题奖励遗忘”现象）；
-     - 6 个可答类别各分层抽取 **15 题 = 90 道可答题**（在每个类别内尽量按 Qwen 闭卷先验标签 `prior_answerable` / `prior_resistant` 保持原比例分层，确保抗先验层有足够样本）。
-   - 将抽出的 120 个 `question_id` 固化保存到 `benchmark_audit/results_lme/lme_subset_ids.json`，所有系统共享完全相同的 120 题。
-2. **代表性系统集合（8 个核心系统，覆盖全部架构范式）**：
-   - 检索基线：`raw_rag`
-   - 事实/图谱提取库：`mem0`（v2.2.1）、`llamaindex_facts_default`
-   - 滚动/产品级压缩（**强制使用 64k token 阈值触发 `@thr64k`**，贴近真实部署，避免 40 个 session 每轮压缩 40 次的极端失真与高成本）：`codex@thr64k`、`anthropic_api@thr64k`、`aider@thr64k`、`langchain_summary@thr64k`
-   - 上限对照：`full_history`（直接把全部 haystack sessions 喂给 Qwen3-235B，在 115k 上下文内可完整容纳）
-   - *(注：若 `--dry-run` 预估总价 ≤ $35，可进一步补入 `openhands@thr64k`、`gemini_cli@thr64k`、`neutral_roll@thr64k` 与 `mem0_v1` 对齐 11–12 系统；若总价 > $60，先将可答题缩减至每类 10 题 = 60 可答 + 30 不可答 = 90 题，并向 PI 确认后再启动。)*
-3. **Ingest 与答题格式（与 `closed_book.py` / `rescore.py` 逐字对齐）**：
-   - 每个 session 的每条 turn 保留 `role`（`user` / `assistant`），在该 session 第一条消息前加上 `[Date: {haystack_dates[i]}]\n`；
-   - 答题时 user message 为 `f"Current Date: {x['question_date']}\nQuestion: {x['question']}"`（与 `closed_book.py:load_lme()` 一致）；
-   - 同时跑 **$\pi_A$**（`ANSWER_SYS`）和 **$\pi_F$**（`ANSWER_SYS_F`，仅可答题），并保存完整上下文（打包到 `benchmark_audit/results_lme_packed/`）；
-   - 判分严格使用 `benchmark_audit/official/lme_prompts.py:get_anscheck_prompt(qtype, question, gold, pred, abstention=...)` 和 `openai.gpt-oss-120b-1:0`（`reasoning_effort="low"`）。
-
-## B3. Smoke Test 与 `--dry-run` 预算门控（必须先跑）
+新建 `benchmark_audit/rescore_lme.py`（不改 `rescore.py`）：
+- `--make-subset`：按 `EXTRA_PREREG.md` §B.1 的算法生成 `benchmark_audit/results_lme/lme_subset_ids.json`，并打印每层题数。
+- **读入**：每道题是一个 episode。session 按 `haystack_dates` 顺序逐个 `ingest`，每个 session 的每条 turn 保留 `role`，第一条消息前加 `[Date: {haystack_dates[i]}]\n`。
+  - `@thr64k` 和 `full_history` 走 `threshold_compaction.make`，与 `rescore.run_episode` 相同；其他系统走 `ADAPTERS`。
+- **作答**：user message 为 `f"Current Date: {question_date}\nQuestion: {question}"`，与 `closed_book.load_lme` 一致。
+  - π_A 用于全部 120 题；π_F 和 π_F+R 用于 90 道可答题；prompt 与实验 A 相同（Qwen 读题）。
+- **判分**：`get_anscheck_prompt(question_type, ...)`，`_abs` 题传 `abstention=True`，模型 `openai.gpt-oss-120b-1:0`，`reasoning_effort="low"`。
+- **输出**：`benchmark_audit/results_lme/rescore_lme_<system>.jsonl`（去掉 `ctx`）；上下文另存后用与 `pack_contexts.py` 相同的格式打包到 `benchmark_audit/results_lme_packed/`。
 
 ```bash
-cd /home/ubuntu/agent_avalon/memory_prior
-
-# 1. 生成固定 120 题子集并估算 8 个系统的总费用（不发 API 请求）
-$FW benchmark_audit/rescore_lme.py --make-subset --seed 2026 --n-per-type 15 --include-all-abs
-$FW benchmark_audit/rescore_lme.py --systems raw_rag mem0 llamaindex_facts_default codex@thr64k anthropic_api@thr64k aider@thr64k langchain_summary@thr64k full_history --dry-run \
-  2>&1 | tee benchmark_audit/logs_extra/lme_dryrun.log
-
-# 2. 跑 2 题 smoke test 验证格式、session 日期、判分与缓存无误
-$FW benchmark_audit/rescore_lme.py --systems raw_rag codex@thr64k --limit 2 \
-  2>&1 | tee benchmark_audit/logs_extra/lme_smoke.log
+$FW benchmark_audit/rescore_lme.py --make-subset
+git add benchmark_audit/rescore_lme.py benchmark_audit/results_lme/lme_subset_ids.json benchmark_audit/results_lme/lme_file_check.json
+git commit -m "Track 3: LongMemEval subset (seed 2026, EXTRA_PREREG B.1) and rescoring script, before any system run"
 ```
 
-**停止条件**：
-- 若 `--dry-run` 预估花费 **> $60** 或超过剩余预算的 70%，**停下报告 PI**，按比例缩减 `--n-per-type`（如降至 10）或精简系统列表后再跑；
-- 若 2 题 smoke test 出现上下文超长报错、空回复或判分异常，先修复再跑正式批量。
+## B3. 试跑与费用门控
 
-## B4. 正式运行 LongMemEval 重评与分析
+字符数估算算不出 Mem0、LlamaIndex 读入时库内部的 LLM 调用，所以费用以**实测**为准：
 
 ```bash
-nohup $FW benchmark_audit/rescore_lme.py \
-  --systems raw_rag mem0 llamaindex_facts_default codex@thr64k anthropic_api@thr64k aider@thr64k langchain_summary@thr64k full_history \
-  --workers 8 \
-  > benchmark_audit/logs_extra/lme_run1.log 2>&1 &
+SYS="raw_rag mem0 llamaindex_facts_default codex@thr64k anthropic_api@thr64k aider@thr64k langchain_summary@thr64k full_history"
+for s in $SYS; do
+  b0=$(curl -s 127.0.0.1:8787/v1/budget)
+  $FW benchmark_audit/rescore_lme.py --systems $s --limit 2 2>&1 | tee -a benchmark_audit/logs_extra/lme_pilot.log
+  b1=$(curl -s 127.0.0.1:8787/v1/budget)
+  echo "$s $b0 $b1" >> benchmark_audit/logs_extra/lme_pilot_cost.log
+done
 ```
 
-- 跑完后检查每个系统输出文件 `benchmark_audit/results_lme/rescore_lme_<system>.jsonl` 的行数是否等于 `len(lme_subset_ids)` 且 `unjudged == 0`；若有少量失败则重跑同一命令利用缓存补齐。
-- 复用 `method/abstention_judge.py` 逻辑对 LongMemEval 回答做拒答标注，并编写 `method/analyse_lme.py` 计算：
-  - 每个系统的 `acc_A`, `acc_F`, `CPA_A`, `CPA_F`, `PCS_F`, `abst_A`, `abst_F`（使用已有的 `method/results/prior_draws_qwen3-235b-a22b-2507_evalprompt.jsonl` 中 LongMemEval 的 $g'_i$ 和 `D5_union_all` 分层，无需重跑闭卷）；
-  - **H1**（`Spearman(acc_F - acc_A, abst_A)` 及 95% CI）；
-  - **H7（30 道 `_abs` 不可答题）**：`abs_raw_acc`、`CA`、`FA`、`Youden_J` 与 `CPA_A` 的 Spearman 相关系数；
-  - 将结果输出到 `method/results_lme/lme_analysis.txt` 和 `.json`。
+- 每个系统的全量估计 = 试跑花费 × 60 × 1.2。8 个系统合计，写进 `COST_LOG.md`。试跑的 2 题取子集中按 `question_id` 排序的前 2 道可答题。
+- 同时检查：上下文超长报错（尤其 `full_history` 约 115k token）、空回复、判分异常、session 日期是否正确。
+  - 如果 `full_history` 因上下文长度被拒，不要换模型或截断，记为偏离，去掉该系统，报告 PI。
+
+**停止条件**：合计估计 > $60，或 > (剩余预算 − $15) × 70%。满足任一条就停下报告 PI，由 PI 决定缩减题量或系统。
+
+## B4. 正式运行与分析
+
+```bash
+nohup $FW benchmark_audit/rescore_lme.py --systems $SYS --workers 6 > benchmark_audit/logs_extra/lme_run1.log 2>&1 &
+```
+
+- 每个 `rescore_lme_<system>.jsonl` 行数 = 120，`unjudged == 0`；少量失败用同一命令重跑补齐。
+- 按 A.1 的拒答规则做拒答判定。
+- 新建 `method/analyse_lme.py`：
+  - g' 和 R_D5 复用 `method/results/prior_draws_qwen3-235b-a22b-2507_evalprompt.jsonl` 和 `D5_union_all`，剔除 B1 中不一致的题；
+  - 按 `EXTRA_PREREG.md` §B.2 输出 LB0–LB4 的数值和判定；
+  - 输出 `method/results_lme/lme_analysis.{txt,json}`。
+
+**提交**：
+
+```bash
+git add benchmark_audit/results_lme/ benchmark_audit/results_lme_packed/ method/analyse_lme.py method/results_lme/ \
+        benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md COST_LOG.md PLAN.md STATUS.md framework_study/FINDINGS_AND_DIRECTION.md
+git status --short
+git commit -m "Track 3: LongMemEval-S rescoring, 120-question subset x 8 systems; LB0-LB4 per EXTRA_PREREG"
+```
 
 ---
 
-## 记录、核对与提交（两个实验完成后执行）
-
-1. 记录最终预算并核对实际花费：
-   ```bash
-   curl -s 127.0.0.1:8787/v1/budget | tee benchmark_audit/logs_extra/budget_end.json
-   ```
-2. 更新以下项目记录文件（**不改论文**）：
-   - `COST_LOG.md`：分别追加实验 A（Llama 第二 reader）和实验 B（LongMemEval 重评）的预估与实际花费行；
-   - `PLAN.md`：在“完成日志”追加完成记录与结果文件路径；
-   - `STATUS.md`：更新累计 Bedrock 花费；
-   - 在 `framework_study/FINDINGS_AND_DIRECTION.md` 末尾新增一节汇总实验 A、B 的核心数字，标注哪些结论稳健复现、哪些存在差异。
-3. 打包新建的上下文（避免把几十 MB 原始 `ctx` 进 git），然后提交（**不要 push**）：
-   ```bash
-   git add method/prior_draws_reader.py method/protocols_reader.py method/analyse_second_reader.py \
-           method/results_llama/ benchmark_audit/rescore_lme.py method/analyse_lme.py \
-           method/results_lme/ benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md \
-           COST_LOG.md PLAN.md STATUS.md framework_study/FINDINGS_AND_DIRECTION.md
-   git status --short
-   git commit -m "Extra benchmark checks: Llama-3.3-70B second reader + LongMemEval rescoring"
-   ```
+## 记录（每个实验完成后）
+- `COST_LOG.md`：每个付费阶段的预估行和实际花费行（日期、用途、模型、调用数、估计、累计花费）。
+- `PLAN.md` 完成日志：完成记录、判定、结果文件路径、commit。
+- `STATUS.md`：累计 Bedrock 花费。
+- `framework_study/FINDINGS_AND_DIRECTION.md`：新的一节，写核心数字、各条判定、对论文的影响。
 
 ## 停止条件汇总
 
 | 时机 | 停止条件 |
 |---|---|
-| Step 0 | 预算代理无响应，或剩余预算低于对应阶段最低要求（A-1: $10 / A-1+A-2: $45） |
-| Step A1 | `results_v2/*.jsonl` 解压数量不等于 49 |
-| Step A3/A4 | `--dry-run` 预估明显超出本手册范围，或运行中出现 `BudgetExceeded` / HTTP 402 |
-| Step B1 | 无法获取 `longmemeval_s_cleaned.json`（禁止用 `longmemeval_oracle.json` 替代） |
-| Step B3 | LongMemEval `--dry-run` 预估花费 > $60，或 2 题 smoke test 出现上下文/判分异常 |
+| 第 0 步 | 代理无响应；余额低于门槛（A：$290；A+B：$350）；`EXTRA_PREREG.md` 未提交，或已有结果文件 |
+| A1 | 解压数量不等于 49，或 `verify` 报告不一致 |
+| A2.5 | S0 任一指标 < 0.99，或分析脚本复现不了 Qwen 的数值 |
+| A3–A7 | dry-run 超过该阶段门槛；余额低于该阶段的门槛；`BudgetExceeded` / HTTP 402 |
+| B1 | 拿不到 `longmemeval_s_cleaned.json`（禁止用 oracle 替代）；与审计文件不一致的题超过 5% |
+| B3 | 实测外推 > $60 或超过 (剩余 − $15) × 70%；试跑出现上下文 / 判分异常 |
+
+## 阶段记录
+（执行时填写：每个阶段的 dry-run 估计、实际花费、补跑次数、最终缺行数；阶段 2-0 结束时的 L0 数值和主分层。）
 
 ## 偏离记录
 （执行时填写：日期、步骤、现象、处理方式。没有偏离就写"无"。）

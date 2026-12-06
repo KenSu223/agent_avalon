@@ -1,68 +1,112 @@
-# 投稿前补充实验统一执行总表（直通版）
+# 投稿前补充实验统一执行总表（v2）
 
-写于 2026-12-03。本文件汇总当前投稿前需要完成的**全部 4 项补充实验/验证**（3 项在 Ubuntu 机器 `/home/ubuntu/agent_avalon/memory_prior/` 上自动执行，1 项为并行人工验证），统一排定顺序、预算门控与验收出口。
+写于 2026-12-03，**2026-12-06 修订 v2**。本文件汇总投稿前要完成的全部补充实验和验证，统一排定顺序、预算门控与验收出口。具体命令以各子手册为准，本表不重复长命令。
 
-- **执行原则**：各具体实验的操作命令与脚本规范分别以对应子手册为准（本总表不重复粘贴长命令，也不修改已预先登记的 `ORDER_CHECK_DESIGN.md`）；所有实验完成前**不修改任何论文目录**（`paper_v2/`、`paper_v3/`、`paper_v4/`、`paper_scratch/` 等），且执行机上只 `git commit`、**不 `git push`**。
-
----
-
-## 一、总览对照表
-
-| 阶段 | 实验项目 | 执行方 | 对应详细手册 / 关键文件 | 预估费用 | 启动门槛（剩余预算） | 核心产出文件 | 对应论文影响 |
-|---|---|---|---|---:|---:|---|---|
-| **Track 1（必跑）** | 选项顺序平衡复测（Arms R + L Tier 1；Arm R Tiers 2–3） | Ubuntu Agent | `framework_study/ORDER_CHECK_RUNBOOK.md`（以 `ORDER_CHECK_DESIGN.md` v1.0 为准） | ~$15.2 | ≥ $25 | `framework_study/results/order_{R,L}_s4{qwen,llama}.jsonl`、`order_analysis.{txt,json}`、`order_e0.json` | 决定 §3.5、图 3、`tab_state` 及 Abstract/§1/§4–§6 的 D1/D2/D3 判定 |
-| **Track 2A（必跑）** | 第二 Reader（Llama-3.3-70B）— **Stage A-1**：MAB RULER-QA1/QA2 + `@thr64k`（36 组） | Ubuntu Agent | `benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md`（§0、§A0–A3、§A5） | $3–$5 | ≥ $10 | `method/results_llama/prior_draws_llama3-3-70b-instruct_evalprompt.jsonl`、`protocols_llama_mab_*.jsonl` | 证明 H1/H2 与 64k 阈值结论跨 Reader 模型家族稳健 |
-| **Track 2B（推荐）** | 第二 Reader（Llama-3.3-70B）— **Stage A-2**：LoCoMo 12 系统 + `full_history` | Ubuntu Agent | `benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md`（§A4–A5） | $25–$30（预算紧可切 5/10 对话减半至 ~$14） | ≥ $45（含 A-1） | `method/results_llama/protocols_llama_locomo_*.jsonl`、`second_reader_analysis.{txt,json}` | 跨 Reader 复现 H1 及 LoCoMo cat. 5 不可答题奖励遗忘（H7 / Youden's J） |
-| **Track 3（预算门控）** | LongMemEval-S 真实记忆系统重评（120 题分层子集 × 8 核心系统） | Ubuntu Agent | `benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md`（§B0–B4） | ≤ $60（先跑 `--dry-run` 确认） | 剩余预算充足且预估 ≤ 剩余的 70% | `benchmark_audit/results_lme/lme_subset_ids.json`、`rescore_lme_*.jsonl`、`method/results_lme/lme_analysis.{txt,json}` | 补齐 3 基准系统重评对称性，验证 LongMemEval `_abs` 不可答题与 H1 |
-| **Track 4（并行人工）** | 人工验证：① 刺激材料 formal-1 审阅；② 150 条判定标签抽检 | PI / 人工审阅者 | `human_validation/PREREG_pair_review.md`、`human_validation/stratified_150.jsonl`、`human_validation/review_app/` | $0 | 无 | 5 位审阅者一致率统计、150 条抽检 κ 报告 | 写入正文方法/验证段与 Limitations，补齐 LLM 裁判人工校验 |
-
-**总预算粗估**：
-- 全量跑完 Track 1 + 2A + 2B + 3：约 **$83–$110**（若 Track 2B 切 5/10 对话或 Track 3 缩减至 90 题，可压至 **$60–$80**）。
-- 仅跑核心必做（Track 1 + 2A）：约 **$18–$20**。
+**v2 相对 v1 的改动**
+1. **新增 Track 0**：三项零成本分析，回应 11-06 评审和 11-18 盲审中反复出现、v1 没有覆盖的要求。
+2. **Track 1 加登记附录 v1.1**（[ORDER_CHECK_ADDENDUM.md](framework_study/ORDER_CHECK_ADDENDUM.md)），在任何反序调用之前提交：
+   - 相同解码下的空记忆臂；
+   - 常数 ½ 校正对照；
+   - 知识更新按记忆状态分层；
+   - `tab_state` 的顺序平衡重算。
+3. **Track 2 改为全量，费用按实际上下文长度重算**：约 **$273**。v1 写的 $28–35 低估了约 8 倍，主要因为 `@thr64k`（上下文 25k–64k token）和 LoCoMo `full_history`（27.7k token）在 Llama 的价格下很贵。另外：
+   - 按信息量分阶段，每个阶段前查余额；
+   - 加入零成本的 S0 一致性检查、Llama 参照系统和长上下文对照；
+   - 判定规则事先写进 [EXTRA_PREREG.md](benchmark_audit/EXTRA_PREREG.md)。
+4. **Track 3**：补数据一致性核对和 π_F+R 追问；费用按 2 题试跑的实测外推；补上漏掉的提交文件；判定规则同样事先登记。
+5. **D3 只暂停改论文**，不再连带停掉 Track 2、3。
 
 ---
 
-## 二、共用硬规则（给执行机 Agent）
+## 一、总览
 
-1. **预算代理与缓存**：所有 Bedrock 调用必须经由 `infra/llm.py` 与本地代理 `http://127.0.0.1:8787/v1`；**运行期间绝不重启代理**、不触碰凭证；遇 `BudgetExceeded` 或 HTTP 402 **立刻停止并报告**。
-2. **禁止覆盖已有产物**：不修改 `ORDER_CHECK_DESIGN.md` 及登记脚本，不覆盖 `benchmark_audit/results/`、`benchmark_audit/results_v2_packed/` 和 `method/results/protocols_*.jsonl` 中的 Qwen 主实验产物。
-3. **强制 `--dry-run` 门控**：任何预计花费 > $2 的步骤正式运行前必须先跑 `--dry-run` 核对调用数与金额；后台进程用 `nohup` 写日志，轮询用 `tail -n 20` 和 `pgrep`（不用 `tail -f`）。
-4. **不改论文、不 push**：本次只产出实验代码、原始结果、分析报告与台账更新（`COST_LOG.md`、`PLAN.md`、`STATUS.md`、`framework_study/FINDINGS_AND_DIRECTION.md`）；每个 Track 完成后独立 `git commit`，**不要 `git push`**。
+| 阶段 | 内容 | 执行方 | 手册 | 预估费用 | 主要产出 | 对论文的影响 |
+|---|---|---|---|---:|---|---|
+| **Track 0** | 拒答转移分解；T=0 空记忆基线；早期检查点上的 ΔR | Ubuntu Agent | [TRACK0_ZERO_COST_RUNBOOK.md](TRACK0_ZERO_COST_RUNBOOK.md) | $0 | `method/results/abstention_transitions.*`、`greedy_baseline.*`；`framework_study/results/retention_by_ckpt.*` | §3.3 拒答说法的证据；PCS 的解码一致性；§3.5 删除说法限定到可判定的检查点 |
+| **Track 1** | 选项顺序平衡复测（v1.0）+ 登记附录 v1.1 | Ubuntu Agent | [ORDER_CHECK_RUNBOOK.md](framework_study/ORDER_CHECK_RUNBOOK.md)（以 `ORDER_CHECK_DESIGN.md` v1.0 和附录 v1.1 为准） | ~$16 | `order_{R,L,empty}_s4{qwen,llama}.jsonl`、`order_analysis.*`、`order_addendum_analysis.*`、`state_by_answer_order.*` | §3.5、图 3、`tab_state`、摘要、§1 的 D1/D2/D3 判定；更新与校准段落 |
+| **Track 2** | 第二 reader（Llama-3.3-70B）读全部 49 组保存的上下文，分 6 个阶段 | Ubuntu Agent | [EXTRA_EXPERIMENTS_RUNBOOK.md](benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md) 实验 A；判定见 `EXTRA_PREREG.md` §A | ~$273 | `method/results_llama/`、`second_reader_analysis.*` | §3.2–§3.6 每条基准重评结论跨 reader 的复现；Limitations "single reader" 一段 |
+| **Track 3** | LongMemEval-S 120 题分层子集 × 8 个系统（Qwen 读题） | Ubuntu Agent | 同上，实验 B；判定见 `EXTRA_PREREG.md` §B | ≤ $60（试跑实测外推） | `benchmark_audit/results_lme/`、`method/results_lme/lme_analysis.*` | 附录中第三个基准的复现 |
+| **Track 4** | 人工验证：① formal-1 刺激材料审阅；② 判定标签人工抽检 | PI / 人工审阅者 | `human_validation/PREREG_pair_review.md`、`human_validation/review_app/` | $0 | 一致率、Krippendorff's α、κ | 方法 / 验证段与 Limitations |
 
----
+**Track 2 分阶段费用**：
+| 阶段 | 内容 | 费用 |
+|---|---|---:|
+| 2-0 | Llama 闭卷抽样和参照系统 | ~$8 |
+| 2-1 | 核心：QA1、QA2 主系统 + LoCoMo 12 个系统 | ~$80 |
+| 2-2 | `@thr64k` | ~$99 |
+| 2-3 | LoCoMo `full_history` | ~$72 |
+| 2-4 | 长上下文对照 | ~$9 |
+| 2-5 | 拒答分类 | ~$5 |
 
-## 三、直通执行顺序与通过门控（Checklist）
-
-### Step 0：启动前统一环境与预算摸底
-- [ ] 在 `/home/ubuntu/agent_avalon/memory_prior` 确认分支为 `memory-prior-paper` 且工作区干净（`git status --short`）。
-- [ ] 查询初始余额：`curl -s 127.0.0.1:8787/v1/budget`，确认能否覆盖目标阶段预算。
-- [ ] 确认 `cache/llm_cache.sqlite`、`framework_study/results/`（36 个输入文件）与 `benchmark_audit/results_v2_packed/`（49 个压缩上下文文件）均完好。
-
-### Step 1：执行 Track 1 — 选项顺序平衡复测（严格按 `framework_study/ORDER_CHECK_RUNBOOK.md`）
-- [ ] **1.1 版本核对**（Runbook §1）：6 个登记文件齐全，且 `git diff 4ef3baa` 无输出。
-- [ ] **1.2 免费检查**（Runbook §3–4）：运行 `order_e0.py` 与 `probe_order.py --tiers 1 --check-cache`；**硬门控**：`s4qwen`（6,538 行）与 `s4llama`（6,932 行）的 `cache hits` 和 `belief reproduced` 必须均 **≥ 0.99**，否则立刻停下。
-- [ ] **1.3 Tier 1 主检验**（Runbook §5）：`--dry-run` 核对约 $5.96 后跑 Arms R + L，补跑至 `0 calls`。
-- [ ] **1.4 Tier 2–3 其余行**（Runbook §6）：`--dry-run` 核对约 $9.28 后跑 Arm R，补跑至 `0 calls`。
-- [ ] **1.5 一次性分析与判定**（Runbook §7–10）：核对 4 个输出文件行数，**只运行一次** `analyse_order.py`；将 D1/D2/D3、N-*、E3/E4a 及 `state_by_answer.py` 复跑结果写入 `FINDINGS_AND_DIRECTION.md` §18.1（若判定为 D3 标记“需 PI 决定”）；更新台账并单独 commit。
-
-### Step 2：执行 Track 2 — 第二 Reader（Llama-3.3-70B）跨模型重评（按 `benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md` 实验 A）
-- [ ] **2.1 解压上下文**（Runbook §A1）：`pack_contexts.py unpack`，确认 `results_v2/*.jsonl` 恰有 49 个文件。
-- [ ] **2.2 新建独立脚本**（Runbook §A2）：新建 `method/prior_draws_reader.py`、`method/protocols_reader.py`（Llama 并发 `--workers 16` 防 429）、`method/analyse_second_reader.py`，不改动原脚本。
-- [ ] **2.3 Stage A-1（MAB RULER-QA1/QA2 + 64k 阈值）**（Runbook §A3）：先 `--dry-run`（≤ $8），跑通 36 组（每组 100 行、`unjudged == 0`），并跑拒答分类器 κ 验证。
-- [ ] **2.4 Stage A-2（LoCoMo 12 系统 + `full_history`）**（Runbook §A4）：先查余额并 `--dry-run`；余额充足跑全量 10 段对话（1,986 题/系统），余额 < $40 时切前 5 段对话（`locomo_c0..c4`）。
-- [ ] **2.5 分析与提交**（Runbook §A5）：运行 `analyse_second_reader.py`（同时输出 R_D5 与 R_llama 两套抗先验分层结果），更新台账并独立 commit。
-
-### Step 3：执行 Track 3 — LongMemEval-S 系统重评（按 `benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md` 实验 B）
-- [ ] **3.1 数据准备**（Runbook §B1）：确认或下载 `benchmark_audit/data/longmemeval_s_cleaned.json`（500 题完整 haystack；**严禁用 `longmemeval_oracle.json` 替代**）。
-- [ ] **3.2 子集固化与预算门控**（Runbook §B2–B3）：新建 `benchmark_audit/rescore_lme.py`，用 `seed=2026` 固化 120 题分层子集（全部 30 道 `_abs` + 6 类 × 15 题）；对 8 个代表性系统（压缩系统统一 `@thr64k`）跑 `--dry-run` 与 2 题 smoke test。**硬门控**：预估 > $60 或超剩余预算 70% 时停下报告 PI 缩减题量。
-- [ ] **3.3 正式运行与分析**（Runbook §B4）：`--workers 8` 跑完全部 8 个系统，核对行数与 `unjudged == 0`，跑拒答标注与 `method/analyse_lme.py`，打包上下文、更新台账并独立 commit。
-
-### Step 4：并行执行 Track 4 — 人工验证（PI 统筹，不占 Bedrock 预算）
-- [ ] **4.1 刺激材料审查（formal-1）**：回收并汇总 5 位审阅者结果（参考 `human_validation/PREREG_pair_review.md` 与 `pair-review.pages.dev`），计算一致率与 Krippendorff's α，必要时启动第三人裁决轮并在有效条目上重跑 `analyse_step4.py`。
-- [ ] **4.2 判定标签人工抽检**：对 `human_validation/stratified_150.jsonl` 完成人工标注，计算与 LLM 裁判的 κ 值（注：需另定标注界面与算 κ 脚本）。
+**Track 4 注意**：STATUS.md（2026-10-20 核实）记录 `human_validation/stratified_150.jsonl` 来自 ARIS 阶段，校验的是旧编码器，不适用于现行论文。4.2 开始前需要 PI 决定改用哪批样本。
 
 ---
 
-## 四、全部完成后收口（改论文前的最后检查）
-- [ ] 核对 `COST_LOG.md`、`PLAN.md`、`STATUS.md`、`framework_study/FINDINGS_AND_DIRECTION.md` 均已更新完毕。
-- [ ] 汇总 4 个 Track 的结果文件与判定，同步回 Mac 后再统一进入 `paper_v4/` 的数字更新、正文修订与 Limitations / Appendix 补写。
+## 二、预算前提（启动前由 PI 完成）
+
+- **余额估算**：截至 2026-10-15 累计花费 $307.19（STATUS.md），代理硬上限 $490，最多剩约 $183。
+- **本计划需要的余额**：
+  - Track 0–3 全部：Track 1 $16 + Track 2 $273 + Track 3 $60 + 预留 $15 ≈ **$365**；
+  - 只跑 Track 0–2：约 **$305**。
+- **在 ubuntu 上开始之前，PI 需要：**
+  1. 调高预算代理的硬上限，使 `remaining_usd` ≥ $365（按 $307 的累计花费，上限约需 $675）。只能在没有任何运行时进行；执行 agent 不得改动代理。
+  2. 同步修改 `CLAUDE.md` 的 "Compute and budget" 一段，写明新的上限和本计划的预算分配；否则执行 agent 会看到与实际上限冲突的规则。
+- **执行 agent 只核对 `remaining_usd`**：
+  - ≥ $365：全部执行；
+  - $305–365：执行 Track 0–2，Track 3 推迟并报告；
+  - < $305：停下报告，不自行缩减任何 Track。
+
+---
+
+## 三、共用硬规则（给执行机 Agent）
+
+1. **预算代理与缓存**：所有 Bedrock 调用经由 `infra/llm.py` 与 `http://127.0.0.1:8787/v1`；**运行期间绝不重启代理**、不碰凭证；遇 `BudgetExceeded` 或 HTTP 402 **立刻停止并报告**。
+2. **不覆盖、不改登记文件**：
+   - 不修改 `ORDER_CHECK_DESIGN.md`、`ORDER_CHECK_ADDENDUM.md`、`EXTRA_PREREG.md` 及其登记脚本；
+   - 不覆盖 `benchmark_audit/results/`、`benchmark_audit/results_v2_packed/`、`method/results/`、`framework_study/results/` 下已有的任何文件。
+3. **`--dry-run` 门控**：预计花费 > $2 的步骤，正式运行前先 dry-run 核对调用数与金额；后台进程用 `nohup` 写日志，轮询用 `tail -n 20` 和 `pgrep`（不用 `tail -f`）。同一时间只运行一个付费进程。
+4. **不改论文、不推送**：
+   - 只产出实验代码、原始结果、分析报告与台账更新（`COST_LOG.md`、`PLAN.md`、`STATUS.md`、`framework_study/FINDINGS_AND_DIRECTION.md`）；
+   - 每个 Track 完成后独立在本地 `git commit`，**不推送到任何远程**（同步回 Mac 由 PI 负责）。
+5. **停止条件**：触发任何手册里的停止条件，立刻停下、记进该手册的偏离记录、报告 PI。
+
+---
+
+## 四、执行顺序与门控（Checklist）
+
+### Step 0：环境与预算
+- [ ] 分支 `memory-prior-paper`，工作区干净（`git status --short`），能看到本 v2 的提交。
+- [ ] `curl -s 127.0.0.1:8787/v1/budget`：按第二节核对 `remaining_usd`。
+- [ ] `cache/llm_cache.sqlite` 存在；`framework_study/results/` 中 36 个 S4 输入文件齐全；`benchmark_audit/results_v2_packed/` 中 49 个 `*.contexts.json.gz` 齐全。
+
+### Step 1：Track 0（$0）
+- [ ] 按 `TRACK0_ZERO_COST_RUNBOOK.md` 完成 0.1–0.3，三项的复现检查都通过。
+- [ ] 写进 FINDINGS，独立 commit。
+
+### Step 2：Track 1（约 $16）
+- [ ] 手册第 1 步：7 个文件齐全，`git diff 4ef3baa` 对登记文件无输出，还没有任何 R / L / empty 结果文件。
+- [ ] 第 3、4 步：E0 与 S0（`s4qwen` 6,538 行、`s4llama` 6,932 行；`cache hits` 和 `belief reproduced` 均 ≥ 0.99）。
+- [ ] 第 4.5 步：新建并**先提交**附录的三个脚本，再跑 E6（< $1）。
+- [ ] 第 5、6 步：Tier 1（R + L，约 $5.96）与 Tier 2–3（R，约 $9.28），补跑到 dry-run 显示 `0 calls`。
+- [ ] 第 7–10 步：核对行数；`analyse_order.py`、`analyse_order_addendum.py`、`state_by_answer_order.py` 各只运行一次；判定写进 FINDINGS §18.1（D3 时标"需要 PI 决定"），更新台账，独立 commit。
+
+### Step 3：Track 2（约 $273）
+- [ ] 第 0 步余额 ≥ $290（还要跑 Track 3 则 ≥ $350）。
+- [ ] A1 解压（49 个，`verify` 为 0）→ A2 新建 4 个脚本 → **A2.5 S0 一致性检查全部通过**（免费）。
+- [ ] 阶段 2-0 → 记录 L0 和主分层 → 2-1 → 2-2 → 2-3 → 2-4、2-5。每个阶段前查余额、跑 dry-run，不超过该阶段的门槛。
+- [ ] A8：`analyse_second_reader.py` 只运行一次，SR1–SR9 的判定写进 FINDINGS，更新台账，独立 commit。
+
+### Step 4：Track 3（≤ $60）
+- [ ] B1 数据与一致性核对 → B2 生成子集并**先提交**子集和脚本。
+- [ ] B3：8 个系统各试跑 2 题，按实测外推；超过 $60 或超过 (剩余 − $15) × 70% 就停下报告。
+- [ ] B4：正式运行，LB0–LB4 分析，打包上下文，更新台账，独立 commit。
+
+### Step 5：Track 4（PI 统筹，与上面并行，不占 Bedrock 预算）
+- [ ] 4.1 刺激材料审阅（formal-1）：回收结果，计算一致率与 Krippendorff's α，必要时启动第三人裁决轮，并在有效条目上重跑 `analyse_step4.py`。
+- [ ] 4.2 判定标签人工抽检：先决定样本（见第一节的注意），再定标注界面与 κ 脚本。
+
+---
+
+## 五、全部完成后收口（改论文前的最后检查）
+- [ ] `COST_LOG.md`、`PLAN.md`、`STATUS.md`、`framework_study/FINDINGS_AND_DIRECTION.md` 都已更新。
+- [ ] 汇总各 Track 的结果文件与判定（含 Track 0 和附录 v1.1）。同步回 Mac 后，再统一进入 `paper_v4/` 的数字更新、正文修订与 Limitations / Appendix 补写。
