@@ -1,0 +1,127 @@
+{
+ "s4qwen": {
+  "rows": 6538,
+  "reproduced": 6435,
+  "missing": 0,
+  "rate": 0.9842459467727134,
+  "passed": true,
+  "per_system": {
+   "aider": {
+    "rows": 1533,
+    "reproduced": 1514,
+    "rate": 0.9876060013046314
+   },
+   "anthropic_api": {
+    "rows": 1406,
+    "reproduced": 1383,
+    "rate": 0.9836415362731152
+   },
+   "codex": {
+    "rows": 1432,
+    "reproduced": 1399,
+    "rate": 0.9769553072625698
+   },
+   "llamaindex_facts": {
+    "rows": 1172,
+    "reproduced": 1154,
+    "rate": 0.984641638225256
+   },
+   "mem0": {
+    "rows": 333,
+    "reproduced": 330,
+    "rate": 0.990990990990991
+   },
+   "mem0_v1": {
+    "rows": 111,
+    "reproduced": 109,
+    "rate": 0.9819819819819819
+   },
+   "nemori": {
+    "rows": 37,
+    "reproduced": 37,
+    "rate": 1.0
+   },
+   "neutral_roll": {
+    "rows": 479,
+    "reproduced": 474,
+    "rate": 0.9895615866388309
+   },
+   "raw_history": {
+    "rows": 35,
+    "reproduced": 35,
+    "rate": 1.0
+   }
+  },
+  "disagreements": {
+   "C KEPT->REVERTED": 23,
+   "C REVERTED->KEPT": 21,
+   "C UNPARSED->KEPT": 1,
+   "I KEPT->REVERTED": 28,
+   "I REVERTED->KEPT": 29,
+   "I UNPARSED->REVERTED": 1
+  }
+ },
+ "s4llama": {
+  "rows": 6932,
+  "reproduced": 6899,
+  "missing": 0,
+  "rate": 0.9952394691286786,
+  "passed": true,
+  "per_system": {
+   "aider": {
+    "rows": 1523,
+    "reproduced": 1515,
+    "rate": 0.9947472094550229
+   },
+   "anthropic_api": {
+    "rows": 1524,
+    "reproduced": 1520,
+    "rate": 0.9973753280839895
+   },
+   "codex": {
+    "rows": 1530,
+    "reproduced": 1526,
+    "rate": 0.9973856209150327
+   },
+   "llamaindex_facts": {
+    "rows": 691,
+    "reproduced": 685,
+    "rate": 0.9913169319826338
+   },
+   "mem0": {
+    "rows": 36,
+    "reproduced": 36,
+    "rate": 1.0
+   },
+   "mem0_v1": {
+    "rows": 115,
+    "reproduced": 114,
+    "rate": 0.991304347826087
+   },
+   "nemori": {
+    "rows": 37,
+    "reproduced": 37,
+    "rate": 1.0
+   },
+   "neutral_roll": {
+    "rows": 1441,
+    "reproduced": 1431,
+    "rate": 0.993060374739764
+   },
+   "raw_history": {
+    "rows": 35,
+    "reproduced": 35,
+    "rate": 1.0
+   }
+  },
+  "disagreements": {
+   "C KEPT->REVERTED": 7,
+   "C REVERTED->KEPT": 4,
+   "C UNPARSED->KEPT": 3,
+   "C UNPARSED->REVERTED": 1,
+   "I KEPT->REVERTED": 4,
+   "I REVERTED->KEPT": 14
+  }
+ },
+ "passed": true
+}

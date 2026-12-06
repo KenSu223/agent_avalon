@@ -1,0 +1,69 @@
+
+################ s4qwen (concurrent O' in place of stored O; 6538 rows with O') ################
+
+E1  DROPPED non-neutral rows, ckpt 12 (paired O/R)
+system              drop     n    dK_O    dK_R    pi = (dK_O-dK_R)/2 [CI]                dK_B [CI] first_O first_R
+aider               1.00  1497  +0.968  +0.899     +0.035 [+0.023,+0.046]   +0.933 [+0.920,+0.947]   0.984   0.051
+anthropic_api       0.93  1369  +0.937  +0.858     +0.039 [+0.025,+0.054]   +0.898 [+0.877,+0.918]   0.969   0.071
+codex               0.94  1397  +0.941  +0.851     +0.045 [+0.030,+0.060]   +0.896 [+0.877,+0.915]   0.971   0.074
+llamaindex_facts    0.77  1135  +0.947  +0.839     +0.054 [+0.037,+0.071]   +0.893 [+0.874,+0.914]   0.974   0.080
+mem0                0.20   296  +0.939  +0.851     +0.044 [+0.021,+0.068]   +0.895 [+0.845,+0.941]   0.970   0.074
+mem0_v1             0.05    76  +0.895  +0.895     +0.000 [+0.000,+0.000]   +0.895 [+0.787,+0.978]   0.947   0.053
+nemori              0.00     2  (too few dropped rows)
+neutral_roll        0.30   444  +0.950  +0.901     +0.025 [+0.000,+0.052]   +0.926 [+0.891,+0.955]   0.975   0.050
+raw_history         0.00     0  (too few dropped rows)
+pooled over lossy systems ['aider', 'anthropic_api', 'codex', 'llamaindex_facts'] (n=5398): dK_O +0.949, dK_R +0.864, pi +0.043 [+0.032,+0.053], dK_B +0.906 [+0.892,+0.920]
+
+E2  neutral control (P4.5 rows: ckpt 12, lossy systems pooled)
+  n=140: dK_O -0.022 [-0.217,+0.187]  dK_R +0.164 [-0.071,+0.406]  dK_B +0.071 [-0.082,+0.230]  dK_O-dK_R -0.186 [-0.490,+0.130]
+  dropped neutral rows n=117: P(first-listed option) O 0.470, R 0.419
+  per item (dropped rows): item n P(options[0] | O) P(options[0] | R)
+    N003  14 1.00 0.00
+    N008  11 0.73 1.00
+    N016  13 0.00 0.08
+    N032  10 0.60 0.80
+    N042  15 0.13 1.00
+    N043  12 0.50 0.33
+    N086  10 1.00 0.50
+    N087  10 0.10 0.90
+    N092   9 0.56 1.00
+    N117  13 0.23 0.46
+
+E5  all systems pooled, n=6214: dK_O +0.948, dK_L +0.934, dK_R +0.866; options-line effect dK_O-dK_L +0.014 [+0.002,+0.025]; wording effect dK_L-dK_R +0.068 [+0.050,+0.087]
+
+################ s4llama (concurrent O' in place of stored O; 6932 rows with O') ################
+
+E1  DROPPED non-neutral rows, ckpt 12 (paired O/R)
+system              drop     n    dK_O    dK_R    pi = (dK_O-dK_R)/2 [CI]                dK_B [CI] first_O first_R
+aider               1.00  1488  +0.929  +0.890     +0.019 [+0.006,+0.033]   +0.909 [+0.892,+0.926]   0.964   0.055
+anthropic_api       0.99  1489  +0.932  +0.887     +0.022 [+0.009,+0.036]   +0.909 [+0.892,+0.925]   0.966   0.056
+codex               1.00  1494  +0.940  +0.869     +0.036 [+0.023,+0.049]   +0.904 [+0.888,+0.922]   0.970   0.066
+llamaindex_facts    0.44   650  +0.888  +0.866     +0.011 [-0.009,+0.030]   +0.877 [+0.841,+0.911]   0.945   0.068
+mem0                0.00     1  (too few dropped rows)
+mem0_v1             0.05    80  +0.923  +0.869     +0.027 [+0.000,+0.069]   +0.896 [+0.797,+0.978]   0.963   0.062
+nemori              0.00     2  (too few dropped rows)
+neutral_roll        0.94  1405  +0.944  +0.879     +0.033 [+0.020,+0.046]   +0.912 [+0.893,+0.929]   0.972   0.060
+raw_history         0.00     0  (too few dropped rows)
+pooled over lossy systems ['aider', 'anthropic_api', 'codex', 'neutral_roll'] (n=5876): dK_O +0.936, dK_R +0.881, pi +0.027 [+0.016,+0.039], dK_B +0.909 [+0.893,+0.924]
+
+E2  neutral control (P4.5 rows: ckpt 12, lossy systems pooled)
+  n=140: dK_O +0.406 [+0.136,+0.649]  dK_R -0.785 [-0.940,-0.602]  dK_B -0.190 [-0.362,-0.016]  dK_O-dK_R +1.192 [+0.930,+1.452]
+  dropped neutral rows n=133: P(first-listed option) O 0.707, R 0.925
+  per item (dropped rows): item n P(options[0] | O) P(options[0] | R)
+    N003  16 0.00 0.00
+    N008  12 1.00 0.00
+    N016  16 1.00 0.00
+    N032  11 1.00 0.00
+    N042  16 0.50 0.00
+    N043  15 0.00 0.00
+    N086  10 1.00 0.00
+    N087  11 1.00 0.91
+    N092  11 1.00 0.00
+    N117  15 1.00 0.00
+
+E5  all systems pooled, n=6608: dK_O +0.931, dK_L +0.912, dK_R +0.879; options-line effect dK_O-dK_L +0.018 [+0.006,+0.031]; wording effect dK_L-dK_R +0.033 [+0.013,+0.054]
+
+################ decision ################
+E1: D2  (pooled pi: s4qwen +0.043 [0.03217250109537362, 0.05334966328044519], s4llama +0.027 [0.016497266052823187, 0.039050684171206995])
+E2 s4qwen: N-mixed
+E2 s4llama: N-mixed

@@ -277,3 +277,14 @@ git commit -m "Option-order check: results (arms R+L tier 1, R tiers 2-3); decis
   - 附录 v1.1 的三个脚本已在任何 R / L / E6 / O′ 调用之前单独提交（4dbbdb1）。
   - 测试时把 O 复制成假的 R / L / O′，在合成数据上运行过未修改的 `analyse_order.py`。这会显示 O 臂下的数值，已在 v1.2 §4 披露。
   - E3+、E4c 的自助法改为向量化计算：重抽样与 `analyse_order.boot` 完全相同，在合成数据上与逐次重抽的版本输出逐字相同。
+- **2026-12-06，运行记录**（按 v1.2 的顺序）：
+  - S0′a 通过（46,186 行 100% 逐字节一致，两条存档请求锚定）；
+  - S0′b 通过（Qwen 0.984，Llama 0.995）；
+  - E6：dry-run $0.23，一次补齐；
+  - 第 1 层 R+L：dry-run $5.96，与手册一致，一次补齐；
+  - 第 2、3 层 R：dry-run $9.28，与手册一致，一次补齐；
+  - O′ 补跑 1 次（缺 1 行）。
+  - 最终缺行 0。UNPARSED：R 11/12，L 6/7，O′ 0/6。
+  - 实际花费 $15.66（budget_before $307.19 → budget_after $322.85）。
+  - 四个分析脚本各运行一次。
+  - 判定 D2，没有触发 D3 的停止条件；两项需要 PI 决定，见 FINDINGS §18.1。

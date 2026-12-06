@@ -1,0 +1,95 @@
+{
+ "s4qwen": {
+  "rows": 23093,
+  "identical_payload": 23093,
+  "identical_key": 23093,
+  "rate_payload": 1.0,
+  "rate_key": 1.0,
+  "missing_in_probe_py": 0,
+  "by_tier": {
+   "1": {
+    "rows": 6538,
+    "identical": 6538
+   },
+   "2": {
+    "rows": 5035,
+    "identical": 5035
+   },
+   "3": {
+    "rows": 11520,
+    "identical": 11520
+   }
+  },
+  "exemplar": "s4_probe_belief_qwen",
+  "exemplar_rows_in_tiers": [
+   [
+    "codex",
+    0,
+    12,
+    "R29"
+   ]
+  ],
+  "exemplar_anchor": [
+   {
+    "row": [
+     "codex",
+     0,
+     12,
+     "R29"
+    ],
+    "version": "I",
+    "stored_belief": "REVERTED",
+    "exemplar_belief": "REVERTED",
+    "belief_match": true
+   }
+  ],
+  "passed": true
+ },
+ "s4llama": {
+  "rows": 23093,
+  "identical_payload": 23093,
+  "identical_key": 23093,
+  "rate_payload": 1.0,
+  "rate_key": 1.0,
+  "missing_in_probe_py": 0,
+  "by_tier": {
+   "1": {
+    "rows": 6932,
+    "identical": 6932
+   },
+   "2": {
+    "rows": 4641,
+    "identical": 4641
+   },
+   "3": {
+    "rows": 11520,
+    "identical": 11520
+   }
+  },
+  "exemplar": "s4_probe_belief_llama",
+  "exemplar_rows_in_tiers": [
+   [
+    "codex",
+    1,
+    12,
+    "R144"
+   ]
+  ],
+  "exemplar_anchor": [
+   {
+    "row": [
+     "codex",
+     1,
+     12,
+     "R144"
+    ],
+    "version": "C",
+    "stored_belief": "KEPT",
+    "exemplar_belief": "KEPT",
+    "belief_match": true
+   }
+  ],
+  "passed": true
+ },
+ "passed": true
+}

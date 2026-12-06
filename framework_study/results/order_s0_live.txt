@@ -1,0 +1,7 @@
+s4qwen: 6538 tier-1 rows, O' present 6538, belief reproduced 6435 (0.9842) -> PASS (threshold 0.95)
+   per system: aider 0.988 (n=1533); anthropic_api 0.984 (n=1406); codex 0.977 (n=1432); llamaindex_facts 0.985 (n=1172); mem0 0.991 (n=333); mem0_v1 0.982 (n=111); nemori 1.000 (n=37); neutral_roll 0.990 (n=479); raw_history 1.000 (n=35)
+   disagreements (version stored->O'): C KEPT->REVERTED 23; C REVERTED->KEPT 21; C UNPARSED->KEPT 1; I KEPT->REVERTED 28; I REVERTED->KEPT 29; I UNPARSED->REVERTED 1
+s4llama: 6932 tier-1 rows, O' present 6932, belief reproduced 6899 (0.9952) -> PASS (threshold 0.95)
+   per system: aider 0.995 (n=1523); anthropic_api 0.997 (n=1524); codex 0.997 (n=1530); llamaindex_facts 0.991 (n=691); mem0 1.000 (n=36); mem0_v1 0.991 (n=115); nemori 1.000 (n=37); neutral_roll 0.993 (n=1441); raw_history 1.000 (n=35)
+   disagreements (version stored->O'): C KEPT->REVERTED 7; C REVERTED->KEPT 4; C UNPARSED->KEPT 3; C UNPARSED->REVERTED 1; I KEPT->REVERTED 4; I REVERTED->KEPT 14
+S0'b PASS

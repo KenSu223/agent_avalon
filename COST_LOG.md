@@ -2,6 +2,7 @@
 
 Hard cap $140 (PI absolute limit $150). Budget plan: pilot <= $25, full experiments <= $90, reserve >= $15.
 **2026-10-10: the PI raised the absolute limit to $500; the proxy hard cap is now $490. The current allocation is in PLAN.md.**
+**2026-12-06: the PI raised the limit to $675 so that at least $365 remains for the extra experiments (`EXTRA_EXPERIMENTS_MASTER.md`). The proxy was rebuilt on this machine; its ledger opens at the $307.19 carried over from the old host.**
 
 | Date | Purpose | Model | Calls | Est. cost | Actual cum. spend | Note |
 |---|---|---|---|---|---|---|
@@ -30,3 +31,10 @@ budget, which makes every call cheap.**
 approached: the operating point at which compaction actually bites is a 150-word budget, which makes
 every compaction call cheap, and the two prior-blind controls plus the local-model diagnostic need no
 hosted calls at all.**
+| 2026-12-06 | proxy rebuilt on this machine (old host retired); ledger opening balance carried over; cap $490 -> $675 | - | - | - | $307.19 | carried-over figure is the last record (STATUS.md, 2026-10-15); later spend on the old host, if any, is not included |
+| 2026-12-06 | smoke test of the rebuilt proxy: 4 models + 1 tool call | qwen3-235b, llama3.3-70b, gpt-oss-120b, gemma-3-27b | 5 | <$0.001 | $307.19 | all five calls OK; 402 refusal tested on a separate test instance with no Bedrock call |
+| 2026-12-06 | cap raised again $675 -> $705 (PI): substitute S0 re-runs (cache lost) + margin; proxy restarted with no run active | - | - | - | $307.19 | remaining $397.81 |
+| 2026-12-06 | option-order check of the step-4 belief probe (ORDER_CHECK_DESIGN.md), arms O, tiers 1 | qwen3-235b / llama3.3-70b (the step-4 readers; must be the same models) | 13470 | $2.98 | $307.19 before | |
+| 2026-12-06 | option-order check of the step-4 belief probe (ORDER_CHECK_DESIGN.md), arms R+L, tiers 1 | qwen3-235b / llama3.3-70b (the step-4 readers; must be the same models) | 26940 | $5.96 | $309.84 before | |
+| 2026-12-06 | option-order check of the step-4 belief probe (ORDER_CHECK_DESIGN.md), arms R, tiers 2+3 | qwen3-235b / llama3.3-70b (the step-4 readers; must be the same models) | 32716 | $9.28 | $314.82 before | |
+| 2026-12-06 | option-order check actual (Track 1: O' $2.50, E6 $0.14, tier 1 R+L $4.98, tiers 2-3 R $8.04) | qwen3-235b / llama3.3-70b | 75,718 rows | $15.66 actual | $322.85 | estimates $2.98 + $0.23 + $5.96 + $9.28 = $18.45; every step complete in one run |
