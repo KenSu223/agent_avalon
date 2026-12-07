@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>abstract: before vs after</title>
+<style>
+body{font:15px/1.55 Georgia,serif;margin:24px;color:#222;background:#fff}
+h1{font:600 18px system-ui,sans-serif;margin:0 0 4px}
+p.note{font:13px system-ui,sans-serif;color:#555;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th{font:600 13px system-ui,sans-serif;text-align:left;padding:6px 10px;border-bottom:2px solid #ccc;position:sticky;top:0;background:#fff}
+td{overflow-wrap:anywhere;vertical-align:top;padding:10px;border-bottom:1px solid #e5e5e5}
+td.lab{width:84px;font:600 12px system-ui,sans-serif;color:#444}
+td.lab span{font-weight:400;color:#888}
+tr.same td:not(.lab){color:#888}
+tr.chg td.lab{border-left:3px solid #d98e04}
+del{background:#fde2e1;color:#9b1c1c;text-decoration:line-through}
+ins{background:#dcf5e3;color:#14532d;text-decoration:none}
+</style></head><body>
+<h1>paper_v6 abstract: before vs after academic-humanizer</h1>
+<p class="note">Left: before_humanizer/00_abstract.tex. Right: latex/sections/00_abstract.tex. Red = removed, green = added.
+1 of 1 blocks changed. For readability only: citations shown as [Author year], and number macros replaced by their current values in ⟨angle brackets⟩. The .tex files still use the macros.</p>
+<table><tr><th></th><th>Before</th><th>After</th></tr>
+<tr class="chg"><td class="lab">¶1<br><span>changed</span></td><td>Agent memory benchmarks credit a memory system whenever a reader model answers a question about a long history correctly. Such benchmarks may overstate memory, however, by rewarding what the reader can guess from its prior when an answer is plausible. To separate the two, we estimate whether the reader can guess each question with an empty memory, score systems on the questions it cannot guess, and correct their scores on all questions for guessing. On <del>RULER-QA1,</del> most systems answer at most 5\% of the questions the reader cannot guess, although their raw accuracies reach ⟨35%⟩. Differences among these memory-poor systems follow how often the reader declines to answer rather than what the systems <del>store, and a</del> common protocol that forces an answer does not restore a ranking by memory. To locate where the prior enters, we use <del>same-slot</del> minimal pairs <del>that</del> agree or conflict with the <del>prior, and</del> find that compaction deletes both versions alike while the agent fills the gap with the prior when it answers. These results suggest that benchmarks built from plausible facts cannot see the facts an agent most needs to keep: those about its users that defy expectation.</td><td>Agent memory benchmarks credit a memory system whenever a reader model answers a question about a long history correctly. Such benchmarks may overstate memory, however, by rewarding what the reader can guess from its prior when an answer is plausible. To separate the two, we estimate whether the reader can guess each question with an empty memory, score systems on the questions it cannot guess, and correct their scores on all questions for guessing. On <ins>MemoryAgentBench&#x27;s RULER-QA1 subset,</ins> most systems answer at most 5\% of the questions the reader cannot guess, although their raw accuracies reach ⟨35%⟩. Differences among these memory-poor systems follow how often the reader declines to answer rather than what the systems <ins>store. A</ins> common protocol that forces an answer does not restore a ranking by memory. To locate where the prior enters, we use minimal pairs <ins>whose versions</ins> agree or conflict with the <ins>prior. We</ins> find that compaction deletes both versions alike while the agent fills the gap with the prior when it answers. These results suggest that benchmarks built from plausible facts cannot see the facts an agent most needs to keep: those about its users that defy expectation.</td></tr>
+</table></body></html>

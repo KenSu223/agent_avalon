@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>§6 (conclusion): before vs after</title>
+<style>
+body{font:15px/1.55 Georgia,serif;margin:24px;color:#222;background:#fff}
+h1{font:600 18px system-ui,sans-serif;margin:0 0 4px}
+p.note{font:13px system-ui,sans-serif;color:#555;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th{font:600 13px system-ui,sans-serif;text-align:left;padding:6px 10px;border-bottom:2px solid #ccc;position:sticky;top:0;background:#fff}
+td{overflow-wrap:anywhere;vertical-align:top;padding:10px;border-bottom:1px solid #e5e5e5}
+td.lab{width:84px;font:600 12px system-ui,sans-serif;color:#444}
+td.lab span{font-weight:400;color:#888}
+tr.same td:not(.lab){color:#888}
+tr.chg td.lab{border-left:3px solid #d98e04}
+del{background:#fde2e1;color:#9b1c1c;text-decoration:line-through}
+ins{background:#dcf5e3;color:#14532d;text-decoration:none}
+</style></head><body>
+<h1>paper_v6 §6 (conclusion): before vs after academic-humanizer</h1>
+<p class="note">Left: before_humanizer/06_conclusion.tex. Right: latex/sections/06_conclusion.tex. Red = removed, green = added.
+1 of 1 blocks changed. For readability only: citations shown as [Author year], and number macros replaced by their current values in ⟨angle brackets⟩. The .tex files still use the macros.</p>
+<table><tr><th></th><th>Before</th><th>After</th></tr>
+<tr class="chg"><td class="lab">¶1<br><span>changed</span></td><td>Raw accuracy on agent memory benchmarks mixes what a memory system kept with what a reader model can guess from its <del>prior, in</del> shares <del>that</del> differ across benchmarks and, through abstention, across systems. Scoring the questions that the reader cannot guess separates the two. <del>Same-slot minimal</del> pairs show that compaction loses facts regardless of the prior and that the prior enters when the agent answers. Memory benchmarks therefore need questions that the prior cannot answer; otherwise the facts that set a user apart from the average stay out of view.</td><td>Raw accuracy on agent memory benchmarks mixes what a memory system kept with what a reader model can guess from its <ins>prior. The</ins> shares differ across benchmarks and, through abstention, across systems. Scoring the questions that the reader cannot guess separates the two. <ins>Minimal</ins> pairs show that compaction loses facts regardless of the prior and that the prior enters when the agent answers. Memory benchmarks therefore need questions that the prior cannot answer; otherwise the facts that set a user apart from the average stay out of view.</td></tr>
+</table></body></html>

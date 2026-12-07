@@ -1,0 +1,17 @@
+\section{Related work}
+\label{sec:related}
+
+% The sentence on delivered counter-prior evidence (Prior versus context) rests on the read-time breakdown
+% in sec:controlled; revisit it with that subsection after the option-order check.
+
+\paragraph{Memory benchmarks and failure localization.}
+Our work relates to a growing body of benchmarks that ask questions over long histories \citep{maharana-etal-2024-evaluating,wu2025longmemeval,hu2026memoryagentbench,zhao2025prefeval}, and to work that localizes their failures. LongMemEval separates indexing, retrieval and reading; HaluMem evaluates extraction, updating and answering separately \citep{chen2025halumem}; \citet{yuan2026diagnosing} contrast retrieval with utilization; and \citet{feng2026knowit} pair recall and use tests for the same preference. Stage attributions of errors, such as that of \citet{yuan2026diagnosing}, start from wrong answers, so a failure that the prior rescued stays invisible. Our work focuses instead on correct answers that memory did not earn.
+
+\paragraph{Controlling for the prior.}
+Several recent benchmarks remove the prior by construction: fictionalized facts with a no-memory control \citep{spencer2026groundtruth,xu2026memgym}, obfuscated narratives \citep{arya2026recon}, or counterfactual updates, as in MemoryAgentBench's FactConsolidation and in CounterFact \citep{meng2022locating}. Mem2ActBench filters out tool-use queries that reveal the values an agent must recall and has humans rate how much each task depends on memory \citep{shen-etal-2026-mem2actbench}. Outside agent memory, \citet{yang-etal-2025-100} separate baseline knowledge from context use in long-context evaluation, models answer multiple-choice questions about a fictional organ far better than physicians do \citep{griot-etal-2025-pattern}, and partial-input baselines exposed shortcuts in reading comprehension and inference \citep{kaushik-lipton-2018-much,gururangan-etal-2018-annotation}. We instead audit the benchmarks already in use; unlike building prior-free benchmarks, this requires no change to the data, only closed-book answers from the reader. Our minimal pairs keep the content meaningful, in the spirit of contrast sets \citep{gardner-etal-2020-evaluating}, and the incongruent version plays the role of the diagnostic cases in HANS \citep{mccoy-etal-2019-right}: an item on which the shortcut, here the prior, is guaranteed to fail.
+
+\paragraph{Prior versus context.}
+Work on knowledge conflicts asks whether models follow context that contradicts their parametric knowledge \citep{longpre-etal-2021-entity,xie2024adaptive,wu2024clasheval}. These works share our interest in the prior but study what happens when evidence and prior conflict. In agent memory we find a different case: the agent almost never overrode counter-prior evidence that memory delivered, and the prior mattered because the evidence was missing. Abstention \citep{wen-etal-2025-know} matters here through the native protocol: it decides whether an empty context leads to a decline or to a guess from the prior (\S\ref{sec:abstention}).
+
+\paragraph{Transmission chains and model priors.}
+Text passed along a chain of LLMs drifts toward attractor states in properties such as toxicity, positivity and length \citep{perez2025telephone}, as iterated learning predicts (\S\ref{sec:readtime}). Our results qualify this picture for agent memory: our minimal pairs drift in the same way when a model retells them, but not under the compaction prompts of production agents.

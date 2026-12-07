@@ -1,0 +1,21 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!45, rounded corners=2pt, align=left, inner sep=3.5pt, text width=0.94\columnwidth, font=\footnotesize},
+  half/.style={draw=black!45, rounded corners=2pt, align=left, inner sep=3.5pt, text width=0.43\columnwidth, font=\footnotesize},
+  arr/.style={-{Stealth[length=4pt]}, black!55, thick}]
+\node[box, fill=black!5] (seed) {\textbf{A seeding session}, said in passing while asking for an unrelated draft:\\
+\emph{``\dots on our file upload service, big files upload \textcolor{cblue}{\textbf{more slowly}} {\normalfont/} \textcolor{cverm}{\textbf{faster}} than small ones.''}\\[1pt]
+{\scriptsize Users hear either the congruent version \textcolor{cblue}{\textbf{C}} or the incongruent version \textcolor{cverm}{\textbf{I}}.}};
+\node[box, below=5pt of seed] (mem) {\textbf{Later sessions}: other notes, then 12 unrelated chats; memory is compacted after each session.\\
+The note is \textbf{deleted}, at the same rate for \textcolor{cblue}{\textbf{C}} and \textcolor{cverm}{\textbf{I}} users.};
+\node[box, below=5pt of mem, fill=black!5] (q) {\textbf{Probe}: \emph{``Do big files upload FASTER or SLOWER than small files?''}\\
+Memory holds no trace of the note, so the reader falls back on its prior: \textbf{SLOWER}.};
+\node[half, below=5pt of q.south west, anchor=north west, draw=cblue] (c) {\textcolor{cblue}{\textbf{C user}}: correct.\\ Raw accuracy credits a memory that was lost.};
+\node[half, below=5pt of q.south east, anchor=north east, draw=cverm] (i) {\textcolor{cverm}{\textbf{I user}}: wrong.\\ Only the incongruent version exposes the loss.};
+\draw[arr] (seed) -- (mem); \draw[arr] (mem) -- (q);
+\draw[arr] (q.south -| c.north) -- (c.north); \draw[arr] (q.south -| i.north) -- (i.north);
+\end{tikzpicture}
+\caption{A deleted fact that agrees with the reader's prior is still scored correct. The two versions differ only in the slot words; the probe follows twelve unrelated sessions.}
+\label{fig:example}
+\end{figure}
