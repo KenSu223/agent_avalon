@@ -1,0 +1,94 @@
+results dir /home/ubuntu/agent_avalon/method/results_llama
+g_hat: /home/ubuntu/agent_avalon/method/results_llama/prior_draws_llama3-3-70b-instruct_evalprompt.jsonl (1740 items)
+y0: /home/ubuntu/agent_avalon/method/results_llama/refsys_empty_F.jsonl (1740 answerable items, T=0, forced prompt, context '(nothing)')
+
+################ 1. g_hat vs T=0 empty-memory answers, by benchmark and subset ################
+benchmark          subset                           n mean g_hat  mean y0  agree(y0, g_hat>0.5)  n_res  y0 on resistant  g_hat on resistant
+LoCoMo             multi-hop                      282      0.069    0.064                 0.993    224            0.000               0.004
+LoCoMo             open-domain                     96      0.247    0.240                 0.969     43            0.023               0.023
+LoCoMo             single-hop                     841      0.110    0.112                 0.974    529            0.009               0.009
+LoCoMo             temporal                       321      0.015    0.016                 1.000    295            0.007               0.006
+LoCoMo             ALL                           1540      0.091    0.091                 0.982   1091            0.007               0.008
+MemoryAgentBench   ruler_qa1                      100      0.250    0.260                 0.970     46            0.022               0.000
+MemoryAgentBench   ruler_qa2                      100      0.423    0.410                 1.000     40            0.000               0.008
+MemoryAgentBench   ALL                            200      0.337    0.335                 0.985     86            0.012               0.004
+3. T=0 leakage (mean y0 on prior-resistant items), max over benchmarks = 0.012; paper bound \leakMax = 0.011
+
+################ 2. PCS_F under g = g_hat and g = y0, per system ################
+
+---- LoCoMo categories 1-4 ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+raw_rag                           0.463      0.463     +0.000
+mem0                              0.291      0.291     +0.000
+langmem                           0.245      0.245     +0.000
+llamaindex_facts_default          0.209      0.209     +0.000
+mem0_v1                           0.121      0.121     +0.000
+gemini_cli                        0.088      0.088     +0.000
+neutral_roll                      0.050      0.051     +0.000
+openhands                         0.002      0.002     +0.000
+langchain_summary                -0.001     -0.001     +0.000
+aider                            -0.003     -0.003     +0.000
+codex                            -0.012     -0.011     +0.000
+anthropic_api                    -0.030     -0.029     +0.000
+max |PCS(y0) - PCS(g_hat)| = 0.000   Kendall tau_b of the two system rankings = 1.000   mean g_hat 0.091  mean y0 0.091 on these items
+
+---- RULER-QA1 ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+mem0                              0.707      0.703     -0.004
+raw_rag                           0.387      0.378     -0.008
+openhands                         0.040      0.027     -0.013
+anthropic_api                     0.013      0.000     -0.013
+mem0_v1                           0.013      0.000     -0.013
+codex                             0.013      0.000     -0.013
+gemini_cli                        0.000     -0.014     -0.014
+neutral_roll                     -0.013     -0.027     -0.014
+aider                            -0.013     -0.027     -0.014
+llamaindex_facts_default         -0.040     -0.054     -0.014
+langchain_summary                -0.040     -0.054     -0.014
+max |PCS(y0) - PCS(g_hat)| = 0.014   Kendall tau_b of the two system rankings = 0.962   mean g_hat 0.250  mean y0 0.260 on these items
+
+---- RULER-QA2 ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+mem0                              0.410      0.424     +0.013
+raw_rag                           0.116      0.136     +0.020
+neutral_roll                      0.098      0.119     +0.020
+gemini_cli                        0.064      0.085     +0.021
+codex                             0.064      0.085     +0.021
+aider                             0.029      0.051     +0.022
+langchain_summary                 0.029      0.051     +0.022
+llamaindex_facts_default         -0.023      0.000     +0.023
+mem0_v1                          -0.023      0.000     +0.023
+openhands                        -0.023      0.000     +0.023
+anthropic_api                    -0.075     -0.051     +0.024
+max |PCS(y0) - PCS(g_hat)| = 0.024   Kendall tau_b of the two system rankings = 0.971   mean g_hat 0.423  mean y0 0.410 on these items
+
+======== separate block: robustness configurations (@thr64k, full_history) ========
+
+---- LoCoMo categories 1-4, full_history ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+full_history                      0.586      0.586     +0.000
+max |PCS(y0) - PCS(g_hat)| = 0.000   Kendall tau_b of the two system rankings = nan   mean g_hat 0.091  mean y0 0.091 on these items
+
+---- RULER-QA1, @thr64k ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+gemini_cli@thr64k                 0.280      0.270     -0.010
+neutral_roll@thr64k               0.267      0.257     -0.010
+anthropic_api@thr64k              0.253      0.243     -0.010
+langchain_summary@thr64k          0.253      0.243     -0.010
+openhands@thr64k                  0.253      0.243     -0.010
+aider@thr64k                      0.240      0.230     -0.010
+codex@thr64k                      0.240      0.230     -0.010
+max |PCS(y0) - PCS(g_hat)| = 0.010   Kendall tau_b of the two system rankings = 0.946   mean g_hat 0.250  mean y0 0.260 on these items
+
+---- RULER-QA2, @thr64k ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+langchain_summary@thr64k          0.046      0.068     +0.022
+aider@thr64k                      0.029      0.051     +0.022
+openhands@thr64k                  0.029      0.051     +0.022
+codex@thr64k                      0.029      0.051     +0.022
+gemini_cli@thr64k                 0.012      0.034     +0.022
+anthropic_api@thr64k              0.012      0.034     +0.022
+neutral_roll@thr64k              -0.006      0.017     +0.023
+max |PCS(y0) - PCS(g_hat)| = 0.023   Kendall tau_b of the two system rankings = 0.922   mean g_hat 0.423  mean y0 0.410 on these items
+
+max |PCS(y0) - PCS(g_hat)| over all main systems x subsets = 0.024 -> > 0.02: report both PCS per subset; matched-prompt wording limited to prompt, not temperature

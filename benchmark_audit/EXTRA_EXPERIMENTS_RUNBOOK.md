@@ -465,3 +465,12 @@ git commit -m "Track 3: LongMemEval-S rescoring, 120-question subset x 8 systems
   - `analyse_lme.py` 运行一次，判定 LB0–LB4（FINDINGS §22）。
   - 上下文打包到 `results_lme_packed/`（52 MB）。
   - 实际花费约 $42（与 Track 2 并行，按模型分摊的近似值）。
+- **2026-12-07，阶段 2-4 完成**：
+  - Llama 部分：QA1（k = 38）、QA2（k = 18）各 100 行，没有追问，unjudged 0。
+  - 合计约 $9（dry-run 估计 $8.96）。
+  - 长上下文文件打包到 `method/results_llama/longctx_packed/`（`pack_longctx.py`，往返 800 行 0 不一致），原文件 gitignore。
+- **2026-12-07，阶段 2-5 完成**：Llama 回答的拒答验证 n = 2,300，κ = 0.838 ≥ 0.80 → 正则，不需要全量 LLM 分类（dry-run 上界 $3.67）。花费不到 $1。
+- **2026-12-07，A8**：
+  - `analyse_second_reader.py --reader llama` 运行一次：SR1、SR3、SR4、SR5、SR6、SR7 复现，SR2 部分复现；SR8、SR9 见 FINDINGS §21。
+  - Track 0 的两项分析在 Llama 结果上重做。
+  - 结束时 `budget_after_A.json`：累计 $589.10。

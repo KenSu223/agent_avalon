@@ -1,0 +1,17 @@
+{
+ "locomo": {
+  "n_resistant": 1091,
+  "L0": 0.007332722273143905,
+  "primary": "R_D5"
+ },
+ "mab_ruler": {
+  "n_resistant": 46,
+  "L0": 0.021739130434782608,
+  "primary": "R_D5"
+ },
+ "mab_ruler_qa2": {
+  "n_resistant": 40,
+  "L0": 0.0,
+  "primary": "R_D5"
+ }
+}

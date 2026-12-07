@@ -9,3 +9,4 @@ benchmark_audit/data/
 logs/requests/
 benchmark_audit/results_v2/
 benchmark_audit/results_lme_ctx/
+method/results_llama/refsys_bm25_ev_k*_*.jsonl

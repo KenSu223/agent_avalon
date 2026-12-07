@@ -47,6 +47,18 @@ def long_rows(k, only):
     return rows
 
 
+def fr_share(tag, only):
+    """Expected pi_F+R share for the long-context control: the reader's own pi_F regex-abstention share on the
+    length-matched @thr64k configurations of the same RULER subset (as protocols_reader.estimate uses Qwen's share)."""
+    import glob
+    d = HERE / ("results_llama" if tag == "llama" else "results")
+    fs = [f for f in glob.glob(str(d / ("protocols_mab_ruler_qa2_*@thr64k.jsonl" if only == "qa2" else "protocols_mab_ruler_*@thr64k.jsonl")))
+          if (only == "qa2") == ("_qa2_" in f)]
+    rows = [json.loads(l) for f in fs for l in open(f)]
+    ans = [r for r in rows if r["answerable"]]
+    return sum(bool(r.get("abst_F_regex")) for r in ans) / len(ans) if ans else 1.0
+
+
 def req_F(model, r):
     return dict(model=model, messages=[{"role": "system", "content": ANSWER_SYS_F.format(ctx=r["ctx"])}, {"role": "user", "content": r["question"]}],
                 temperature=0.0, max_tokens=120)
@@ -100,7 +112,7 @@ def main():
         ntok = sum(len(r["ctx"]) / 4 + 120 for r in rows)
         n_j = sum(r["bench"] != "MemoryAgentBench" for r in rows)
         est = estimate_cost(a.model, 1, ntok, 40 * len(rows)) + estimate_cost("openai.gpt-oss-120b-1:0", n_j, 522, 55)
-        est *= 2 if a.k_mab else 1.3      # follow-up turns resend the context: bound 2x for long contexts, ~30% otherwise
+        est *= (1 + fr_share(a.tag, a.only)) if a.k_mab else 1.3   # follow-up turns resend the context
         total += est
         mean_tok = ntok / max(len(rows), 1)
         print(f"{a.tag} {name}: {len(rows)} rows, mean ~{mean_tok:.0f} input tokens, judge calls {n_j}, est ${est:.2f}")
