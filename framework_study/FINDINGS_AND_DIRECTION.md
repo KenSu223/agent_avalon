@@ -1091,3 +1091,60 @@
 - 运行环境 `fw-env` 在本机重建。复现检查逐位一致，说明环境差异不影响结果。
 
 **花费**：$0。
+
+---
+
+## 22. Track 3：LongMemEval-S 系统重评（2026-12-07，Qwen 读题）
+
+按 `benchmark_audit/EXTRA_EXPERIMENTS_RUNBOOK.md` 实验 B 和 `EXTRA_PREREG.md` §B 执行。
+
+**运行概况**：
+- **B1 停止与 PI 决定**：
+  - cleaned-S 文件与审计所用的 oracle 文件相比，500 题的 question、answer、question_type 全部一致，**只有 question_date 不同**（500/500），所以 B1 停下。
+  - PI 选择方案 2（经会话 agent-avalon-c2 转达），见登记附录 `EXTRA_PREREG_ADDENDUM_LME_DATES.md`（5e36495）：在 S 版日期下，对子集的 90 道可答题重测闭卷 ĝ 和 R_D5。
+- **子集**：seed 2026，120 题（30 道 `_abs` + 每类 15 道可答题），在任何系统运行之前提交（ca3802e）。
+- **运行**：8 个系统 × 120 题，全部 120 行，unjudged 0，空回答 0。
+  - 记忆库按 `prompts/library/MANIFEST.json` 的版本重装，存档的含 prompt 源文件 sha256 全部一致；embedding 服务在本机 CPU 上重建（bge-small-en-v1.5）。
+  - 在 PI 批准下与 Track 2 的 Llama 阶段并行运行。
+- **拒答判定**：按 A.1 的验证设计，n = 800，κ = 0.850 ≥ 0.80，用正则。
+- **花费**：试跑外推 $51.58，实际约 $42（并行运行，按模型分摊的近似值）。
+
+**日期的影响（描述性，不作判定）**，90 道可答题：
+- ĝ：S 日期下 0.085，oracle 日期下 0.070；10/90 题的 ĝ 变了，平均差 0.044。
+- 抗先验题：S 日期下 54 题，oracle 日期下 62 题；12 题换了层，其中 10 题只在 oracle 日期下是抗先验，2 题只在 S 日期下是。
+- 以下全部用 S 日期下的 R_D5(S) 和 ĝ(S)。
+
+**各系统**（90 道可答题，其中抗先验 54 题）：
+
+| 系统 | acc_A | acc_F | CPA_A | CPA_F | 拒答 A | 拒答 F | 拒答 F+R | PCS_F |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| raw_rag | 0.644 | 0.633 | 0.611 | 0.611 | 0.022 | 0.011 | 0.000 | 0.599 |
+| mem0 | 0.567 | 0.556 | 0.481 | 0.463 | 0.078 | 0.056 | 0.000 | 0.514 |
+| llamaindex_facts_default | 0.078 | 0.133 | 0.056 | 0.056 | 0.722 | 0.689 | 0.033 | 0.053 |
+| codex@thr64k | 0.467 | 0.478 | 0.389 | 0.407 | 0.189 | 0.144 | 0.000 | 0.429 |
+| anthropic_api@thr64k | 0.467 | 0.456 | 0.444 | 0.426 | 0.211 | 0.178 | 0.000 | 0.405 |
+| aider@thr64k | 0.500 | 0.500 | 0.370 | 0.426 | 0.244 | 0.167 | 0.000 | 0.453 |
+| langchain_summary@thr64k | 0.433 | 0.456 | 0.370 | 0.389 | 0.200 | 0.178 | 0.000 | 0.405 |
+| full_history | 0.600 | 0.556 | 0.519 | 0.426 | 0.033 | 0.022 | 0.000 | 0.514 |
+
+**判定（EXTRA_PREREG §B.2）**：
+- **LB0：未触发。** π_F+R 下拒答率的系统中位数为 0.000（最高 0.033），远低于 0.20。闭卷审计中强迫作答仍有大量拒答，但读入真实记忆后几乎没有。
+- **LB1（虚高，描述性）**：8 个系统都为正，在 +0.056（raw_rag）到 +0.324（full_history）之间；mem0 +0.231 [+0.022, +0.428]、llamaindex +0.194 [+0.037, +0.355]、full_history +0.324 [+0.138, +0.517] 的置信区间不含 0。
+- **LB2（H1）：未显示（n = 8）。** Spearman(acc_F − acc_A, abst_A) = 0.714 [−0.108, 0.898]，点估计为正，但只有 8 个系统，区间含 0。
+- **LB3（H7，30 道 `_abs`）：方向一致。**
+  - Spearman(Youden's J, CPA_F) = +0.805 [+0.321, +0.921]，区间不含 0，与 LoCoMo 方向相同；
+  - Spearman(不可答题原始准确率, CPA_F) = −0.049 [−0.491, +0.187]，方向相同但区间含 0。
+- **LB4（描述性）**：CPA_A(full_history) − max CPA_A(记忆系统，即 raw_rag) = **−0.093** [−0.224, +0.036]；π_F 下为 −0.185 [−0.302, −0.073]。
+  - 与 LoCoMo（+0.166 [+0.134, +0.197]）相反：在约 12.5 万 token 的完整历史上，读题模型不如只读 top-20 检索结果的 raw_rag。这与长上下文读取能力的限制一致，但这里没有直接检验这一点。
+
+**对论文的影响**（EXTRA_PREREG §B.3；只列出，不改论文）：
+- 附录加入 LongMemEval 作为第三个基准的复现：上表、LB0–LB4、日期处理（S 版日期下重测 ĝ 和 R_D5，与 oracle 版并列）。
+- 正文至多一句话。LB0 未触发，可以引用 LongMemEval 的 CPA 和 PCS。
+- 拒答与强制作答（H1）在 n = 8 时未显示；不可答题奖励遗忘（H7）方向一致，其中 J 的相关显著。
+- 完整历史的优势（§3.2）在 LongMemEval 的 12.5 万 token 长度下不成立，附录如实写明。
+- 论文审计表中 LongMemEval 的 oracle 版数字不变。
+
+**结果文件**：
+- `benchmark_audit/results_lme/`：`rescore_lme_*.jsonl`、`lme_subset_ids.json`、`lme_file_check.json`、`abstention_validation.json`
+- `benchmark_audit/results_lme_packed/`
+- `method/results_lme/`：`prior_sdate_*.jsonl`、`lme_analysis.{txt,json}`

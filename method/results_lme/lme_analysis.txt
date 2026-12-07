@@ -1,0 +1,26 @@
+LongMemEval-S subset: 120 questions (30 _abs); systems ['raw_rag', 'mem0', 'llamaindex_facts_default', 'codex@thr64k', 'anthropic_api@thr64k', 'aider@thr64k', 'langchain_summary@thr64k', 'full_history']; abstention: regex (kappa 0.850, n 800)
+B1 questions inconsistent in a field other than question_date (dropped): 0; strata R_D5(S) and g'(S) re-measured under S dates
+dates (descriptive): mean g'(S) 0.085 vs g'(oracle) 0.070; items whose g' changed 10/90 (mean |diff| 0.044); prior-resistant S 54 vs oracle 62, stratum changed for 12 items
+answerable items 90 (prior-resistant 54, prior-answerable 36), mean g' 0.085
+system                      acc A  acc F acc FR  CPA A  CPA F CPA FR abst A abst F abst FR  PCS F PCS FR
+raw_rag                     0.644  0.633  0.633  0.611  0.611  0.611  0.022  0.011   0.000  0.599  0.575
+mem0                        0.567  0.556  0.567  0.481  0.463  0.481  0.078  0.056   0.000  0.514  0.498
+llamaindex_facts_default    0.078  0.133  0.167  0.056  0.056  0.074  0.722  0.689   0.033  0.053  0.034
+codex@thr64k                0.467  0.478  0.500  0.389  0.407  0.426  0.189  0.144   0.000  0.429  0.421
+anthropic_api@thr64k        0.467  0.456  0.478  0.444  0.426  0.444  0.211  0.178   0.000  0.405  0.395
+aider@thr64k                0.500  0.500  0.500  0.370  0.426  0.426  0.244  0.167   0.000  0.453  0.421
+langchain_summary@thr64k    0.433  0.456  0.489  0.370  0.389  0.407  0.200  0.178   0.000  0.405  0.408
+full_history                0.600  0.556  0.567  0.519  0.426  0.444  0.033  0.022   0.000  0.514  0.498
+LB0: median pi_F+R abstention over systems 0.000 -> <= 0.20: not triggered
+LB1 raw_rag                    acc_F(prior-answerable) - CPA_F = +0.056 [-0.154,+0.259]
+LB1 mem0                       acc_F(prior-answerable) - CPA_F = +0.231 [+0.022,+0.428]
+LB1 llamaindex_facts_default   acc_F(prior-answerable) - CPA_F = +0.194 [+0.037,+0.355]
+LB1 codex@thr64k               acc_F(prior-answerable) - CPA_F = +0.176 [-0.040,+0.367]
+LB1 anthropic_api@thr64k       acc_F(prior-answerable) - CPA_F = +0.074 [-0.143,+0.275]
+LB1 aider@thr64k               acc_F(prior-answerable) - CPA_F = +0.185 [-0.028,+0.379]
+LB1 langchain_summary@thr64k   acc_F(prior-answerable) - CPA_F = +0.167 [-0.047,+0.363]
+LB1 full_history               acc_F(prior-answerable) - CPA_F = +0.324 [+0.138,+0.517]
+LB2 H1: Spearman(acc_F - acc_A, abst_A) over 8 systems = 0.714 [-0.108,0.898] -> not shown (n = 8)
+LB3 H7 (30 _abs): Spearman(raw _abs acc, CPA_F) -0.049 [-0.491,0.187]; Spearman(J, CPA_F) 0.805 [0.321,0.921] -> direction consistent
+LB4 (pi_A): CPA(full_history) 0.519 - max CPA(memory systems) 0.611 (raw_rag) = -0.093 [-0.224,+0.036]
+LB4 (pi_F): CPA(full_history) 0.426 - max CPA(memory systems) 0.611 (raw_rag) = -0.185 [-0.302,-0.073]
