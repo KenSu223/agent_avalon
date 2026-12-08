@@ -14,6 +14,7 @@ ALLOWED_WRITE_ROOTS = [WT, "/tmp", os.path.expanduser("~/.cache"), os.path.expan
                        os.path.expanduser("~/.claude/projects"), os.path.expanduser("~/.codex")]
 
 BLOCK = [
+    (r"tsqa/bedrock\.env", "the Bedrock credential is off limits (the proxy key file links here); use the proxy at 127.0.0.1:8787"),
     (r"\.config/bedrock", "the Bedrock credential file is off limits; use the proxy at 127.0.0.1:8787"),
     (r"AWS_BEARER_TOKEN", "the Bedrock credential is off limits; use the proxy at 127.0.0.1:8787"),
     (r"bedrock-runtime\.|bedrock\.[a-z0-9-]+\.amazonaws\.com", "call Bedrock only through the proxy at 127.0.0.1:8787 (infra/llm.py)"),
