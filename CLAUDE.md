@@ -62,7 +62,7 @@ last_updated: ""
   5. `/paper-writing — venue: ACL` (assurance: conference-ready).
 - Keep `PIPELINE_STATUS.md` (top level) up to date after every stage and every major experiment: what ran, key numbers, Bedrock spend so far, and the next step.
 - When the final paper PDF exists and the conference-ready audits have run, write `PIPELINE_DONE` (one line: path to the PDF).
-- Commit to the local branch `memory-prior-paper` at stage boundaries. **Never push.** Never modify files outside this worktree.
+- Commit to the branch `memory-prior-paper` at stage boundaries. Pushing it to `origin` is allowed (the PI lifted the no-push rule on 2026-12-08). Never modify files outside this worktree.
 
 ## Compute and budget (hard rules)
 
