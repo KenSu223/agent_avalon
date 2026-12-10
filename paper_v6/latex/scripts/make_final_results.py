@@ -141,6 +141,29 @@ def main():
     M["fUpdRetainedMax"] = num(max(add[t]["E4c"]["whole_memory"]["RETAINED"]["B"]["diff"] for t in FAMS), 3)
     M["fDkNemoriMax"] = num(max(order[t]["E4b"]["nemori"]["B"] for t in FAMS))
 
+    # ---------------------------------------------------------------- human pair review (two reviewers per pair)
+    HV = ROOT / "human_validation/results"
+    rv = json.load(open(HV / "pair_review_formal-1_analysis.json"))
+    reviewers = {r for s_ in rv["status"].values() for r in s_["reviewers"]}
+    assert all(len(s_["reviewers"]) == 2 for s_ in rv["status"].values())
+    M["fReviewers"] = {5: "five"}.get(len(reviewers), str(len(reviewers)))
+    v = rv["main"]["all"]["valid"]
+    M["fReviewValidLo"], M["fReviewValidHi"] = f"{100 * v['lo']:.0f}", pct(v["hi"])
+    # the text says excluding the failing pairs changes none of the conclusions: check every estimate the text uses
+    so = json.load(open(HV / "pair_review_formal-1_sensitivity_order.json"))
+    sr = json.load(open(HV / "pair_review_formal-1_sensitivity_retention.json"))
+    side = lambda c: (c[0] > 0) - (c[1] < 0)  # +1 above zero, -1 below, 0 includes zero
+    for t in FAMS:
+        for name in ("invalid", "invalid+disputed"):
+            a_, b_ = so[t]["all"], so[t][name]
+            assert side(a_["E1_pooled"]["dK_B_ci"]) == side(b_["E1_pooled"]["dK_B_ci"]) == 1
+            assert side(a_["E4a"]["B"]["ci"]) == side(b_["E4a"]["B"]["ci"]) == 1
+            assert all(side(a_["E4b"][k]["B_ci"]) == side(b_["E4b"][k]["B_ci"]) for k in a_["E4b"])
+            assert b_["E3"]["B"]["mae_pcs"] < b_["E3"]["B"]["mae_acc"]
+            c = sr[t][name]
+            assert not [k for k, x in c.items() if x["decidable"] and x["dR_ci"][1] < 0]
+            assert c["llamaindex_facts@4"]["dR_ci"][0] > 0
+
     gen = out / "generated"; gen.mkdir(exist_ok=True)
     body = "\n".join(rf"\newcommand{{\{k}}}{{{v}}}" for k, v in sorted(M.items()))
     (gen / "results_controlled.tex").write_text(
