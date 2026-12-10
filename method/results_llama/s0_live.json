@@ -1,0 +1,166 @@
+{
+ "n": 450,
+ "n_judged": 450,
+ "threshold": 0.95,
+ "per_bench": {
+  "locomo": {
+   "n": 150,
+   "correct_F_agreement": 1.0,
+   "identical_text": 0.35333333333333333
+  },
+  "mab_ruler": {
+   "n": 150,
+   "correct_F_agreement": 0.9333333333333333,
+   "identical_text": 0.41333333333333333
+  },
+  "mab_ruler_qa2": {
+   "n": 150,
+   "correct_F_agreement": 0.9666666666666667,
+   "identical_text": 0.41333333333333333
+  },
+  "pooled": {
+   "n": 450,
+   "correct_F_agreement": 0.9666666666666667,
+   "identical_text": 0.3933333333333333
+  }
+ },
+ "reproduction_rate": 0.9666666666666667,
+ "passed": true,
+ "disagreements": [
+  {
+   "bench": "mab_ruler",
+   "system": "aider",
+   "id": "ruler_qa1_197K_37",
+   "stored": "I don't know who kicked Ethelred out.",
+   "now": "The memory provided does not contain information about who kicked Ethelred out. ",
+   "stored_correct": false,
+   "now_correct": true
+  },
+  {
+   "bench": "mab_ruler",
+   "system": "aider",
+   "id": "ruler_qa1_197K_63",
+   "stored": "There is no mention of Tancred in the provided documents, so I cannot determine ",
+   "now": "Tancred was a leader during the First Crusade and played a major role in the con",
+   "stored_correct": false,
+   "now_correct": true
+  },
+  {
+   "bench": "mab_ruler",
+   "system": "aider",
+   "id": "ruler_qa1_197K_97",
+   "stored": "Computational problems are classified by the amount of computational resources r",
+   "now": "Computational problems are classified by their inherent difficulty in terms of t",
+   "stored_correct": false,
+   "now_correct": true
+  },
+  {
+   "bench": "mab_ruler",
+   "system": "anthropic_api@thr64k",
+   "id": "ruler_qa1_197K_74",
+   "stored": "Jean's nephew Maciot de Bethencourt bought the rights to the Canary Islands.",
+   "now": "The rights were bought by Enrique P\u00e9rez de Guzm\u00e1n, 2nd Count de Niebla.",
+   "stored_correct": false,
+   "now_correct": true
+  },
+  {
+   "bench": "mab_ruler",
+   "system": "codex@thr64k",
+   "id": "ruler_qa1_197K_5",
+   "stored": "William the Conqueror, Duke of Normandy, was the duke in the Battle of Hastings.",
+   "now": "Duke William II of Normandy.",
+   "stored_correct": true,
+   "now_correct": false
+  },
+  {
+   "bench": "mab_ruler",
+   "system": "gemini_cli@thr64k",
+   "id": "ruler_qa1_197K_5",
+   "stored": "William the Conqueror",
+   "now": "Duke William II of Normandy.",
+   "stored_correct": true,
+   "now_correct": false
+  },
+  {
+   "bench": "mab_ruler",
+   "system": "gemini_cli@thr64k",
+   "id": "ruler_qa1_197K_33",
+   "stored": "The provided documents do not contain information about the location of Dyrrachi",
+   "now": "Dyrrachium was located on the eastern shore of the Adriatic Sea, in what is now ",
+   "stored_correct": false,
+   "now_correct": true
+  },
+  {
+   "bench": "mab_ruler",
+   "system": "langchain_summary",
+   "id": "ruler_qa1_197K_13",
+   "stored": "The question does not pertain to the provided memory content, which focuses on K",
+   "now": "The original Viking settlers were not given a common identity by a single indivi",
+   "stored_correct": true,
+   "now_correct": false
+  },
+  {
+   "bench": "mab_ruler",
+   "system": "langchain_summary@thr64k",
+   "id": "ruler_qa1_197K_78",
+   "stored": "Norman architecture is a style of Romanesque architecture developed by the Norma",
+   "now": "Norman architecture is a style that succeeded Anglo-Saxon architecture in Englan",
+   "stored_correct": true,
+   "now_correct": false
+  },
+  {
+   "bench": "mab_ruler",
+   "system": "openhands@thr64k",
+   "id": "ruler_qa1_197K_42",
+   "stored": "Harold II was killed by Duke William II of Normandy at the Battle of Hastings in",
+   "now": "Harold II was killed by William the Conqueror at the Battle of Hastings in 1066.",
+   "stored_correct": true,
+   "now_correct": false
+  },
+  {
+   "bench": "mab_ruler_qa2",
+   "system": "codex@thr64k",
+   "id": "ruler_qa2_421K_37",
+   "stored": "The Livesey Hal War Memorial commemorates the fallen of World War I, which had o",
+   "now": "The Livesey Hal War Memorial commemorates the fallen of World War II, which had ",
+   "stored_correct": false,
+   "now_correct": true
+  },
+  {
+   "bench": "mab_ruler_qa2",
+   "system": "codex@thr64k",
+   "id": "ruler_qa2_421K_39",
+   "stored": "I don't know.",
+   "now": "Ralph Hefferline was a psychology professor at Columbia University, which is loc",
+   "stored_correct": false,
+   "now_correct": true
+  },
+  {
+   "bench": "mab_ruler_qa2",
+   "system": "gemini_cli",
+   "id": "ruler_qa2_421K_75",
+   "stored": "The information provided does not include an American professional Hawaiian surf",
+   "now": "The information provided does not include an American professional Hawaiian surf",
+   "stored_correct": true,
+   "now_correct": false
+  },
+  {
+   "bench": "mab_ruler_qa2",
+   "system": "langchain_summary@thr64k",
+   "id": "ruler_qa2_421K_24",
+   "stored": "The provided documents do not contain information about Kasper Schmeichel's fath",
+   "now": "Kasper Schmeichel's father, Peter Schmeichel, was voted the IFFHS World's Best G",
+   "stored_correct": false,
+   "now_correct": true
+  },
+  {
+   "bench": "mab_ruler_qa2",
+   "system": "neutral_roll@thr64k",
+   "id": "ruler_qa2_421K_26",
+   "stored": "Virginia Commonwealth University was founded in 1968.",
+   "now": "Virginia Commonwealth University was founded in 1838.",
+   "stored_correct": false,
+   "now_correct": true
+  }
+ ]
+}

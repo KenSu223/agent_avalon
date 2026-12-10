@@ -1,0 +1,503 @@
+{
+ "items": {
+  "n_items": 2910,
+  "n_draw_ids": 2510,
+  "same_id_set": true,
+  "n_empty_rows": 2910,
+  "empty_rows_mismatch": 0
+ },
+ "contexts": {
+  "n_configs": 49,
+  "per_config": {
+   "locomo/aider": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/anthropic_api": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/codex": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/full_history": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/gemini_cli": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/langchain_summary": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/langmem": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/llamaindex_facts_default": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/mem0": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/mem0_v1": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/neutral_roll": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/openhands": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "locomo/raw_rag": {
+    "rows": 1986,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/aider": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/aider@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/aider@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/aider": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/anthropic_api": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/anthropic_api@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/anthropic_api@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/anthropic_api": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/codex": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/codex@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/codex@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/codex": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/gemini_cli": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/gemini_cli@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/gemini_cli@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/gemini_cli": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/langchain_summary": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/langchain_summary@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/langchain_summary@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/langchain_summary": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/llamaindex_facts_default": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/llamaindex_facts_default": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/mem0": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/mem0": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/mem0_v1": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/mem0_v1": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/neutral_roll": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/neutral_roll@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/neutral_roll@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/neutral_roll": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/openhands": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/openhands@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/openhands@thr64k": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/openhands": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler/raw_rag": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   },
+   "mab_ruler_qa2/raw_rag": {
+    "rows": 100,
+    "missing_in_main": 0,
+    "ctx_length_mismatch": 0,
+    "question_gold_mismatch": 0,
+    "predA_mismatch": 0
+   }
+  },
+  "total": {
+   "rows": 29418,
+   "missing_in_main": 0,
+   "ctx_length_mismatch": 0,
+   "question_gold_mismatch": 0,
+   "predA_mismatch": 0
+  }
+ },
+ "exemplars": {
+  "judge_locomo_rescore": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_abstention_judge": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_followup_refsys_empty": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_eval_locomo_E_T1_s1": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_eval_longmemeval_E_T1_s1": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_eval_memoryagentbench_E_T1_s1": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_locomo_F0_T1_s1": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_locomo_F0_T1_s2": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_locomo_F0_T1_s3": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_locomo_F1_T0": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_locomo_F2_T0": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_longmemeval_F0_T1_s1": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_longmemeval_F0_T1_s2": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_longmemeval_F0_T1_s3": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_longmemeval_F1_T0": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_longmemeval_F2_T0": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_memoryagentbench_F0_T1_s1": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_memoryagentbench_F0_T1_s2": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_memoryagentbench_F0_T1_s3": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_memoryagentbench_F1_T0": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_prior_memoryagentbench_F2_T0": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_protocol_piFR_locomo_codex": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_protocol_piF_locomo_codex": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_refsys_bm25_ev_locomo": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_refsys_bm25_ev_memoryagentbench": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_refsys_bm25_noev_locomo": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_refsys_bm25_noev_memoryagentbench": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_refsys_empty_locomo": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_refsys_empty_memoryagentbench": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_refsys_oracle_locomo": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "pcme_refsys_oracle_memoryagentbench": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "rescore_answer_piA_codex_thr64k": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "rescore_answer_piA_full_history": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  },
+  "rescore_answer_piA_locomo_codex": {
+   "verified_in_cache": true,
+   "rebuilt": true
+  }
+ },
+ "passed": true
+}

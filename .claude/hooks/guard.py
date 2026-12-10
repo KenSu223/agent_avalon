@@ -4,7 +4,6 @@
 Blocks (exit 2) any tool call that would:
   - read or use the Bedrock credential, or call Bedrock without the budget proxy
   - modify or stop the budget proxy / its ledger
-  - push to a remote
   - write or edit files outside this worktree (Write/Edit/NotebookEdit tools)
 """
 import json, os, re, sys
@@ -14,6 +13,7 @@ ALLOWED_WRITE_ROOTS = [WT, "/tmp", os.path.expanduser("~/.cache"), os.path.expan
                        os.path.expanduser("~/.claude/projects"), os.path.expanduser("~/.codex")]
 
 BLOCK = [
+    (r"tsqa/bedrock\.env", "the Bedrock credential is off limits (the proxy key file links here); use the proxy at 127.0.0.1:8787"),
     (r"\.config/bedrock", "the Bedrock credential file is off limits; use the proxy at 127.0.0.1:8787"),
     (r"AWS_BEARER_TOKEN", "the Bedrock credential is off limits; use the proxy at 127.0.0.1:8787"),
     (r"bedrock-runtime\.|bedrock\.[a-z0-9-]+\.amazonaws\.com", "call Bedrock only through the proxy at 127.0.0.1:8787 (infra/llm.py)"),
@@ -21,7 +21,6 @@ BLOCK = [
     (r"llm_infra/(bedrock_proxy\.py|state)", "the budget proxy and its ledger must not be touched; read spend via GET 127.0.0.1:8787/v1/budget"),
     (r"proxyctl\.sh\s+stop", "do not stop the budget proxy"),
     (r"BUDGET_CAP_USD|PROXY_PORT", "do not change the budget proxy configuration"),
-    (r"\bgit\s+push\b", "never push; commit locally only"),
 ]
 
 d = json.load(sys.stdin)

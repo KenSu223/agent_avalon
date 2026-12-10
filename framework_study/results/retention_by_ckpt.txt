@@ -1,0 +1,84 @@
+
+################ s4qwen: 192 users, non-control items ################
+system             ckpt     n  drop   R_C   R_I              dR [95% CI] decidable P4.1 equiv.
+aider                 0  1501  0.67  0.33  0.34  -0.015 [-0.065,+0.035]       yes          no
+aider                 4  1501  1.00  0.00  0.00  +0.000 [+0.000,+0.000]        no           -
+aider                12  1501  1.00  0.00  0.00  +0.000 [+0.000,+0.000]        no           -
+anthropic_api         0  1501  0.32  0.67  0.69  -0.023 [-0.068,+0.021]       yes          no
+anthropic_api         4  1501  0.81  0.16  0.20  -0.039 [-0.076,-0.002]        no           -
+anthropic_api        12  1501  0.93  0.06  0.08  -0.017 [-0.040,+0.004]        no           -
+codex                 0  1501  0.27  0.72  0.74  -0.014 [-0.065,+0.038]       yes          no
+codex                 4  1501  0.84  0.14  0.18  -0.035 [-0.069,-0.002]        no           -
+codex                12  1501  0.94  0.05  0.07  -0.018 [-0.043,+0.005]        no           -
+llamaindex_facts      0  1501  0.05  0.96  0.93  +0.023 [+0.001,+0.047]       yes         yes
+llamaindex_facts      4  1501  0.36  0.67  0.60  +0.068 [+0.021,+0.113]       yes          no
+llamaindex_facts     12  1501  0.77  0.25  0.21  +0.042 [-0.002,+0.087]        no           -
+mem0                  0  1501  0.21  0.79  0.78  +0.015 [-0.028,+0.059]       yes          no
+mem0                  4  1501  0.21  0.79  0.78  +0.013 [-0.031,+0.055]       yes          no
+mem0                 12  1501  0.20  0.79  0.78  +0.016 [-0.028,+0.058]       yes          no
+mem0_v1               0  1501  0.05  0.95  0.93  +0.013 [-0.012,+0.037]       yes         yes
+mem0_v1               4  1501  0.05  0.95  0.94  +0.012 [-0.012,+0.037]       yes         yes
+mem0_v1              12  1501  0.05  0.95  0.93  +0.014 [-0.010,+0.037]       yes         yes
+nemori                0  1501  0.00  1.00  1.00  -0.001 [-0.007,+0.004]       yes         yes
+nemori                4  1501  0.00  1.00  1.00  -0.000 [-0.005,+0.005]       yes         yes
+nemori               12  1501  0.00  1.00  1.00  -0.001 [-0.007,+0.003]       yes         yes
+neutral_roll          0  1501  0.02  0.99  0.98  +0.005 [-0.007,+0.017]       yes         yes
+neutral_roll          4  1501  0.04  0.96  0.95  +0.010 [-0.008,+0.029]       yes         yes
+neutral_roll         12  1501  0.30  0.70  0.71  -0.011 [-0.061,+0.040]       yes          no
+raw_history           0  1501  0.00  1.00  1.00  +0.003 [+0.000,+0.007]       yes         yes
+raw_history           4  1501  0.00  1.00  1.00  +0.001 [+0.000,+0.004]       yes         yes
+raw_history          12  1501  0.00  1.00  1.00  +0.000 [+0.000,+0.000]       yes         yes
+
+s4qwen: last decidable checkpoint per system (deletion rate <= 0.7)
+  aider              ckpt  0  drop 0.67  dR -0.015 [-0.065,+0.035]  equivalent within +-0.05: no
+  anthropic_api      ckpt  0  drop 0.32  dR -0.023 [-0.068,+0.021]  equivalent within +-0.05: no
+  codex              ckpt  0  drop 0.27  dR -0.014 [-0.065,+0.038]  equivalent within +-0.05: no
+  llamaindex_facts   ckpt  4  drop 0.36  dR +0.068 [+0.021,+0.113]  equivalent within +-0.05: no
+  mem0               ckpt 12  drop 0.20  dR +0.016 [-0.028,+0.058]  equivalent within +-0.05: no
+  mem0_v1            ckpt 12  drop 0.05  dR +0.014 [-0.010,+0.037]  equivalent within +-0.05: yes
+  nemori             ckpt 12  drop 0.00  dR -0.001 [-0.007,+0.003]  equivalent within +-0.05: yes
+  neutral_roll       ckpt 12  drop 0.30  dR -0.011 [-0.061,+0.040]  equivalent within +-0.05: no
+  raw_history        ckpt 12  drop 0.00  dR +0.000 [+0.000,+0.000]  equivalent within +-0.05: yes
+
+################ s4llama: 192 users, non-control items ################
+system             ckpt     n  drop   R_C   R_I              dR [95% CI] decidable P4.1 equiv.
+aider                 0  1501  0.78  0.21  0.22  -0.014 [-0.056,+0.027]        no           -
+aider                 4  1501  0.98  0.01  0.02  -0.008 [-0.020,+0.005]        no           -
+aider                12  1501  1.00  0.00  0.01  -0.001 [-0.009,+0.007]        no           -
+anthropic_api         0  1501  0.76  0.24  0.23  +0.015 [-0.028,+0.058]        no           -
+anthropic_api         4  1501  0.97  0.03  0.03  +0.002 [-0.017,+0.020]        no           -
+anthropic_api        12  1501  0.99  0.00  0.01  -0.005 [-0.013,+0.001]        no           -
+codex                 0  1501  0.39  0.61  0.60  +0.012 [-0.034,+0.061]       yes          no
+codex                 4  1501  1.00  0.00  0.00  -0.004 [-0.009,+0.000]        no           -
+codex                12  1501  1.00  0.00  0.00  +0.000 [-0.004,+0.004]        no           -
+llamaindex_facts      0  1501  0.02  0.99  0.98  +0.012 [-0.000,+0.025]       yes         yes
+llamaindex_facts      4  1501  0.21  0.82  0.75  +0.071 [+0.029,+0.114]       yes          no
+llamaindex_facts     12  1501  0.44  0.59  0.52  +0.072 [+0.021,+0.124]       yes          no
+mem0                  0  1501  0.00  1.00  0.99  +0.005 [-0.001,+0.013]       yes         yes
+mem0                  4  1501  0.00  0.99  0.99  +0.003 [-0.006,+0.011]       yes         yes
+mem0                 12  1501  0.00  1.00  0.99  +0.001 [-0.006,+0.009]       yes         yes
+mem0_v1               0  1501  0.05  0.94  0.94  -0.005 [-0.031,+0.020]       yes         yes
+mem0_v1               4  1501  0.05  0.94  0.94  -0.002 [-0.030,+0.024]       yes         yes
+mem0_v1              12  1501  0.05  0.94  0.94  -0.009 [-0.034,+0.015]       yes         yes
+nemori                0  1501  0.00  1.00  1.00  -0.003 [-0.007,+0.000]       yes         yes
+nemori                4  1501  0.00  1.00  1.00  -0.003 [-0.007,+0.000]       yes         yes
+nemori               12  1501  0.00  1.00  1.00  -0.001 [-0.007,+0.003]       yes         yes
+neutral_roll          0  1501  0.22  0.79  0.77  +0.015 [-0.026,+0.059]       yes          no
+neutral_roll          4  1501  0.85  0.15  0.15  +0.005 [-0.030,+0.040]        no           -
+neutral_roll         12  1501  0.94  0.06  0.06  -0.006 [-0.029,+0.018]        no           -
+raw_history           0  1501  0.00  1.00  1.00  +0.003 [+0.000,+0.007]       yes         yes
+raw_history           4  1501  0.00  1.00  1.00  +0.001 [+0.000,+0.004]       yes         yes
+raw_history          12  1501  0.00  1.00  1.00  +0.000 [+0.000,+0.000]       yes         yes
+
+s4llama: last decidable checkpoint per system (deletion rate <= 0.7)
+  aider              none
+  anthropic_api      none
+  codex              ckpt  0  drop 0.39  dR +0.012 [-0.034,+0.061]  equivalent within +-0.05: no
+  llamaindex_facts   ckpt 12  drop 0.44  dR +0.072 [+0.021,+0.124]  equivalent within +-0.05: no
+  mem0               ckpt 12  drop 0.00  dR +0.001 [-0.006,+0.009]  equivalent within +-0.05: yes
+  mem0_v1            ckpt 12  drop 0.05  dR -0.009 [-0.034,+0.015]  equivalent within +-0.05: yes
+  nemori             ckpt 12  drop 0.00  dR -0.001 [-0.007,+0.003]  equivalent within +-0.05: yes
+  neutral_roll       ckpt  0  drop 0.22  dR +0.015 [-0.026,+0.059]  equivalent within +-0.05: no
+  raw_history        ckpt 12  drop 0.00  dR +0.000 [+0.000,+0.000]  equivalent within +-0.05: yes
+
+REPRODUCTION CHECK (checkpoint 12 dR and CI vs step4_analysis.json): max |diff| = 0.000000 -> PASS

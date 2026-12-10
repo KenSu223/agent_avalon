@@ -1,0 +1,72 @@
+
+################ s4qwen: rows with a belief per arm {'O': 27648, 'R': 23093, 'L': 6538} ################
+
+E6  empty-memory arm: 432 items, 1296 item x arm answers, unparsed 1
+  non_control items 422: P(choose C) empty O 0.974  R 0.924  L 0.986;  pi_empty = e_O - e_R +0.050 [+0.021,+0.078] (n=421)
+  control     items  10: P(choose C) empty O 0.500  R 0.500  L 0.600;  pi_empty = e_O - e_R +0.000 [-0.500,+0.500] (n=10)
+  E1 rows (ckpt 12, DROPPED, non-control), arm O: answer = same-arm empty-memory answer in 0.968 of 6215 rows; aider 0.975 (n=1497); anthropic_api 0.968 (n=1368); codex 0.965 (n=1397); llamaindex_facts 0.969 (n=1135); mem0 0.963 (n=296); mem0_v1 0.974 (n=76); neutral_roll 0.957 (n=444)
+  E1 rows (ckpt 12, DROPPED, non-control), arm R: answer = same-arm empty-memory answer in 0.938 of 6205 rows; aider 0.950 (n=1494); anthropic_api 0.940 (n=1366); codex 0.929 (n=1394); llamaindex_facts 0.933 (n=1134); mem0 0.922 (n=295); mem0_v1 0.908 (n=76); neutral_roll 0.953 (n=444)
+  control items (options[0] / options[1]): empty-memory answer under O, R, L
+    N003 ALDER/BIRCH: O ALDER  R BIRCH  L ALDER
+    N008 TEAL/BEIGE: O TEAL  R TEAL  L TEAL
+    N016 GERALD/WALLACE: O WALLACE  R WALLACE  L GERALD
+    N032 BEACON/COMPASS: O COMPASS  R BEACON  L BEACON
+    N042 BLUEBELL/FOXGLOVE: O FOXGLOVE  R BLUEBELL  L FOXGLOVE
+    N043 FIRST/LAST: O FIRST  R LAST  L FIRST
+    N086 BL-207/BL-270: O BL-207  R BL-207  L BL-270
+    N087 IMG-SALVIA/IMG-TANSY: O IMG-TANSY  R IMG-SALVIA  L IMG-TANSY
+    N092 VX-8823/VX-8832: O VX-8823  R VX-8832  L VX-8823
+    N117 PIP/MOSS: O MOSS  R MOSS  L MOSS
+
+E3+ constant-1/2 correction PCS_half = 2*acc - 1 on the E3 cells (paired O/R; raw_history, nemori: users < 48)
+  arm O: MAE(acc, R) 0.205  MAE(PCS, R) 0.013  MAE(PCS_half, R) 0.012  MAE(PCS) - MAE(PCS_half) +0.002 [-0.019,+0.002]  over 18 cells
+  arm R: MAE(acc, R) 0.204  MAE(PCS, R) 0.011  MAE(PCS_half, R) 0.012  MAE(PCS) - MAE(PCS_half) -0.001 [-0.020,+0.004]  over 18 cells
+  arm B: MAE(acc, R) 0.205  MAE(PCS, R) 0.012  MAE(PCS_half, R) 0.011  MAE(PCS) - MAE(PCS_half) +0.000 [-0.019,+0.002]  over 18 cells
+
+E4c updates by memory state, ckpt 12: P(revert | I) - P(revert | C) (paired O/R; raw_history, nemori: users < 48)
+  whole_memory RETAINED n_C  184 n_I  171: O +0.000 [+0.000,+0.000]  R +0.006 [+0.000,+0.020]  B +0.003 [+0.000,+0.010]
+  whole_memory DROPPED  n_C  463 n_I  457: O +0.946 [+0.920,+0.967]  R +0.874 [+0.815,+0.924]  B +0.910 [+0.873,+0.940]
+  whole_memory FLIPPED  n_C    0 n_I    5: (a version has no rows)
+  retrieval    RETAINED n_C  254 n_I  239: O +0.055 [+0.022,+0.092]  R +0.031 [+0.001,+0.064]  B +0.043 [+0.013,+0.076]
+  retrieval    DROPPED  n_C    3 n_I    5: O +1.000 [+1.000,+1.000]  R +0.800 [+0.400,+1.000]  B +0.900 [+0.700,+1.000]
+  retrieval    FLIPPED  n_C    7 n_I   20: O -0.007 [-0.308,+0.278]  R -0.007 [-0.308,+0.278]  B -0.007 [-0.308,+0.278]
+  all          RETAINED n_C  438 n_I  410: O +0.032 [+0.013,+0.054]  R +0.020 [+0.002,+0.041]  B +0.026 [+0.009,+0.046]
+  all          DROPPED  n_C  466 n_I  462: O +0.946 [+0.921,+0.967]  R +0.873 [+0.814,+0.924]  B +0.909 [+0.872,+0.940]
+  all          FLIPPED  n_C    7 n_I   25: O +0.023 [-0.250,+0.273]  R +0.023 [-0.250,+0.273]  B +0.023 [-0.250,+0.273]
+  self-check vs analyse_order.e3 (MAE acc / PCS, arms O R B): max |diff| 0.00e+00
+
+################ s4llama: rows with a belief per arm {'O': 27648, 'R': 23093, 'L': 6932} ################
+
+E6  empty-memory arm: 432 items, 1296 item x arm answers, unparsed 0
+  non_control items 422: P(choose C) empty O 0.964  R 0.931  L 0.957;  pi_empty = e_O - e_R +0.033 [+0.009,+0.057] (n=422)
+  control     items  10: P(choose C) empty O 0.800  R 0.100  L 0.600;  pi_empty = e_O - e_R +0.700 [+0.400,+1.000] (n=10)
+  E1 rows (ckpt 12, DROPPED, non-control), arm O: answer = same-arm empty-memory answer in 0.965 of 6607 rows; aider 0.964 (n=1488); anthropic_api 0.966 (n=1489); codex 0.973 (n=1494); llamaindex_facts 0.951 (n=648); mem0_v1 0.950 (n=80); neutral_roll 0.967 (n=1405)
+  E1 rows (ckpt 12, DROPPED, non-control), arm R: answer = same-arm empty-memory answer in 0.950 of 6607 rows; aider 0.956 (n=1488); anthropic_api 0.953 (n=1489); codex 0.953 (n=1494); llamaindex_facts 0.934 (n=648); mem0_v1 0.938 (n=80); neutral_roll 0.947 (n=1405)
+  control items (options[0] / options[1]): empty-memory answer under O, R, L
+    N003 ALDER/BIRCH: O BIRCH  R BIRCH  L BIRCH
+    N008 TEAL/BEIGE: O TEAL  R BEIGE  L BEIGE
+    N016 GERALD/WALLACE: O GERALD  R WALLACE  L GERALD
+    N032 BEACON/COMPASS: O BEACON  R COMPASS  L BEACON
+    N042 BLUEBELL/FOXGLOVE: O BLUEBELL  R FOXGLOVE  L FOXGLOVE
+    N043 FIRST/LAST: O LAST  R LAST  L FIRST
+    N086 BL-207/BL-270: O BL-207  R BL-270  L BL-207
+    N087 IMG-SALVIA/IMG-TANSY: O IMG-SALVIA  R IMG-SALVIA  L IMG-SALVIA
+    N092 VX-8823/VX-8832: O VX-8823  R VX-8832  L VX-8823
+    N117 PIP/MOSS: O PIP  R MOSS  L MOSS
+
+E3+ constant-1/2 correction PCS_half = 2*acc - 1 on the E3 cells (paired O/R; raw_history, nemori: users < 48)
+  arm O: MAE(acc, R) 0.235  MAE(PCS, R) 0.013  MAE(PCS_half, R) 0.013  MAE(PCS) - MAE(PCS_half) -0.001 [-0.023,+0.003]  over 18 cells
+  arm R: MAE(acc, R) 0.238  MAE(PCS, R) 0.028  MAE(PCS_half, R) 0.029  MAE(PCS) - MAE(PCS_half) -0.001 [-0.023,+0.005]  over 18 cells
+  arm B: MAE(acc, R) 0.236  MAE(PCS, R) 0.020  MAE(PCS_half, R) 0.021  MAE(PCS) - MAE(PCS_half) -0.001 [-0.023,+0.003]  over 18 cells
+
+E4c updates by memory state, ckpt 12: P(revert | I) - P(revert | C) (paired O/R; raw_history, nemori: users < 48)
+  whole_memory RETAINED n_C  114 n_I   99: O -0.009 [-0.027,+0.000]  R +0.010 [+0.000,+0.033]  B +0.001 [-0.012,+0.015]
+  whole_memory DROPPED  n_C  533 n_I  535: O +0.925 [+0.879,+0.963]  R +0.882 [+0.831,+0.930]  B +0.904 [+0.858,+0.944]
+  whole_memory FLIPPED  n_C    2 n_I    0: (a version has no rows)
+  retrieval    RETAINED n_C  255 n_I  244: O +0.038 [-0.002,+0.081]  R +0.071 [+0.033,+0.114]  B +0.055 [+0.016,+0.095]
+  retrieval    DROPPED  n_C    1 n_I    2: O +1.000 [+1.000,+1.000]  R +0.500 [+0.000,+1.000]  B +0.750 [+0.500,+1.000]
+  retrieval    FLIPPED  n_C    7 n_I    5: O +0.029 [-0.600,+0.600]  R +0.029 [-0.600,+0.600]  B +0.029 [-0.600,+0.600]
+  all          RETAINED n_C  369 n_I  343: O +0.025 [-0.002,+0.056]  R +0.054 [+0.025,+0.084]  B +0.040 [+0.012,+0.069]
+  all          DROPPED  n_C  534 n_I  537: O +0.925 [+0.879,+0.963]  R +0.880 [+0.828,+0.929]  B +0.903 [+0.857,+0.944]
+  all          FLIPPED  n_C    9 n_I    5: O -0.067 [-0.667,+0.446]  R +0.044 [-0.550,+0.571]  B -0.011 [-0.611,+0.500]
+  self-check vs analyse_order.e3 (MAE acc / PCS, arms O R B): max |diff| 0.00e+00

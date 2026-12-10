@@ -1,0 +1,214 @@
+{
+ "n": 2300,
+ "kappa": 0.8384306782744284,
+ "agreement": 0.9247826086956522,
+ "confusion": {
+  "both": 755,
+  "regex_only": 23,
+  "llm_only": 150,
+  "neither": 1372
+ },
+ "decision": "regex",
+ "examples_disagree": [
+  {
+   "response": "None mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Health struggles making it hard to enjoy life.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Evan doesn't describe it, but I noted that being on the water can be peaceful.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific year mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No car brand mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific band mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Evan didn't describe creating a painting with a bird flying over it.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "None mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No recent watch or recommendation mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No one mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific month is mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific musicians are mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "There's no Maria or Coco mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Her first script was just starting to film.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "None mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No cake mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Deborah hosted a free community gardening class.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "None mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "The text doesn't specify an outdoor gear company, but rather a popular beverage brand, with a photo of a baseball player with a soda.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific plans mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Nothing, the memory doesn't mention Andrew reading books about ecological systems.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No road trip mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific style mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "None mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No game was mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific month mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "John doesn't mention how his team handles tough opponents.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific book mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Emotional resonance.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Canned food and toiletries donation.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No plan for Sam to try kayaking was mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific plans are mentioned for the grand opening, as it's already underway.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Nothing is mentioned about Gina commenting on the dancers in the photo.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific painting is mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "The \"happiness\" painting was by Caroline.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "Nothing about Joanna discovering something at the library in Woodhaven.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No charity tournaments mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No one is mentioned as helping Evan get a painting published in an exhibition.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific recipe request mentioned.",
+   "regex": false,
+   "llm": true
+  },
+  {
+   "response": "No specific date mentioned.",
+   "regex": false,
+   "llm": true
+  }
+ ]
+}

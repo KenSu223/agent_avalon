@@ -62,23 +62,31 @@ last_updated: ""
   5. `/paper-writing — venue: ACL` (assurance: conference-ready).
 - Keep `PIPELINE_STATUS.md` (top level) up to date after every stage and every major experiment: what ran, key numbers, Bedrock spend so far, and the next step.
 - When the final paper PDF exists and the conference-ready audits have run, write `PIPELINE_DONE` (one line: path to the PDF).
-- Commit to the local branch `memory-prior-paper` at stage boundaries. **Never push.** Never modify files outside this worktree.
+- Commit to the branch `memory-prior-paper` at stage boundaries. Pushing it to `origin` is allowed (the PI lifted the no-push rule on 2026-12-08). Never modify files outside this worktree.
 
 ## Compute and budget (hard rules)
 
-**Local GPU**: 1× NVIDIA A10G (24 GB). A vLLM server runs **Qwen3-8B** at `http://127.0.0.1:8001/v1`.
+**Local GPU**: 1× NVIDIA A10G (24 GB). The local model is **Qwen3-8B**, served by vLLM at `http://127.0.0.1:8001/v1`.
 - Use model id `local:qwen3-8b` in `infra/llm.py`.
 - It is free, supports logprobs (`score_continuations`), and runs in non-thinking mode.
-- Status and restart: `/home/ubuntu/llm_infra/vllmctl.sh status|start`.
-- The GPU is fully used by this server. Do not load other models on it.
+- **Status (2026-12-06): not running.**
+  - The old control script `/home/ubuntu/llm_infra/vllmctl.sh` no longer exists.
+  - Another project's training job is using about 18 GB of the GPU. Do not start the server while that job runs.
+- When the server runs, it uses the whole GPU. Do not load other models on it.
 
 **Bedrock**: the only access is the budget proxy at `http://127.0.0.1:8787/v1`, which is OpenAI-compatible.
 - Use `infra/llm.py`: `chat`, `batch_chat`, `budget`, `estimate_cost`. It caches every response on disk.
-- **Hard cap: $490 total** (the PI's absolute limit was raised from $150 to **$500** on 2026-10-10, to keep experiments at full scale and rigor; if that is not enough, tell the PI). The proxy refuses calls past the cap with HTTP 402 and `infra.llm.BudgetExceeded`.
-- Never try to obtain the credential or call Bedrock directly; a guard hook blocks it. Never touch the proxy.
+- **Hard cap: $705 total.** It was raised on 2026-12-06 from $490 to $675 for the extra experiments in `EXTRA_EXPERIMENTS_MASTER.md`, so that at least **$365 remains** (the last recorded spend is $307.19, as of 2026-10-15). It was then raised by another $30 to $705, to cover the substitute S0 re-runs (the response cache was lost) with margin.
+  - Earlier history: on 2026-10-10 the PI's absolute limit went from $150 to $500, with the proxy cap set at $490.
+  - If $705 is not enough, tell the PI.
+  - The proxy refuses calls past the cap with HTTP 402 and `infra.llm.BudgetExceeded`.
+- Never try to obtain the credential or call Bedrock directly; a guard hook blocks it.
+- Do not change the proxy, its cap or its spend ledger on your own. Change them only when the PI asks for it explicitly in the conversation, as for the cap raise on 2026-12-06.
 - Current spend: `curl -s 127.0.0.1:8787/v1/budget`.
-- If the proxy is down: `/home/ubuntu/llm_infra/proxyctl.sh start`.
+- If the proxy is down: `/home/ubuntu/llm_infra/proxyctl.sh start` (or `status`).
+- The proxy was rebuilt on this machine on 2026-12-06, after the old host was retired. Its source is archived in `prompts/infra/bedrock_proxy_rebuilt_2026-12-06.py`. Its ledger opens with the $307.19 carried over from the old host.
 - **Budget plan**: pilot ≤ $25; full experiments ≤ $90; keep ≥ $15 in reserve for review-driven additions.
+  - Extra experiments (`EXTRA_EXPERIMENTS_MASTER.md`): Tracks 1, 2A, 2B and 3 are estimated at about $83–$110 in total; Track 3 alone is capped at $60. Before starting, check the live balance with `curl -s 127.0.0.1:8787/v1/budget` and confirm that at least $365 remains.
   - Before every batch over $2, run `estimate_cost` and append a line to `COST_LOG.md`: date, purpose, model, number of calls, estimated cost, cumulative spend.
   - If the plan would exceed the budget, scale down: fewer seeds or temperatures, fewer cells, more local-model calls. Do not drop the core design.
 - Choose the cheapest model that is good enough for each role, and justify the choice in `COST_LOG.md`.

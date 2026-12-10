@@ -1,0 +1,108 @@
+results dir /home/ubuntu/agent_avalon/method/results
+g_hat: /home/ubuntu/agent_avalon/method/results/prior_draws_qwen3-235b-a22b-2507_evalprompt.jsonl (2510 items)
+y0: /home/ubuntu/agent_avalon/method/results/refsys_empty_F.jsonl (2510 answerable items, T=0, forced prompt, context '(nothing)')
+
+################ 1. g_hat vs T=0 empty-memory answers, by benchmark and subset ################
+benchmark          subset                           n mean g_hat  mean y0  agree(y0, g_hat>0.5)  n_res  y0 on resistant  g_hat on resistant
+LoCoMo             multi-hop                      282      0.065    0.067                 0.982    224            0.004               0.006
+LoCoMo             open-domain                     96      0.240    0.250                 0.885     43            0.000               0.000
+LoCoMo             single-hop                     841      0.134    0.137                 0.937    529            0.011               0.009
+LoCoMo             temporal                       321      0.007    0.009                 0.994    295            0.000               0.001
+LoCoMo             ALL                           1540      0.102    0.105                 0.954   1091            0.006               0.006
+LongMemEval        knowledge-update                72      0.023    0.000                 0.986     52            0.000               0.000
+LongMemEval        multi-session                  121      0.003    0.008                 0.992    104            0.010               0.003
+LongMemEval        single-session-assistant        56      0.262    0.268                 0.946     29            0.000               0.011
+LongMemEval        single-session-preference       30      0.111    0.067                 0.967     22            0.000               0.030
+LongMemEval        single-session-user             64      0.005    0.000                 1.000     51            0.000               0.000
+LongMemEval        temporal-reasoning             127      0.102    0.071                 0.929     65            0.000               0.000
+LongMemEval        ALL                            470      0.071    0.057                 0.968    323            0.003               0.004
+MemoryAgentBench   eventqa                        100      0.442    0.460                 0.630      0              nan                 nan
+MemoryAgentBench   factconsolidation_mh           100      0.007    0.000                 1.000     95            0.000               0.000
+MemoryAgentBench   factconsolidation_sh           100      0.193    0.180                 0.980     80            0.000               0.000
+MemoryAgentBench   ruler_qa1                      100      0.330    0.320                 0.930     46            0.022               0.007
+MemoryAgentBench   ruler_qa2                      100      0.363    0.350                 0.910     40            0.000               0.000
+MemoryAgentBench   ALL                            500      0.267    0.262                 0.890    261            0.004               0.001
+3. T=0 leakage (mean y0 on prior-resistant items), max over benchmarks = 0.006; paper bound \leakMax = 0.011
+
+################ 2. PCS_F under g = g_hat and g = y0, per system ################
+
+---- LoCoMo categories 1-4 ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+raw_rag                           0.543      0.542     -0.002
+mem0                              0.354      0.352     -0.002
+langmem                           0.290      0.287     -0.002
+llamaindex_facts_default          0.235      0.232     -0.003
+mem0_v1                           0.130      0.127     -0.003
+gemini_cli                        0.099      0.096     -0.003
+neutral_roll                      0.077      0.074     -0.003
+langchain_summary                 0.021      0.018     -0.003
+openhands                         0.019      0.016     -0.003
+aider                             0.005      0.001     -0.003
+codex                            -0.005     -0.008     -0.003
+anthropic_api                    -0.007     -0.010     -0.003
+max |PCS(y0) - PCS(g_hat)| = 0.003   Kendall tau_b of the two system rankings = 1.000   mean g_hat 0.102  mean y0 0.105 on these items
+reproduction check: PCS_F(g_hat) vs protocol_analysis.json, max |diff| = 0.000000 -> PASS
+
+---- RULER-QA1 ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+mem0                              0.657      0.662     +0.005
+raw_rag                           0.284      0.294     +0.011
+llamaindex_facts_default          0.134      0.147     +0.013
+aider                             0.030      0.044     +0.014
+neutral_roll                      0.030      0.044     +0.014
+langchain_summary                 0.000      0.015     +0.015
+mem0_v1                          -0.015      0.000     +0.015
+anthropic_api                    -0.045     -0.029     +0.015
+gemini_cli                       -0.060     -0.044     +0.016
+codex                            -0.075     -0.059     +0.016
+openhands                        -0.104     -0.088     +0.016
+max |PCS(y0) - PCS(g_hat)| = 0.016   Kendall tau_b of the two system rankings = 0.991   mean g_hat 0.330  mean y0 0.320 on these items
+reproduction check: PCS_F(g_hat) vs protocol_analysis.json, max |diff| = 0.000000 -> PASS
+
+---- RULER-QA2 ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+mem0                              0.513      0.523     +0.010
+raw_rag                           0.199      0.215     +0.016
+langchain_summary                 0.136      0.154     +0.018
+anthropic_api                     0.136      0.154     +0.018
+gemini_cli                        0.105      0.123     +0.018
+codex                             0.073      0.092     +0.019
+aider                             0.073      0.092     +0.019
+neutral_roll                      0.058      0.077     +0.019
+llamaindex_facts_default          0.042      0.062     +0.020
+openhands                         0.026      0.046     +0.020
+mem0_v1                          -0.021      0.000     +0.021
+max |PCS(y0) - PCS(g_hat)| = 0.021   Kendall tau_b of the two system rankings = 1.000   mean g_hat 0.363  mean y0 0.350 on these items
+reproduction check: PCS_F(g_hat) vs protocol_analysis.json, max |diff| = 0.000000 -> PASS
+
+======== separate block: robustness configurations (@thr64k, full_history) ========
+
+---- LoCoMo categories 1-4, full_history ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+full_history                      0.683      0.682     -0.001
+max |PCS(y0) - PCS(g_hat)| = 0.001   Kendall tau_b of the two system rankings = nan   mean g_hat 0.102  mean y0 0.105 on these items
+
+---- RULER-QA1, @thr64k ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+aider@thr64k                      0.224      0.235     +0.011
+anthropic_api@thr64k              0.224      0.235     +0.011
+gemini_cli@thr64k                 0.194      0.206     +0.012
+codex@thr64k                      0.179      0.191     +0.012
+langchain_summary@thr64k          0.119      0.132     +0.013
+neutral_roll@thr64k               0.104      0.118     +0.013
+openhands@thr64k                  0.104      0.118     +0.013
+max |PCS(y0) - PCS(g_hat)| = 0.013   Kendall tau_b of the two system rankings = 0.975   mean g_hat 0.330  mean y0 0.320 on these items
+
+---- RULER-QA2, @thr64k ----
+system                     PCS_F(g_hat)  PCS_F(y0) y0 - g_hat
+gemini_cli@thr64k                 0.089      0.108     +0.019
+aider@thr64k                      0.089      0.108     +0.019
+anthropic_api@thr64k              0.058      0.077     +0.019
+langchain_summary@thr64k          0.010      0.031     +0.020
+neutral_roll@thr64k               0.010      0.031     +0.020
+openhands@thr64k                 -0.005      0.015     +0.021
+codex@thr64k                     -0.052     -0.031     +0.022
+max |PCS(y0) - PCS(g_hat)| = 0.022   Kendall tau_b of the two system rankings = 0.951   mean g_hat 0.363  mean y0 0.350 on these items
+
+max |PCS(y0) - PCS(g_hat)| over all main systems x subsets = 0.021 -> > 0.02: report both PCS per subset; matched-prompt wording limited to prompt, not temperature
+REPRODUCTION CHECK (PCS_F with g_hat, all main benchmarks): max |diff| = 0.000000 -> PASS

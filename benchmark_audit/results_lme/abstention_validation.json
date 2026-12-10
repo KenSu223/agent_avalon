@@ -1,0 +1,6 @@
+{
+ "n": 800,
+ "kappa": 0.8501811667955869,
+ "agreement": 0.9425,
+ "decision": "regex"
+}

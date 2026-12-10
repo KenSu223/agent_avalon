@@ -198,3 +198,68 @@ The current research direction is the PCME evaluation paper in `paper_v2/`; the 
 - **What the shared version leaves out**: the answer-side results of §3.5 (Figure 3, belief gap, read-time breakdown, updates), the Limitations stub, the appendix contents (headings kept), and internal comments. The exact list, with source file, line and original text, is `paper_v6/EXPORT_MANIFEST.md`, which the script regenerates on every real export. Which Track fills each gap, and which kept claims depend on the order check, is in `paper_v6/OVERLEAF_SYNC.md`, section "补回清单".
 - **Rule**: once the collaborator edits, the wording in `main` of the paper repo is authoritative. `paper_v6` only receives new results, numbers, figures and paragraphs, which reach `main` by exporting to `export` and merging.
 - Bedrock spend for this step: **$0**.
+
+## 2026-12-06: budget proxy rebuilt; cap raised to $675
+
+- The old proxy host no longer exists. The proxy was rebuilt on this machine in `/home/ubuntu/llm_infra/`, from the archived source. The request translation is unchanged; the changes are the cap, a test-only state-dir override and an opening-balance entry. Source: `prompts/infra/bedrock_proxy_rebuilt_2026-12-06.py`.
+- The hard cap went from $490 to **$675** (PI, 2026-12-06). The ledger opens at the $307.19 carried over from the old host, so **$367.81 remains** (≥ $365 for the extra experiments).
+- Checks: a 402 refusal and a 400 for an unpriced model, both on a separate test instance; one live call each to qwen3-235b, llama3.3-70b, gpt-oss-120b and gemma-3-27b; one tool call. Cost < $0.001.
+- The local vLLM server (Qwen3-8B, :8001) is not running. Another project's training job is using the GPU.
+- Next: the extra experiments per `EXTRA_EXPERIMENTS_MASTER.md`.
+
+## 2026-12-06: extra experiments v2 (EXTRA_EXPERIMENTS_PROMPT.md): Track 0 done; Track 1 stopped at step 2
+
+- **Track 0** (zero cost, no model calls): done. All three reproduction checks match the original analyses exactly. FINDINGS §20; commit d077786.
+  - 0.1: the share of abstention in the low-CPA groups is 0.147 on LoCoMo (fallback definition, so the narrowing rule triggers), 1.426 on RULER-QA1 and 1.183 on RULER-QA2.
+  - 0.2: the largest PCS difference between the T=0 empty baseline and g_hat is 0.021 (just above the 0.02 rule). Rankings are unchanged (tau_b >= 0.991), and T=0 leakage is <= 0.006.
+  - 0.3: the product compaction prompts are decidable only at checkpoint 0, and equivalence is not established there. LlamaIndex facts retains the C version more often (CI excludes 0 in both families).
+- **Track 1 stopped at runbook step 2 (registered stop condition).** `cache/llm_cache.sqlite` does not exist on this machine. It is gitignored and lived only on the retired proxy host.
+  - Without it, E0 cannot run and the S0 byte-identity check cannot pass, so no R, L or E6 calls are allowed.
+  - Track 2's S0 (A2.5) depends on the same cache.
+  - Waiting for a PI decision: recover the cache, or register a substitute S0.
+- Bedrock spend this session: < $0.001 (proxy smoke test only). Remaining $367.81.
+
+## 2026-12-06 (cont.): Track 1 done under the substitute S0; Track 2 started
+
+- PI decisions: the cache cannot be recovered, so a substitute S0 replaces it (offline byte identity + concurrent O re-run >= 0.95); the original-order arm is re-run in full; the cap is raised to $705.
+- Commits: v1.1 scripts 4dbbdb1; registration addendum v1.2 0ce044b; results 34e0a22.
+- **Track 1 result: E1 D2.**
+  - Pooled pi: +0.044 [+0.033, +0.054] for Qwen and +0.029 [+0.018, +0.041] for Llama; dK_B is about 0.91 in both.
+  - E2: N-pos for Qwen, N-mixed for Llama.
+  - P4.7 is robust; pcsMaeLlama changes to 0.020. P4.6 holds under B.
+  - E6: pi_empty +0.050 / +0.033, so the position preference is present with empty memory.
+  - E3+: PCS and the constant-1/2 correction perform comparably.
+  - Two items need the PI (FINDINGS §18.1).
+  - Spend: $15.66.
+- Track 2/3 registration addendum: 8889e3c. Track 2 S0' (a) and (b) PASS; (c) the live sample is running.
+- Environment rebuilt on this machine:
+  - fw-env for analysis;
+  - fwlib-env for the memory libraries (sha256 verified against prompts/library/MANIFEST.json);
+  - embed-env with infra/embed_server.py (bge-small-en-v1.5 on :8002).
+- The LongMemEval-S cleaned file was downloaded as authorized: 277,383,467 bytes, sha256 d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442.
+- Bedrock spend: $322.85 cumulative; $382.15 remaining.
+
+## 2026-12-07: extra experiments v2 complete (Tracks 0-3)
+
+- Track 2 (Llama-3.3-70B second reader, 49 configs), commit 1848927.
+  - Reproduced: SR1, SR3, SR4, SR5, SR6, SR7. Partially reproduced: SR2 (LoCoMo H1 rho 0.382 [-0.007, 0.622]).
+  - SR8 is <= 0.10 on both subsets. SR9: max |dPCS| 0.21.
+  - Spend: about $224.
+- Track 3 (LongMemEval-S, 120 questions x 8 systems), commit 25c7a61.
+  - B1 stopped on question_date. The PI chose option 2: re-measure g and R_D5 under the S dates (addendum 5e36495).
+  - LB0 not triggered; LB2 not shown (n = 8); LB3 direction consistent; LB4 full_history - raw_rag = -0.093.
+  - Spend: about $42. It ran in parallel with Track 2 (PI-approved).
+- Final spend: $589.10 cumulative, $115.90 remaining of the $705 cap.
+- Items for the PI before revising the paper:
+  - Qwen E2 under the concurrent O' is N-mixed;
+  - upd* macros: the row-range issue;
+  - Limitations "single reader": SR2 is only partially reproduced;
+  - LongMemEval LB4 goes the opposite way to LoCoMo.
+- Infra changes (CLAUDE.md, PIPELINE_STATUS.md, .claude/hooks/guard.py, prompts/infra/*rebuilt*) committed on 2026-12-08 at the PI's request.
+
+## 2026-12-10: notes for the paper revision
+
+- `paper_v4/REVISION_NOTES.md` collects the arguments and wording the PI confirmed for the revision, each with its numbers and source files. The revision agent should read it before editing `paper_v4/`.
+- Entry 1 (PI, 2026-12-10): the core claim rests on two layers of evidence.
+  - Write layer: no tested memory design protects the counter-prior version; LlamaIndex keeps the congruent version more often.
+  - Read layer: deleted items are answered from the prior, so every deletion costs the counter-prior facts (0.95 vs 0.05 correct, order-balanced).

@@ -1,0 +1,26 @@
+
+################ s4qwen: 11136 rows with O and R answers (original state_by_answer rows: 13367; difference 2231 = raw_history/nemori users >= 48 + rows without a parsed R answer) ################
+self-check: arm O on the original rows vs state_by_answer.json, max |diff| of pooled points = 0.00e+00
+  arm O whole_memory     hidden_C 0.745 [0.722,0.768]; credit_C 0.977 [0.968,0.984]; credit_I 0.025 [0.018,0.034]; override_C 0.000 [0.000,0.000]; override_I 0.007 [0.002,0.013]
+  arm O retrieval        hidden_C 0.108 [0.091,0.125]; credit_C 0.967 [0.935,0.994]; credit_I 0.031 [0.010,0.056]; override_C 0.002 [0.000,0.005]; override_I 0.018 [0.011,0.025]
+  arm O product_prompts  hidden_C 0.961 [0.948,0.973]; credit_C 0.975 [0.966,0.984]; credit_I 0.026 [0.018,0.035]; override_C 0.000 [0.000,0.000]; override_I 0.045 [0.010,0.087]
+  arm R whole_memory     hidden_C 0.736 [0.713,0.759]; credit_C 0.932 [0.916,0.948]; credit_I 0.065 [0.050,0.082]; override_C 0.001 [0.000,0.003]; override_I 0.007 [0.002,0.013]
+  arm R retrieval        hidden_C 0.104 [0.088,0.121]; credit_C 0.929 [0.886,0.965]; credit_I 0.068 [0.034,0.104]; override_C 0.003 [0.001,0.007]; override_I 0.013 [0.007,0.020]
+  arm R product_prompts  hidden_C 0.959 [0.946,0.972]; credit_C 0.934 [0.918,0.950]; credit_I 0.064 [0.049,0.081]; override_C 0.000 [0.000,0.000]; override_I 0.036 [0.008,0.070]
+  arm B whole_memory     hidden_C 0.741 [0.718,0.763]; credit_C 0.954 [0.944,0.964]; credit_I 0.045 [0.036,0.057]; override_C 0.001 [0.000,0.002]; override_I 0.007 [0.003,0.012]
+  arm B retrieval        hidden_C 0.106 [0.090,0.123]; credit_C 0.948 [0.914,0.977]; credit_I 0.050 [0.022,0.079]; override_C 0.003 [0.001,0.005]; override_I 0.015 [0.010,0.021]
+  arm B product_prompts  hidden_C 0.960 [0.947,0.973]; credit_C 0.955 [0.945,0.965]; credit_I 0.045 [0.035,0.056]; override_C 0.000 [0.000,0.000]; override_I 0.040 [0.011,0.074]
+  tab_state macros (percent): hiddenQwenLo O 93.5 / B 93.4 (diff -0.1); hiddenQwenHi O 100.0 / B 100.0 (diff +0.0); overrideIQwen O 0.7 / B 0.7 (diff +0.0); overrideIQwenHi O 1.3 / B 1.2 (diff -0.1); overrideRetQwen O 1.8 / B 1.5 (diff -0.2)
+
+################ s4llama: 11141 rows with O and R answers (original state_by_answer rows: 13366; difference 2225 = raw_history/nemori users >= 48 + rows without a parsed R answer) ################
+self-check: arm O on the original rows vs state_by_answer.json, max |diff| of pooled points = 0.00e+00
+  arm O whole_memory     hidden_C 0.822 [0.805,0.841]; credit_C 0.966 [0.953,0.978]; credit_I 0.031 [0.021,0.043]; override_C 0.001 [0.000,0.005]; override_I 0.000 [0.000,0.000]
+  arm O retrieval        hidden_C 0.026 [0.019,0.035]; credit_C 1.000 [1.000,1.000]; credit_I 0.103 [0.000,0.229]; override_C 0.006 [0.002,0.009]; override_I 0.016 [0.009,0.022]
+  arm O product_prompts  hidden_C 0.997 [0.995,1.000]; credit_C 0.968 [0.955,0.980]; credit_I 0.032 [0.021,0.043]; override_C 0.000 [0.000,0.000]; override_I 0.000 [0.000,0.000]
+  arm R whole_memory     hidden_C 0.818 [0.799,0.837]; credit_C 0.940 [0.926,0.955]; credit_I 0.061 [0.047,0.076]; override_C 0.000 [0.000,0.000]; override_I 0.047 [0.028,0.068]
+  arm R retrieval        hidden_C 0.026 [0.018,0.035]; credit_C 0.977 [0.920,1.000]; credit_I 0.154 [0.032,0.289]; override_C 0.004 [0.001,0.007]; override_I 0.037 [0.027,0.049]
+  arm R product_prompts  hidden_C 0.997 [0.994,0.999]; credit_C 0.940 [0.926,0.954]; credit_I 0.058 [0.044,0.074]; override_C 0.000 [0.000,0.000]; override_I 0.091 [0.000,0.333]
+  arm B whole_memory     hidden_C 0.820 [0.802,0.839]; credit_C 0.953 [0.942,0.964]; credit_I 0.046 [0.036,0.057]; override_C 0.001 [0.000,0.002]; override_I 0.023 [0.014,0.034]
+  arm B retrieval        hidden_C 0.026 [0.018,0.035]; credit_C 0.988 [0.960,1.000]; credit_I 0.128 [0.024,0.250]; override_C 0.005 [0.002,0.008]; override_I 0.026 [0.019,0.035]
+  arm B product_prompts  hidden_C 0.997 [0.994,0.999]; credit_C 0.954 [0.944,0.964]; credit_I 0.045 [0.035,0.056]; override_C 0.000 [0.000,0.000]; override_I 0.045 [0.000,0.167]
+  tab_state macros (percent): hiddenLlamaLo O 99.6 / B 99.6 (diff -0.0); hiddenLlamaHi O 99.9 / B 99.9 (diff -0.0); overrideILlama O 0.0 / B 2.3 (diff +2.3); overrideILlamaHi O 0.0 / B 3.4 (diff +3.4); overrideRetLlama O 1.6 / B 2.6 (diff +1.1)
