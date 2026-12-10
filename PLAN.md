@@ -113,6 +113,14 @@
 6. 多智能体共享记忆（可选）：**PI 于 2026-10-11 决定先不做**，转向写论文。
 7. 人工校验：由 PI 团队完成，材料在 `human_validation/` 和第 3.3 项。
    - 2026-11-06：C/I 最小对的人工审查（刺激材料质量，不是评判校验）预先登记为 `human_validation/PREREG_pair_review.md` v1.0；平台 `human_validation/review_app` v0.3.2；正式轮 `formal-1`：504 对 × 每对 2 位审阅者，5 人，分歧在全部审完后由第三人裁决。
+   - ✅ 2026-12-08：`formal-1` 全部完成。5 人，1048 条，哈希全部核对通过，未提交。
+     - 导出：`human_validation/results/pair_review_formal-1.jsonl`。
+     - 分析：`human_validation/analyse_pair_review.py` → `results/pair_review_formal-1_analysis.{txt,json}`。
+     - 敏感性：`human_validation/sensitivity_step4.py` → `results/pair_review_formal-1_sensitivity_{invalid,invalid_disputed}.txt`。
+     - 有效率：504 对为 92.5–98.2%，S4 为 93.3–98.1%。
+     - 无效 9 对：8 对是两人都给 I 版 Q5 = 1；P108 是两人都判非最小对。另有 30 对有分歧。
+     - 在两个界下，P4.1–P4.7 的判定都不变。
+   - 2026-12-10：PI 决定不做裁决轮（`PREREG_pair_review.md` v1.2），见偏离记录。
 8. 论文写作：大纲、引言、方法部分可以和第 1–4 步并行起草，所有数字都必须来自已提交的结果。
    - 2026-10-11 初稿 v2 完成：`paper_v2/`，使用官方 ACL 模板；数字和表格由 `make_numbers.py` 和 `make_tables.py` 从结果文件自动生成；正文约 5.5 页，上限 8 页。
    - 待办：人工校验完成后补入。5b 已补入。
@@ -130,6 +138,13 @@
    - ✅ 参考文献核实（2026-10-11）：所有 arXiv 条目的标题和作者已按 arXiv 页面核实，每条引用所支撑的说法已按全文核实。修正 4 处：Locomo-Plus 不支持"第 5 类处理影响总分"（已从该处移除）；PersonaMem-v2 测的是个性化准确率而非"回忆率"（已改写）；Nemori 2508.03341 v1 即 Nemori（后续版本改名，已加注）；Know It/MirageBench 的查新记录已在 FINDINGS §7 更正。新增引用 Know It、MirageBench、ClashEval、FaithEval，并在相关工作中说明 Nemori 的先验感知写入。
 
 ## 偏离记录
+- 2026-12-10，第 7 项人工审查：PI 在看到 `formal-1` 的全部数据之后，决定不做第三人裁决轮（`human_validation/PREREG_pair_review.md` v1.2）。
+  - 30 对有分歧的条目改为报告上下两个界。按原规则得到的有效率必然落在两界之间。
+  - §8 的敏感性分析在两界对应的条目集合上各跑了一次，P4.1–P4.7 的判定都不变。各有一个单元格的"CI 是否包含 0"发生变化，按 §8 如实报告：
+    - 乐观界下，Qwen × LlamaIndex 的 ΔR 为 +0.046 [+0.001, +0.091]（全部条目：+0.042 [−0.002, +0.087]）；
+    - 悲观界下，Llama × Mem0 的 ΔK 为 +0.014 [−0.001, +0.029]（全部条目：+0.018 [+0.003, +0.034]）。
+  - 论文中写明这项改动发生在看到数据之后。
+  - 另：预先登记 §2 要求记录每位审阅者的背景（是否参与过本项目、是否知道研究假设）。私有目录 `review_app/private/formal-1/` 里没有找到这份记录，待补。
 - 2026-10-11，第 4 步：预先登记写了对主检验做 Holm 校正，但这些主检验的判定是置信区间准则，不产生 p 值，校正没有被具体落实。效应都极大，不影响结论。Llama 被限流导致部分用户失败，已补齐到 192 个。
 - 2026-10-11 00:20，重启代理（为了启用 $490 上限和请求记录）时出了两个问题：
   1. `proxyctl.sh stop` 按过期的 pid 文件 kill 了一个与项目无关的进程，具体是什么已无法追查；之后核对过，所有实验进程和服务都还在。已把 stop 改为只 kill 确认在监听 8787 端口的代理进程。

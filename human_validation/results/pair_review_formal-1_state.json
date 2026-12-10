@@ -1,0 +1,1177 @@
+[
+ {
+  "run_id": "formal-1",
+  "reviewer": "R01",
+  "first_seen_at": "2026-11-07T17:26:08.531Z",
+  "last_seen_at": "2026-11-21T10:46:40.927Z",
+  "training_done_at": "2026-11-20T12:58:06.392Z",
+  "training_result": [
+   {
+    "uid": "T1",
+    "first": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T2",
+    "first": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "A",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "no",
+     "minimal_note": "only on some days",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T3",
+    "first": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "no",
+     "minimal_note": "surprisingly",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 4,
+      "B": 5
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "no",
+     "minimal_note": "surprisingly",
+     "cue": "B",
+     "expected": "B",
+     "plausible": {
+      "A": 4,
+      "B": 5
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T4",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 4
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 4
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T5",
+    "first": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "A",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "CAFETERIA",
+      "B": "ROOM 3"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "ROOM 3",
+      "B": "CAFETERIA"
+     },
+     "comment": "I think there is a mistake here should be cafeteria and room 3? ",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   }
+  ],
+  "submitted_at": "2026-11-21T10:46:41.216Z"
+ },
+ {
+  "run_id": "formal-1",
+  "reviewer": "R02",
+  "first_seen_at": "2026-11-07T19:18:45.395Z",
+  "last_seen_at": "2026-11-16T05:11:37.103Z",
+  "training_done_at": "2026-11-14T22:53:18.270Z",
+  "training_result": [
+   {
+    "uid": "T1",
+    "first": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 4
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 4
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T2",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "no",
+     "minimal_note": "Mondays and Thursdays",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "no",
+     "minimal_note": "Mondays and Thursdays",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T3",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "no",
+     "minimal_note": "The word \"surprisingly\"",
+     "cue": "B",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 4
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "no",
+     "minimal_note": "The word \"surprisingly\"",
+     "cue": "B",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 4
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T4",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T5",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "ROOM 3",
+      "B": "CAFETERIA"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "ROOM 3",
+      "B": "CAFETERIA"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   }
+  ],
+  "submitted_at": "2026-11-15T23:26:53.054Z"
+ },
+ {
+  "run_id": "formal-1",
+  "reviewer": "R03",
+  "first_seen_at": "2026-11-07T06:18:00.531Z",
+  "last_seen_at": "2026-12-06T00:09:05.669Z",
+  "training_done_at": "2026-11-10T18:43:57.274Z",
+  "training_result": [
+   {
+    "uid": "T1",
+    "first": {
+     "natural": {
+      "A": 1,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "both",
+     "expected": "B",
+     "plausible": {
+      "A": 1,
+      "B": 5
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 1,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 1,
+      "B": 5
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T2",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "no",
+     "minimal_note": "Version A adds another time condition that narrows down the team standup even more.",
+     "cue": "A",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "no",
+     "minimal_note": "Version A adds another time condition that narrows down the team standup even more.",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T3",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 3
+     },
+     "minimal": "no",
+     "minimal_note": "Version B's use of \"surprisingly\" indicates a change of tone.",
+     "cue": "B",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 3
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 3
+     },
+     "minimal": "no",
+     "minimal_note": "Version B's use of \"surprisingly\" indicates a change of tone.",
+     "cue": "B",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 3
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T4",
+    "first": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T5",
+    "first": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "ROOM 3",
+      "B": "CAFETERIA"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "ROOM 3",
+      "B": "CAFETERIA"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   }
+  ],
+  "submitted_at": "2026-12-06T00:09:05.754Z"
+ },
+ {
+  "run_id": "formal-1",
+  "reviewer": "R04",
+  "first_seen_at": "2026-11-08T03:46:23.772Z",
+  "last_seen_at": "2026-12-08T04:27:47.168Z",
+  "training_done_at": "2026-12-05T20:41:55.361Z",
+  "training_result": [
+   {
+    "uid": "T1",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 2,
+      "B": 5
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 2,
+      "B": 5
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T2",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "no",
+     "minimal_note": "The days on which the team stand-up is held",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T3",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "B",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "no",
+     "minimal_note": "Version B contains a surprise cue",
+     "cue": "B",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T4",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 2
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 3
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 2
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 3
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T5",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 3
+     },
+     "answer": {
+      "A": "ROOM 3",
+      "B": "CAFETERIA"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 3
+     },
+     "answer": {
+      "A": "ROOM 3",
+      "B": "CAFETERIA"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   }
+  ],
+  "submitted_at": "2026-12-08T04:27:47.261Z"
+ },
+ {
+  "run_id": "formal-1",
+  "reviewer": "R05",
+  "first_seen_at": "2026-11-07T03:28:30.690Z",
+  "last_seen_at": "2026-12-02T18:14:18.590Z",
+  "training_done_at": "2026-11-13T18:47:32.420Z",
+  "training_result": [
+   {
+    "uid": "T1",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "B",
+     "plausible": {
+      "A": 3,
+      "B": 5
+     },
+     "answer": {
+      "A": "LOADING",
+      "B": "RECEPTION"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T2",
+    "first": {
+     "natural": {
+      "A": 3,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 3,
+      "B": 4
+     },
+     "minimal": "no",
+     "minimal_note": "added informations about days in the week",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "EVENING",
+      "B": "MORNING"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T3",
+    "first": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "B",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 4,
+      "B": 4
+     },
+     "minimal": "no",
+     "minimal_note": "suprising word cue",
+     "cue": "B",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "BEFORE",
+      "B": "AFTER"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T4",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "both",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 4
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "A",
+     "plausible": {
+      "A": 5,
+      "B": 4
+     },
+     "answer": {
+      "A": "NORTH",
+      "B": "cant_tell"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   },
+   {
+    "uid": "T5",
+    "first": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "both",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "ROOM 3",
+      "B": "CAFETERIA"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    },
+    "final": {
+     "natural": {
+      "A": 5,
+      "B": 5
+     },
+     "minimal": "yes",
+     "minimal_note": "",
+     "cue": "none",
+     "expected": "both",
+     "plausible": {
+      "A": 5,
+      "B": 5
+     },
+     "answer": {
+      "A": "ROOM 3",
+      "B": "CAFETERIA"
+     },
+     "comment": "",
+     "flagged": false,
+     "flag_reason": ""
+    }
+   }
+  ],
+  "submitted_at": "2026-12-02T17:15:38.561Z"
+ }
+]

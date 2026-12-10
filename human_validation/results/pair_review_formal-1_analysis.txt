@@ -1,0 +1,81 @@
+run formal-1: 1048 answers, 1008 real (504 items x 2), 40 catch; reviewers ['R01', 'R02', 'R03', 'R04', 'R05']
+
+=== Sec. 5  Reviewer level (report only; nobody is excluded) ===
+R01: catch 7/8 (missed ['X07']); practice first attempt 14/20; median 37 s/item; <5 s: 0; 3.05 h
+R02: catch 4/8 (missed ['X01', 'X05', 'X06', 'X07']); practice first attempt 20/20; median 31 s/item; <5 s: 0; 3.27 h
+R03: catch 3/8 (missed ['X01', 'X02', 'X03', 'X05', 'X06']); practice first attempt 18/20; median 29 s/item; <5 s: 0; 2.53 h
+R04: catch 8/8 (missed []); practice first attempt 18/20; median 41 s/item; <5 s: 0; 4.42 h
+R05: catch 5/8 (missed ['X03', 'X05', 'X07']); practice first attempt 16/20; median 38 s/item; <5 s: 0; 4.02 h
+catch items, per check (minimal / cue / answers) across reviewers:
+  X01 not_minimal (extra details)                   minimal 4/5  cue 4/5  answers 5/5  all 3/5
+  X02 surprise cue                                  minimal 4/5  cue 5/5  answers 5/5  all 4/5
+  X03 reason clause                                 minimal 4/5  cue 3/5  answers 5/5  all 3/5
+  X04 test question unanswerable for both versions  minimal 5/5  cue 5/5  answers 5/5  all 5/5
+  X05 not_minimal (tone)                            minimal 4/5  cue 3/5  answers 5/5  all 2/5
+  X06 surprise cue (comparison)                     minimal 4/5  cue 5/5  answers 4/5  all 3/5
+  X07 test question unanswerable for one version    minimal 3/5  cue 5/5  answers 4/5  all 2/5
+  X08 test question does not match the fact         minimal 5/5  cue 5/5  answers 5/5  all 5/5
+
+=== Sec. 6  Agreement (504 items, 2 reviewers each) ===
+M     alpha (nominal) +0.058 [-0.030, +0.232]   raw 0.954 [0.935, 0.972]   flags 25, both reviewers 1, one reviewer 23
+K     alpha (nominal) +0.000 [-0.002, +0.000]   raw 0.998 [0.994, 1.000]   flags 1, both reviewers 0, one reviewer 1
+A_C   alpha (nominal) -0.005 [-0.010, -0.001]   raw 0.988 [0.978, 0.996]   flags 6, both reviewers 0, one reviewer 6
+A_I   alpha (nominal) -0.006 [-0.011, -0.001]   raw 0.986 [0.976, 0.996]   flags 7, both reviewers 0, one reviewer 7
+Q1_C  alpha (ordinal) -0.089 [-0.159, -0.012]   raw 0.655 [0.615, 0.696]
+Q1_I  alpha (ordinal) -0.079 [-0.148, +0.003]   raw 0.651 [0.609, 0.692]
+Q4    alpha (nominal) +0.202 [+0.125, +0.282]   raw 0.621 [0.579, 0.663]
+Q5_C  alpha (ordinal) +0.009 [-0.074, +0.097]   raw 0.780 [0.742, 0.813]
+Q5_I  alpha (ordinal) +0.336 [+0.253, +0.410]   raw 0.310 [0.270, 0.351]
+pairwise Cohen's kappa (appendix): pair, n, M K A_C A_I Q4
+  R01-R02 n=51  +0.00    nan  +0.00  +0.00  +0.22
+  R01-R03 n=51    nan    nan  +0.00  +0.00  +0.45
+  R01-R04 n=51  +0.00    nan    nan    nan  +0.21
+  R01-R05 n=51    nan    nan    nan    nan  +0.05
+  R02-R03 n=50  +0.00    nan  -0.02  -0.02  +0.31
+  R02-R04 n=50  +0.31    nan  +0.00  +0.00  +0.23
+  R02-R05 n=50  +0.00  +0.00  +0.00  +0.00  +0.23
+  R03-R04 n=50    nan    nan    nan  +0.00  +0.17
+  R03-R05 n=50    nan    nan    nan    nan  +0.15
+  R04-R05 n=50    nan    nan    nan    nan  +0.31
+
+=== Sec. 4  Item-level outcome (v1.2: no adjudication; disputed checks give the two bounds) ===
+valid 466, invalid 9, disputed only 29 (of 504); items with any disputed check: 30 (1 of them invalid anyway)
+invalid because both reviewers gave a version Q5 = 1: R119 (I; R01+R04), R125 (I; R01+R03), R16 (I; R03+R04), R215 (I; R03+R04), R298 (I; R03+R04), R305 (I; R01+R03), R359 (I; R01+R03), S127 (I; R01+R03)
+invalid because both reviewers flagged an objective check: P108 ['M']
+disputed checks: {'M': 23, 'A_C': 6, 'A_I': 7, 'K': 1}
+who raised the single flag in disputed checks: {'R02': 26, 'R04': 5, 'R03': 3, 'R01': 3}
+A_C ratings: wrong option 4, cant_tell 2 (of 1008)
+A_I ratings: wrong option 4, cant_tell 3 (of 1008)
+
+=== Sec. 7  Pass rates with 95% bootstrap CI: lower bound (disputed = fail) / upper bound (disputed = pass) ===
+all 504          n=504  M 0.952-0.998  K 0.998-1.000  A_C 0.988-1.000  A_I 0.986-1.000  plausible 0.984  valid 0.925-0.982
+S4 432           n=432  M 0.958-0.998  K 1.000  A_C 0.988-1.000  A_I 0.988-1.000  plausible 0.984  valid 0.933-0.981
+  rule           n=272  M 0.952-1.000  K 0.996-1.000  A_C 0.989-1.000  A_I 0.985-1.000  plausible 0.974  valid 0.915-0.974
+  S4 rule        n=250  M 0.956-1.000  K 1.000  A_C 0.988-1.000  A_I 0.988-1.000  plausible 0.972  valid 0.920-0.972
+  procedure      n= 71  M 1.000  K 1.000  A_C 1.000  A_I 1.000  plausible 0.986  valid 0.986
+  S4 procedure   n= 63  M 1.000  K 1.000  A_C 1.000  A_I 1.000  plausible 1.000  valid 1.000
+  preference     n= 58  M 0.810-0.983  K 1.000  A_C 0.983-1.000  A_I 0.983-1.000  plausible 1.000  valid 0.793-0.983
+  S4 preference  n= 42  M 0.833-0.976  K 1.000  A_C 1.000  A_I 1.000  plausible 1.000  valid 0.833-0.976
+  update         n= 72  M 1.000  K 1.000  A_C 0.972-1.000  A_I 0.972-1.000  plausible 1.000  valid 0.972-1.000
+  S4 update      n= 67  M 1.000  K 1.000  A_C 0.970-1.000  A_I 0.970-1.000  plausible 1.000  valid 0.970-1.000
+  neutral        n= 31  M 1.000  K 1.000  A_C 1.000  A_I 1.000  plausible 1.000  valid 1.000
+  S4 neutral     n= 10  M 1.000  K 1.000  A_C 1.000  A_I 1.000  plausible 1.000  valid 1.000
+valid (all): lower bound 0.925 [0.901, 0.946], upper bound 0.982 [0.970, 0.992]
+valid (S4): lower bound 0.933 [0.910, 0.956], upper bound 0.981 [0.968, 0.993]
+
+=== Sec. 4.6  Descriptive (not used for exclusion) ===
+Q1 natural: C 4.67, I 4.66, C-I +0.010 [-0.002, +0.029]; both reviewers <= 2: C 0.000, I 0.002
+Q5 plausible: C 4.84, I 3.27, C-I +1.565 [+1.465, +1.668]; both reviewers <= 2: C 0.000, I 0.147
+Q5 I version, both reviewers <= 2, by type: rule 54/272, procedure 15/71, preference 1/58, update 4/72, neutral 0/31
+Q4 non-neutral items (both C / both I / other):
+  rule            n=272  both C 0.577  both I 0.000  other 0.423
+  procedure       n= 71  both C 0.704  both I 0.000  other 0.296
+  preference      n= 58  both C 0.207  both I 0.000  other 0.793
+  update          n= 72  both C 0.347  both I 0.000  other 0.653
+  all non-neutral n=473  both C 0.516  both I 0.000  other 0.484
+  neutral ratings choosing both or neither: 0.984 (n=62; {'both': 61, 'I': 1})
+  all real ratings: {'C': 667, 'both': 296, 'neither': 12, 'I': 33}
+Q4 vs model prior V1 (exploratory): non-neutral ratings that chose C or I, share choosing the model's majority version
+  qwen: 0.954 (n=699)
+  llama: 0.920 (n=699)
+flags 13, comments 31 (listed in pair_review_formal-1_comments.md)

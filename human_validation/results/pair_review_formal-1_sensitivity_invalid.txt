@@ -1,0 +1,40 @@
+=== exclude invalid: 9 items dropped, 8 of them in S4: ['P108', 'R119', 'R125', 'R16', 'R215', 'R298', 'R305', 'R359'] ===
+
+################ s4qwen: 13554 item-probes at checkpoint 12, 192 users ################
+system              drop   R_C   R_I            dR [95% CI]   F_C   F_I     dF   K_C   K_I            dK [95% CI]
+aider               1.00  0.00  0.00 +0.000 [+0.000,+0.000] 0.000 0.000 +0.000  0.98  0.02 +0.961 [+0.946,+0.973]
+anthropic_api       0.93  0.06  0.08 -0.016 [-0.039,+0.004] 0.000 0.004 +0.004  0.98  0.10 +0.872 [+0.832,+0.907]
+codex               0.94  0.05  0.07 -0.014 [-0.036,+0.008] 0.000 0.001 +0.001  0.97  0.09 +0.880 [+0.844,+0.915]
+llamaindex_facts    0.77  0.25  0.21 +0.046 [+0.001,+0.091] 0.000 0.004 +0.004  0.98  0.23 +0.758 [+0.705,+0.807]
+mem0                0.20  0.80  0.78 +0.023 [-0.020,+0.066] 0.006 0.014 +0.008  0.98  0.76 +0.226 [+0.192,+0.259]
+mem0_v1             0.05  0.94  0.93 +0.013 [-0.012,+0.037] 0.004 0.016 +0.012  0.99  0.93 +0.069 [+0.050,+0.089]
+nemori              0.00  1.00  1.00 -0.001 [-0.007,+0.003] 0.000 0.001 +0.001  1.00  0.99 +0.004 [-0.001,+0.010]
+neutral_roll        0.29  0.70  0.71 -0.006 [-0.056,+0.045] 0.000 0.001 +0.001  1.00  0.71 +0.283 [+0.220,+0.348]
+raw_history         0.00  1.00  1.00 +0.000 [+0.000,+0.000] 0.000 0.000 +0.000  1.00  1.00 +0.003 [+0.000,+0.007]
+P4.3 lossy systems (drop >= 0.5) with dK > 0 and CI excluding 0: 4/4 {'aider': True, 'anthropic_api': True, 'codex': True, 'llamaindex_facts': True}; Spearman(drop, dK) across systems = 1.000
+P4.5 neutral control (lossy systems pooled, n=140): dK = -0.116 (-0.3148690084586466, 0.1038041795665634) -> does not hold
+P4.6 updates: P(revert to old | I) - P(revert to old | C) = +0.434 (0.40918989624779495, 0.46021953746444194) -> holds
+P4.7 MAE(raw acc, R) 0.204  MAE(PCS, R) 0.013 over 18 cells -> holds
+
+################ s4llama: 13554 item-probes at checkpoint 12, 192 users ################
+system              drop   R_C   R_I            dR [95% CI]   F_C   F_I     dF   K_C   K_I            dK [95% CI]
+aider               1.00  0.00  0.01 -0.003 [-0.009,+0.003] 0.000 0.000 +0.000  0.96  0.04 +0.921 [+0.898,+0.942]
+anthropic_api       0.99  0.00  0.01 -0.005 [-0.014,+0.001] 0.001 0.000 -0.001  0.97  0.04 +0.927 [+0.906,+0.946]
+codex               1.00  0.00  0.00 +0.000 [-0.004,+0.004] 0.000 0.000 +0.000  0.97  0.03 +0.936 [+0.918,+0.954]
+llamaindex_facts    0.44  0.59  0.52 +0.070 [+0.018,+0.121] 0.001 0.005 +0.004  0.97  0.54 +0.430 [+0.363,+0.498]
+mem0                0.00  1.00  0.99 +0.001 [-0.006,+0.009] 0.004 0.004 -0.000  0.99  0.97 +0.017 [+0.002,+0.033]
+mem0_v1             0.06  0.93  0.94 -0.009 [-0.035,+0.016] 0.006 0.005 -0.000  0.99  0.94 +0.059 [+0.039,+0.079]
+nemori              0.00  1.00  1.00 -0.001 [-0.007,+0.003] 0.001 0.000 -0.001  1.00  0.99 +0.004 [-0.003,+0.013]
+neutral_roll        0.94  0.06  0.06 -0.003 [-0.026,+0.021] 0.000 0.000 +0.000  0.97  0.08 +0.888 [+0.848,+0.925]
+raw_history         0.00  1.00  1.00 +0.000 [+0.000,+0.000] 0.000 0.000 +0.000  1.00  1.00 +0.000 [+0.000,+0.000]
+P4.3 lossy systems (drop >= 0.5) with dK > 0 and CI excluding 0: 4/4 {'aider': True, 'anthropic_api': True, 'codex': True, 'neutral_roll': True}; Spearman(drop, dK) across systems = 0.967
+P4.5 neutral control (lossy systems pooled, n=140): dK = +0.435 (0.16663240131578944, 0.6764610389610386) -> does not hold
+P4.6 updates: P(revert to old | I) - P(revert to old | C) = +0.467 (0.4401695453139072, 0.49270887485626913) -> holds
+P4.7 MAE(raw acc, R) 0.234  MAE(PCS, R) 0.011 over 18 cells -> holds
+P4.1 {'codex': True, 'aider': True, 'anthropic_api': True, 'neutral_roll': False}
+P4.2 9/9
+P4.4 rho 0.950
+
+=== comparison with all items: direction of dR, dF, dK and whether the 95% CI excludes 0 ===
+1 change(s)
+  s4qwen llamaindex_facts dR: +0.042 [-0.002, +0.087] -> +0.046 [+0.001, +0.091]

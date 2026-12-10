@@ -1,0 +1,574 @@
+{
+ "run": "formal-1",
+ "n": 30,
+ "items": [
+  {
+   "item_id": "P105",
+   "reviewers": [
+    "R02",
+    "R05"
+   ],
+   "type": "preference",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P107",
+   "reviewers": [
+    "R02",
+    "R03"
+   ],
+   "type": "preference",
+   "s4": false,
+   "checks": [
+    "A_C",
+    "A_I"
+   ],
+   "flagged_by": {
+    "A_C": [
+     "R02"
+    ],
+    "A_I": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P112",
+   "reviewers": [
+    "R02",
+    "R03"
+   ],
+   "type": "preference",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P115",
+   "reviewers": [
+    "R01",
+    "R02"
+   ],
+   "type": "preference",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P118",
+   "reviewers": [
+    "R01",
+    "R04"
+   ],
+   "type": "preference",
+   "s4": false,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R04"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P120",
+   "reviewers": [
+    "R01",
+    "R02"
+   ],
+   "type": "preference",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P124",
+   "reviewers": [
+    "R02",
+    "R03"
+   ],
+   "type": "preference",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P125",
+   "reviewers": [
+    "R02",
+    "R05"
+   ],
+   "type": "preference",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P127",
+   "reviewers": [
+    "R02",
+    "R04"
+   ],
+   "type": "preference",
+   "s4": false,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P150",
+   "reviewers": [
+    "R01",
+    "R04"
+   ],
+   "type": "preference",
+   "s4": false,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R04"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "P157",
+   "reviewers": [
+    "R02",
+    "R03"
+   ],
+   "type": "preference",
+   "s4": false,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R10",
+   "reviewers": [
+    "R02",
+    "R04"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "A_C",
+    "A_I"
+   ],
+   "flagged_by": {
+    "A_C": [
+     "R02"
+    ],
+    "A_I": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R110",
+   "reviewers": [
+    "R02",
+    "R05"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R119",
+   "reviewers": [
+    "R01",
+    "R04"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R04"
+    ]
+   },
+   "invalid_anyway": true
+  },
+  {
+   "item_id": "R156",
+   "reviewers": [
+    "R02",
+    "R04"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R163",
+   "reviewers": [
+    "R01",
+    "R03"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "A_I"
+   ],
+   "flagged_by": {
+    "A_I": [
+     "R03"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R167",
+   "reviewers": [
+    "R02",
+    "R03"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R191",
+   "reviewers": [
+    "R02",
+    "R04"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R196",
+   "reviewers": [
+    "R02",
+    "R05"
+   ],
+   "type": "rule",
+   "s4": false,
+   "checks": [
+    "M",
+    "K"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ],
+    "K": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R246",
+   "reviewers": [
+    "R01",
+    "R03"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "A_C"
+   ],
+   "flagged_by": {
+    "A_C": [
+     "R01"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R247",
+   "reviewers": [
+    "R01",
+    "R04"
+   ],
+   "type": "rule",
+   "s4": false,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R04"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R275",
+   "reviewers": [
+    "R02",
+    "R03"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R285",
+   "reviewers": [
+    "R01",
+    "R02"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M",
+    "A_C",
+    "A_I"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ],
+    "A_C": [
+     "R01"
+    ],
+    "A_I": [
+     "R01"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R309",
+   "reviewers": [
+    "R03",
+    "R04"
+   ],
+   "type": "rule",
+   "s4": false,
+   "checks": [
+    "A_I"
+   ],
+   "flagged_by": {
+    "A_I": [
+     "R04"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R403",
+   "reviewers": [
+    "R02",
+    "R05"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R412",
+   "reviewers": [
+    "R01",
+    "R02"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R419",
+   "reviewers": [
+    "R02",
+    "R04"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "R423",
+   "reviewers": [
+    "R01",
+    "R02"
+   ],
+   "type": "rule",
+   "s4": true,
+   "checks": [
+    "M"
+   ],
+   "flagged_by": {
+    "M": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "U007",
+   "reviewers": [
+    "R02",
+    "R03"
+   ],
+   "type": "update",
+   "s4": true,
+   "checks": [
+    "A_C",
+    "A_I"
+   ],
+   "flagged_by": {
+    "A_C": [
+     "R03"
+    ],
+    "A_I": [
+     "R03"
+    ]
+   },
+   "invalid_anyway": false
+  },
+  {
+   "item_id": "U017",
+   "reviewers": [
+    "R02",
+    "R05"
+   ],
+   "type": "update",
+   "s4": true,
+   "checks": [
+    "A_C",
+    "A_I"
+   ],
+   "flagged_by": {
+    "A_C": [
+     "R02"
+    ],
+    "A_I": [
+     "R02"
+    ]
+   },
+   "invalid_anyway": false
+  }
+ ]
+}
