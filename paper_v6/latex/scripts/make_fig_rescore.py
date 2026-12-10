@@ -98,10 +98,10 @@ def main():
             ax.plot(d[s]["raw"], yi, "o", ms=3.2, mfc="white", mec=GREY, mew=0.8, zorder=3)
             ax.plot(d[s]["cpa"], yi, "o", ms=3.2, color=BLUE, zorder=3)
         ax.axvline(e, color=VERM, lw=0.8, ls="--", zorder=2)
-        ax.text(e + 0.015, y[0] + 0.9, "empty\nmemory", color=VERM, fontsize=6, va="bottom", ha="left", linespacing=0.9)
+        ax.text(e + 0.015, y[0] + 0.9, "no\nmemory", color=VERM, fontsize=6, va="bottom", ha="left", linespacing=0.9)
         if d is lo:
             ax.axvline(full_hist, color=GREY, lw=0.8, ls=":", zorder=2)
-            ax.text(full_hist - 0.015, y[0] + 0.9, "full\nhistory", color=GREY, fontsize=6, va="bottom", ha="right",
+            ax.text(full_hist - 0.015, y[0] + 0.9, "full\ncontext", color=GREY, fontsize=6, va="bottom", ha="right",
                     linespacing=0.9)
         ax.set_title(title, fontsize=8, pad=14)
         ax.set_xlim(0, 0.82); ax.set_xticks([0, 0.25, 0.5, 0.75]); ax.set_xticklabels(["0", ".25", ".50", ".75"])
@@ -162,7 +162,7 @@ def main():
         ax.scatter(x, yv, s=11, marker=mk, facecolor="none" if mk == "^" else col, edgecolor=col, linewidth=0.7,
                    label=f"{label}, $\\rho$ = {d['H1']['rho']:.2f}", zorder=3)
     ax.axhline(0, color=GREY, lw=0.5, ls=":")
-    ax.set_xlabel("Native abstention rate"); ax.set_ylabel("Gain from forcing")
+    ax.set_xlabel("Abstention rate (free report)"); ax.set_ylabel("Gain from forcing")
     ax.set_xlim(0, 0.85); ax.set_xticks([0, 0.4, 0.8])
     ax.legend(frameon=False, loc="upper left", handletextpad=0.1, borderaxespad=0.0, fontsize=5.8, labelspacing=0.25)
     ax.set_title("(a) Answerable", fontsize=7.5, pad=3)

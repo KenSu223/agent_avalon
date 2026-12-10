@@ -204,9 +204,9 @@ def main():
         dk = np.array([e4b[s]["B"] for s in names]); dkci = np.array([e4b[s]["B_ci"] for s in names]).T
         dr = np.array([sysd[s]["dR"] for s in names]); drci = np.array([sysd[s]["dR_ci"] for s in names]).T
         ax.errorbar(x, dk, yerr=[dk - dkci[0], dkci[1] - dk], fmt="o", ms=3.2, color=VERM, ecolor=VERM, elinewidth=0.7,
-                    capsize=0, label=r"Belief gap $\Delta K$", zorder=3)
+                    capsize=0, label=r"Belief gap $\Delta_{\mathrm{bel}}$", zorder=3)
         ax.errorbar(x, dr, yerr=[dr - drci[0], drci[1] - dr], fmt="s", ms=2.8, mfc="none", color=BLUE, ecolor=BLUE,
-                    elinewidth=0.7, mew=0.8, capsize=0, label=r"Retention gap $\Delta R$", zorder=3)
+                    elinewidth=0.7, mew=0.8, capsize=0, label=r"Retention gap $\Delta_{\mathrm{ret}}$", zorder=3)
         i = names.index("llamaindex_facts")
         ax.annotate("LlamaIndex", (x[i], dr[i]), xytext=(0, 7), textcoords="offset points", fontsize=6, color=BLUE,
                     ha="center")
