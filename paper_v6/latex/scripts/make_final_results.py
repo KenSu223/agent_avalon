@@ -170,6 +170,18 @@ def main():
     assert h1["mab_ruler"]["ci"][0] > 0 and h1["mab_ruler_qa2"]["ci"][0] > 0
     assert h1["locomo"]["rho"] < min(h1["mab_ruler"]["rho"], h1["mab_ruler_qa2"]["rho"])
 
+    # ---------------------------------------------------------------- LongMemEval (sec:rescore, no number in text)
+    # text: on LongMemEval, whose histories are several times longer than LoCoMo's, the whole history falls below raw
+    # retrieval. Length from the stored contexts (characters / 4); the gap is CPA under the forced protocol.
+    import gzip
+    BA = ROOT / "benchmark_audit"
+    mlen = lambda f: np.median([len(v) / 4 for v in json.load(gzip.open(f)).values()])
+    ratio = mlen(BA / "results_lme_packed/rescore_lme_full_history.contexts.json.gz") / \
+        mlen(BA / "results_v2_packed/rescore_locomo_full_history.contexts.json.gz")
+    assert ratio >= 3, ratio
+    lb4 = json.load(open(ROOT / "method/results_lme/lme_analysis.json"))["LB4_F"]
+    assert lb4["ci"][1] < 0, lb4
+
     gen = out / "generated"; gen.mkdir(exist_ok=True)
     body = "\n".join(rf"\newcommand{{\{k}}}{{{v}}}" for k, v in sorted(M.items()))
     (gen / "results_controlled.tex").write_text(
