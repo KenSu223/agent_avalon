@@ -164,6 +164,12 @@ def main():
             assert not [k for k, x in c.items() if x["decidable"] and x["dR_ci"][1] < 0]
             assert c["llamaindex_facts@4"]["dR_ci"][0] > 0
 
+    # ---------------------------------------------------------------- second reader (sec:abstention, no number in text)
+    # text: Llama-3.3-70B shows the abstention pattern clearly on both RULER subsets and more weakly on LoCoMo
+    h1 = json.load(open(ROOT / "method/results_llama/second_reader_analysis.json"))["SR"]["SR2"]["H1"]
+    assert h1["mab_ruler"]["ci"][0] > 0 and h1["mab_ruler_qa2"]["ci"][0] > 0
+    assert h1["locomo"]["rho"] < min(h1["mab_ruler"]["rho"], h1["mab_ruler_qa2"]["rho"])
+
     gen = out / "generated"; gen.mkdir(exist_ok=True)
     body = "\n".join(rf"\newcommand{{\{k}}}{{{v}}}" for k, v in sorted(M.items()))
     (gen / "results_controlled.tex").write_text(
