@@ -248,3 +248,10 @@ The current research direction is the PCME evaluation paper in `paper_v2/`; the 
   - Limitations "single reader": SR2 is only partially reproduced;
   - LongMemEval LB4 goes the opposite way to LoCoMo.
 - Infra changes (CLAUDE.md, PIPELINE_STATUS.md, .claude/hooks/guard.py, prompts/infra/*rebuilt*) committed on 2026-12-08 at the PI's request.
+
+## 2026-12-10: notes for the paper revision
+
+- `paper_v4/REVISION_NOTES.md` collects the arguments and wording the PI confirmed for the revision, each with its numbers and source files. The revision agent should read it before editing `paper_v4/`.
+- Entry 1 (PI, 2026-12-10): the core claim rests on two layers of evidence.
+  - Write layer: no tested memory design protects the counter-prior version; LlamaIndex keeps the congruent version more often.
+  - Read layer: deleted items are answered from the prior, so every deletion costs the counter-prior facts (0.95 vs 0.05 correct, order-balanced).
