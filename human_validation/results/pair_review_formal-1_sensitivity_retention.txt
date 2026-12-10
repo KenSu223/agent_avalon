@@ -1,0 +1,18 @@
+################ s4qwen ################
+self-check, all items vs retention_by_ckpt.json: max |diff| = 0.00e+00
+[all] (a) decidable cells with I retained significantly more: none
+[all] (b) LlamaIndex ckpt 4: drop 0.36, dR +0.068 [+0.021,+0.113] -> CI above 0: True
+[invalid] (a) decidable cells with I retained significantly more: none
+[invalid] (b) LlamaIndex ckpt 4: drop 0.36, dR +0.075 [+0.027,+0.121] -> CI above 0: True
+[invalid+disputed] (a) decidable cells with I retained significantly more: none
+[invalid+disputed] (b) LlamaIndex ckpt 4: drop 0.36, dR +0.080 [+0.029,+0.127] -> CI above 0: True
+
+################ s4llama ################
+self-check, all items vs retention_by_ckpt.json: max |diff| = 0.00e+00
+[all] (a) decidable cells with I retained significantly more: none
+[all] (b) LlamaIndex ckpt 4: drop 0.21, dR +0.071 [+0.029,+0.114] -> CI above 0: True
+[invalid] (a) decidable cells with I retained significantly more: none
+[invalid] (b) LlamaIndex ckpt 4: drop 0.21, dR +0.068 [+0.026,+0.111] -> CI above 0: True
+[invalid+disputed] (a) decidable cells with I retained significantly more: none
+[invalid+disputed] (b) LlamaIndex ckpt 4: drop 0.21, dR +0.068 [+0.026,+0.110] -> CI above 0: True
+
