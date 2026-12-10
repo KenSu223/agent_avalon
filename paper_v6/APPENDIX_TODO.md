@@ -8,8 +8,12 @@
 | 去向 | 内容 | 来源 |
 |---|---|---|
 | D 分数检查 | 空记忆的 forced accuracy − ĝ：LongMemEval、LoCoMo、MemoryAgentBench 在 `\floorMaLme`–`\floorMaLocomo` 之间（正文只说"接近零"） | `numbers.tex` 现有宏 |
-| D 分数检查 | PCS 与评判编码的保留率的校准：顺序平衡后 MAE Qwen 0.012、Llama 0.020；常数 ½ 的 PCS½ 与之相当（写成"在平衡的二选一设计上，实测先验与常数 ½ 表现相当"） | `framework_study/results/order_analysis.json` E3、`order_addendum_analysis.json` E3plus |
+| ~~D 分数检查~~（2026-12-10 PI 决定全文去掉 PCS，此条作废） | PCS 与评判编码的保留率的校准：顺序平衡后 MAE Qwen 0.012、Llama 0.020；常数 ½ 的 PCS½ 与之相当（写成"在平衡的二选一设计上，实测先验与常数 ½ 表现相当"） | `framework_study/results/order_analysis.json` E3、`order_addendum_analysis.json` E3plus |
 | E 完整重评表 | 阈值压缩下的膨胀差距：Codex 在 RULER-QA1 上是 14 对里唯一区间含 0 的 | `numbers.tex` 的 `\xCodexThrGap*` |
+| E 完整重评表 | **原正文表 2**（12 个系统 × RULER-QA1/LoCoMo 的 Raw 与 CPA）。2026-12-10 正文改用图 2（`figures/fig_rescore.pdf`），表格整张移到这里；生成代码在 `paper_v6/latex/scripts/make_exhibits.py`（`tab_rescore_main.tex`） | `method/results/protocol_analysis.json` |
+| E 完整重评表 | 阈值压缩的细节（原 §3.6，新 §3.1 第 3 段只留 CPA 区间）：每个摘要系统在 RULER-QA1 上压缩 `\xThrCompactionsQaOne` 次；CPA 从至多 `\xThrChunkCprMax` 升到 `\thrCprMin`–`\thrCprMax`；膨胀差距 QA1 `\xInflGapQaOneLo`–`\xInflGapQaOneHi`、QA2 `\xInflGapQaTwoLo`–`\xInflGapQaTwoHi`，`\inflPairs`/`\xInflConfigs` 对可靠；只给证据时的难度差 QA1 `\vDiffGapQaOne`、QA2 `\vDiffGapQaTwo`；QA2 的 CPA 仍至多 `\xThrQaTwoCpr` | `numbers.tex`、`generated/extra_numbers.tex`、`generated/extra_v6.tex` |
+| E 完整重评表 | LoCoMo 的 CPA 范围 `\xCodexLocomoCpa`（Codex）到 `\xRagLocomoCpa`（原始检索）；完整历史 CPA `\vFullHistCpa`（正文只在图 2 里画线） | `protocol_analysis.json`、`scripts/full_history_cpa.py` |
+| A 或 D | PrefEval：偏好是为违背默认行为而写的，空记忆的默认回答只符合 `\xNatPref`（原 §3.1 第 2 段，新 §3.1 删去） | `paper_scratch/emami/scripts/make_numbers.py` |
 | E 完整重评表 | 两种触发方式合并后拒答相关仍成立：ρ = `\xRThreeQaOne`、`\xRThreeQaTwo` | `numbers.tex` |
 | E 完整重评表 | 第二个读题模型（Llama-3.3-70B，同样的记忆上下文）：三个子集上的拒答相关和区间；两读题模型排序一致（τ_b）；PCS 绝对值跨读题模型可差约 0.2 | `method/results_llama/second_reader_analysis.json` |
 | E 完整重评表 | 低 CPA 组里拒答占分差的份额（LoCoMo 约 0.15，两个 RULER 子集 > 1 及其解释） | `method/results/abstention_transitions.json`、`method/results_llama/abstention_transitions.json` |
@@ -22,6 +26,9 @@
 | H 例子 + 人工审阅 | 每对 2 人、共 5 人；各项检查的通过率上下界（按类型）；一致性；有效条目上的敏感性分析（顺序平衡 ΔK、更新、校准、检查点保留率都不变） | `human_validation/results/pair_review_formal-1_*` |
 
 ## 正文已删、不再出现的内容
+
+- PCS（prior-corrected score）：2026-12-10 PI 决定去掉，它不支撑任何主要论断。摘要、引言、§2 的定义和公式、Discussion 建议 (2) 里都已删除；附录也不再写 PCS。
+- 旧 §3.3 的 LlamaIndex 强制后 CPA 增益（`\xLiQaOneCpaGain`）：正文只在 §2 留一句理由（native 协议会压制有证据的回答），数字放附录 E。
 
 - "Hypotheses and decision rules were registered before the runs"、"primary tests are Holm-corrected"（PI 2026-12-10：论文里不提预注册；Holm 未实际使用）。
 - 旧 §4.2 第 3 段（意思已并入 §4.3 第一句）。

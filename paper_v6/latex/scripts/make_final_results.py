@@ -170,7 +170,7 @@ def main():
     assert h1["mab_ruler"]["ci"][0] > 0 and h1["mab_ruler_qa2"]["ci"][0] > 0
     assert h1["locomo"]["rho"] < min(h1["mab_ruler"]["rho"], h1["mab_ruler_qa2"]["rho"])
 
-    # ---------------------------------------------------------------- LongMemEval (sec:rescore, no number in text)
+    # ---------------------------------------------------------------- LongMemEval (Appendix E; the body no longer states it)
     # text: on LongMemEval, whose histories are several times longer than LoCoMo's, the whole history falls below raw
     # retrieval. Length from the stored contexts (characters / 4); the gap is CPA under the forced protocol.
     import gzip
