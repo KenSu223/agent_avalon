@@ -89,6 +89,10 @@ def main():
         c = ret["families"][t]["cells"]["llamaindex_facts"]["4"]
         assert c["decidable"] and c["dR_ci"][0] > 0
         M[f"fLiDr{fam}"] = sgn(c["dR"]); M[f"fLiDr{fam}Lo"] = sgn(c["dR_ci"][0]); M[f"fLiDr{fam}Hi"] = sgn(c["dR_ci"][1])
+    # LlamaIndex gap in percentage points, stated once for both families only if they round alike
+    pts = {round(100 * ret["families"][t]["cells"]["llamaindex_facts"]["4"]["dR"]) for t in FAMS}
+    assert len(pts) == 1, pts
+    M["fLiDrPts"] = str(pts.pop())
 
     # ---------------------------------------------------------------- answers: order-balanced belief gap
     for t, fam in FAMS.items():
