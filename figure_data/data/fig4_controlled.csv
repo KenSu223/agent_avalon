@@ -1,0 +1,19 @@
+reader,system,label,delivery,control,share_deleted,retention_gap,retention_gap_ci_low,retention_gap_ci_high,belief_gap,belief_gap_ci_low,belief_gap_ci_high
+Qwen,aider,Aider,whole memory,False,1.0,0.0,0.0,0.0,0.93005,0.91634,0.944527
+Qwen,anthropic_api,Anthropic API,whole memory,False,0.926351,-0.017372,-0.040383,0.00351,0.831379,0.793516,0.865941
+Qwen,codex,Codex,whole memory,False,0.938844,-0.017519,-0.042655,0.005205,0.836059,0.800893,0.87251
+Qwen,llamaindex_facts,LlamaIndex facts,whole memory,False,0.766173,0.042113,-0.001556,0.087158,0.711247,0.658538,0.75881
+Qwen,mem0,Mem0 (append-only),retrieval,False,0.204249,0.015968,-0.028498,0.057628,0.210904,0.17894,0.242496
+Qwen,mem0_v1,Mem0 (update),retrieval,False,0.050802,0.013731,-0.010383,0.036864,0.066503,0.048155,0.086202
+Qwen,nemori,Nemori,retrieval,False,0.001353,-0.001419,-0.00665,0.002728,0.005155,0.0,0.016393
+Qwen,neutral_roll,Neutral rewrite,whole memory,False,0.29699,-0.01107,-0.060702,0.039769,0.275513,0.213766,0.34044
+Qwen,raw_history,Raw history,whole memory,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Llama,aider,Aider,whole memory,False,0.995318,-0.001244,-0.009039,0.006598,0.902748,0.883823,0.920214
+Llama,anthropic_api,Anthropic API,whole memory,False,0.993992,-0.005227,-0.013255,0.001328,0.904121,0.886205,0.920806
+Llama,codex,Codex,whole memory,False,0.998664,3e-05,-0.003788,0.003958,0.904018,0.886738,0.921943
+Llama,llamaindex_facts,LlamaIndex facts,whole memory,False,0.438796,0.072427,0.021086,0.123943,0.435844,0.372282,0.499802
+Llama,mem0,Mem0 (append-only),retrieval,False,0.000691,0.001375,-0.005746,0.008695,0.029457,0.014285,0.045587
+Llama,mem0_v1,Mem0 (update),retrieval,False,0.054018,-0.008665,-0.033782,0.015329,0.066503,0.047708,0.086589
+Llama,nemori,Nemori,retrieval,False,0.00136,-0.001401,-0.006676,0.002865,0.046392,0.023074,0.074867
+Llama,neutral_roll,Neutral rewrite,whole memory,False,0.939212,-0.005625,-0.028904,0.017899,0.855304,0.817302,0.89061
+Llama,raw_history,Raw history,whole memory,True,0.0,0.0,0.0,0.0,0.028351,0.015073,0.043958

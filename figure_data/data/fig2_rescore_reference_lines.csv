@@ -1,0 +1,5 @@
+panel,line,value,n_questions,note
+RULER-QA1,no_memory,0.35,100,"reader with an empty memory, free report"
+LoCoMo,no_memory,0.005195,1540,"reader with an empty memory, free report, categories 1-4"
+LoCoMo,full_context,0.66,,CPA when the reader gets the whole conversation
+RULER-QA1,grey_band_upper_edge,0.05,,CPA at most this value counts as answering almost none of the screened questions

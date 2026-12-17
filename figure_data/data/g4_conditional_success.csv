@@ -1,0 +1,13 @@
+reader,transition,state_at_4_and_12,version,correct_both_forms_at_4,still_correct_both_forms_at_12,share
+Qwen,fact disappears,RETAINED-DROPPED,C,630,575,0.912698
+Qwen,fact disappears,RETAINED-DROPPED,I,633,10,0.015798
+Qwen,stays present,RETAINED-RETAINED,C,963,962,0.998962
+Qwen,stays present,RETAINED-RETAINED,I,988,979,0.990891
+Qwen,stays absent,DROPPED-DROPPED,C,2060,2003,0.97233
+Qwen,stays absent,DROPPED-DROPPED,I,26,14,0.538462
+Llama,fact disappears,RETAINED-DROPPED,C,261,230,0.881226
+Llama,fact disappears,RETAINED-DROPPED,I,241,5,0.020747
+Llama,stays present,RETAINED-RETAINED,C,667,667,1.0
+Llama,stays present,RETAINED-RETAINED,I,618,610,0.987055
+Llama,stays absent,DROPPED-DROPPED,C,2722,2652,0.974284
+Llama,stays absent,DROPPED-DROPPED,I,57,30,0.526316

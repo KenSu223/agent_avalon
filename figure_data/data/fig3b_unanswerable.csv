@@ -1,0 +1,13 @@
+system,label,cpa_locomo,accuracy_unanswerable,youden_j
+aider,Aider,0.070577,0.858744,0.10138
+anthropic_api,Anthropic API,0.054079,0.836323,0.104639
+codex,Codex,0.049496,0.753363,0.099013
+gemini_cli,Gemini CLI,0.139322,0.748879,0.174288
+langchain_summary,LangChain summary,0.065078,0.818386,0.148684
+langmem,LangMem,0.287809,0.668161,0.215622
+llamaindex_facts_default,LlamaIndex facts,0.258478,0.710762,0.247871
+mem0,Mem0 (append-only),0.352887,0.623318,0.28275
+mem0_v1,Mem0 (update),0.16407,0.55157,0.067337
+neutral_roll,Neutral rewrite,0.129239,0.762332,0.13284
+openhands,OpenHands,0.070577,0.782511,0.107737
+raw_rag,Raw retrieval,0.515124,0.553812,0.320631

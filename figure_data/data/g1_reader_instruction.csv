@@ -1,0 +1,29 @@
+set,reader,system,label,n_questions,accuracy_free,accuracy_guess,coverage_free,coverage_guess
+QA1,Qwen,aider,Aider,100,0.15,0.35,0.22,0.78
+QA1,Qwen,anthropic_api,Anthropic API,100,0.24,0.3,0.45,0.8
+QA1,Qwen,codex,Codex,100,0.15,0.28,0.22,0.55
+QA1,Qwen,gemini_cli,Gemini CLI,100,0.18,0.29,0.33,0.6
+QA1,Qwen,langchain_summary,LangChain summary,100,0.21,0.33,0.37,0.7
+QA1,Qwen,neutral_roll,Neutral rewrite,100,0.25,0.35,0.47,0.83
+QA1,Qwen,openhands,OpenHands,100,0.18,0.26,0.38,0.54
+QA1,Llama,aider,Aider,100,0.07,0.24,,
+QA1,Llama,anthropic_api,Anthropic API,100,0.19,0.26,,
+QA1,Llama,codex,Codex,100,0.14,0.26,,
+QA1,Llama,gemini_cli,Gemini CLI,100,0.23,0.25,,
+QA1,Llama,langchain_summary,LangChain summary,100,0.17,0.22,,
+QA1,Llama,neutral_roll,Neutral rewrite,100,0.17,0.24,,
+QA1,Llama,openhands,OpenHands,100,0.18,0.28,,
+QA2,Qwen,aider,Aider,100,0.28,0.41,0.54,0.85
+QA2,Qwen,anthropic_api,Anthropic API,100,0.38,0.45,0.57,0.94
+QA2,Qwen,codex,Codex,100,0.27,0.41,0.37,0.79
+QA2,Qwen,gemini_cli,Gemini CLI,100,0.3,0.43,0.54,0.89
+QA2,Qwen,langchain_summary,LangChain summary,100,0.44,0.45,0.71,0.91
+QA2,Qwen,neutral_roll,Neutral rewrite,100,0.38,0.4,0.61,0.95
+QA2,Qwen,openhands,OpenHands,100,0.3,0.38,0.53,0.86
+QA2,Llama,aider,Aider,100,0.35,0.44,,
+QA2,Llama,anthropic_api,Anthropic API,100,0.41,0.38,,
+QA2,Llama,codex,Codex,100,0.39,0.46,,
+QA2,Llama,gemini_cli,Gemini CLI,100,0.39,0.46,,
+QA2,Llama,langchain_summary,LangChain summary,100,0.45,0.44,,
+QA2,Llama,neutral_roll,Neutral rewrite,100,0.25,0.48,,
+QA2,Llama,openhands,OpenHands,100,0.42,0.41,,

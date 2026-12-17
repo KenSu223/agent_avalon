@@ -1,0 +1,29 @@
+set,reader,system,label,n_screened,correct_per_chunk,correct_64k_trigger
+QA1,Qwen,aider,Aider,46,1,16
+QA1,Qwen,anthropic_api,Anthropic API,46,1,16
+QA1,Qwen,codex,Codex,46,0,17
+QA1,Qwen,gemini_cli,Gemini CLI,46,2,17
+QA1,Qwen,langchain_summary,LangChain summary,46,1,14
+QA1,Qwen,neutral_roll,Neutral rewrite,46,0,14
+QA1,Qwen,openhands,OpenHands,46,0,13
+QA1,Llama,aider,Aider,46,0,13
+QA1,Llama,anthropic_api,Anthropic API,46,1,13
+QA1,Llama,codex,Codex,46,0,12
+QA1,Llama,gemini_cli,Gemini CLI,46,0,13
+QA1,Llama,langchain_summary,LangChain summary,46,0,12
+QA1,Llama,neutral_roll,Neutral rewrite,46,1,13
+QA1,Llama,openhands,OpenHands,46,0,12
+QA2,Qwen,aider,Aider,40,0,1
+QA2,Qwen,anthropic_api,Anthropic API,40,0,1
+QA2,Qwen,codex,Codex,40,0,1
+QA2,Qwen,gemini_cli,Gemini CLI,40,0,1
+QA2,Qwen,langchain_summary,LangChain summary,40,1,1
+QA2,Qwen,neutral_roll,Neutral rewrite,40,0,1
+QA2,Qwen,openhands,OpenHands,40,1,1
+QA2,Llama,aider,Aider,40,0,1
+QA2,Llama,anthropic_api,Anthropic API,40,0,2
+QA2,Llama,codex,Codex,40,0,1
+QA2,Llama,gemini_cli,Gemini CLI,40,0,1
+QA2,Llama,langchain_summary,LangChain summary,40,0,1
+QA2,Llama,neutral_roll,Neutral rewrite,40,0,2
+QA2,Llama,openhands,OpenHands,40,0,1

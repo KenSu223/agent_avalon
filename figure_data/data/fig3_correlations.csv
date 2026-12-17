@@ -1,0 +1,6 @@
+panel,set,x,y,spearman_rho,ci_low,ci_high
+a,LoCoMo,abstention_free,gain_from_forcing,0.749563,0.20979,0.846154
+a,QA1,abstention_free,gain_from_forcing,0.908685,0.628426,0.947611
+a,QA2,abstention_free,gain_from_forcing,0.933943,0.597233,0.952166
+b,LoCoMo,cpa_locomo,accuracy_unanswerable,-0.795098,,
+b (GPT restyle),LoCoMo,cpa_locomo,youden_j,0.735553,,
